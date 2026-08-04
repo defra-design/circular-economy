@@ -24,9 +24,8 @@ individual service.
 
 Currently that is two areas:
 
-- **W&CE Manage Account** — `app/views/DEFRA ID/`. Authentication, account and
-  organisation-record set-up, and handover into a service. The folder keeps the
-  `DEFRA ID` name the work started under.
+- **W&CE Manage Account** — `app/views/Manage Account/`. Authentication, account
+  and organisation-record set-up, and handover into a service.
 - **Shared capabilities** — `app/views/shared/`. Regulator capabilities across
   the regimes, cross-service patterns, and the TO-BE cross-EPR blueprint.
 
@@ -59,11 +58,11 @@ app/
 ├── routes.js                    # entry point; static area mounts + routes/*
 ├── routes/
 │   ├── versioned-prototype.js   # helper for versioned prototype URLs
-│   └── defra-id.js              # DEFRA ID prototype routes
+│   └── manage-account.js        # Manage Account prototype routes
 └── views/
     ├── index.html               # index of PUBLISHED artefacts only
     ├── layouts/main.html
-    ├── DEFRA ID/                          # an area folder
+    ├── Manage Account/                    # an area folder
     │   ├── index.html                     # area landing page
     │   ├── SD/                            # service-design artefacts
     │   │   ├── DEFRA-ID_account-to-service_journey.html
@@ -98,8 +97,8 @@ a prototype, screenshots, research notes. A new *cross-cutting* area gets a
 sibling folder; work that spans everything goes in `shared/`. Individual
 services don't get a folder here — see the test above.
 
-URLs mirror the folders: `app/views/DEFRA ID/SD/x.html` is served at
-`/DEFRA ID/SD/x.html`.
+URLs mirror the folders: `app/views/Manage Account/SD/x.html` is served at
+`/Manage Account/SD/x.html`.
 
 `app/views/shared/` has its own `CLAUDE.md` and `README.md` covering that
 folder in more detail. Read them when working in there; they apply alongside
@@ -114,8 +113,9 @@ effect on what gets published.
 
 An area whose name contains a space is mounted **twice**, under both the raw
 and percent-encoded name. Express matches a mount path against the still-encoded
-URL, so `/DEFRA ID` alone never matches the browser's `/DEFRA%20ID/…` and every
-image in that area 404s. Don't remove the encoded mount.
+URL, so `/Manage Account` alone never matches the browser's
+`/Manage%20Account/…` and every image in that area 404s. Don't remove the
+encoded mount.
 
 Packaging EPR and Batteries are **not** in this repo — they are services, so
 they live in the `epr-producer` prototype
@@ -124,10 +124,9 @@ they live in the `epr-producer` prototype
 Don't "fix" them by copying those regimes in — that would undo the split this
 repo exists to make.
 
-`DEFRA ID` contains a space. That's intentional and matches the existing
-folders. Quote paths in shell commands, and note the space **does** now appear
-in URLs as `%20` (`/DEFRA%20ID/SD/…`) — encode it in hrefs, and expect the
-extra mount above.
+`Manage Account` contains a space. Quote paths in shell commands, and note the
+space appears in URLs as `%20` (`/Manage%20Account/SD/…`) — encode it in hrefs,
+and expect the extra mount above.
 
 ## Two kinds of thing live here
 
@@ -147,8 +146,8 @@ the shared layout or extract common CSS.
 Each version lives in its own view folder, served under a matching URL:
 
 ```
-app/views/DEFRA ID/prototype/v1-0-0/start.html
-  ->  /defra-id/v1-0-0/start
+app/views/Manage Account/prototype/v1-0-0/start.html
+  ->  /manage-account/v1-0-0/start
 ```
 
 `app/routes/versioned-prototype.js` handles this generically. A prototype's
@@ -156,10 +155,10 @@ route file passes a URL prefix, a view root and an ordered version list; the
 last entry is the latest, and the bare prefix redirects to it. Any page added
 to a version folder is served without touching the routes.
 
-`/<urlPrefix>` (e.g. `/defra-id`) renders a **version page** listing every
+`/<urlPrefix>` (e.g. `/manage-account`) renders a **version page** listing every
 version as a GOV.UK summary card — date edited, status, and a link in. It does
 not redirect to the latest. The template is `<viewRoot>/index.html`, e.g.
-`app/views/DEFRA ID/prototype/index.html`.
+`app/views/Manage Account/prototype/index.html`.
 
 **Adding a version**: create the folder, then append an entry to `versions` in
 the prototype's route file:

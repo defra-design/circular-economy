@@ -63,13 +63,13 @@ app/views/**
 # Each area keeps its service-design artefacts in its own SD/ folder.
 
 # DEFRA ID — area landing page and service-design artefacts
-!app/views/DEFRA ID/index.html
-!app/views/DEFRA ID/SD/DEFRA-ID_account-to-service_journey.html
-!app/views/DEFRA ID/SD/DEFRA-ID_data-model.html
-!app/views/DEFRA ID/SD/DEFRA-ID_handover-sequence.html
-!app/views/DEFRA ID/SD/DEFRA-ID_manage-account-strategy.html
-!app/views/DEFRA ID/SD/ReEx-manage-account-flow.html
-!app/views/DEFRA ID/SD/ReEx_onboarding_data-reuse.html
+!app/views/Manage Account/index.html
+!app/views/Manage Account/SD/DEFRA-ID_account-to-service_journey.html
+!app/views/Manage Account/SD/DEFRA-ID_data-model.html
+!app/views/Manage Account/SD/DEFRA-ID_handover-sequence.html
+!app/views/Manage Account/SD/DEFRA-ID_manage-account-strategy.html
+!app/views/Manage Account/SD/ReEx-manage-account-flow.html
+!app/views/Manage Account/SD/ReEx_onboarding_data-reuse.html
 
 # jira-tickets.html is deliberately NOT published — delivery tracking, not a
 # design artefact. Leave it off this list.
@@ -87,7 +87,7 @@ app/views/**
 # URLs in JavaScript, so a per-file list cannot be derived reliably by reading
 # the source — it silently goes stale and the artefact ships with broken
 # images. If a screenshot must not be public, keep it out of this folder.
-!app/views/DEFRA ID/screens/**
+!app/views/Manage Account/screens/**
 
 # DEFRA ID clickable prototype — the whole version folder, since a prototype
 # is only usable if every page in the journey goes out together.
@@ -96,8 +96,8 @@ app/views/**
 # soon as it is created, and so does any half-finished page dropped inside an
 # existing one. If a version needs to stay private while it is being built,
 # name the versions explicitly instead:
-#   !app/views/DEFRA ID/prototype/v1-0-0/**
-!app/views/DEFRA ID/prototype/**
+#   !app/views/Manage Account/prototype/v1-0-0/**
+!app/views/Manage Account/prototype/**
 
 
 # --- Never published --------------------------------------------------------

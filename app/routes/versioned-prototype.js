@@ -27,9 +27,9 @@ const express = require('express')
  *
  * @param {object} router - the Prototype Kit router
  * @param {object} options
- * @param {string} options.urlPrefix - URL segment, e.g. 'defra-id'
+ * @param {string} options.urlPrefix - URL segment, e.g. 'manage-account'
  * @param {string} options.viewRoot - view folder holding the version folders,
- *   e.g. 'DEFRA ID/prototype'
+ *   e.g. 'Manage Account/prototype'
  * @param {Array<string|object>} options.versions - versions, oldest first. Either
  *   a folder name, or an object describing one:
  *     { id: 'v1-0-0', updated: '2026-08-04', status: 'DESIGN' }
@@ -52,7 +52,7 @@ module.exports = function mountVersionedPrototype (router, { urlPrefix, viewRoot
   const latest = list[list.length - 1]
   const outer = express.Router()
 
-  // /defra-id -> the version page, listing every version with its status and
+  // /manage-account -> the version page, listing every version with its status and
   // a link into it. Newest first, since that is what people usually want.
   outer.get('/', (req, res) => {
     res.render(indexView || `${viewRoot}/index`, {

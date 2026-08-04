@@ -1,0 +1,51 @@
+{% extends "Manage Account/prototype/v1-0-0/_layout.html" %}
+{% set pulled = data['defra-data'] == 'yes' %}
+{% set heading = "Confirm your organisation details" %}
+{% set back = (("/manage-account/v1-0-0/apply/activity" if data['activity'] == 'exporter' else "/manage-account/v1-0-0/apply/site-nations") if pulled else "/manage-account/v1-0-0/apply/companies-house-number") %}
+
+{% set orgName = "Direct Producer Ltd" if pulled else (data['org-name'] or "Direct Producer Ltd") %}
+{% set crn     = "12345678" if pulled else (data['org-crn'] or "12345678") %}
+{% set address = "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" if pulled else ((data['org-address'] or "123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA") | replace("\n", "<br>")) %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% if pulled %}
+      <p class="govuk-body">These come from your DEFRA ID account. Check they are right, then confirm.</p>
+    {% else %}
+      <p class="govuk-body">These come from Companies House. Check they are right, then confirm.</p>
+    {% endif %}
+
+    {% set rows = [
+      { key: { text: "Organisation name" }, value: { text: orgName } },
+      { key: { text: "Companies House number" }, value: { text: crn } },
+      { key: { text: "Registered address" }, value: { html: address } }
+    ] %}
+    {% if pulled and data['partnership-known'] == 'yes' %}
+      {% set rows = rows.concat([{ key: { text: "Partnership" }, value: { text: "Not a partnership" } }]) %}
+    {% endif %}
+    {{ govukSummaryList({ rows: rows }) }}
+
+    {% if pulled %}
+      {{ govukInsetText({ text: "These come from DEFRA ID and cannot be changed here. To change them, update them in your DEFRA ID account." }) }}
+    {% else %}
+      {{ govukInsetText({ text: "These come from Companies House and cannot be changed here. To change them, update them with Companies House." }) }}
+    {% endif %}
+
+    <form method="POST" action="/manage-account/v1-0-0/apply/organisation-details">
+      {{ govukInput({ label: { text: "Trading name (if different)", classes: "govuk-label--s" }, id: "trading-name", name: "trading-name", value: data['trading-name'], classes: "govuk-!-width-two-thirds" }) }}
+      {{ govukButton({ text: "Confirm and continue" }) }}
+    </form>
+
+    {% if pulled %}
+      <p class="govuk-body"><a class="govuk-link" href="/manage-account/v1-0-0/apply/details-wrong">One of these details is wrong</a></p>
+    {% else %}
+      <p class="govuk-body"><a class="govuk-link" href="/manage-account/v1-0-0/apply/companies-house-number">I entered the wrong Companies House number</a></p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

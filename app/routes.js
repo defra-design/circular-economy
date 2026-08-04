@@ -16,7 +16,7 @@ const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
 // Serve each area folder in app/views as static files, at a URL matching its
-// name — so app/views/DEFRA ID/SD/x.html is served at /DEFRA ID/SD/x.html.
+// name — so app/views/Manage Account/SD/x.html is served at /Manage Account/SD/x.html.
 //
 // The interactive artefacts are self-contained HTML that reference their own
 // images (../screens/…) with relative paths. The kit treats app/views as
@@ -31,7 +31,7 @@ const NOT_AREAS = ['layouts']
 
 // A mount path is matched against the raw (still percent-encoded) URL, so an
 // area whose name contains a space — "DEFRA ID" — needs the encoded form too,
-// or the browser's /DEFRA%20ID/… never matches and its images 404.
+// or the browser's /Manage%20Account/… never matches and its images 404.
 fs.readdirSync(VIEWS, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !NOT_AREAS.includes(entry.name))
   .forEach((area) => {
@@ -47,4 +47,4 @@ fs.readdirSync(VIEWS, { withFileTypes: true })
 // published site. See the allowlist in .gitignore.
 
 // Prototypes
-require('./routes/defra-id')(router)
+require('./routes/manage-account')(router)

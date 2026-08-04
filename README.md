@@ -51,8 +51,8 @@ Then open <http://localhost:3000>, which indexes everything published.
 
 | URL | What it is |
 |---|---|
-| `/defra-id` | DEFRA ID onboarding prototype — pick a version |
-| `/DEFRA ID/index.html` | Manage Account hub: the prototype and its artefacts |
+| `/manage-account` | Manage Account prototype — pick a version |
+| `/Manage Account/index.html` | Manage Account hub: the prototype and its artefacts |
 | `/shared/SD/capabilities.html` | Regulator capabilities map |
 | `/shared/SD/service-patterns.html` | Cross-service reuse map |
 | `/shared/SD/TO-BE_cross-epr-blueprint.html` | TO-BE cross-EPR blueprint |
@@ -68,7 +68,7 @@ app/
 ├── routes.js, routes/       # Express routes
 └── views/
     ├── index.html           # index of published artefacts
-    ├── DEFRA ID/            # W&CE Manage Account
+    ├── Manage Account/      # W&CE Manage Account
     │   ├── SD/              # service-design artefacts
     │   ├── prototype/       # versioned clickable prototype
     │   ├── screens/         # screenshots the artefacts embed
@@ -81,7 +81,7 @@ app/
 
 One folder per cross-cutting area, directly in `app/views/`, each keeping its
 service-design artefacts in its own `SD/` folder. URLs mirror the folders, so
-`app/views/DEFRA ID/SD/x.html` is served at `/DEFRA ID/SD/x.html`.
+`app/views/Manage Account/SD/x.html` is served at `/Manage Account/SD/x.html`.
 
 Individual services do not get a folder here — Packaging and Batteries live in
 the `epr-producer` prototype, for instance. A few shared artefacts link across
