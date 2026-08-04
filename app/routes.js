@@ -1,0 +1,50 @@
+//
+// Route entry point.
+//
+// Keep this file thin — it exists only to mount the routers in app/routes/.
+// Add a new file in app/routes/ and require it below; each of those files
+// exports a function that takes the shared router.
+//
+// For guidance on how to create routes see:
+// https://prototype-kit.service.gov.uk/docs/create-routes
+//
+
+const fs = require('fs')
+const path = require('path')
+const express = require('express')
+const govukPrototypeKit = require('govuk-prototype-kit')
+const router = govukPrototypeKit.requests.setupRouter()
+
+// Serve each area folder in app/views as static files, at a URL matching its
+// name — so app/views/DEFRA ID/SD/x.html is served at /DEFRA ID/SD/x.html.
+//
+// The interactive artefacts are self-contained HTML that reference their own
+// images (../screens/…) with relative paths. The kit treats app/views as
+// templates rather than static files, so without this those images 404 in the
+// browser even though they are on disk.
+//
+// Discovered rather than hard-coded, so a new regime folder (weee/, dwt/…)
+// works without touching this file. `layouts` is skipped because it holds
+// templates, not servable pages.
+const VIEWS = path.join(__dirname, 'views')
+const NOT_AREAS = ['layouts']
+
+// A mount path is matched against the raw (still percent-encoded) URL, so an
+// area whose name contains a space — "DEFRA ID" — needs the encoded form too,
+// or the browser's /DEFRA%20ID/… never matches and its images 404.
+fs.readdirSync(VIEWS, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !NOT_AREAS.includes(entry.name))
+  .forEach((area) => {
+    const serve = express.static(path.join(VIEWS, area.name))
+    const encoded = encodeURIComponent(area.name)
+
+    router.use(`/${area.name}`, serve)
+    if (encoded !== area.name) router.use(`/${encoded}`, serve)
+  })
+
+// This serves whatever is on disk locally. It does not affect what is
+// published — only allowlisted files are committed, so only those exist on the
+// published site. See the allowlist in .gitignore.
+
+// Prototypes
+require('./routes/defra-id')(router)

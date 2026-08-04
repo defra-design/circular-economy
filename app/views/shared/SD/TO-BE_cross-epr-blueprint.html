@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TO-BE Cross Waste &amp; Circular Economy Regulator Platform — Service Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--sticky-h) + 16px); }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-yellow:#ffdd00; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6;
+  --g-grey-3:#505a5f; --g-grey-4:#383f43;
+
+  /* Stage colours — mirror AS-IS batteries blueprint */
+  --s1:#2c5282; --s2:#2d6a4f; --s3:#0F6E56; --s4:#854F0B;
+  --s5:#1a5276; --s6:#166534; --s7:#8B2500; --s8:#374151;
+
+  /* Swimlane tints */
+  --r-reg:    #fffbf0;   /* EA / regulator primary */
+  --r-touch:  #f0f6ff;   /* touchpoints / UI */
+  --r-coord:  #fdf4ff;   /* cross-regulator */
+  --r-regime: #f9fafb;   /* cross-regime applicability */
+  --r-cap:    #f5f3ff;   /* platform capabilities */
+  --r-vs:     #f3fdf6;   /* vs AS-IS */
+
+  /* Regime accent tints (cross-regime lane) */
+  --c-bat-bg:#dbeafe; --c-bat-fg:#1e3a5f;
+  --c-pkg-bg:#dcfce7; --c-pkg-fg:#14532d;
+  --c-reex-bg:#fef3c7; --c-reex-fg:#92400e;
+  --c-dwt-bg:#e5e7eb; --c-dwt-fg:#374151;
+  --c-abto-bg:#ede9fe; --c-abto-fg:#5b21b6;
+
+  /* Regulator actor tints (cross-regulator lane) */
+  --c-ea-bg:#fee2e2; --c-ea-fg:#7f1d1d;
+  --c-dev-bg:#dbeafe; --c-dev-fg:#1e3a5f;
+  --c-opss-bg:#fde68a; --c-opss-fg:#78350f;
+  --c-pol-bg:#dcfce7; --c-pol-fg:#14532d;
+
+  --col-min:300px; --label-w:170px; --ctrl-h:54px;
+  --sticky-h:170px;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── CONTROL STRIP ──────────────────── */
+.ctrl-strip { min-height:var(--ctrl-h); background:#fff; border-bottom:2px solid #d1d5db; display:flex; align-items:center; padding:8px 16px; gap:0; position:sticky; top:0; z-index:300; overflow-x:auto; flex-wrap:wrap; }
+.ctrl-group { display:flex; align-items:center; gap:5px; padding:0 14px 0 0; margin-right:10px; border-right:1px solid #e5e7eb; flex-shrink:0; }
+.ctrl-group:last-child { border-right:none; padding-right:0; margin-right:0; }
+.ctrl-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--g-grey-3); margin-right:4px; white-space:nowrap; }
+.btn { font-family:var(--font); font-size:13px; font-weight:600; padding:6px 13px; border:1.5px solid #9ca3af; background:#fff; color:var(--g-grey-3); cursor:pointer; border-radius:3px; white-space:nowrap; line-height:1; transition:all 0.1s; }
+.btn:hover { background:var(--g-grey-1); border-color:var(--g-grey-3); color:var(--g-black); }
+.btn.on { background:var(--g-black); border-color:var(--g-black); color:#fff; }
+
+/* Stage focus buttons */
+.sfbtn { font-size:13px; font-weight:700; width:32px; height:30px; border-radius:3px; border:2px solid; background:#fff; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; font-family:var(--font); transition:all 0.15s; }
+.sfbtn:hover { color:#fff; }
+.sfbtn[data-s="1"] { border-color:var(--s1); color:var(--s1); }
+.sfbtn[data-s="1"]:hover, .sfbtn[data-s="1"].focused { background:var(--s1); color:#fff; }
+.sfbtn[data-s="2"] { border-color:var(--s2); color:var(--s2); }
+.sfbtn[data-s="2"]:hover, .sfbtn[data-s="2"].focused { background:var(--s2); color:#fff; }
+.sfbtn[data-s="3"] { border-color:var(--s3); color:var(--s3); }
+.sfbtn[data-s="3"]:hover, .sfbtn[data-s="3"].focused { background:var(--s3); color:#fff; }
+.sfbtn[data-s="4"] { border-color:var(--s4); color:var(--s4); }
+.sfbtn[data-s="4"]:hover, .sfbtn[data-s="4"].focused { background:var(--s4); color:#fff; }
+.sfbtn[data-s="5"] { border-color:var(--s5); color:var(--s5); }
+.sfbtn[data-s="5"]:hover, .sfbtn[data-s="5"].focused { background:var(--s5); color:#fff; }
+.sfbtn[data-s="6"] { border-color:var(--s6); color:var(--s6); }
+.sfbtn[data-s="6"]:hover, .sfbtn[data-s="6"].focused { background:var(--s6); color:#fff; }
+.sfbtn[data-s="7"] { border-color:var(--s7); color:var(--s7); }
+.sfbtn[data-s="7"]:hover, .sfbtn[data-s="7"].focused { background:var(--s7); color:#fff; }
+.sfbtn[data-s="8"] { border-color:var(--s8); color:var(--s8); }
+.sfbtn[data-s="8"]:hover, .sfbtn[data-s="8"].focused { background:var(--s8); color:#fff; }
+
+/* ─── OVERVIEW ───────────────────────── */
+.ov { padding:24px 20px 16px; background:#fff; border-bottom:1px solid #e5e7eb; }
+.ov-meta { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--g-grey-3); margin-bottom:6px; }
+.ov-title { font-size:24px; font-weight:700; color:var(--g-black); line-height:1.2; margin-bottom:6px; }
+.ov-sub { font-size:14px; color:var(--g-grey-3); max-width:1100px; line-height:1.6; margin-bottom:18px; }
+.ov-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:16px; }
+.ov-tile { padding:14px; text-align:left; cursor:pointer; color:#fff; border:none; border-radius:4px; font-family:var(--font); transition:transform 0.15s, filter 0.15s; }
+.ov-tile:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.ov-tile-num { font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; opacity:0.78; margin-bottom:4px; }
+.ov-tile-name { font-size:15px; font-weight:700; line-height:1.25; margin-bottom:5px; }
+.ov-tile-desc { font-size:11.5px; opacity:0.88; line-height:1.45; }
+.ov-dcard { background:#f9fafb; border:1px solid #e5e7eb; border-radius:4px; padding:14px 18px; font-size:13px; color:var(--g-grey-4); line-height:1.65; }
+.ov-dcard h3 { font-size:14px; font-weight:700; color:var(--g-black); margin-bottom:8px; }
+.ov-dcard ul { list-style:none; padding:0; }
+.ov-dcard li { padding:3px 0 3px 16px; position:relative; }
+.ov-dcard li::before { content:"▸"; position:absolute; left:0; top:3px; color:var(--g-blue); font-size:11px; }
+.ov-dcard strong { color:var(--g-black); }
+
+/* ─── VIEW TABS ─── */
+.view-nav { background:#0b0c0c; padding:0 16px; display:flex; gap:0; border-bottom:1px solid #1e293b; position:sticky; top:0; z-index:295; }
+.view-tab { padding:11px 20px; font-size:13.5px; font-weight:600; color:#94a3b8; background:transparent; border:none; border-bottom:3px solid transparent; cursor:pointer; font-family:var(--font); text-decoration:none; display:inline-flex; align-items:center; gap:6px; transition:all 0.12s; }
+.view-tab:hover { color:#e2e8f0; background:#1e293b; }
+.view-tab.on { color:#fff; background:#1a2332; border-bottom-color:#2e86c1; }
+
+.view { display:none; }
+.view.on { display:block; }
+
+/* Hide blueprint-specific controls when not on Blueprint view */
+.ctrl-group.bp-only { transition:opacity 0.12s; }
+
+/* Platform outcomes panel — drives the TO-BE design */
+.outcomes-panel { margin-top:18px; padding:22px 24px; background:linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border:2px solid #14532d; border-radius:4px; }
+.outcomes-panel .op-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#14532d; margin-bottom:4px; }
+.outcomes-panel h3 { font-size:19px; font-weight:700; color:#0b0c0c; margin-bottom:6px; letter-spacing:-0.2px; }
+.outcomes-panel .op-intro { font-size:13.5px; color:#0b0c0c; max-width:1100px; line-height:1.6; margin-bottom:16px; }
+.outcomes-panel .op-intro strong { color:#14532d; }
+.outcomes-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px; }
+.outcome { padding:14px 16px; background:#fff; border:1px solid #86efac; border-radius:3px; border-top:4px solid #14532d; }
+.outcome-icon { width:36px; height:36px; border-radius:50%; background:#14532d; color:#fff; font-weight:700; font-size:18px; display:flex; align-items:center; justify-content:center; margin-bottom:10px; font-family:var(--font); }
+.outcome-name { font-size:14.5px; font-weight:700; color:#0b0c0c; line-height:1.25; margin-bottom:4px; }
+.outcome-desc { font-size:12px; color:#374151; line-height:1.5; }
+
+/* User research validation panel */
+.ur-panel { margin-top:18px; padding:22px 24px; background:linear-gradient(135deg, #faf5ff 0%, #ede9fe 100%); border:2px solid #5b21b6; border-radius:4px; }
+.ur-panel .ur-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#5b21b6; margin-bottom:4px; }
+.ur-panel h3 { font-size:19px; font-weight:700; color:#0b0c0c; margin-bottom:6px; letter-spacing:-0.2px; }
+.ur-panel .ur-intro { font-size:13.5px; color:#0b0c0c; max-width:1100px; line-height:1.6; margin-bottom:16px; }
+.ur-panel .ur-intro strong { color:#5b21b6; }
+.ur-panel code { font-family:'DM Sans', monospace; font-size:12.5px; background:#fff; padding:1px 6px; border-radius:2px; border:1px solid #c4b5fd; }
+.ur-themes-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:10px; }
+.ur-theme { padding:14px 16px; background:#fff; border:1px solid #c4b5fd; border-radius:3px; border-left:4px solid #5b21b6; }
+.ur-theme-name { font-size:13.5px; font-weight:700; color:#0b0c0c; line-height:1.3; margin-bottom:4px; }
+.ur-theme-quote { font-size:12px; color:#374151; font-style:italic; line-height:1.5; margin-bottom:8px; }
+.ur-theme-meta { font-size:11px; color:#5b21b6; line-height:1.6; }
+.ur-theme-meta strong { color:#3b0764; }
+.ur-stage-tag { display:inline-block; font-size:10px; font-weight:700; background:#5b21b6; color:#fff; padding:1px 6px; border-radius:2px; margin-right:5px; letter-spacing:0.04em; }
+.ur-refs { font-family:'DM Sans', monospace; font-size:10.5px; font-weight:700; color:#5b21b6; }
+
+/* UR-validated chip marker — applied on .chip */
+.chip.ur-validated { position:relative; }
+.chip .ur-badge { display:inline-block; font-size:9px; font-weight:700; background:#5b21b6; color:#fff; padding:1px 5px; border-radius:2px; margin-left:6px; letter-spacing:0.05em; text-transform:uppercase; vertical-align:middle; line-height:1.5; }
+.chip .ur-badge.ur-new { background:#0b6cad; }
+.chip .ur-ref { font-family:'DM Sans', monospace; font-size:10.5px; font-weight:700; color:#5b21b6; margin-left:4px; }
+
+/* Dashboard preview card on the overview */
+
+/* ─── CONTEXT + KEY BARS ─────────────── */
+.ctx-bar { background:#dbeafe; border-left:5px solid var(--g-blue); padding:10px 20px; font-size:13px; color:#1e3a5f; line-height:1.6; min-width:calc(var(--label-w) + 8 * var(--col-min)); }
+.key-bar { background:#fff; border-bottom:1px solid #e5e7eb; padding:8px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; min-width:calc(var(--label-w) + 8 * var(--col-min)); }
+.key-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--g-grey-3); }
+.ki { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--g-black); }
+.ks { width:28px; height:12px; border-radius:2px; flex-shrink:0; }
+.kdiv { width:1px; height:16px; background:#e5e7eb; margin:0 2px; }
+
+/* ─── CANVAS + STAGE HEADERS ─────────── */
+.bp-canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-top:8px; }
+
+.stage-hdr-row { display:flex; min-width:calc(var(--label-w) + 8 * var(--col-min)); position:sticky; top:0; z-index:90; }
+.stage-hdr-label { width:var(--label-w); min-width:var(--label-w); background:#1c2b3a; flex-shrink:0; }
+.shc { flex:1; min-width:var(--col-min); padding:14px 16px 12px; border-right:1px solid rgba(255,255,255,0.12); cursor:pointer; position:relative; user-select:none; transition:filter 0.2s, flex 0.3s; }
+.shc:last-child { border-right:none; }
+.shc:hover { filter:brightness(1.12); }
+.shc.focused { flex:1.6; outline:3px solid var(--g-yellow); outline-offset:-3px; }
+.shc.dimmed  { flex:0.65; filter:brightness(0.55) saturate(0.4); }
+.s-num  { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.78); margin-bottom:3px; }
+.s-name { font-size:16px; font-weight:700; color:#fff; line-height:1.25; margin-bottom:5px; }
+.s-desc { font-size:11.5px; color:rgba(255,255,255,0.88); line-height:1.5; }
+
+/* ─── SWIM LANES ─────────────────────── */
+.sw { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + 8 * var(--col-min)); transition:opacity 0.2s; }
+.sw.hidden { display:none; }
+.sw-lbl { width:var(--label-w); min-width:var(--label-w); padding:14px 14px 14px 16px; border-right:3px solid #d1d5db; display:flex; align-items:flex-start; justify-content:flex-end; background:#fff; position:sticky; left:0; z-index:50; flex-shrink:0; }
+.sw-lbl-inner { text-align:right; }
+.sw-lbl-title { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--g-grey-3); line-height:1.3; }
+.sw-lbl-sub { font-size:11px; color:#6b7280; margin-top:3px; line-height:1.35; }
+
+.sw-cell { flex:1; min-width:var(--col-min); padding:14px; border-right:1px solid #e9ecef; transition:flex 0.3s, opacity 0.2s, background 0.2s; vertical-align:top; cursor:default; user-select:text; }
+.sw-cell:last-child { border-right:none; }
+.sw-cell.focused { flex:1.6; }
+.sw-cell.dimmed  { flex:0.65; opacity:0.22; pointer-events:none; }
+
+.sw-reg    .sw-cell { background:var(--r-reg); }    .sw-reg    .sw-lbl { border-right-color:#fcd34d; } .sw-reg    .sw-lbl-title { color:#92400e; }
+.sw-touch  .sw-cell { background:var(--r-touch); }  .sw-touch  .sw-lbl { border-right-color:#93c5fd; } .sw-touch  .sw-lbl-title { color:#1e3a5f; }
+.sw-coord  .sw-cell { background:var(--r-coord); }  .sw-coord  .sw-lbl { border-right-color:#e9d5ff; } .sw-coord  .sw-lbl-title { color:#5b21b6; }
+.sw-regime .sw-cell { background:var(--r-regime); } .sw-regime .sw-lbl { border-right-color:#9ca3af; } .sw-regime .sw-lbl-title { color:#374151; }
+.sw-cap    .sw-cell { background:var(--r-cap); }    .sw-cap    .sw-lbl { border-right-color:#a78bfa; } .sw-cap    .sw-lbl-title { color:#3b0764; }
+.sw-vs     .sw-cell { background:var(--r-vs); }     .sw-vs     .sw-lbl { border-right-color:#6ee7b7; } .sw-vs     .sw-lbl-title { color:#14532d; }
+
+/* ─── CHIPS ──────────────────────────── */
+.chips { display:flex; flex-direction:column; gap:5px; }
+.chip { font-size:13px; padding:7px 10px; border-radius:3px; line-height:1.45; display:block; user-select:text; background:#fff; border:1px solid rgba(0,0,0,0.06); }
+.act-n { display:inline-block; font-family:'DM Sans',monospace; font-size:11px; font-weight:700; color:#374151; background:rgba(0,0,0,0.07); padding:1px 6px; border-radius:2px; margin-right:7px; vertical-align:1px; white-space:nowrap; }
+
+/* Regulator activities — yellow-edged */
+.sw-reg .chip { border-left:3px solid #d97706; }
+/* Touchpoints — blue-edged */
+.sw-touch .chip { border-left:3px solid #1d70b8; }
+.sw-touch .chip.from-tile { border-left:3px dashed #2e86c1; background:#f0f6ff; font-size:12px; color:#1e3a5f; }
+.sw-touch .chip.from-tile a { color:#1d70b8; text-decoration:none; font-weight:700; }
+.sw-touch .chip.from-tile a:hover { text-decoration:underline; }
+.sw-touch .chip.from-tile strong { color:#1a2332; }
+/* Capabilities — purple-edged */
+.sw-cap .chip { border-left:3px solid #7c3aed; }
+/* Vs AS-IS — green-edged */
+.sw-vs .chip { border-left:3px solid #00703c; }
+
+/* Regime chips (cross-regime lane) */
+.c-bat  { background:var(--c-bat-bg);  color:var(--c-bat-fg);  border-left:3px solid var(--c-bat-fg);  padding-left:8px; }
+.c-pkg  { background:var(--c-pkg-bg);  color:var(--c-pkg-fg);  border-left:3px solid var(--c-pkg-fg);  padding-left:8px; }
+.c-reex { background:var(--c-reex-bg); color:var(--c-reex-fg); border-left:3px solid var(--c-reex-fg); padding-left:8px; }
+.c-dwt  { background:var(--c-dwt-bg);  color:var(--c-dwt-fg);  border-left:3px solid var(--c-dwt-fg);  padding-left:8px; }
+.c-abto { background:var(--c-abto-bg); color:var(--c-abto-fg); border-left:3px solid var(--c-abto-fg); padding-left:8px; }
+
+/* Cross-regulator chips */
+.c-ea   { background:var(--c-ea-bg);   color:var(--c-ea-fg);   border-left:3px solid var(--c-ea-fg);   padding-left:8px; }
+.c-dev  { background:var(--c-dev-bg);  color:var(--c-dev-fg);  border-left:3px solid var(--c-dev-fg);  padding-left:8px; }
+.c-opss { background:var(--c-opss-bg); color:var(--c-opss-fg); border-left:3px solid var(--c-opss-fg); padding-left:8px; border-left-style:dashed; }
+.c-pol  { background:var(--c-pol-bg);  color:var(--c-pol-fg);  border-left:3px solid var(--c-pol-fg);  padding-left:8px; }
+
+/* Actor / regime mini-badge */
+.act-who { display:inline-block; font-size:10px; font-weight:700; color:rgba(0,0,0,0.65); background:rgba(0,0,0,0.09); padding:1px 5px; border-radius:2px; margin-right:6px; letter-spacing:0.02em; vertical-align:baseline; white-space:nowrap; text-transform:uppercase; }
+
+/* Capability tag */
+.cap-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 5px; border-radius:2px; margin-right:5px; vertical-align:baseline; white-space:nowrap; background:#ede9fe; color:#3b0764; font-family:'DM Sans', monospace; }
+.cap-tag a { color:inherit; text-decoration:none; }
+.cap-tag a:hover { text-decoration:underline; }
+
+/* ─── FOOTER ─────────────────────────── */
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+</style>
+</head>
+<body>
+
+<!-- ══ CONTROL STRIP ══ -->
+<div class="ctrl-strip">
+  <div class="ctrl-group" style="border-right:2px solid #e5e7eb;padding-right:16px;margin-right:12px">
+    <div>
+      <div style="font-size:14px;font-weight:700;color:var(--g-black);letter-spacing:-0.2px;white-space:nowrap">TO-BE Cross Waste &amp; Circular Economy Regulator Platform</div>
+      <div style="font-size:11px;color:var(--g-grey-3);margin-top:2px;white-space:nowrap">Cross Waste &amp; CE · regulator as primary user · DEFRA Discovery · May 2026 · <span style="background:#1d70b8;color:white;padding:1px 6px;border-radius:2px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;font-size:9px">TO-BE</span></div>
+    </div>
+  </div>
+
+  <div class="ctrl-group bp-only">
+    <span class="ctrl-label">Stage focus</span>
+    <button class="sfbtn" data-s="1" onclick="focusStage(1,this)" title="Rules &amp; guidance">1</button>
+    <button class="sfbtn" data-s="2" onclick="focusStage(2,this)" title="Registration &amp; approvals">2</button>
+    <button class="sfbtn" data-s="3" onclick="focusStage(3,this)" title="Data submission oversight">3</button>
+    <button class="sfbtn" data-s="4" onclick="focusStage(4,this)" title="Evidence &amp; obligation monitoring">4</button>
+    <button class="sfbtn" data-s="5" onclick="focusStage(5,this)" title="Risk &amp; intelligence">5</button>
+    <button class="sfbtn" data-s="6" onclick="focusStage(6,this)" title="Compliance &amp; enforcement">6</button>
+    <button class="sfbtn" data-s="7" onclick="focusStage(7,this)" title="Records &amp; insight">7</button>
+    <button class="sfbtn" data-s="8" onclick="focusStage(8,this)" title="Cross-cutting platform">8</button>
+    <button class="btn" onclick="clearFocus()" style="margin-left:2px">All</button>
+  </div>
+
+  <div class="ctrl-group bp-only">
+    <span class="ctrl-label">Lanes</span>
+    <button class="btn on" data-lane="reg"    onclick="toggleLane('reg',this)">Regulator activity</button>
+    <button class="btn on" data-lane="touch"  onclick="toggleLane('touch',this)">Touchpoints</button>
+    <button class="btn on" data-lane="coord"  onclick="toggleLane('coord',this)">Cross-regulator</button>
+    <button class="btn on" data-lane="regime" onclick="toggleLane('regime',this)">Cross-regime</button>
+    <button class="btn on" data-lane="cap"    onclick="toggleLane('cap',this)">Capabilities</button>
+    <button class="btn on" data-lane="vs"     onclick="toggleLane('vs',this)">Vs AS-IS</button>
+  </div>
+</div>
+
+<!-- ══ VIEW NAVIGATION ══ -->
+<nav class="view-nav">
+  <button class="view-tab on" data-view="overview"  onclick="setView('overview')">Overview</button>
+  <button class="view-tab"    data-view="blueprint" onclick="setView('blueprint')">Blueprint</button>
+</nav>
+
+<!-- ══ OVERVIEW VIEW ══ -->
+<section class="view view-overview on" data-view="overview">
+<div class="ov">
+  <div class="ov-meta">TO-BE Service Blueprint · Cross Waste &amp; Circular Economy Regulator Platform · DEFRA Discovery 2026</div>
+  <div class="ov-title">Future regulator platform — cross Waste &amp; Circular Economy</div>
+  <div class="ov-sub">Eight stages of regulator activity across the whole waste &amp; circular economy estate — EPR (Packaging, Batteries, WEEE), ReEx accreditation, Digital Waste Tracking, ABTO/ABE treatment, and adjacent permitting. The platform serves EA, OPSS, SEPA, NRW, NIEA and DEFRA Policy as primary users, with regulated entities (producers, schemes, operators, carriers) as system actors feeding it. Designed to drive the five platform outcomes shown below; mapped to the 37-capability matrix and the unified regulator journey identified in discovery.</div>
+
+  <div class="ov-tiles">
+    <button class="ov-tile" style="background:#2c5282" onclick="focusStage(1)"><div class="ov-tile-num">Stage 01</div><div class="ov-tile-name">Rules &amp; guidance</div><div class="ov-tile-desc">Define and publish rules, classifications, guidance.</div></button>
+    <button class="ov-tile" style="background:#2d6a4f" onclick="focusStage(2)"><div class="ov-tile-num">Stage 02</div><div class="ov-tile-name">Registration &amp; approvals</div><div class="ov-tile-desc">Approve registrations, accreditations, delegations.</div></button>
+    <button class="ov-tile" style="background:#0F6E56" onclick="focusStage(3)"><div class="ov-tile-num">Stage 03</div><div class="ov-tile-name">Data submission oversight</div><div class="ov-tile-desc">Receive, validate, approve/reject periodic returns.</div></button>
+    <button class="ov-tile" style="background:#854F0B" onclick="focusStage(4)"><div class="ov-tile-num">Stage 04</div><div class="ov-tile-name">Evidence &amp; obligation</div><div class="ov-tile-desc">Calculate obligation, reconcile evidence, NoL, fees.</div></button>
+    <button class="ov-tile" style="background:#1a5276" onclick="focusStage(5)"><div class="ov-tile-num">Stage 05</div><div class="ov-tile-name">Risk &amp; intelligence</div><div class="ov-tile-desc">Risk-profile submitters, detect anomalies, market signals.</div></button>
+    <button class="ov-tile" style="background:#166534" onclick="focusStage(6)"><div class="ov-tile-num">Stage 06</div><div class="ov-tile-name">Compliance &amp; enforcement</div><div class="ov-tile-desc">Investigate, inspect, issue notices, coordinate action.</div></button>
+    <button class="ov-tile" style="background:#8B2500" onclick="focusStage(7)"><div class="ov-tile-num">Stage 07</div><div class="ov-tile-name">Records &amp; insight</div><div class="ov-tile-desc">Public registers, statistical reports, devolved access.</div></button>
+    <button class="ov-tile" style="background:#374151" onclick="focusStage(8)"><div class="ov-tile-num">Stage 08</div><div class="ov-tile-name">Cross-cutting platform</div><div class="ov-tile-desc">Identity, audit, passport, CFD, due diligence, incidents.</div></button>
+  </div>
+
+  <div class="ov-dcard">
+    <h3>Reading this blueprint</h3>
+    <ul>
+      <li><strong>Regulator-first.</strong> The top row (yellow) is the EA / devolved regulator activity at each stage. Other lanes show what supports that activity: tools, partners, regime variation, platform capabilities, and what changes from AS-IS.</li>
+      <li><strong>Stages derive from the unified regulator journey</strong> and the 6-group capability taxonomy in <a href="capabilities.html">capabilities.html</a>. Each chip in the Capabilities lane references the 37-capability matrix by number.</li>
+      <li><strong>Cross-regime lane</strong> shows how the stage manifests for each of the five regimes — batteries, packaging EPR, ReEx, DWT and ABTO — using the same colours as the capabilities matrix.</li>
+      <li><strong>Cross-regulator lane</strong> shows which regulator (EA, devolved, OPSS, DEFRA Policy) does what, with appropriate permissioning baked into the platform.</li>
+      <li><strong>Vs AS-IS lane</strong> calls out the specific change from today — the "why TO-BE" justification per stage.</li>
+    </ul>
+  </div>
+
+  <!-- ══ PLATFORM OUTCOMES ══ -->
+  <div class="outcomes-panel">
+    <div class="op-eyebrow">Platform outcomes</div>
+    <h3>The platform exists to drive these five outcomes</h3>
+    <div class="op-intro">
+      <strong>Every capability, stage and tile in this blueprint connects back to one or more of these outcomes.</strong>
+      They are the success measures for the new regulator platform — the lens for prioritisation and the test for whether a feature earns its place.
+    </div>
+    <div class="outcomes-grid">
+      <div class="outcome">
+        <div class="outcome-icon">↓</div>
+        <div class="outcome-name">Reduced waste</div>
+        <div class="outcome-desc">More material kept in productive use; less to landfill or incineration. Driven by accurate POM and evidence data, automated reconciliation, target tracking.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-icon">↻</div>
+        <div class="outcome-name">Increased circularity</div>
+        <div class="outcome-desc">Higher recovery rates and material reuse. Driven by chemistry-specific recovery targets, recycled-content declarations, supply-chain due diligence, battery passport.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-icon">⊘</div>
+        <div class="outcome-name">Prevention of waste crime</div>
+        <div class="outcome-desc">Fewer rogue operators; more enforcement traction. Driven by risk profiling, market-activity monitoring, cross-regime intelligence, fit-and-proper-person tests, in-system inspection records.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-icon">☺</div>
+        <div class="outcome-name">Improved user satisfaction</div>
+        <div class="outcome-desc">Easier for producers, schemes, operators and regulators alike. Driven by GOV.UK One Login, API-first submissions, real-time validation, queryable history, tile-based dashboard.</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-icon">£</div>
+        <div class="outcome-name">Better value for money</div>
+        <div class="outcome-desc">Lower regulator effort per case; less duplication; lower change cost. Driven by shared capabilities, rules-as-code, embedded analytics, automated reconciliation, devolved direct access.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ USER RESEARCH VALIDATION ══ -->
+  <div class="ur-panel">
+    <div class="ur-eyebrow">User research validation</div>
+    <h3>Grounded in regulator UR — 38 evidence items across RPD, ReEx and DWT</h3>
+    <div class="ur-intro">
+      <strong>Regulators told us, repeatedly, the same set of problems.</strong>
+      The themes below are the dominant patterns from primary research with regulators, frontline officers, analysts and policy makers. They map directly to the stages and tiles of this blueprint. Full evidence log in <code>insights/regulatorURinsights.md</code>.
+    </div>
+    <div class="ur-themes-grid">
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Unified organisation view</div>
+        <div class="ur-theme-quote">"Information is spread across pages and sources… I need to see a complete view of an organisation."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S5</span>Risk &amp; intelligence · Search-for-organisation tile<br>
+          <span class="ur-refs">E-002, E-014, E-027, E-101</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Trusted live data, not Excel exports</div>
+        <div class="ur-theme-quote">"I need access to reporting with up-to-date data so that I can trust that the data reflects reality."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S3</span><span class="ur-stage-tag">S7</span>API-first submissions · embedded analytics · self-serve exports<br>
+          <span class="ur-refs">E-008, E-086, E-099</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">In-service case management</div>
+        <div class="ur-theme-quote">"Case progress, issues and decisions are tracked across spreadsheets and ad hoc records."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S2</span><span class="ur-stage-tag">S6</span>Unified investigations workspace · accreditation casework<br>
+          <span class="ur-refs">E-001, E-010, E-013, E-019, E-031</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Embedded risk + anomaly detection</div>
+        <div class="ur-theme-quote">"Anomaly detection depends on offline data analysis rather than embedded service support."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S5</span>Risk profiling · evidence market monitoring<br>
+          <span class="ur-refs">E-009, E-011, E-023, E-033</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Submission &amp; amendment history</div>
+        <div class="ur-theme-quote">"Submission histories and amendments are difficult to trace across versions."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S3</span><span class="ur-stage-tag">S5</span>Audit trail · resubmission tracker · year-on-year comparison<br>
+          <span class="ur-refs">E-003, E-004, E-005, E-022, E-030, E-100</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Companies House &amp; legitimacy checks</div>
+        <div class="ur-theme-quote">"Legitimacy checks rely on manual lookups across external sources."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S2</span>Companies House integration · operator verification<br>
+          <span class="ur-refs">E-007, E-020, E-032</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Inspection &amp; audit records</div>
+        <div class="ur-theme-quote">"Inspection and audit records are not maintained in a single structured system."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S6</span>Mobile inspection app · capability #35 (site inspections)<br>
+          <span class="ur-refs">E-018, E-021</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Producer-portal mirror</div>
+        <div class="ur-theme-quote">"Regulators lack access to the producer-facing view needed to investigate user-reported problems."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S3</span>Producer-portal mirror touchpoint<br>
+          <span class="ur-refs">E-101</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Automated regulatory reporting</div>
+        <div class="ur-theme-quote">"Performance reporting requires manual compilation from multiple datasets."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S7</span>Reporting tile · custom queries · dashboards by lens<br>
+          <span class="ur-refs">E-012, E-024, E-036, E-087, E-088, E-105</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">Approved-person clarity</div>
+        <div class="ur-theme-quote">"Approved-person rules are unclear, creating confusion about legal responsibility."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S2</span>Delegation workflow · accountability surfacing (new — UR-driven)<br>
+          <span class="ur-refs">E-103</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">External-user self-completion</div>
+        <div class="ur-theme-quote">"External users cannot reliably tell whether they have completed key steps, so regulators must provide manual reassurance."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S3</span>Progress confirmation in producer journey (reduces support load)<br>
+          <span class="ur-refs">E-106</span>
+        </div>
+      </div>
+
+      <div class="ur-theme">
+        <div class="ur-theme-name">End-to-end waste chain</div>
+        <div class="ur-theme-quote">"Waste chain records are not linked end-to-end in one service."</div>
+        <div class="ur-theme-meta">
+          <span class="ur-stage-tag">S5</span><span class="ur-stage-tag">S7</span>DWT chain-of-custody · cross-regime intelligence<br>
+          <span class="ur-refs">E-025, E-026, E-028, E-034</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══ BLUEPRINT VIEW ══ -->
+<section class="view view-blueprint" data-view="blueprint">
+<div class="ctx-bar">
+  <strong>One platform, four lenses.</strong>
+  &nbsp;Same underlying data serves <strong>regulator compliance</strong> (submission status, evidence reconciliation, enforcement triggers), <strong>policy analytics</strong> (trend, benchmark, red-flag), <strong>devolved oversight</strong> (jurisdiction-scoped data), and <strong>producer / operator transparency</strong> (what was submitted on my behalf). Permissioning, not separate systems.
+</div>
+
+<div class="key-bar">
+  <span class="key-label">Lanes</span>
+  <div class="ki"><div class="ks" style="background:#fffbf0;border-left:3px solid #d97706"></div>Regulator activity</div>
+  <div class="ki"><div class="ks" style="background:#f0f6ff;border-left:3px solid #1d70b8"></div>Touchpoints</div>
+  <div class="ki"><div class="ks" style="background:#fdf4ff;border-left:3px solid #5b21b6"></div>Cross-regulator</div>
+  <div class="ki"><div class="ks" style="background:#f9fafb;border-left:3px solid #374151"></div>Cross-regime</div>
+  <div class="ki"><div class="ks" style="background:#f5f3ff;border-left:3px solid #7c3aed"></div>Capabilities</div>
+  <div class="ki"><div class="ks" style="background:#f3fdf6;border-left:3px solid #00703c"></div>Vs AS-IS</div>
+  <div class="kdiv"></div>
+  <span class="key-label">Regimes</span>
+  <div class="ki"><div class="ks" style="background:#dbeafe;border-left:3px solid #1e3a5f"></div>Batteries</div>
+  <div class="ki"><div class="ks" style="background:#dcfce7;border-left:3px solid #14532d"></div>Packaging</div>
+  <div class="ki"><div class="ks" style="background:#fef3c7;border-left:3px solid #92400e"></div>ReEx</div>
+  <div class="ki"><div class="ks" style="background:#e5e7eb;border-left:3px solid #374151"></div>DWT</div>
+  <div class="ki"><div class="ks" style="background:#ede9fe;border-left:3px solid #5b21b6"></div>ABTO</div>
+  <div class="kdiv"></div>
+  <div class="ki"><div class="ks" style="background:#fff;outline:2px solid #5b21b6;outline-offset:-1px"></div><span class="ur-badge ur-new" style="margin-left:0">UR · NEW</span> &nbsp;new chip added from regulator UR (May 2026)</div>
+  <div class="kdiv"></div>
+  <div class="ki" style="font-size:11px;color:var(--g-grey-3)">Click stage numbers/headers to focus · ESC clears · Scroll right →</div>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="bp-canvas" id="canvas">
+
+  <!-- Stage headers -->
+  <div class="stage-hdr-row" id="stage-hdr-row">
+    <div class="stage-hdr-label"></div>
+    <div class="shc" data-s="1" style="background:#2c5282" onclick="focusStage(1)"><div class="s-num">Stage 1</div><div class="s-name">Rules &amp; guidance</div><div class="s-desc">Define &amp; publish what regulated entities must do</div></div>
+    <div class="shc" data-s="2" style="background:#2d6a4f" onclick="focusStage(2)"><div class="s-num">Stage 2</div><div class="s-name">Registration &amp; approvals</div><div class="s-desc">Determine who is in the regime</div></div>
+    <div class="shc" data-s="3" style="background:#0F6E56" onclick="focusStage(3)"><div class="s-num">Stage 3</div><div class="s-name">Data submission oversight</div><div class="s-desc">Receive, validate &amp; approve returns</div></div>
+    <div class="shc" data-s="4" style="background:#854F0B" onclick="focusStage(4)"><div class="s-num">Stage 4</div><div class="s-name">Evidence &amp; obligation</div><div class="s-desc">Calculate, reconcile, declare compliance</div></div>
+    <div class="shc" data-s="5" style="background:#1a5276" onclick="focusStage(5)"><div class="s-num">Stage 5</div><div class="s-name">Risk &amp; intelligence</div><div class="s-desc">Profile, detect, monitor markets</div></div>
+    <div class="shc" data-s="6" style="background:#166534" onclick="focusStage(6)"><div class="s-num">Stage 6</div><div class="s-name">Compliance &amp; enforcement</div><div class="s-desc">Investigate, inspect, enforce</div></div>
+    <div class="shc" data-s="7" style="background:#8B2500" onclick="focusStage(7)"><div class="s-num">Stage 7</div><div class="s-name">Records &amp; insight</div><div class="s-desc">Registers, reports, dashboards</div></div>
+    <div class="shc" data-s="8" style="background:#374151" onclick="focusStage(8)"><div class="s-num">Stage 8</div><div class="s-name">Cross-cutting platform</div><div class="s-desc">Identity, audit, passport, incidents</div></div>
+  </div>
+
+  <!-- ═══ LANE 1: REGULATOR ACTIVITY (PRIMARY) ═══ -->
+  <div class="sw sw-reg" data-lane="reg">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Regulator activity</div><div class="sw-lbl-sub">EA / devolved · primary user</div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip"><span class="act-n">1.1</span>Define and version regulatory rules — reporting templates, validation logic, classification taxonomies (battery chemistry, packaging materials, EWC codes, treatment standards)</div>
+      <div class="chip"><span class="act-n">1.2</span>Publish regulatory guidance with deep-links into in-service workflows; version history and change-log captured automatically</div>
+      <div class="chip"><span class="act-n">1.3</span>Update rules in response to policy changes — EUBR implementing acts, EU 2025/606 element-level recycling — without supplier dev cycle</div>
+      <div class="chip"><span class="act-n">1.4</span>Maintain authoritative reference data (lookup lists, target percentages, fee schedules)</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip"><span class="act-n">2.1</span>Review and determine producer / scheme / operator registrations — single queue across all regimes</div>
+      <div class="chip"><span class="act-n">2.2</span>Assign producer / operator identifier (shared across regimes — no separate BPRN / packaging ID)</div>
+      <div class="chip"><span class="act-n">2.3</span>Process accreditation applications (ReEx, ABTO/ABE) — assess methodology, sampling, sites, conditions</div>
+      <div class="chip"><span class="act-n">2.4</span>Manage delegation requests in-service — audit trail, time-bound expiry, instant revocation</div>
+      <div class="chip"><span class="act-n">2.5</span>Validate carrier / broker / dealer registrations (DWT) and link to permits</div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">2.6</span>Surface approved-person rules, legal accountability and approval arrangements clearly — replace today's confusion about who is legally responsible for what<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-103</span></div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip"><span class="act-n">3.1</span>Receive POM, waste, treatment data via API + uploaded files (no Excel-only path)</div>
+      <div class="chip"><span class="act-n">3.2</span>Review automated validation results — cross-regime data quality checks (kg/tonne, Companies House, SIC code, duplicate detection)</div>
+      <div class="chip"><span class="act-n">3.3</span>Approve / reject / send back for amendment — full state-machine, no artificial Q1 gate</div>
+      <div class="chip"><span class="act-n">3.4</span>Receive and assess annual compliance declarations from producers, schemes, operators</div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.5</span>Detect &amp; prevent conflicting / duplicate scheme submissions for the same producer — replaces today's silent data-quality risk where multiple schemes can submit for one producer<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-102</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.6</span>Surface full submission and amendment history — every original, resubmitted and revised version with what changed and when; auto-flag pending revisions<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-004, E-100</span></div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip"><span class="act-n">4.1</span>Configure obligation calculation engine — regime-specific rules (3-yr rolling × target %), policy-owned</div>
+      <div class="chip"><span class="act-n">4.2</span>Monitor evidence reconciliation in real time — flagged where SELL/BUY position imbalanced</div>
+      <div class="chip"><span class="act-n">4.3</span>Issue / track Notices of Liability (PKG-only mechanism via PackUK integration)</div>
+      <div class="chip"><span class="act-n">4.4</span>Manage fee payment status, unpaid obligations, dispute resolution</div>
+      <div class="chip"><span class="act-n">4.5</span>Issue annual compliance determination — recorded in-system with full audit trail</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip"><span class="act-n">5.1</span>Risk-profile producers / schemes / operators — embedded engine (replaces SmartView plugin)</div>
+      <div class="chip"><span class="act-n">5.2</span>Receive real-time anomaly alerts — outliers, late submissions, chemistry mix shifts, lead-acid POM/recycled mismatch</div>
+      <div class="chip"><span class="act-n">5.3</span>Monitor evidence market activity — PRN/PERN/BEN price patterns, scheme-on-scheme trading, unusual issuance volumes</div>
+      <div class="chip"><span class="act-n">5.4</span>Query queryable compliance history — past warnings, enforcement, rejections per entity</div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.5</span>Year-on-year submission comparison built into the service — no more downloading data and stitching together spreadsheets to spot inconsistencies<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-003, E-022, E-030</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.6</span>Facility capacity vs reported activity cross-check — auto-flag where reported tonnages approach or exceed permitted limits<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-034</span></div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip"><span class="act-n">6.1</span>Open and manage investigation cases — unified workspace across regimes</div>
+      <div class="chip"><span class="act-n">6.2</span>Schedule and record site inspections — mobile app with offline capability; sampling and physical material verification</div>
+      <div class="chip"><span class="act-n">6.3</span>Issue enforcement notices (warning, suspension, revocation) — decisions linked to accreditation / registration record</div>
+      <div class="chip"><span class="act-n">6.4</span>Refer for prosecution — case file auto-assembled from in-system evidence trail</div>
+      <div class="chip"><span class="act-n">6.5</span>Run fit-and-proper-person test on accreditation renewal (NEW — closes ABTO/ABE entry-loophole)</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip"><span class="act-n">7.1</span>Maintain public registers — auto-generated from live system data (no manual scheme-register exception)</div>
+      <div class="chip"><span class="act-n">7.2</span>Generate statistical and compliance reports — auto + ad-hoc; UK and devolved splits available</div>
+      <div class="chip"><span class="act-n">7.3</span>Compile NI-specific data (Windsor Framework) — native NI/GB segmentation in data model, not extraction</div>
+      <div class="chip"><span class="act-n">7.4</span>Track collection-rate progress against UK and EU 2023/1542 targets (45% / 51% / 61% / 73%)</div>
+      <div class="chip"><span class="act-n">7.5</span>Provide live dashboards differentiated by lens — regulator / policy / devolved</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip"><span class="act-n">8.1</span>Administer regulator user accounts and access via GOV.UK One Login</div>
+      <div class="chip"><span class="act-n">8.2</span>Process take-back scheme / collection-point audits (NEW capability — closes the no-audit gap)</div>
+      <div class="chip"><span class="act-n">8.3</span>Process material / substance declarations (chemistry, recyclability, recycled content)</div>
+      <div class="chip"><span class="act-n">8.4</span>Manage digital product passport records — battery passport (Feb 2027), ESPR for other categories</div>
+      <div class="chip"><span class="act-n">8.5</span>Process carbon footprint declarations (EV Feb 2025, industrial &gt;2 kWh Feb 2026, LMT Feb 2028)</div>
+      <div class="chip"><span class="act-n">8.6</span>Process supply chain due diligence attestations (Art. 48–52, Aug 2025)</div>
+      <div class="chip"><span class="act-n">8.7</span>Receive and route battery safety incident reports — feeds fire-incident register, OPSS, DESNZ</div>
+    </div></div>
+  </div>
+
+  <!-- ═══ LANE 2: TOUCHPOINTS / UI ═══ -->
+  <div class="sw sw-touch" data-lane="touch">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Touchpoints</div><div class="sw-lbl-sub">screens, dashboards, workflows</div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip">Rules-as-code admin interface — configurable validations, thresholds, taxonomies</div>
+      <div class="chip">Guidance CMS with deep-link API into producer / operator service workflows</div>
+      <div class="chip">Version-history viewer — diff of rule changes; effective-date scheduling</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tile:</strong> platform admin / settings (cross-cutting — not a regime tile)</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip">Unified approval workspace — single queue spanning all regimes; filterable by regime, status, age</div>
+      <div class="chip">Companies House lookup integration — automatic verification at registration</div>
+      <div class="chip">Delegation workflow — in-service paper-form replacement; signatory journey end-to-end</div>
+      <div class="chip">Decision history per organisation — every approval, query, rejection captured</div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Reliable contact update sync — email and phone changes propagate to all relevant records immediately; no manual lookup or bulk chasing<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-104</span></div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=epr-packaging">EPR Packaging</a> · <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a> · <a href="mockup/tile-detail.html?tile=reex">ReEx</a> · <a href="mockup/tile-detail.html?tile=dwt">DWT</a></div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip">Submission inbox — risk-flagged items prioritised; cross-regime view per operator</div>
+      <div class="chip">Real-time validation preview — same checks producer sees, regulator can replay</div>
+      <div class="chip">Cross-submission reconciliation view — POM ↔ waste ↔ evidence per period</div>
+      <div class="chip">Producer-portal mirror — see what the producer / scheme sees of their own data</div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Submission progress confirmation for external users — clear feedback that uploads are received and progressing, so regulators don't have to chase or reassure manually<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-106</span></div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> submission queues inside <a href="mockup/tile-detail.html?tile=epr-packaging">EPR Packaging</a>, <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a>, <a href="mockup/tile-detail.html?tile=reex">ReEx</a>, <a href="mockup/tile-detail.html?tile=dwt">DWT</a></div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip">Real-time obligation dashboard — per scheme, per producer; SELL/NA/BUY position visible</div>
+      <div class="chip">Evidence reconciliation workspace — automated flags for accepted &gt; treated</div>
+      <div class="chip">Notice of Liability generator and serving workflow (PackUK integration)</div>
+      <div class="chip">Compliance determination workspace — annual cycle, statement generation, audit trail</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> Compliance &amp; evidence sections of <a href="mockup/tile-detail.html?tile=epr-packaging">EPR Packaging</a> and <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a>; PRN/PERN under <a href="mockup/tile-detail.html?tile=reex">ReEx</a>; Reg 66 reconciliation under EPR Batteries ABTO section</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip">Risk-profiling dashboard — replaces SmartView; no separate licence</div>
+      <div class="chip">Anomaly alert queue — explainable rules ("why was this flagged")</div>
+      <div class="chip">Evidence market view — price, volume, transfer patterns over time</div>
+      <div class="chip">Per-entity compliance history viewer — chronological, queryable, exportable</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=search-organisation">Search for organisation</a> (cross-regime risk view) + risk-flagged items inside each regime tile</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip">Unified investigations workspace — cases span regimes (same operator can breach multiple)</div>
+      <div class="chip">Mobile inspection app — offline capability, sampling tools, photo evidence, attaches to record</div>
+      <div class="chip">Notice generator — draft → review → sign → serve → publish workflow</div>
+      <div class="chip">Cross-regime case linkage — view all current actions against an organisation</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=search-organisation">Search for organisation</a> (cross-regime case linkage) · enforcement queues inside <a href="mockup/tile-detail.html?tile=reex">ReEx</a> and <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a> (inspections)</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip">Live public registers — auto-generated, API-accessible, deep-linkable</div>
+      <div class="chip">Statistical reporting tool — pre-built templates + custom queries (replaces 13 PDF reports)</div>
+      <div class="chip">Devolved regulator portal — direct read access to jurisdiction-scoped data (not bilateral email)</div>
+      <div class="chip">Policy team dashboard — trend / benchmark / red-flag lens; same data, different view</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=reporting">Reporting</a> (primary) · public-register surfaces inside each regime tile</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip">User &amp; access admin — GOV.UK One Login backbone; role and tier management</div>
+      <div class="chip">Battery passport ingestion + lookup API — QR-resolvable</div>
+      <div class="chip">CFD / due-diligence attestation workspace — third-party verifier reference linkage</div>
+      <div class="chip">Safety incident intake — structured form + fire-authority API; routes to OPSS / DESNZ</div>
+      <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=add-service">Add / request a service</a> (access) · cross-cutting platform admin · battery passport surfaces inside <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a></div>
+    </div></div>
+  </div>
+
+  <!-- ═══ LANE 3: CROSS-REGULATOR ═══ -->
+  <div class="sw sw-coord" data-lane="coord">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Cross-regulator</div><div class="sw-lbl-sub">EA · devolved · OPSS · policy</div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Defines rules for batteries (portable) and packaging EPR; consults with devolved</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Defines rules for ind/auto, BESS safety, market surveillance</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Signs off on guidance content and rule changes; tracks EUBR implementing acts</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>SEPA / NRW / NIEA consulted on devolution-specific rules and NI EU 2023/1542 obligations</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Approves batteries / packaging registrations, BCS approvals, ReEx accreditations, ABTO/ABE approvals</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Approves ind/auto producers; receives data via shared platform (not bilateral)</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Approves regional waste operators (carrier/broker/dealer, ReEx sites) for their jurisdiction</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Reviews submissions across batteries, packaging, ReEx, ABTO</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Reviews ind/auto annual returns; sees full producer data, not summary</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Reviews jurisdiction-scoped submissions — no longer dependent on EA extracts</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Leads obligation monitoring &amp; compliance determination for EPR regimes</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Oversees ind/auto compliance pathway; sees BEN issuance for OPSS-regulated tonnage</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Pulls aggregate obligation / collection rate progress in real time</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Runs primary risk engine; receives signals from all regimes</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Sees jurisdictional risk feed (Welsh ABTO outlier, Scottish carrier anomaly)</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Receives ind/auto risk signals; market-surveillance hand-offs</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Aggregated trend view; not case-by-case</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Leads enforcement for batteries, packaging EPR; conducts ABTO/ABE inspections</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Market-surveillance interventions; product-safety incident routing</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Conducts permit-side inspections that link to EPR record automatically</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Aligned on enforcement strategy; legal-resource visibility</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Owns UK-wide registers and reports; no longer compiles UK summary offline</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Direct read on national-share of data; can publish own statutory reports</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Live dashboard access — no more quarterly PDFs from EA / OPSS</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Shared visibility on ind/auto producer register</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip c-ea"><span class="act-who">EA</span>Manages cross-regime identity, audit trail, incident routing</div>
+      <div class="chip c-opss"><span class="act-who">OPSS</span>Shares safety-incident data — battery fires, CE-marking failures, market-surveillance recalls</div>
+      <div class="chip c-pol"><span class="act-who">Policy</span>Pulls cross-cutting data — passport coverage, due-diligence attestation rates, CFD declaration completeness</div>
+      <div class="chip c-dev"><span class="act-who">Devolved</span>Receive incident notifications for their jurisdiction with audit trail</div>
+    </div></div>
+  </div>
+
+  <!-- ═══ LANE 4: CROSS-REGIME ═══ -->
+  <div class="sw sw-regime" data-lane="regime">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Cross-regime</div><div class="sw-lbl-sub">BAT · PKG · ReEx · DWT · ABTO</div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Chemistry taxonomy, recovery targets, EUBR-aligned categories (portable / SLI / LMT / EV / industrial)</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>Material classes, recyclability tiers, fee modulation rules</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Sampling methodologies, accreditation conditions, evidence-issuance rules</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>EWC codes, waste classification rules, chain-of-custody schema</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>Treatment standards (EN 50625), Reg 66 reporting structure</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Producer registration · BCS approval · ABTO/ABE accreditation · take-back point registration</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>Producer registration · scheme approval · reprocessor accreditation</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Accreditation (primary regime function) — annual application + renewal</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Waste operator + carrier/broker/dealer registration · permit linkage</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>ABTO/ABE annual approval (8-step) · BT/BS/BE codes per site/category</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>BCS quarterly POM · small producer annual · ind/auto annual · ABTO quarterly Reg 66</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>Producer quarterly POM · RAM (recyclability) declarations · scheme returns</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Monthly input / output tonnages · annual operator return</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Real-time movement notifications · transfer records (per-load)</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>Reg 66 quarterly portable + annual ind/auto returns by chemistry</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>3-yr rolling POM × 45% → scheme obligation; BEN reconciliation against indicative</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>Producer obligation calc · PRN/PERN reconciliation · Notice of Liability cycle</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Issue PRN/PERN against verified material; cancel/amend</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Feeds reconciliation in EPR &amp; ReEx; not an evidence issuer itself</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>Issue BEN; reconcile with scheme deliveries (Reg 66 cross-check)</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Lead-acid POM/recycled discrepancy; chemistry-mix outliers; freerider detection</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>PRN market anomalies; duplicate issuance; recyclability declaration outliers</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Operator outliers; sampling discrepancies; PRN market activity</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Suspicious movement patterns; carrier non-compliance signals</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>BEN issuance vs treatment-capacity outliers; lead-acid claim anomalies</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Scheme enforcement; ABTO/ABE site inspections; pre-prosecution warning stage (NEW)</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>NoL → prosecution path; reprocessor audits</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Site inspections, physical evidence-vs-material reconciliation, methodology review</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Investigation of suspicious movements; carrier enforcement; cross-regime intelligence</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>Annual EA audit · sampling · fit-and-proper-person test on renewal</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Producer / BCS / ABTO / ABE registers · chemistry-aware reports · collection-rate dashboard</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>Producer register · recyclability reports · scheme performance</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>Accredited operator register · PRN market reports · auto-publication on accreditation</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Carrier register · movement analytics · treatment outcome reporting</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>ABTO / ABE register · treatment performance · fire-incident linkage</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip c-bat"><span class="act-who">BAT</span>Battery passport (Feb 2027) · CFD (EV Feb 2025, ind Feb 2026, LMT Feb 2028) · supply-chain due diligence (Aug 2025) · safety incidents</div>
+      <div class="chip c-pkg"><span class="act-who">PKG</span>ESPR product passport (phased 2026+) · CRM supply-chain risk · marketplace obligations</div>
+      <div class="chip c-reex"><span class="act-who">ReEx</span>End-of-life data feeds battery passport; methodology updates linked to declarations</div>
+      <div class="chip c-dwt"><span class="act-who">DWT</span>Treatment record feeds passport end-of-life section</div>
+      <div class="chip c-abto"><span class="act-who">ABTO</span>Treatment performance feeds passport · POPs + element-level recovery (Co/Li/Ni/Pb/Cu)</div>
+    </div></div>
+  </div>
+
+  <!-- ═══ LANE 5: CAPABILITIES ═══ -->
+  <div class="sw sw-cap" data-lane="cap">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Capabilities</div><div class="sw-lbl-sub">refs to <a href="capabilities.html" style="color:inherit">capabilities.html</a></div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#01</a></span>Publish &amp; maintain regulatory guidance</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#02</a></span>Define &amp; maintain reporting / validation rules</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#03</a></span>Register &amp; maintain producers</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#04</a></span>Register compliance schemes / collective PRPs</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#05</a></span>Accredit / approve treatment operators</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#06</a></span>Manage take-back scheme registrations</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#07</a></span>Process delegation of authority</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#08</a></span>Carrier / broker / dealer registrations</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#09</a></span>Accept &amp; validate POM data submissions</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#10</a></span>Accept &amp; validate waste / collection data</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#11</a></span>Approve / reject quarterly / periodic returns</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#12</a></span>Process annual compliance declarations</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#13</a></span>Calculate obligation from POM data</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#14</a></span>Issue, accept &amp; transfer evidence notes</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#15</a></span>Reconcile evidence against obligation</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#16</a></span>Process Notices of Liability</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#17</a></span>Manage fee payment status &amp; disputes</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#18</a></span>Assess &amp; confirm annual compliance</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#23</a></span>Risk profile submitters for compliance monitoring</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#36</a></span>Monitor evidence market activity &amp; trading anomalies</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#37</a></span>Maintain audit trail &amp; compliance history</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#24</a></span>Administer enforcement actions</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#26</a></span>Coordinate cross-regulator oversight (OPSS, DESNZ, fire)</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#29</a></span>Process take-back scheme / collection-point audits</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#35</a></span>Conduct site inspections &amp; physical verification</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#19</a></span>Maintain &amp; publish producer register</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#20</a></span>Maintain treatment operator register</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#21</a></span>Share data with devolved regulators</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#22</a></span>Generate statistical &amp; compliance reports</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#28</a></span>Monitor collection rate progress against targets</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#25</a></span>Administer user accounts &amp; system access</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#27</a></span>Compile NI-specific compliance data</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#30</a></span>Process material / substance declarations</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#31</a></span>Manage digital product passport records</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#32</a></span>Process carbon footprint declarations</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#33</a></span>Process supply chain due diligence attestations</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#34</a></span>Receive &amp; route battery safety incident reports</div>
+    </div></div>
+  </div>
+
+  <!-- ═══ LANE 6: VS AS-IS ═══ -->
+  <div class="sw sw-vs" data-lane="vs">
+    <div class="sw-lbl"><div class="sw-lbl-inner"><div class="sw-lbl-title">Vs AS-IS</div><div class="sw-lbl-sub">what changes from today</div></div></div>
+
+    <div class="sw-cell" data-s="1"><div class="chips">
+      <div class="chip">Rules-as-code replaces Solution 7 / Accenture change-request cycle — policy can update validation logic without dev work</div>
+      <div class="chip">Guidance lives in-service with deep-links — no need to bounce out to GOV.UK content pages mid-flow</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="2"><div class="chips">
+      <div class="chip">Shared producer / operator identity across regimes — replaces fragmented BPRN / packaging ID / WEEE ID</div>
+      <div class="chip">In-service delegation with audit trail — replaces Form LIT 10397 paper + EA Excel tracker</div>
+      <div class="chip">Companies House integration at registration — replaces unverified CH refs</div>
+      <div class="chip">Single approval queue across regimes — replaces separate NPWD / EPR / ReEx workflows</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="3"><div class="chips">
+      <div class="chip">API-first + Excel for legacy — replaces Excel-as-only-interface (11-year-old MDS template)</div>
+      <div class="chip">Real-time validation — replaces post-upload error XLSX cycle</div>
+      <div class="chip">No artificial Q1 gate — Q2/Q3/Q4 not blocked by Q1 outcome</div>
+      <div class="chip">Cross-submission reconciliation — POM ↔ waste ↔ evidence checked at ingestion, not retrospectively</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="4"><div class="chips">
+      <div class="chip">Configurable obligation engine — replaces hardcoded 45% / 3-yr rolling logic</div>
+      <div class="chip">Real-time reconciliation flags — replaces manual EA spreadsheet cross-check</div>
+      <div class="chip">Digital compliance determination — replaces .docx pack + email confirmation</div>
+      <div class="chip">Fee payment + dispute resolution in-system — replaces manual invoicing for large portable, BACS/cheque reconciliation</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="5"><div class="chips">
+      <div class="chip">Embedded risk engine — replaces SmartView plugin (licensed separately, not available to devolved)</div>
+      <div class="chip">Real-time anomaly alerts — replaces manual chasing of non-submitters</div>
+      <div class="chip">Market-level monitoring — replaces blind spot on PRN/PERN/BEN trading patterns</div>
+      <div class="chip">Queryable compliance history — replaces officer-reconstructed history from case files</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="6"><div class="chips">
+      <div class="chip">Integrated investigations workspace — replaces Nexus / Memex / EA case management / spreadsheet patchwork</div>
+      <div class="chip">In-system inspection records linked to accreditation — replaces offline ABTO / ABE / ReEx site visits</div>
+      <div class="chip">Pre-prosecution warning stage for batteries (NEW) — closes the gap vs packaging's Notice of Liability</div>
+      <div class="chip">Fit-and-proper-person test for ABTO/ABE renewal — closes the new-entity loophole</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="7"><div class="chips">
+      <div class="chip">Auto-generated registers for <em>all</em> entries — fixes the manual Compliance Schemes register exception</div>
+      <div class="chip">Devolved direct access — replaces bilateral email extracts to SEPA / NRW / NIEA</div>
+      <div class="chip">Live dashboard for DEFRA Policy — replaces quarterly PDF reports + read-only "padded-cell" NPWD access</div>
+      <div class="chip">Native NI/GB segmentation — replaces manual UK-summary compilation outside the system</div>
+    </div></div>
+
+    <div class="sw-cell" data-s="8"><div class="chips">
+      <div class="chip">GOV.UK One Login — replaces static 6-digit PINs and superuser bottleneck</div>
+      <div class="chip">Battery passport infrastructure (Feb 2027) — net-new; no current capability</div>
+      <div class="chip">CFD + due-diligence + recycled-content data — net-new declaration domain</div>
+      <div class="chip">Safety incident routing — replaces no-formal-pathway today; closes cross-body visibility gap</div>
+      <div class="chip">Cross-EPR identity — replaces batteries ≠ packaging ≠ WEEE fragmentation</div>
+    </div></div>
+  </div>
+
+</div>
+</section>
+
+<footer>
+  <strong>TO-BE Cross Waste &amp; Circular Economy Regulator Platform Blueprint · DEFRA Discovery · May 2026.</strong>
+  Companion to <a href="capabilities.html">capabilities.html</a> (37-capability matrix), <a href="service-patterns.html">service-patterns.html</a> (composite patterns) and <a href="../batteries/AS-IS_epr_batteries_blueprint.html">AS-IS batteries blueprint</a> (current-state batteries view). The 8 stages map to the unified regulator journey and the 6 capability groups (guidance &amp; rules · registration &amp; onboarding · data submission &amp; validation · evidence &amp; obligation · registers &amp; publication · oversight &amp; enforcement). Capability lane chips deep-link to the relevant row in <code>capabilities.html</code>. Activities are illustrative TO-BE targets, not formal requirements.
+</footer>
+
+<script>
+let activeStage = null;
+const LANES = ['reg','touch','coord','regime','cap','vs'];
+
+function setView(v) {
+  document.querySelectorAll('.view-tab[data-view]').forEach(t => t.classList.toggle('on', t.dataset.view === v));
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+  document.querySelectorAll('.ctrl-group.bp-only').forEach(g => g.style.display = (v === 'blueprint') ? '' : 'none');
+  if (window.location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+}
+
+function focusStage(s) {
+  if (activeStage === s) { clearFocus(); return; }
+  activeStage = s;
+  document.querySelectorAll('.sfbtn').forEach(b => b.classList.toggle('focused', +b.dataset.s === s));
+  document.querySelectorAll('.shc').forEach(c => {
+    const cs = +c.dataset.s;
+    c.classList.toggle('focused', cs === s);
+    c.classList.toggle('dimmed',  cs !== s);
+  });
+  document.querySelectorAll('.sw-cell[data-s]').forEach(c => {
+    const cs = +c.dataset.s;
+    c.classList.toggle('focused', cs === s);
+    c.classList.toggle('dimmed',  cs !== s);
+  });
+}
+
+function clearFocus() {
+  activeStage = null;
+  document.querySelectorAll('.sfbtn').forEach(b => b.classList.remove('focused'));
+  document.querySelectorAll('.shc,.sw-cell').forEach(c => {
+    c.classList.remove('focused');
+    c.classList.remove('dimmed');
+  });
+}
+
+function toggleLane(lane, btn) {
+  const on = !btn.classList.contains('on');
+  btn.classList.toggle('on', on);
+  document.querySelectorAll(`.sw[data-lane="${lane}"]`).forEach(sw => sw.classList.toggle('hidden', !on));
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') clearFocus(); });
+
+// Initialise view from URL hash (default = overview)
+const initialView = ['overview','blueprint'].includes(window.location.hash.slice(1)) ? window.location.hash.slice(1) : 'overview';
+setView(initialView);
+</script>
+</body>
+</html>

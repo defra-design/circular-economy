@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReEx Manage account — journey flow</title>
+<style>
+  body{font-family:"GDS Transport",Arial,Helvetica,sans-serif;margin:0;background:#f3f2f1;color:#0b0c0c;line-height:1.5;}
+  .band{background:#0b0c0c;height:8px;}
+  header{background:#fff;border-bottom:1px solid #b1b4b6;padding:24px 32px;}
+  header h1{margin:0 0 4px;font-size:1.6rem;}
+  header p{margin:0;color:#505a5f;font-size:.95rem;}
+  main{max-width:1200px;margin:0 auto;padding:24px 32px 48px;}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 24px;font-size:.85rem;}
+  .legend span{display:inline-flex;align-items:center;gap:8px;}
+  .swatch{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid #0b0c0c;}
+  .card{background:#fff;border:1px solid #b1b4b6;border-radius:6px;padding:16px;overflow-x:auto;}
+  .mermaid{min-width:900px;}
+  .note{background:#fff;border-left:5px solid #1d70b8;padding:12px 16px;margin-top:24px;font-size:.9rem;}
+  .note strong{color:#1d70b8;}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header>
+  <h1>ReEx “Manage account” — journey flow</h1>
+  <p>How Scenario 1 (applicant applies for ReEx) hands off to Scenario 2 (approved person confirms their role). Reflects the current prototype: eligibility gates, questions that skip when organisation data is held in Defra ID, and the approved-person branching.</p>
+</header>
+<main>
+  <div class="legend">
+    <span><span class="swatch" style="background:#00703c"></span> Start / action</span>
+    <span><span class="swatch" style="background:#1d70b8"></span> Shared identity step</span>
+    <span><span class="swatch" style="background:#ffdd00"></span> Decision</span>
+    <span><span class="swatch" style="background:#f3f2f1"></span> Open question</span>
+    <span><span class="swatch" style="background:#4c2c92;"></span> Email / handoff</span>
+    <span><span class="swatch" style="background:#fdf2f2;border-color:#d4351c"></span> Kick-out (exit)</span>
+  </div>
+  <div class="card">
+    <pre class="mermaid">
+flowchart TD
+
+  subgraph S1["Scenario 1 — Applicant applies for ReEx"]
+    direction TB
+    A0([GOV.UK guidance page<br/>Start now]):::start --> A1[GOV.UK One Login]:::id
+    A1 --> A2[Create Defra account]:::id
+    A2 --> C1{Registered<br/>charity?}:::decision
+    C1 -- Yes --> K1[/Charities do not<br/>need to register/]:::kick
+    C1 -- No --> C2{Reprocessing<br/>or exporting?}:::decision
+    C2 -- Neither --> K2[/You do not<br/>need to register/]:::kick
+    C2 -- Reprocess<br/>or both --> C3[Nations with<br/>reprocessing sites]:::action
+    C2 -- Export only --> C4{Organisation data<br/>held in Defra ID?}:::decision
+    C3 --> C4
+    C4 -- Yes --> O1[Confirm organisation details<br/>read-only, from Defra ID]:::action
+    C4 -- No --> O2{Registered with<br/>Companies House?}:::decision
+    O2 -- Yes --> O3[Companies House details]:::action
+    O2 -- No --> O4[UK main address]:::action
+    O1 --> P0{Partnership status<br/>already known?}:::decision
+    O3 --> P0
+    O4 --> P0
+    P0 -- Known --> A4{Are you the<br/>approved person?}:::decision
+    P0 -- Not known --> P1{Partnership?}:::decision
+    P1 -- Yes --> P2[Partner names]:::action
+    P1 -- No --> A4
+    P2 --> A4
+    A4 -- Yes --> A5[Your details<br/>name, telephone, role and job title<br/>name/telephone held if pulled]:::action
+    A4 -- No --> A6{Do you know the<br/>approved person?}:::decision
+    A6 -- Yes --> A7[Enter their name,<br/>email and role]:::action
+    A6 -- No --> A8[/Open question:<br/>save, block or route to help/]:::open
+    A5 --> A9[Check your answers]:::action
+    A7 --> CT[Your contact details]:::action
+    CT --> A9
+    A9 --> A10([Application submitted<br/>with reference]):::start
+  end
+
+  A10 --> EMAIL[Email the approved person<br/>if a separate person was named]:::email
+
+  subgraph S2["Scenario 2 — Approved person confirms role"]
+    direction TB
+    EMAIL --> B1[GOV.UK One Login]:::id
+    B1 --> B2[Create Defra account]:::id
+    B2 --> B3[Add ReEx service<br/>linked org, no org details]:::action
+    B3 --> B4[Confirm role<br/>and declaration]:::action
+    B4 --> B4a[Check your answers]:::action
+    B4a --> B5([Role confirmed]):::start
+  end
+
+  A10 -.-> REG[Regulator reviews]:::reg
+  B5 -.-> REG
+  REG --> DEC([Decision within 24 hours]):::start
+
+  classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
+  classDef id fill:#1d70b8,stroke:#0b0c0c,color:#fff;
+  classDef action fill:#fff,stroke:#0b0c0c,color:#0b0c0c;
+  classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
+  classDef open fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+  classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
+    </pre>
+  </div>
+  <div class="note">
+    <strong>Handoff:</strong> The applicant naming a separate approved person at submission is what triggers the email that begins Scenario 2. If the applicant <em>is</em> the approved person (Scenario 1 “Yes”), no email is needed and the declaration is completed inline.
+  </div>
+  <div class="note" style="border-left-color:#00703c;">
+    <strong style="color:#00703c;">Reuse from Defra ID:</strong> When the organisation's data is held in Defra ID, the service skips the Companies House question and pre-fills the organisation and contact details read-only (“change in Defra ID”). Partnership status is skipped when it is already known from Companies House. When no data is held, the applicant is asked, and non-Companies-House organisations give a UK main address instead.
+  </div>
+  <div class="note" style="border-left-color:#00703c;">
+    <strong style="color:#00703c;">Ask the approved person first:</strong> The approved-person question comes before the contact details. If the applicant is the approved person, they go straight to a single "Your details" page (name, email, telephone, role and job title) and the separate contact step is skipped, so nothing is asked twice. Name and telephone are held, not re-asked, when they are already pulled from Defra ID. Only when someone else is the approved person is a separate "Your contact details" step shown.
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({startOnLoad:true, flowchart:{useMaxWidth:true, htmlLabels:true}, securityLevel:'loose'});
+</script>
+</body>
+</html>

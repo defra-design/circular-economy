@@ -1,0 +1,107 @@
+# Node.js ignores
+node_modules/
+
+# Prototype ignores - per-user
+.tmp/
+.env
+migrate.log
+
+# General ignores
+.DS_Store
+.idea
+
+
+# ---------------------------------------------------------------------------
+# Publishing allowlist for app/views
+# ---------------------------------------------------------------------------
+#
+# The site is published from `main`, so anything committed under app/views is
+# public. Everything there is therefore ignored by default and work in progress
+# stays local until it is deliberately allowlisted.
+#
+# The ignore covers ALL of app/views, not just the area folders that exist
+# today, so a new regime folder (weee/, dwt/, permitting/…) is private the
+# moment it is created rather than public until someone remembers to add it.
+#
+# To publish an artefact:
+#   1. Ask before publishing — this is a deliberate decision, not a tidy-up.
+#   2. Add a `!` line for the exact file in the "Published artefacts" section.
+#   3. Add any assets it needs (images, downloads) as their own `!` lines.
+#   4. Add a link to it on app/views/index.html in the same change.
+#   5. Check it worked. This should list the file, and nothing else you did
+#      not mean to publish:
+#          git status --short -uall app/views
+#      (The -uall matters — without it git collapses the whole tree to one
+#      "app/views/" line and you cannot see what is actually included.)
+#
+# Notes:
+#   - Allowlist whole files, not folders. `!some/folder/**` would publish
+#     everything now and everything added later, including drafts. The two
+#     exceptions (screens/ and prototype/) are commented where they appear.
+#   - Research is never published — see "Never published" at the bottom.
+#   - Before publishing a page, check what it links to. A link to something
+#     that stays local is a 404 on the site — unlink it or publish the target.
+#   - `git add -f` bypasses all of this — don't use it under app/views.
+
+# Ignore everything under app/views...
+app/views/**
+
+# ...but keep the directories themselves traversable, otherwise git cannot see
+# an allowlisted file inside an ignored folder.
+!app/views/**/
+
+# The kit's own files: the index of published artefacts, and the shared layout.
+!app/views/index.html
+!app/views/layouts/**
+
+
+# --- Published artefacts ----------------------------------------------------
+#
+# Interactive artefacts are generally published. Research is not: everything
+# under insights/ and data/ stays local, with no exceptions.
+#
+# Each area keeps its service-design artefacts in its own SD/ folder.
+
+# DEFRA ID — area landing page and service-design artefacts
+!app/views/DEFRA ID/index.html
+!app/views/DEFRA ID/SD/DEFRA-ID_account-to-service_journey.html
+!app/views/DEFRA ID/SD/DEFRA-ID_data-model.html
+!app/views/DEFRA ID/SD/DEFRA-ID_handover-sequence.html
+!app/views/DEFRA ID/SD/DEFRA-ID_manage-account-strategy.html
+!app/views/DEFRA ID/SD/ReEx-manage-account-flow.html
+!app/views/DEFRA ID/SD/ReEx_onboarding_data-reuse.html
+
+# jira-tickets.html is deliberately NOT published — delivery tracking, not a
+# design artefact. Leave it off this list.
+
+# Shared, cross-regime service-design artefacts
+!app/views/shared/SD/capabilities.html
+!app/views/shared/SD/service-patterns.html
+!app/views/shared/SD/roadmaps.html
+!app/views/shared/SD/TO-BE_cross-epr-blueprint.html
+
+# Screenshots the artefacts embed. These are artefact assets, not research,
+# which is why they live in screens/ rather than insights/screens/.
+#
+# Published as a whole folder on purpose. Several artefacts build their image
+# URLs in JavaScript, so a per-file list cannot be derived reliably by reading
+# the source — it silently goes stale and the artefact ships with broken
+# images. If a screenshot must not be public, keep it out of this folder.
+!app/views/DEFRA ID/screens/**
+
+# DEFRA ID clickable prototype — the whole version folder, since a prototype
+# is only usable if every page in the journey goes out together.
+#
+# Note this is a folder wildcard: a new version folder (v2-0-0) publishes as
+# soon as it is created, and so does any half-finished page dropped inside an
+# existing one. If a version needs to stay private while it is being built,
+# name the versions explicitly instead:
+#   !app/views/DEFRA ID/prototype/v1-0-0/**
+!app/views/DEFRA ID/prototype/**
+
+
+# --- Never published --------------------------------------------------------
+# Research and source data stay local. This sits last so it wins over anything
+# above that might otherwise re-include it.
+app/views/**/insights/**
+app/views/**/data/**

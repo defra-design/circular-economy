@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One organisation, many services | Waste and Circular Economy</title>
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root{
+  --black:#0b0c0c; --white:#fff; --blue:#1d70b8; --dark-blue:#003078; --light-blue:#5694ca;
+  --green:#00703c; --light-green:#cce2d8; --red:#d4351c; --yellow:#ffdd00;
+  --purple:#4c2c92; --grey1:#f3f2f1; --grey2:#b1b4b6; --grey3:#505a5f; --grey4:#e8e8e8;
+  --font:'GDS Transport',arial,helvetica,sans-serif;
+}
+
+html{ font-size:100%; }
+body{ font-family:var(--font); background:var(--white); color:var(--black); font-size:19px; line-height:1.31579; -webkit-font-smoothing:antialiased; }
+
+/* ── GOV.UK header ── */
+.gv-header{ background:var(--black); border-bottom:10px solid var(--blue); padding:10px 0; }
+.gv-header__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.gv-logo{ color:var(--white); font-size:26px; font-weight:700; line-height:1; text-decoration:none; letter-spacing:.02em; }
+.gv-logo span{ font-weight:400; }
+.gv-header__link{ color:var(--white); font-size:16px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+.gv-header__link:hover{ border-bottom-width:3px; }
+
+/* ── phase banner ── */
+.phase{ border-bottom:1px solid var(--grey2); padding:10px 0; }
+.phase__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.tag{ display:inline-block; background:var(--blue); color:var(--white); font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; }
+.tag--grey{ background:var(--grey1); color:#383f43; }
+.tag--green{ background:#cce2d8; color:#005a30; }
+.tag--purple{ background:#dbd5e9; color:#3d2375; }
+.tag--yellow{ background:#fff7bf; color:#594d00; }
+.tag--red{ background:#f6d7d2; color:#942514; }
+.phase__text{ font-size:16px; color:var(--grey3); }
+
+/* ── layout ── */
+.wrap{ max-width:1100px; margin:0 auto; padding:0 15px; }
+main{ padding:40px 0 60px; }
+.col{ max-width:740px; }
+h1{ font-size:48px; line-height:1.09; font-weight:700; margin-bottom:12px; letter-spacing:-.01em; }
+.caption{ font-size:24px; color:var(--grey3); margin-bottom:8px; display:block; }
+h2{ font-size:34px; line-height:1.11; font-weight:700; margin:50px 0 18px; }
+h3{ font-size:24px; line-height:1.19; font-weight:700; margin:32px 0 12px; }
+p{ margin-bottom:20px; }
+.lead{ font-size:24px; line-height:1.31; margin-bottom:24px; }
+ul,ol{ margin:0 0 20px 20px; }
+li{ margin-bottom:8px; }
+strong{ font-weight:700; }
+a{ color:var(--blue); text-decoration:underline; text-underline-offset:.1em; }
+a:hover{ color:var(--dark-blue); text-decoration-thickness:3px; }
+hr{ border:0; border-top:1px solid var(--grey2); margin:45px 0; }
+
+/* ── GOV.UK components ── */
+.panel{ background:var(--green); color:var(--white); text-align:center; padding:35px 25px; margin:30px 0; }
+.panel h2{ font-size:34px; margin:0 0 12px; }
+.panel p{ font-size:22px; margin:0; line-height:1.35; }
+
+.inset{ border-left:10px solid var(--grey2); padding:15px 0 15px 20px; margin:25px 0; }
+.inset p:last-child{ margin-bottom:0; }
+
+.warning{ display:flex; gap:15px; align-items:flex-start; margin:28px 0; }
+.warning__icon{ flex:0 0 35px; width:35px; height:35px; border-radius:50%; background:var(--black); color:var(--white);
+  font-weight:700; font-size:26px; line-height:31px; text-align:center; border:3px solid var(--black); }
+.warning__text{ font-weight:700; font-size:19px; line-height:1.31; }
+
+blockquote{ border-left:5px solid var(--blue); background:#f0f4f8; padding:18px 20px; margin:25px 0; font-size:21px; line-height:1.35; }
+blockquote p:last-child{ margin-bottom:0; }
+
+table{ width:100%; border-collapse:collapse; margin:25px 0 30px; font-size:17px; }
+caption{ text-align:left; font-weight:700; font-size:21px; margin-bottom:12px; }
+th,td{ text-align:left; padding:11px 20px 11px 0; border-bottom:1px solid var(--grey2); vertical-align:top; line-height:1.4; }
+thead th{ border-bottom:2px solid var(--black); font-weight:700; }
+.t-num{ white-space:nowrap; }
+
+/* ── GDS design principle callout ── */
+.principle{ font-size:16px; line-height:1.45; background:#f0f4f8; border-left:5px solid var(--blue);
+  padding:11px 15px; margin:0 0 22px; border-radius:0 4px 4px 0; }
+.principle span{ display:block; font-size:12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--dark-blue); margin-bottom:2px; }
+.principle b{ font-weight:700; }
+
+/* ══ INFOGRAPHICS ══ */
+figure.ig{ margin:30px 0 36px; }
+figure.ig figcaption{ font-size:16px; color:var(--grey3); line-height:1.5; margin-top:14px; max-width:640px; }
+.ig-title{ font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--grey3); margin-bottom:16px; }
+.ig-key{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:16px; margin-top:14px; }
+.ig-key span{ display:flex; align-items:center; gap:8px; }
+.ig-key i{ width:14px; height:14px; border-radius:3px; flex:0 0 auto; }
+
+/* 1 · unit chart: 13 questions, 7 already held */
+.hero{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+/* hero number wears ink, not the series colour; the squares below carry identity */
+.hero__n{ font-size:58px; font-weight:700; line-height:.95; letter-spacing:-.02em; color:var(--black); }
+.hero__t{ font-size:19px; line-height:1.35; max-width:430px; }
+.units{ display:flex; flex-wrap:wrap; gap:6px; }
+.unit{ width:40px; height:40px; border-radius:4px; }
+.u-held{ background:var(--red); }
+.u-new{ background:var(--blue); }
+
+/* 2 · what drops away */
+.jc{ border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.jc-row{ display:grid; grid-template-columns:150px 1fr; align-items:stretch; }
+.jc-row + .jc-row{ border-top:1px solid var(--grey2); }
+.jc-lbl{ background:var(--grey1); padding:14px 14px; font-size:15px; line-height:1.3; display:flex; flex-direction:column; justify-content:center; }
+.jc-lbl b{ font-size:17px; }
+.jc-steps{ display:flex; flex-wrap:wrap; gap:8px; padding:14px; margin:0; list-style:none; }
+.jc-steps li{ flex:1 1 130px; min-width:120px; border:2px solid var(--blue); border-radius:5px; padding:9px 10px;
+  font-size:14px; line-height:1.3; font-weight:700; color:var(--dark-blue); background:#f0f6fc; margin:0; }
+.jc-steps li.keep{ border-color:var(--green); background:#e8f5ee; color:#005a30; }
+.jc-steps li.gone{ border-style:dashed; border-color:var(--grey2); background:transparent; color:var(--grey3);
+  font-weight:400; text-decoration:line-through; text-decoration-thickness:1px; }
+.jc-steps li small{ display:block; font-weight:400; font-size:12.5px; text-decoration:none; margin-top:3px; }
+
+/* 3 · ownership stack */
+.stack{ display:flex; flex-direction:column; gap:4px; }
+.tier{ display:grid; grid-template-columns:210px 1fr; gap:0; border-radius:6px; overflow:hidden; border:1px solid var(--grey2); }
+.tier__n{ padding:15px 16px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
+.tier__n b{ font-size:17px; line-height:1.2; }
+.tier__n span{ font-size:13px; opacity:.85; margin-top:3px; line-height:1.3; }
+.tier__d{ padding:15px 16px; font-size:16px; line-height:1.45; background:#fff; }
+.t-svc .tier__n{ background:#166534; }
+.t-ma  .tier__n{ background:#6d28d9; }
+.t-id  .tier__n{ background:#0e7490; }
+.t-ch  { border-style:dashed; }
+.t-ch .tier__n{ background:var(--grey3); }
+.stack-up{ display:flex; align-items:center; gap:10px; font-size:15px; color:var(--grey3);
+  background:#f0f6fc; border-left:5px solid var(--blue); padding:11px 14px; border-radius:0 5px 5px 0; margin:4px 0; }
+.stack-up b{ color:var(--dark-blue); }
+
+/* 4 · surfacing threshold */
+.thresh{ display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:stretch; border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.th-col{ padding:18px 18px 20px; }
+.th-col h4{ font-size:17px; font-weight:700; margin-bottom:6px; }
+.th-col p{ font-size:15px; line-height:1.45; margin:0 0 8px; color:var(--grey3); }
+.th-a{ background:#fafafa; }
+.th-b{ background:#e8f5ee; }
+.th-mid{ width:56px; background:var(--grey1); display:flex; align-items:center; justify-content:center;
+  font-size:22px; color:var(--grey3); border-left:1px solid var(--grey2); border-right:1px solid var(--grey2); }
+.th-state{ display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:700; padding:4px 9px; border-radius:4px; }
+.th-off{ background:var(--grey1); color:#383f43; }
+.th-on{ background:#cce2d8; color:#005a30; }
+
+@media (max-width:640px){
+  .jc-row,.tier{ grid-template-columns:1fr; }
+  .thresh{ grid-template-columns:1fr; }
+  .th-mid{ width:auto; height:40px; border:0; border-top:1px solid var(--grey2); border-bottom:1px solid var(--grey2); }
+  .hero__n{ font-size:44px; }
+  .unit{ width:32px; height:32px; }
+}
+
+/* ── questions for tech arch ── */
+.qgroup{ border:1px solid var(--grey2); border-left:8px solid var(--blue); padding:20px 22px 8px; margin:26px 0; background:#fbfcfd; }
+.qgroup h3{ margin:0 0 12px; font-size:21px; }
+.assume{ background:#fff7bf; border-left:5px solid var(--yellow); padding:12px 16px; margin:0 0 14px; font-size:17px; line-height:1.45; }
+.assume .lbl{ display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#594d00; margin-bottom:5px; }
+.why{ font-size:17px; color:var(--grey3); line-height:1.45; margin-bottom:13px; }
+.why strong{ color:var(--black); }
+ul.q{ margin:0 0 14px 20px; }
+ul.q li{ font-size:17px; line-height:1.45; margin-bottom:9px; }
+.risk-flag{ display:inline-block; background:#f6d7d2; color:#942514; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; margin-bottom:10px; }
+
+footer{ border-top:1px solid var(--grey2); background:var(--grey1); padding:30px 0 50px; margin-top:50px; font-size:16px; color:var(--grey3); line-height:1.5; }
+footer .wrap{ max-width:1100px; }
+footer p{ margin-bottom:12px; max-width:820px; }
+footer a{ color:var(--dark-blue); }
+code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5px; font-size:16px; }
+
+@media (max-width:640px){
+  h1{ font-size:32px; } h2{ font-size:24px; } h3{ font-size:20px; }
+  body{ font-size:16px; } .lead{ font-size:19px; } .caption{ font-size:19px; }
+  .panel p{ font-size:19px; }
+}
+@media print{ .gv-header,.phase{ background:#fff; color:#000; } body{ font-size:12pt; } }
+</style>
+</head>
+<body>
+
+<header class="gv-header">
+  <div class="gv-header__inner">
+    <a class="gv-logo" href="../index.html">Defra <span>| Waste &amp; Circular Economy</span></a>
+    <a class="gv-header__link" href="../index.html">Back to Defra ID index</a>
+  </div>
+</header>
+
+<div class="phase">
+  <div class="phase__inner">
+    <strong class="tag">Discovery</strong>
+    <span class="phase__text">A working paper on how accounts should work across Waste and Circular Economy services. It describes a direction, not a built thing.</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap col">
+
+    <span class="caption">Waste and Circular Economy</span>
+    <h1>One organisation, many services</h1>
+
+    <p class="lead">How someone gets from a GOV.UK page to a registered service, and where their organisation details should live once they get there.</p>
+
+    <div class="panel">
+      <h2>The idea in one line</h2>
+      <p>Build the shared layer from day one. Keep it hidden until it earns its place.</p>
+    </div>
+
+    <h2>Start with what people actually came to do</h2>
+
+    <p>Someone who needs to register as a reprocessor or exporter starts on a GOV.UK page. They want <strong>one thing</strong>: to register for ReEx.</p>
+
+    <p>Before they can, they have to create a GOV.UK One Login. Then a Defra ID. Then find their company number. None of that is why they came. They will do it, because they have to, but every step we add before they reach their goal is a step they did not ask for.</p>
+
+    <blockquote>
+      <p>The account must never become a task someone has to finish <strong>before</strong> they reach what they came for.</p>
+    </blockquote>
+
+    <p>This is the test we apply to everything below. If a change makes the account layer more visible without making the person's job easier, it fails.</p>
+
+    <div class="principle">
+      <span>GDS design principle 1</span>
+      <b>Start with user needs.</b> The need is "register my organisation for a waste service", not "manage my Defra account". Everything the account layer does has to serve that, or get out of the way.
+    </div>
+
+    <h2>The first time: we build the layer, they never see it</h2>
+
+    <p>When someone registers for ReEx, we quietly create a <strong>Waste and Circular Economy organisation record</strong>. It holds their organisation details: name, company number, registered address.</p>
+
+    <p>They do not see it. There is no dashboard. Nothing about their journey changes. As far as they are concerned, they registered for ReEx and that was that.</p>
+
+    <h3>Why build something nobody can see</h3>
+
+    <p>The alternative costs more. If ReEx holds organisation data privately, moving to a shared model later becomes a <strong>data migration project</strong>. Building the record now, while nothing is reading it, reduces that to a configuration change. It is cheap while it stays invisible, which is what makes the sequencing worth arguing for.</p>
+
+    <h2>The second time: the layer pays off</h2>
+
+    <p>Months later, the same person comes back to register for <strong>EPR Packaging</strong>. This is where the work we did quietly starts to show.</p>
+
+    <figure class="ig">
+      <div class="ig-title">What drops away the second time</div>
+      <div class="jc">
+        <div class="jc-row">
+          <div class="jc-lbl">First service<br><b>ReEx</b></div>
+          <ol class="jc-steps">
+            <li>Find it on GOV.UK</li>
+            <li>Create a GOV.UK One Login</li>
+            <li>Create a Defra ID</li>
+            <li>Add your organisation</li>
+            <li>Enrol for the service</li>
+            <li>Answer every question</li>
+          </ol>
+        </div>
+        <div class="jc-row">
+          <div class="jc-lbl">Second service<br><b>e.g. EPR Packaging</b></div>
+          <ol class="jc-steps">
+            <li>Find it on GOV.UK</li>
+            <li class="keep">Just sign in<small>the account already exists</small></li>
+            <li class="gone">Create a Defra ID</li>
+            <li class="gone">Add your organisation</li>
+            <li class="keep">Enrol for the service<small>details pre-filled to check</small></li>
+            <li class="keep">Answer only the extra bits<small>what this service needs and the record doesn't hold</small></li>
+          </ol>
+        </div>
+      </div>
+      <div class="ig-key">
+        <span><i style="background:#1d70b8"></i> Step they have to do</span>
+        <span><i style="background:#00703c"></i> Easier the second time</span>
+        <span><i style="background:#b1b4b6"></i> Gone entirely</span>
+      </div>
+      <figcaption>Two whole steps disappear, and the rest get easier. Their shared details are already there, and there is finally something worth putting on a cross-service view. Neither could have happened without the invisible first step.</figcaption>
+    </figure>
+
+    <p><strong>Shorter, not empty.</strong> A new service can still need details the shared record never held. It might ask for all your brands, or for a role that only exists here, like a PRN signatory. You provide those, but only those. You never again give the name, company number or address you gave the first time. The saving is that you only ever fill in the <strong>delta</strong>: the bit that is genuinely new to this service.</p>
+
+    <p><strong>EPR Packaging is an example</strong>, not a special case. The same shape applies to Batteries EPR, Digital Waste Tracking, or any other waste service.</p>
+
+    <div class="principle">
+      <span>GDS design principle 4</span>
+      <b>Do the hard work to make it simple.</b> The work that makes the second journey short is work nobody sees, done during the first one. Simple for the user is rarely simple to build.
+    </div>
+
+    <div class="inset">
+      <p><strong class="tag tag--grey">Scope</strong></p>
+      <p>This journey stops at <strong>enrolment</strong>: getting the person into the service. What the service then asks of them is drawn elsewhere. But be careful with the boundary. <strong>The shared layer does not stop working once someone is enrolled.</strong> A Packaging EPR producer's annual registration is three things together: <strong>organisation and registration data, packaging (POM) data, and the fee</strong>. The <strong>organisation data comes straight from the W&amp;CE record</strong>, pre-filled to confirm, every year. So the layer earns its keep at enrolment <em>and</em> at every registration after it. What is genuinely the service's own is the operational part: the packaging data, the fee calculation, the obligations.</p>
+    </div>
+
+    <h2>When do we show the dashboard?</h2>
+
+    <p>It would be easy to say "on the second registration". That is too brittle. It strands the person who only ever needs one service, and it gets confusing if someone later drops back to one. The rule is that the record <strong>always exists</strong>, and the view appears only when it has something to bring together.</p>
+
+    <figure class="ig">
+      <div class="ig-title">The record always exists; the view arrives later</div>
+      <div class="thresh">
+        <div class="th-col th-a">
+          <h4>One service</h4>
+          <p>Registering the first service quietly creates the organisation record. It holds their details and nothing reads it yet.</p>
+          <span class="th-state th-off">No cross-service view</span>
+        </div>
+        <div class="th-mid" aria-hidden="true">→</div>
+        <div class="th-col th-b">
+          <h4>Two services</h4>
+          <p>The same record now fills in the second service, and there is finally more than one thing to bring together.</p>
+          <span class="th-state th-on">View earns its place</span>
+        </div>
+      </div>
+      <figcaption>The trigger is not "they registered twice". It is whether there is anything worth aggregating, which is why a person who only ever needs one service loses nothing by never seeing it.</figcaption>
+    </figure>
+
+    <table>
+      <caption>What this means in practice</caption>
+      <thead>
+        <tr><th scope="col">Situation</th><th scope="col">What they see</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t-num"><strong>One service</strong></td><td>No dashboard, and they lose nothing, because there is nothing to bring together. They manage their details inside the service.</td></tr>
+        <tr><td class="t-num"><strong>Two or more</strong></td><td>A dashboard appears as a new way in. Nothing about their existing journey breaks.</td></tr>
+        <tr><td class="t-num"><strong>Back down to one</strong></td><td>The dashboard stays. Taking away something people have learned to use is more disorienting than leaving it. <strong class="tag tag--yellow">Needs testing</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="inset">
+      <p><strong class="tag tag--grey">Parked</strong></p>
+      <p>There are indicative W&amp;CE screens in <code>../screens/05 - WCE/</code> that show a dashboard listing every service as <em>Added</em> or <em>Not added</em> with an <em>Add</em> link. Treat those as <strong>a sketch of what is possible, not the proposed design</strong>. People are expected to arrive through a <strong>GOV.UK start page</strong> for the service they want, so the dashboard is not the way in. Whether a dashboard with <em>add a service</em> also earns its place at <strong>one</strong> service is worth revisiting later, but it is not needed to make this work.</p>
+    </div>
+
+    <p>One related question is unsettled: after a second registration, do we <em>take</em> someone to the dashboard, or just offer a link? Taking them there says the account matters more than the service they came for. <strong>We suggest a link, not a landing page</strong>, but it needs testing.</p>
+
+    <div class="principle">
+      <span>GDS design principle 2</span>
+      <b>Do less.</b> A dashboard for someone with one service is a page that aggregates nothing. Not building it until it has a job is cheaper to build, cheaper to maintain, and one less thing between people and what they came for.
+    </div>
+
+    <h2>Who owns what</h2>
+
+    <p>Enrolment has a destination: the <strong>service account</strong>, which is where the person actually works. Everything else sits below it, doing a job they never have to think about.</p>
+
+    <figure class="ig">
+      <div class="ig-title">Three layers, from the ground up</div>
+      <div class="stack">
+        <div class="tier t-svc">
+          <div class="tier__n"><b>The services</b><span>ReEx · Packaging EPR · Batteries EPR · DWT</span></div>
+          <div class="tier__d"><strong>Their own work.</strong> Accreditation and sites, packaging data, obligations, invoices. Never shared; each service keeps its own.</div>
+        </div>
+        <div class="stack-up">
+          <span aria-hidden="true">↑</span>
+          <span>People reach the layer above <b>from inside a service</b>; they never pass through it on the way in.</span>
+        </div>
+        <div class="tier t-ma">
+          <div class="tier__n"><b>Manage Account</b><span>the W&amp;CE layer</span></div>
+          <div class="tier__d"><strong>Your organisation.</strong> Which services the organisation holds, and the one shared copy of its details: the record every service reads from.</div>
+        </div>
+        <div class="tier t-id">
+          <div class="tier__n"><b>Defra ID</b><span>with GOV.UK One Login</span></div>
+          <div class="tier__d"><strong>Who you are.</strong> Signing in, proving identity, and checking the company against Companies House.</div>
+        </div>
+        <div class="tier t-ch">
+          <div class="tier__n"><b>Companies House</b><span>outside Defra</span></div>
+          <div class="tier__d"><strong>Master for proved details.</strong> Name, number and registered address are owned here. Everything above <em>displays and refreshes</em> them; nothing edits them.</div>
+        </div>
+      </div>
+      <figcaption>The bottom layers answer "who are you, and which organisation", so every service above them can stop asking. The service screens carry a breadcrumb reading <em>Waste and Circular Economy › Packaging EPR</em>, so the route up exists from wherever someone is working. The cross-service view is available, not imposed.</figcaption>
+    </figure>
+
+    <div class="principle">
+      <span>GDS design principle 9</span>
+      <b>Be consistent, not uniform.</b> Every service shares the same identity and organisation details, so people are asked once. Each service keeps its own operational data, because packaging obligations and reprocessor accreditation are genuinely different things.
+    </div>
+
+    <h2>Two rules we need everywhere</h2>
+
+    <h3>1. Fill it in for them, then ask them to check it</h3>
+    <p>Never ask again for something we already hold. Show it, ask them to confirm it, and only ask questions we genuinely cannot answer ourselves.</p>
+    <p>Today this is not what happens.</p>
+
+    <figure class="ig">
+      <div class="ig-title">Questions on the current ReEx form</div>
+      <div class="hero">
+        <span class="hero__n">7 of 13</span>
+        <span class="hero__t">questions ask for things the account <strong>already holds</strong>, and in most cases Companies House has already checked them.</span>
+      </div>
+      <div class="units" role="img" aria-label="Thirteen squares, one per question: seven red for questions already held by the account, six blue for genuinely new questions.">
+        <span class="unit u-held"></span><span class="unit u-held"></span><span class="unit u-held"></span>
+        <span class="unit u-held"></span><span class="unit u-held"></span><span class="unit u-held"></span>
+        <span class="unit u-held"></span>
+        <span class="unit u-new"></span><span class="unit u-new"></span><span class="unit u-new"></span>
+        <span class="unit u-new"></span><span class="unit u-new"></span><span class="unit u-new"></span>
+      </div>
+      <div class="ig-key">
+        <span><i style="background:#d4351c"></i> 7 already held, re-asked today</span>
+        <span><i style="background:#1d70b8"></i> 6 genuinely new to ReEx</span>
+      </div>
+      <figcaption>Each square is one question. The red ones are the waste: charity status, Companies House registration and number, organisation name, trading name, registered address, and the person's name, email and telephone. The blue ones are what only ReEx can answer: regulator, activity, sites, partnership, job title.</figcaption>
+    </figure>
+
+    <h3>2. Keep organisation details in one place only</h3>
+    <p>The organisation record is the one true copy. Services read from it rather than keeping their own private version, so a correction made once is a correction everywhere.</p>
+
+    <div class="warning">
+      <span class="warning__icon" aria-hidden="true">!</span>
+      <strong class="warning__text">
+        Companies House data is read-only. It is mastered at source.
+        <span style="font-weight:400; display:block; margin-top:8px;">The W&amp;CE organisation details screen says <em>"to update the information in this section, go to your Companies House account"</em>, and offers a <strong>Refresh details</strong> button. The enrolment screen repeats it: <em>"if the address is wrong, you'll need to change it on Companies House"</em>. So for proofed fields the layer <strong>displays and re-pulls; it does not edit</strong>. That preserves the proofing chain, and it narrows rule 2: write-back is only a live question for fields Companies House does <em>not</em> hold, such as trading name, contact details and activities.</span>
+      </strong>
+    </div>
+
+    <p>Both rules are written up properly, with the field-by-field detail and the awkward edge cases, in the data patterns note.</p>
+
+    <h2>Getting there in two phases</h2>
+
+    <table>
+      <caption>What we build, and when</caption>
+      <thead>
+        <tr><th scope="col">Phase</th><th scope="col">What happens</th><th scope="col">What people notice</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="t-num"><strong class="tag tag--grey">Phase 1</strong><br>Tactical</td>
+          <td>ReEx builds its registration journey. People sign in per service, and their roles stay in Defra ID. Organisation details start landing in the shared record.</td>
+          <td><strong>Nothing.</strong> No dashboard, no second service. The record is there but invisible.</td>
+        </tr>
+        <tr>
+          <td class="t-num"><strong class="tag tag--purple">Phase 2</strong><br>Strategic</td>
+          <td>Manage Account takes ownership of the organisation record, of which services an organisation has, and of who can do what.</td>
+          <td><strong>The payoff.</strong> A second service fills itself in, and the dashboard appears.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>You can walk both phases screen by screen in the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>. Use the <strong>Registering</strong> toggle there to compare a first-time registration with an additional service.</p>
+
+    <h2>What we know, and what we are guessing</h2>
+
+    <p>Some of the above is settled. Some of it is a bet we have not tested.</p>
+
+    <div class="principle">
+      <span>GDS design principle 10</span>
+      <b>Make things open: it makes things better.</b> Separating what we have evidenced from what we have assumed is what lets other people challenge it. The unproven row below is the one most likely to change this document.
+    </div>
+
+    <table>
+      <caption>Confidence in each claim</caption>
+      <thead>
+        <tr><th scope="col">Confidence</th><th scope="col">Claim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form re-asks things the account already holds. We checked, screen by screen.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the home for organisation details in Phase 2. This is in the architecture proposal.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>That hiding the layer until the second service is the right call, and that people expect their organisation details to be shared between services rather than owned by each one.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That a service can <em>write back</em> to the shared record at all. If it turns out to be read-only, rule 2 above does not work as written.</td></tr>
+      </tbody>
+    </table>
+
+    <p>That last row is the one to settle first. If a service cannot write back, services will drift apart from the shared record and rule 2 needs rethinking. It is a question for the Defra ID team, and it is <a href="#tech-questions">question 4</a> below.</p>
+
+    <hr>
+
+    <h2 id="tech-questions">What we need from technical architecture</h2>
+
+    <p>Everything above assumes the platform can do certain things. It might not. Below is each assumption in service-design terms, what breaks if it is wrong, and the sharpest question it raises. The full question list, in a form you can paste into a ticket, is in the strategy note.</p>
+
+    <div class="qgroup">
+      <h3>1. Enrolment happens at the domain level</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Adding ReEx also enrols the organisation in W&amp;CE, so W&amp;CE is something the organisation belongs to and services sit inside it.</p>
+      <p class="why"><strong>If that is wrong:</strong> Defra ID enrols per service, flat. If it cannot represent the nesting, domain-level enrolment is a Manage Account idea that Defra ID never sees.</p>
+      <ul class="q">
+        <li>Can Defra ID represent a <strong>hierarchy</strong> of entitlement, or is enrolment flat and per-service only?</li>
+        <li>The proposal keeps per-service onboarding in Phase 1. Does that make domain-level enrolment impossible until Phase 2, and if so, is our Phase 1 story wrong?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <span class="risk-flag">Biggest risk</span>
+      <h3>2. There is one organisation record, but two places already hold one</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE organisation record is where organisation details live.</p>
+      <p class="why"><strong>If that is wrong:</strong> the architecture proposal gives Defra ID the Companies House validation <em>and</em> gives Manage Account an organisation store. That is two stores holding the same thing, and the whole "one place only" rule assumes one.</p>
+      <ul class="q">
+        <li>Which is <strong>master</strong> for organisation details: Defra ID, or the Manage Account store?</li>
+        <li>If both hold it, what keeps them in step, and what happens when they disagree?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>3. The record is created as a side effect of registering</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Registering the first service quietly creates the shared record.</p>
+      <p class="why"><strong>If that is wrong:</strong> this is a write into a store the writing service does not own, so ownership and timing need answers or we get orphans and duplicates.</p>
+      <ul class="q">
+        <li><strong>Who performs the write</strong>, and does it happen atomically with the registration?</li>
+        <li>Two people from the same organisation registering at once: one record or two? And what identifies an organisation with no company number?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <span class="risk-flag">Unproven</span>
+      <h3>4. A service can write back to the record</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>A correction someone makes in a service updates the shared record, so it reaches every other service.</p>
+      <p class="why"><strong>What we now know:</strong> the W&amp;CE screens show Companies House details are read-only and refreshed from source. So this is settled for proved fields, and still open for everything else.</p>
+      <ul class="q">
+        <li>Does <strong>CustomerSync</strong> support write-back at all, and from which phase?</li>
+        <li>For the fields Companies House does <em>not</em> hold, such as trading name and contact details, where does a correction actually go?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>5. Services read the record when they need it</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Services read the record live, so a change made in one is visible in the next.</p>
+      <p class="why"><strong>If that is wrong:</strong> reading live makes Manage Account a runtime dependency of every registration journey, which is a big commitment for something described as not being in the critical path.</p>
+      <ul class="q">
+        <li>Live read, or cached and refreshed? What availability can we expect while someone is sitting in a form waiting?</li>
+        <li>If Manage Account is unavailable, can someone still finish registering by typing their details?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>6. "Invisible" is a presentation decision, not a data one</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>The record and its API exist in Phase 1, and only the interface is withheld.</p>
+      <p class="why"><strong>If that is wrong:</strong> if there is nothing to read until Phase 2, the cross-service view is a far bigger piece of work than this document implies.</p>
+      <ul class="q">
+        <li>Does the organisation API exist and return the same data in Phase 1, with only the UI held back?</li>
+        <li>The view is meant to show obligations and deadlines from each service. Does that require every service to expose an API, and who defines that contract?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
+      <p class="why"><strong>Why it matters:</strong> this is the main justification for doing invisible work in Phase 1. If it is not true, the argument for building early gets much weaker.</p>
+      <ul class="q">
+        <li>What is the migration for ReEx&rsquo;s existing Defra ID connection, and for services that already have their own?</li>
+        <li>Will the Phase 1 record be in the shape Phase 2 needs, or is a transform unavoidable?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>8. Regulators sit outside all of this</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Implicitly, throughout. This paper describes organisation users. Regulators sign in with Microsoft Entra ID, per service.</p>
+      <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation details, but they are not part of the model above at all.</p>
+      <ul class="q">
+        <li>How do regulators read the shared record when they do not have a Defra ID identity?</li>
+        <li>If someone changes their details while a registration is under assessment, does the regulator see what they assessed or what is current?</li>
+      </ul>
+    </div>
+
+    <h2>What we call things</h2>
+
+    <p>Three names had been circulating for roughly the same thing. These are the ones we are using.</p>
+
+    <table>
+      <caption>Agreed names</caption>
+      <thead>
+        <tr><th scope="col">Use this</th><th scope="col">For</th><th scope="col">Not this</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Manage Account</strong></td><td>The shared capability behind the scenes</td><td>Registration &amp; Enrolment, Manage Waste layer</td></tr>
+        <tr><td><strong>W&amp;CE organisation record</strong></td><td>The organisation details themselves</td><td>W&amp;CE data layer</td></tr>
+        <tr><td><strong>W&amp;CE dashboard</strong></td><td>The page people see, once they have two services</td><td>Manage Waste dashboard</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Manage Account</strong> comes from the architecture proposal, because that is the name the people building it will use. <strong>W&amp;CE dashboard</strong> is a working title only; what we actually call it on screen is a question for content design and user research, not for this paper.</p>
+
+    <hr>
+
+    <h2>What we would like to settle next</h2>
+
+    <p>The technical questions are in <a href="#tech-questions">the section above</a>. These are the ones for design and research:</p>
+    <ol>
+      <li>After the second registration, is the dashboard a <strong>link or a destination</strong>? We suggest a link, but it needs testing.</li>
+      <li>Do people think of their organisation details as <strong>shared across services</strong>, or as belonging separately to each one? The whole model assumes the first.</li>
+      <li>If someone only ever needs one service, does never seeing a dashboard cost them anything?</li>
+      <li>When someone changes a detail that other services rely on, <strong>how and when do we tell them</strong>?</li>
+      <li>What do we actually call the dashboard on screen?</li>
+    </ol>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification, and the service blueprints have deliberately not been updated to match it. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
+    <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. The Phase 1 view is in <code>insights/manage-account-tactical.md</code>, and the two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

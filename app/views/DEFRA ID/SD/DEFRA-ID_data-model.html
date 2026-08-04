@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defra ID — data model / schema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --g-black:#0b0c0c; --g-blue:#1d70b8; --g-grey-3:#505a5f;
+  --stage:#0e7490; --stage-dark:#0a4d5c; --stage-tint:#ecfeff;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+  --mono:'DM Sans',ui-monospace,monospace;
+}
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; max-width:1120px; margin:0 auto; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:12px; font-weight:700; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.links { display:flex; gap:8px; flex-wrap:wrap; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.back-link.primary { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+
+main { max-width:1120px; margin:0 auto; padding:26px 20px 70px; }
+h2.section { font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--stage-dark); margin:30px 0 14px; padding-bottom:8px; border-bottom:2px solid #cffafe; }
+.intro { font-size:14.5px; color:var(--g-grey-3); line-height:1.6; margin-bottom:6px; max-width:920px; }
+.intro strong { color:#0f172a; }
+
+/* legend */
+.legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:10px 16px; margin:16px 0 4px; }
+.legend-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12.5px; color:#0f172a; }
+.badge { display:inline-block; font-size:9.5px; font-weight:700; padding:2px 6px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; }
+.b-pk   { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+.b-fk   { background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe; }
+.b-uk   { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
+.b-cond { background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe; }
+.b-src  { background:#ccfbf1; color:#115e59; border:1px solid #5eead4; }
+.b-inf  { background:#ffe4e6; color:#9f1239; border:1px solid #fda4af; }
+.b-scr  { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+.b-inh  { background:#cffafe; color:#155e75; border:1px solid #67e8f9; }
+.b-cds  { background:#dcfce7; color:#166534; border:1px solid #4ade80; }
+.ph { display:inline-flex; align-items:center; font-size:9px; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.03em; text-transform:uppercase; white-space:nowrap; }
+.ph-1  { background:#e0f2fe; color:#075985; border:1px solid #7dd3fc; }
+.ph-2  { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+.ph-mig{ background:#f5f3ff; color:#5b21b6; border:1px solid #c4b5fd; }
+.req-dot { width:7px; height:7px; border-radius:50%; background:#0e7490; display:inline-block; }
+.prov { justify-self:end; align-self:start; }
+
+/* ER diagram */
+.diagram-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; box-shadow:0 1px 3px rgba(15,23,42,0.05); overflow:hidden; margin-bottom:6px; }
+.diagram-body { padding:16px; overflow-x:auto; }
+.mermaid { display:flex; justify-content:center; min-width:640px; }
+.diagram-note { font-size:12px; color:#94a3b8; padding:0 16px 12px; }
+
+/* entity cards */
+.ent-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:16px; align-items:start; }
+.ent { background:#fff; border:1px solid #e5e7eb; border-radius:9px; overflow:hidden; box-shadow:0 1px 2px rgba(0,0,0,0.05); }
+.ent-head { padding:11px 15px; border-top:3px solid var(--ec, var(--stage)); background:var(--et, #f8fafc); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ent-name { font-family:var(--mono); font-size:13.5px; font-weight:700; color:#0f172a; letter-spacing:0.01em; }
+.ent-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#fff; background:var(--ec, var(--stage)); padding:2px 7px; border-radius:3px; }
+.ent-sub { font-size:11.5px; color:#64748b; padding:7px 15px 2px; }
+.fields { padding:6px 8px 10px; }
+.f { display:grid; grid-template-columns:1fr auto; gap:2px 8px; padding:6px 7px; border-radius:5px; }
+.f + .f { border-top:1px solid #f1f5f9; }
+.f:hover { background:#f8fafc; }
+.f-main { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.f-name { font-family:var(--mono); font-size:12.5px; font-weight:600; color:#0f172a; }
+.f-type { font-family:var(--mono); font-size:11px; color:#0891b2; }
+.f-keys { display:flex; align-items:center; gap:4px; }
+.f-note { grid-column:1 / -1; font-size:11.5px; color:#64748b; line-height:1.4; }
+
+/* entity accents */
+.e-id   { --ec:#1e40af; --et:#eff6ff; }
+.e-per  { --ec:#0e7490; --et:#ecfeff; }
+.e-addr { --ec:#7c3aed; --et:#f5f3ff; }
+.e-org  { --ec:#6d28d9; --et:#f5f3ff; }
+.e-join { --ec:#b45309; --et:#fffbeb; }
+.e-svc  { --ec:#166534; --et:#f0fdf4; }
+.e-reex { --ec:#0f766e; --et:#f0fdfa; }
+
+/* tables */
+.tbl { width:100%; border-collapse:collapse; background:#fff; border:1px solid #e5e7eb; border-radius:8px; overflow:hidden; font-size:13px; }
+.tbl th { text-align:left; background:#f8fafc; color:#334155; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; padding:9px 12px; border-bottom:1px solid #e5e7eb; }
+.tbl td { padding:9px 12px; border-bottom:1px solid #f1f5f9; color:#0f172a; vertical-align:top; }
+.tbl tr:last-child td { border-bottom:none; }
+.tbl .mono { font-family:var(--mono); font-size:12px; color:#0f172a; }
+.card-detail summary { font-weight:700; }
+
+.note-box { background:var(--stage-tint); border:1px solid #a5f3fc; border-left:4px solid var(--stage); border-radius:8px; padding:13px 16px; font-size:13.5px; color:#0c4a5c; line-height:1.6; margin-top:8px; }
+.note-box strong { color:var(--stage-dark); }
+.caveat { background:#fff1f2; border:1px solid #fecdd3; border-left:4px solid #e11d48; border-radius:8px; padding:12px 16px; font-size:13px; color:#881337; line-height:1.6; margin:14px 0 4px; }
+.caveat strong { color:#9f1239; }
+
+/* validation checklist */
+.validate { background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:4px 2px; }
+.v-item { display:flex; gap:11px; align-items:flex-start; padding:10px 15px; border-bottom:1px solid #f1f5f9; font-size:13.5px; color:#0f172a; line-height:1.5; cursor:pointer; }
+.v-item:last-child { border-bottom:none; }
+.v-item:hover { background:#f8fafc; }
+.v-item input { margin-top:2px; width:15px; height:15px; accent-color:var(--stage); flex-shrink:0; cursor:pointer; }
+.v-item:has(input:checked) { color:#94a3b8; }
+.v-item:has(input:checked) .v-txt { text-decoration:line-through; }
+
+footer { font-size:12px; color:var(--g-grey-3); line-height:1.65; border-top:1px solid #e5e7eb; padding-top:16px; margin-top:34px; }
+footer strong { color:var(--g-black); } footer a { color:var(--g-blue); }
+code { font-family:var(--mono); background:#e0f2fe; color:#0c4a6e; padding:1px 4px; border-radius:2px; font-size:11.5px; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">Defra&nbsp;ID</span>
+      <div>
+        <h1>Data model / schema — Defra ID account &amp; identity</h1>
+        <p>Exploration · logical model derived from the account-creation data capture</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="back-link primary" href="../index.html">← Defra ID index</a>
+      <a class="back-link" href="DEFRA-ID_account-to-service_journey.html">Journey view</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="intro">A <strong>logical data model</strong> for what Defra ID captures and holds centrally, so connected services (Packaging EPR and others) can inherit a validated identity, organisation link and roles rather than re-collect them. Derived from the observed account-creation flow (<code>insights/data.md</code>) — a working model to test with the Defra ID team, <strong>not an official schema</strong>.</p>
+
+  <div class="legend">
+    <span class="legend-label">Provenance</span>
+    <span class="legend-item"><span class="badge b-src">Sourced</span> described in <code>data.md</code></span>
+    <span class="legend-item"><span class="badge b-inf">Inferred</span> modelling addition (mine)</span>
+    <span class="legend-item"><span class="badge b-scr">Screen</span> confirmed in the registration screens</span>
+    <span class="legend-item"><span class="badge b-inh">Inherited</span> reused by ReEx, not re-asked</span>
+    <span class="legend-item"><span class="badge b-cds">CDS</span> real CustomerSync field (<code>customer-sync.md</code>)</span>
+    <span class="legend-label" style="margin-left:8px">Key</span>
+    <span class="legend-item"><span class="badge b-pk">PK</span> primary key</span>
+    <span class="legend-item"><span class="badge b-fk">FK</span> foreign key</span>
+    <span class="legend-item"><span class="badge b-uk">UK</span> unique</span>
+    <span class="legend-item"><span class="badge b-cond">Cond</span> conditional on org type</span>
+    <span class="legend-item"><span class="req-dot"></span> required</span>
+    <span class="legend-label" style="margin-left:8px">Phase</span>
+    <span class="legend-item"><span class="ph ph-1">P1</span> Defra ID token claim (Phase&nbsp;1)</span>
+    <span class="legend-item"><span class="ph ph-2">P2</span> needs CustomerSync / central store (Phase&nbsp;2)</span>
+    <span class="legend-item"><span class="ph ph-mig">P1&nbsp;→&nbsp;P2</span> migrates Defra&nbsp;ID → Manage&nbsp;Account</span>
+  </div>
+  <div class="caveat"><strong>Read the provenance, not just the fields.</strong> Field <em>names</em> and <em>constraints</em> are <span class="badge b-src">Sourced</span> from <code>data.md</code> (itself desk-derived, not validated with Defra ID). Surrogate keys, foreign keys and the two join entities are <span class="badge b-inf">Inferred</span>. <strong>Data types (<code>uuid</code>/<code>enum</code>/<code>string</code>) and all cardinalities are inferred throughout</strong> — see the “To validate” checklist below. The registration <strong>screens</strong> (<code>../screens/</code>) now corroborate the Defra ID fields, and the model is extended below with the <strong>ReEx “Register new organisation / individual”</strong> submission — showing which fields it <span class="badge b-inh">inherits</span> vs captures.</div>
+
+  <!-- ER OVERVIEW -->
+  <h2 class="section">Entity–relationship overview</h2>
+  <div class="diagram-card">
+    <div class="diagram-body">
+      <pre class="mermaid">
+erDiagram
+  IDENTITY_CREDENTIAL ||--|| PERSON : authenticates
+  PERSON ||--o| ADDRESS : personal_address
+  ORGANISATION ||--|| ADDRESS : registered_address
+  PERSON ||--o{ ORG_MEMBERSHIP : holds
+  ORGANISATION ||--o{ ORG_MEMBERSHIP : has
+  PERSON ||--o{ SERVICE_ACCESS : granted
+  ORGANISATION ||--o{ SERVICE_ACCESS : scopes
+  SERVICE ||--o{ SERVICE_ACCESS : via
+  PERSON ||--o{ REEX_REGISTRATION : submits
+  ORGANISATION ||--o{ REEX_REGISTRATION : registers
+  REEX_REGISTRATION ||--o{ REEX_PARTNER : has
+  IDENTITY_CREDENTIAL {
+    string email PK
+    string full_name
+    string password
+    string gateway_user_id
+  }
+  PERSON {
+    uuid person_id PK
+    enum account_type
+    string first_name
+    string last_name
+    string telephone
+    string memorable_word
+    string hint_question
+    string contact_support_id
+  }
+  ADDRESS {
+    string sub_building_name
+    string building_number
+    string building_name
+    string street
+    string town_or_city
+    string county
+    string postcode_or_zip
+    string country
+  }
+  ORGANISATION {
+    uuid organisation_id PK
+    enum organisation_type
+    string business_name
+    string telephone
+    string email
+    string company_registration_number
+    string charity_number
+    enum charity_nation
+  }
+  ORG_MEMBERSHIP {
+    uuid person_id FK
+    uuid organisation_id FK
+    enum account_role
+  }
+  SERVICE {
+    uuid service_id PK
+    string service_name
+  }
+  SERVICE_ACCESS {
+    uuid person_id FK
+    uuid organisation_id FK
+    uuid service_id FK
+    string service_role
+  }
+  REEX_REGISTRATION {
+    uuid registration_id PK
+    uuid organisation_id FK
+    uuid submitter_person_id FK
+    enum regulator
+    enum activity
+    string reprocessing_site_nations
+    enum partnership_type
+    boolean is_registered_charity
+    boolean on_companies_house
+    string submitter_job_title
+    string confirmation_email
+    enum status
+  }
+  REEX_PARTNER {
+    uuid partner_id PK
+    uuid registration_id FK
+    string partner_name
+    enum partner_type
+  }
+      </pre>
+    </div>
+    <p class="diagram-note"><span class="ph ph-mig">P1 → P2</span> <code>ORGANISATION</code>, <code>ORG_MEMBERSHIP</code> and <code>SERVICE_ACCESS</code> live in Defra&nbsp;ID / CIDM in Phase&nbsp;1 and migrate to the central <strong>Manage Account</strong> store from Phase&nbsp;2 (see TA note below). Diagram renders with an internet connection (Mermaid CDN); the field detail below is self-contained.</p>
+  </div>
+
+  <!-- ENTITIES -->
+  <h2 class="section">Entities &amp; fields</h2>
+  <div class="ent-grid">
+
+    <!-- IDENTITY_CREDENTIAL -->
+    <div class="ent e-id">
+      <div class="ent-head"><span class="ent-name">IDENTITY_CREDENTIAL</span><span class="ent-tag">Identity</span></div>
+      <div class="ent-sub">Base identity from Government Gateway / GOV.UK One Login <span class="badge b-inf">Inferred</span> as a separate entity</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">email</span><span class="f-type">string</span><span class="badge b-pk">PK</span><span class="badge b-uk">UK</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Unique identifier for the Defra account; also receives activation codes</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">full_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Middle names optional</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">password</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">10+ characters; One Login adds MFA</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">gateway_user_id</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Generated; up to 12 characters (One Login issues a subject id instead)</div></div>
+      </div>
+    </div>
+
+    <!-- PERSON -->
+    <div class="ent e-per">
+      <div class="ent-head"><span class="ent-name">PERSON</span><span class="ent-tag">Personal</span></div>
+      <div class="ent-sub">"About you" — the individual profile</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">person_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key — data.md names email as the identifier</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">account_type</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Individual · Business / organisation</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">first_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">last_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">telephone</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">memorable_word</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">8–32 alphanumeric (or a security word, 6–12 chars)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">hint_question</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">≤100 characters</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">contact_support_id</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Issued in the registration-completion email</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">personal_address_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Link to ADDRESS (0..1) — modelling; data.md embeds the address</div></div>
+      </div>
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="ent e-addr">
+      <div class="ent-head"><span class="ent-name">ADDRESS</span><span class="ent-tag">Reusable</span></div>
+      <div class="ent-sub">Reusable object — personal, business &amp; charity addresses. UK postcode lookup or manual entry</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">sub_building_name</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">e.g. unit, room or apartment</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">building_number</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">building_name</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">street</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">town_or_city</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">county</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">postcode_or_zip</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">UK postcode or international zip</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">country</span><span class="f-type">string</span></div><span class="badge b-src prov">Sourced</span></div>
+      </div>
+    </div>
+
+    <!-- ORGANISATION -->
+    <div class="ent e-org">
+      <div class="ent-head"><span class="ent-name">ORGANISATION</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">P1 Defra&nbsp;ID → P2 Manage&nbsp;Acct</span><span class="ent-tag">Organisation</span></span></div>
+      <div class="ent-sub">"About your organisation" — fields conditional on type</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_type</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Sole trader · Companies House company · Non-UK · Charity</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">business_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Trading / legal name</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">telephone</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Main head-office / management contact</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">email</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Main head-office / management contact</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">registered_address_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Link to ADDRESS — from Companies House or manual</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">company_registration_number</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Companies House type · 8-char alphanumeric, e.g. <code>01234567</code> / <code>AC012345</code></div></div>
+        <div class="f"><div class="f-main"><span class="f-name">registered_company_name</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Companies House type · name &amp; type pulled from Companies House</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">charity_nation</span><span class="f-type">enum</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type · England &amp; Wales · Scotland · NI</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">charity_number</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">charity_name</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type</div></div>
+      </div>
+    </div>
+
+    <!-- ORG_MEMBERSHIP -->
+    <div class="ent e-join">
+      <div class="ent-head"><span class="ent-name">ORG_MEMBERSHIP</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">P1 Defra&nbsp;ID → P2 Manage&nbsp;Acct</span><span class="ent-tag">Join</span></span></div>
+      <div class="ent-sub">A person's role within an organisation · <span class="badge b-inf">Inferred</span> join structure</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ PERSON</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ ORGANISATION</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">account_role</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Admin (invite members, edit org) · Standard</div></div>
+      </div>
+    </div>
+
+    <!-- SERVICE_ACCESS -->
+    <div class="ent e-join">
+      <div class="ent-head"><span class="ent-name">SERVICE_ACCESS</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">P1 CIDM → P2 Manage&nbsp;Acct</span><span class="ent-tag">Join</span></span></div>
+      <div class="ent-sub">A person's access to a service, for an organisation · <span class="badge b-inf">Inferred</span> join structure</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ PERSON</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ ORGANISATION</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">service_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ SERVICE</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">service_role</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">e.g. REACH Manager · REACH Reader · Certifier · Notifier</div></div>
+      </div>
+    </div>
+
+    <!-- SERVICE -->
+    <div class="ent e-svc">
+      <div class="ent-head"><span class="ent-name">SERVICE</span><span class="ent-tag">Service</span></div>
+      <div class="ent-sub">A downstream Defra service reached from "Your services"</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">service_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">service_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-src prov">Sourced</span><div class="f-note">e.g. Comply with UK REACH · IPAFFS · Export Health Certificate · EPR (Packaging / Batteries)</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONDITIONAL ORG -->
+  <h2 class="section">Organisation — conditional sub-schemas</h2>
+  <p class="intro">The <code>organisation_type</code> chosen at set-up decides which fields apply. All types share the main contact (telephone + email) and an <span class="badge b-fk">FK</span> to a reusable <strong>ADDRESS</strong>.</p>
+  <table class="tbl" style="margin-top:12px">
+    <thead><tr><th>Organisation type</th><th>Type-specific fields</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Sole trader</td><td>business_name · address</td></tr>
+      <tr><td class="mono">Companies House company</td><td>company_registration_number (8-char alphanumeric) → registered_company_name, type &amp; address pulled from Companies House; manual address only if CH holds none</td></tr>
+      <tr><td class="mono">Non-UK organisation</td><td>business_name · address</td></tr>
+      <tr><td class="mono">Charity</td><td>charity_nation (E&amp;W / Scotland / NI) · charity_number · charity_name · address</td></tr>
+    </tbody>
+  </table>
+
+  <!-- RELATIONSHIPS -->
+  <h2 class="section">Relationships</h2>
+  <table class="tbl">
+    <thead><tr><th>From</th><th>Card.</th><th>To</th><th>Meaning</th><th>Provenance</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">IDENTITY_CREDENTIAL</td><td>1 — 1</td><td class="mono">PERSON</td><td>An authenticated identity resolves to one person profile (linked by email)</td><td><span class="badge b-inf">Inferred</span></td></tr>
+      <tr><td class="mono">PERSON</td><td>1 — 0..1</td><td class="mono">ADDRESS</td><td>Personal address</td><td><span class="badge b-src">Sourced</span> *</td></tr>
+      <tr><td class="mono">ORGANISATION</td><td>1 — 1</td><td class="mono">ADDRESS</td><td>Registered / business address</td><td><span class="badge b-src">Sourced</span> *</td></tr>
+      <tr><td class="mono">PERSON</td><td>1 — 0..n</td><td class="mono">ORG_MEMBERSHIP</td><td>A person can act for several organisations</td><td><span class="badge b-inf">Inferred</span></td></tr>
+      <tr><td class="mono">ORGANISATION</td><td>1 — 0..n</td><td class="mono">ORG_MEMBERSHIP</td><td>An organisation has many members (one Admin+)</td><td><span class="badge b-inf">Inferred</span></td></tr>
+      <tr><td class="mono">PERSON · ORGANISATION · SERVICE</td><td>1 — 0..n</td><td class="mono">SERVICE_ACCESS</td><td>Each access grant ties a person + organisation to a service with a service role</td><td><span class="badge b-inf">Inferred</span></td></tr>
+    </tbody>
+  </table>
+  <p class="diagram-note" style="padding:8px 2px 0">* the relationship is grounded in <code>data.md</code> (a reusable address, roles per organisation, service access) — but <strong>every cardinality shown is inferred</strong>, and the two join entities are a modelling choice.</p>
+
+  <div class="note-box">
+    <strong>Why this matters for handover — and when.</strong> On the OIDC handover a service inherits the <strong>PERSON</strong> (identity) and the acting <strong>organisation affiliation</strong> as <strong>token claims</strong> <span class="ph ph-1">P1</span> — available in Phase&nbsp;1. Pulling the <strong>full organisation record</strong> (name, CRN, registered address) to pre-fill needs <strong>CustomerSync</strong> exposing the org record, or the <strong>Phase&nbsp;2</strong> central org store <span class="ph ph-2">P2</span>; and central <code>SERVICE_ACCESS</code> roles likewise move to Manage Account at Phase&nbsp;2. So it never re-collects identity — and, once the org record is reachable, never re-collects organisation or address either. <strong>ReEx</strong> below shows that split, phase by phase.
+  </div>
+
+  <!-- REEX -->
+  <h2 class="section">ReEx — Register new organisation / individual</h2>
+  <p class="intro">The Re:Ex "submit your organisation details" form. It <span class="badge b-inh">inherits</span> what Defra ID already holds rather than re-asking — but <strong>when</strong> each piece is available is phased against the TA proposal. <span class="ph ph-1">P1</span> <strong>Phase 1</strong> gives ReEx the Defra ID <strong>token claims</strong>: who is acting (<strong>PERSON</strong> identity — name, email) and their org <em>affiliation</em>. <span class="ph ph-2">P2</span> The <strong>full ORGANISATION record</strong> pre-fill (registered name, CRN, registered address) needs <strong>CustomerSync</strong> exposing the org record, or the <strong>Phase 2</strong> central org store — <em>not confirmed for Phase 1</em>. Everything else it captures itself (<span class="badge b-scr">Screen</span>). Today (AS-IS) it re-asks all of it — field-by-field in <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse</a>.</p>
+  <div class="ent-grid">
+
+    <!-- REEX_REGISTRATION -->
+    <div class="ent e-reex">
+      <div class="ent-head"><span class="ent-name">REEX_REGISTRATION</span><span class="ent-tag">ReEx</span></div>
+      <div class="ent-sub">A reprocessor / exporter organisation-details submission, pending regulator approval</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">registration_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span><span class="ph ph-2">P2</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ ORGANISATION · full record (name, CRN, registered address). Phase 1 carries only the org <em>affiliation</em> claim; the record pre-fill needs CustomerSync or the Phase 2 org store. AS-IS re-asks all three</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">submitter_person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span><span class="ph ph-1">P1</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ PERSON · name &amp; email arrive as Defra ID token claims in Phase 1; telephone may need CustomerSync <span class="ph ph-2">P2</span>. AS-IS re-asks</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">regulator</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">EA · NIEA · SEPA · NRW — derivable from the registered-address nation</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">activity</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Reprocessing · Exporting · Both (neither → not required to register)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">reprocessing_site_nations</span><span class="f-type">set</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">England · Scotland · Wales · NI (tick all that apply)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partnership_type</span><span class="f-type">enum</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Limited partnership · LLP · None → drives REEX_PARTNER</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">submitter_job_title</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">The one genuinely new personal field — not held by Defra ID</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">confirmation_email</span><span class="f-type">string</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Optional — sends a copy of the answers</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">is_registered_charity</span><span class="f-type">boolean</span><span class="ph ph-2">P2</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; derivable from <code>ORGANISATION.organisation_type</code> (charity → exempt exit) — needs the org record, so Phase 2</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">on_companies_house</span><span class="f-type">boolean</span><span class="ph ph-2">P2</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; known from ORGANISATION (CRN present) — needs the org record, so Phase 2</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">status</span><span class="f-type">enum</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Pending · Approved — the regulator signs in (Entra) to approve</div></div>
+      </div>
+    </div>
+
+    <!-- REEX_PARTNER -->
+    <div class="ent e-reex">
+      <div class="ent-head"><span class="ent-name">REEX_PARTNER</span><span class="ent-tag">ReEx</span></div>
+      <div class="ent-sub">A named partner in a partnership registration · one row per partner (add another)</div>
+      <div class="fields">
+        <div class="f"><div class="f-main"><span class="f-name">partner_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span></div>
+        <div class="f"><div class="f-main"><span class="f-name">registration_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ REEX_REGISTRATION</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partner_name</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Full name of the company or individual partner</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">partner_type</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Company partner · Individual partner</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section" style="font-size:16px;margin-top:20px">Inherited vs captured — by phase</h2>
+  <table class="tbl">
+    <thead><tr>
+      <th style="width:30%"><span class="ph ph-1">P1</span> Inherited — Defra ID token claim</th>
+      <th style="width:35%"><span class="ph ph-2">P2</span> Inherited — needs CustomerSync / central org store</th>
+      <th>Captured by ReEx <span class="badge b-scr">Screen</span> — genuinely new</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>Submitter name · email · org <em>affiliation</em> (which organisation the person is acting for)</td>
+        <td>Organisation / company name · trading name · CRN · registered address · organisation type (charity / Companies-House-registered) · submitter telephone</td>
+        <td>Regulator / nation · reprocessing vs exporting · reprocessing-site nations · partnership type + partner names · submitter job title · confirmation email</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="diagram-note" style="padding:8px 2px 0">Phase 1 lets ReEx stop re-asking the submitter's <strong>identity</strong>; the bigger win — not re-asking the whole <strong>organisation record</strong> — depends on CustomerSync exposing it, or waits for the Phase 2 central org store.</p>
+
+  <div class="note-box" style="border-left:4px solid #0891b2;background:#ecfeff">
+    <strong>Update · Tech Arch proposal (July 2026, draft).</strong> <code>insights/TA-proposal.md</code> ("W&amp;CE Manage Account") splits this model across two systems, phased. <strong>Defra ID</strong> keeps the <strong>identity</strong> half — <code>PERSON</code>, <code>IDENTITY_CREDENTIAL</code>, identity proofing and Companies House validation. The <strong>authorisation</strong> half — <code>ORG_MEMBERSHIP</code>, <code>SERVICE_ACCESS</code> and the organisation store (incl. <strong>org↔org relationships</strong>, lifecycle &amp; audit) — moves to a central <strong>Manage Account</strong> service from <strong>Phase 2</strong> (Phase 1 keeps roles in Defra ID / CIDM). Manage Account becomes the <strong>authorisation source of truth</strong> and <em>references</em> identifiers from Defra ID + Entra without re-proving them; services then read effective roles from it (<strong>API / extended JWT / hybrid — TBC</strong>), datastore likely relational (ADR pending; MongoDB is the CDP default). <strong>Regulators</strong> authenticate via <strong>Microsoft Entra ID</strong>, per-service — not modelled here (Defra ID = organisation users only). Several checklist items below now have TA direction (the role split, multi-org acting, delegation, and which claims carry).
+  </div>
+
+  <!-- TO VALIDATE -->
+  <!-- REAL CDS SCHEMA -->
+  <h2 class="section">Real CustomerSync schema (CDS) — the model, corroborated</h2>
+  <p class="intro">The Defra ID team shared the actual <strong>CustomerSync</strong> data dictionary (<code>insights/customer-sync.md</code>) — the Dynamics / CDS entities the sync exposes. It <strong>confirms the inferred model</strong>: identity, person, organisation and a reusable address all exist as real entities, and the organisation record (name, company number, registered address, contact) is exposed — not just identity. Real logical names below (<span class="badge b-cds">CDS</span>).</p>
+  <table class="tbl" style="margin-top:12px">
+    <thead><tr><th>Modelled entity</th><th>CDS entity</th><th>Key real fields (logical names)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">IDENTITY_CREDENTIAL + PERSON</td><td class="mono">contact</td><td><code>firstname</code> · <code>lastname</code> · <code>middlename</code> · <code>emailaddress1</code> (Principal Email) · <code>telephone1</code> · <code>defra_title</code> · <code>defra_ggcredentialid</code> (Gateway) · <code>defra_b2cobjectid</code> (One Login / B2C) · <code>defra_uniquereference</code> (Support Id) · <code>defra_cmcreationsource</code> (Identity / Import / Manual) · T&amp;Cs / privacy / cookies acceptance</td></tr>
+      <tr><td class="mono">ORGANISATION</td><td class="mono">account</td><td><code>name</code> · <code>defra_cmcrn</code> (Company Number, 8-char) · <code>defra_type</code> (MultiSelect: Charity · PLC · LTD · LLP · Competent Authority · Government · Not-for-Profit · Sole Trader) · <code>defra_charitynumber</code> / <code>…ni</code> / <code>…scot</code> · <code>defra_validatedwithcompanyhouse</code> · <code>defra_isuk</code> · <code>defra_dateofincorporation</code> · <code>defra_hierarchylevel</code> (BIP/DPE · Branch · Child · Subsidiary) · <code>emailaddress1</code> · <code>telephone1</code></td></tr>
+      <tr><td class="mono">ADDRESS</td><td class="mono">defra_address</td><td><code>defra_buildingname</code> · <code>defra_premises</code> (building number) · <code>defra_subbuildingname</code> · <code>defra_street</code> · <code>defra_locality</code> / <code>defra_dependentlocality</code> · <code>defra_towntext</code> · <code>defra_county</code> · <code>defra_postcode</code> / <code>defra_internationalpostalcode</code> · <code>defra_country</code> · <code>defra_uprn</code> · <code>defra_fromcompanieshouse</code></td></tr>
+      <tr><td class="mono">ADDRESS ↔ entity link</td><td class="mono">defra_addressdetails</td><td>Typed link (<code>defra_addresstype</code>: Registered · Business Activity · Correspondence · Billing · Email · Phone · Mobile · Landline) joining a <em>customer</em> (account / contact) to a Defra Address — the account can hold <strong>four</strong> address roles, each flagged <code>…fromcompanieshouse</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note-box" style="margin-top:10px"><strong>What the real schema settles.</strong> The organisation record <em>is</em> exposed by CustomerSync (so ReEx can pre-fill name, CRN and registered address — not just identity); the address is a <strong>typed, reusable</strong> object with a Companies-House flag; the account distinguishes <strong>registered / business-activity / correspondence / billing</strong> addresses; and <strong>account type</strong> is a proper option-set (<code>defra_type</code>). It also shows the model’s <code>memorable_word</code> / <code>hint_question</code> are <em>not</em> CustomerSync fields — consistent with the amended screens dropping them.</div>
+
+  <h2 class="section">To validate with Defra ID</h2>
+  <p class="intro">The <span class="badge b-inf">Inferred</span> elements above are assumptions. These are the questions to put to the Defra ID team to turn this into a validated schema.</p>
+  <div class="validate" style="margin-top:12px">
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Is <code>email</code> the true primary identifier for a person, or is there a separate internal person id?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Are <strong>account role</strong> (per organisation) and <strong>service role</strong> (per service) one grant or two? — i.e. is the <code>ORG_MEMBERSHIP</code> vs <code>SERVICE_ACCESS</code> split correct?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Can one person act for <strong>multiple organisations</strong>, and how is the acting organisation selected / switched?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Is <code>ADDRESS</code> a <strong>shared, reusable record</strong> (FK) or embedded / duplicated per person and organisation?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Which fields are <strong>mandatory vs optional</strong>, and what are the exact data types and formats?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Is the <strong>Government Gateway user ID retained</strong> after migration to GOV.UK One Login, and what is the One Login subject identifier?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Does Defra ID support <strong>delegation / intermediary</strong> access where a compliance scheme acts for a producer with <strong>legal accountability retained</strong> by the producer? (ties to the CSO model)</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Which of these fields are exposed as <strong>claims on the OIDC handover</strong> to a service?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt">Is the model <strong>missing</strong> anything Defra ID holds — audit trail, verification flags, status, timestamps, soft-delete?</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt"><strong>ReEx / CustomerSync:</strong> does CustomerSync expose the full <strong>organisation record</strong> (name, CRN, registered address) to a service, or only identity claims? (Determines whether the <span class="badge b-inh">inherited</span> fields above can really be pre-filled.)</span></label>
+    <label class="v-item"><input type="checkbox"><span class="v-txt"><strong>ReEx:</strong> should <strong>partnership structure + partners</strong> and <strong>reprocessing-site nations</strong> live in ReEx, or move to the central account (Manage Account org↔org relationships / a shared sites entity)?</span></label>
+  </div>
+
+  <footer>
+    <strong>Defra ID · data model / schema · exploration.</strong>
+    A logical model inferred from the account-creation data capture in <code>insights/data.md</code> and <code>insights/initialflow.md</code> — for validation with the Defra ID team, not an authoritative schema. Companion to the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> and <a href="DEFRA-ID_handover-sequence.html">handover sequence</a>. The TO-BE Packaging EPR and Batteries blueprints are intentionally not updated here.
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: 'DM Sans, sans-serif',
+      primaryColor: '#ecfeff', primaryBorderColor: '#0e7490', primaryTextColor: '#0b0c0c',
+      lineColor: '#64748b'
+    }
+  });
+</script>
+
+</body>
+</html>

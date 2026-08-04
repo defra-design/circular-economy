@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defra ID → Packaging EPR — identity handover sequence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --g-black:#0b0c0c; --g-blue:#1d70b8; --g-grey-3:#505a5f;
+  --stage:#0e7490; --stage-dark:#0a4d5c; --stage-tint:#ecfeff;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; max-width:1080px; margin:0 auto; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:12px; font-weight:700; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.links { display:flex; gap:8px; flex-wrap:wrap; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.back-link.primary { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+
+main { max-width:1080px; margin:0 auto; padding:26px 20px 70px; }
+.intro { font-size:14.5px; color:var(--g-grey-3); line-height:1.6; margin-bottom:20px; max-width:900px; }
+.intro strong { color:#0f172a; }
+
+.key { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:11px 16px; margin-bottom:26px; }
+.key-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.key-item { display:flex; align-items:center; gap:7px; font-size:12.5px; color:#0f172a; }
+.k-swatch { width:26px; height:14px; border-radius:3px; flex-shrink:0; }
+.k-solid { background:var(--stage); }
+.k-dash  { background:repeating-linear-gradient(90deg,#334155,#334155 4px,transparent 4px,transparent 8px); }
+.k-note  { background:#fef3c7; border:1px solid #fcd34d; }
+
+.diagram-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; box-shadow:0 1px 3px rgba(15,23,42,0.05); margin-bottom:24px; overflow:hidden; }
+.diagram-head { padding:14px 18px 12px; border-bottom:1px solid #eef1f4; border-left:4px solid var(--dh, var(--stage)); }
+.diagram-head h2 { font-size:16px; font-weight:700; color:#0f172a; }
+.diagram-head p { font-size:12.5px; color:#64748b; margin-top:2px; }
+.diagram-body { padding:18px 16px 20px; overflow-x:auto; }
+.mermaid { display:flex; justify-content:center; min-width:640px; }
+.dc-1 { --dh:#0e7490; } .dc-2 { --dh:#166534; } .dc-3 { --dh:#4338ca; }
+
+.callout { background:var(--stage-tint); border:1px solid #a5f3fc; border-left:4px solid var(--stage); border-radius:8px; padding:14px 16px; margin-bottom:24px; font-size:13.5px; color:#0c4a5c; line-height:1.6; }
+.callout strong { color:var(--stage-dark); }
+
+footer { font-size:12px; color:var(--g-grey-3); line-height:1.65; border-top:1px solid #e5e7eb; padding-top:16px; margin-top:8px; }
+footer strong { color:var(--g-black); } footer a { color:var(--g-blue); }
+code { font-family:'DM Sans',monospace; background:#e0f2fe; color:#0c4a6e; padding:1px 4px; border-radius:2px; font-size:11.5px; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">Defra&nbsp;ID</span>
+      <div>
+        <h1>Identity handover sequence — Defra ID → Packaging EPR</h1>
+        <p>Exploration · how the OIDC handover carries identity, organisation &amp; roles into a service</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="back-link primary" href="DEFRA-ID_account-to-service_journey.html">← Journey view</a>
+      <a class="back-link" href="/">W&amp;CE index</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="intro">The companion to the <strong>account-to-service journey</strong>, seen as message exchanges over time between the four parties. The pattern is a standard <strong>OIDC redirect</strong>: the service trusts Defra ID for <em>who-you-are</em>, <em>which-organisation</em> and <em>what-role</em>, so it never re-collects identity data. The identity layer can be <strong>GOV.UK One Login</strong> (strategic) or <strong>Government Gateway</strong> (today) — Defra ID abstracts the choice.</p>
+
+  <div class="key">
+    <span class="key-label">Key</span>
+    <span class="key-item"><span class="k-swatch k-solid"></span> Request / action</span>
+    <span class="key-item"><span class="k-swatch k-dash"></span> Response / redirect with claims</span>
+    <span class="key-item"><span class="k-swatch k-note"></span> Data / state held centrally by Defra ID</span>
+  </div>
+
+  <div class="diagram-card dc-1">
+    <div class="diagram-head"><h2>1 · First-time registration &amp; handover</h2><p>New user: authenticate → set up "Your Defra account" → redirect into the service with claims</p></div>
+    <div class="diagram-body">
+      <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as Producer
+  participant S as Packaging EPR
+  participant I as One Login or Gateway
+  participant D as Defra ID
+  U->>S: Click Start now on GOV.UK
+  S->>I: Redirect to authenticate, return URL set
+  U->>I: Create sign-in or sign in, with MFA
+  I-->>D: Federate verified identity
+  D->>U: Set up Your Defra account
+  U->>D: Personal details and memorable word
+  opt Representing a business
+    U->>D: Organisation type and company number
+    D->>D: Validate against Companies House
+    Note over D: User set as Account Administrator
+  end
+  D->>D: Create person and organisation records, issue entitlement
+  D-->>S: Redirect back with claims - identity, organisation, roles
+  alt Service needs extra info
+    S->>U: Ask service-specific questions - eligibility, POM setup
+    U->>S: Provide EPR-specific answers
+  end
+  S-->>U: Access granted - Packaging EPR dashboard
+      </pre>
+    </div>
+  </div>
+
+  <div class="diagram-card dc-2">
+    <div class="diagram-head"><h2>2 · Ongoing access</h2><p>Returning user: land on "Your Defra account", pick the service from "Your services"</p></div>
+    <div class="diagram-body">
+      <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as Producer
+  participant D as Defra ID
+  participant S as Packaging EPR
+  U->>D: Sign in and land on Your Defra account
+  D->>U: Show Your services list
+  U->>D: Click Packaging EPR
+  D-->>S: Redirect with claims - identity, organisation, roles
+  S-->>U: Straight into the service, no re-registration
+  Note over D,S: No separate Waste and Circular dashboard needed
+      </pre>
+    </div>
+  </div>
+
+  <div class="diagram-card dc-3">
+    <div class="diagram-head"><h2>3 · Admin grants a team member / intermediary access</h2><p>Access management handled centrally — the service link then appears on the member's own landing page</p></div>
+    <div class="diagram-body">
+      <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor A as Account Administrator
+  participant D as Defra ID
+  actor M as Team member
+  participant S as Packaging EPR
+  A->>D: Invite team member or intermediary
+  A->>D: Give service access and assign a role such as Certifier
+  Note over D: Entitlement and role stored centrally
+  D-->>M: Service link appears on their Your services
+  M->>D: Sign in and click Packaging EPR
+  D-->>S: Redirect with claims - identity, organisation, role
+  S-->>M: Access with the assigned role
+      </pre>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Open question for the compliance-scheme model:</strong> diagram 3 shows Defra ID's team-member / intermediary access. Whether "Give service access" can express the packaging <strong>compliance-scheme</strong> pattern — a scheme acting <em>on behalf of</em> a producer while <strong>legal accountability stays with the producer</strong> — is not yet confirmed, and is the key thing to validate before leaning on it for CSO delegation.
+  </div>
+
+  <div class="callout" style="border-left:4px solid #0891b2;background:#ecfeff">
+    <strong>Update · Tech Arch proposal (July 2026, draft).</strong> <code>insights/TA-proposal.md</code> moves role/authorisation out of Defra ID into a central <strong>Manage Account</strong> service (Phase 2): services get a <strong>single Defra ID connection via Manage Account</strong> and stop connecting to Defra ID directly, obtaining effective roles by <strong>API / extended JWT / hybrid (TBC)</strong>. So in Phases 2–3 the "what-role" claim in this handover is sourced from <strong>Manage Account</strong> (the authorisation source of truth), while Defra ID still asserts <em>who-you-are</em> and <em>which-org</em>. The compliance-scheme delegation above maps onto Manage Account's <strong>org↔org relationships</strong> — the place to confirm "acting-for-a-member, accountability retained". A <strong>Phase 3 identity broker</strong> would then issue the OIDC token with claims enriched from Manage Account. Regulators sign in via <strong>Entra ID</strong>, per-service.
+  </div>
+
+  <footer>
+    <strong>Defra ID · identity handover sequence · exploration.</strong>
+    Companion to the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>. Built from <code>insights/initialflow.md</code> and <code>insights/data.md</code>. Sequence numbering is illustrative of the interaction order, not a technical spec. The TO-BE Packaging EPR and Batteries blueprints are intentionally not updated here.
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      fontFamily: 'DM Sans, sans-serif',
+      actorBkg: '#0e7490', actorBorder: '#0a4d5c', actorTextColor: '#ffffff',
+      actorLineColor: '#94a3b8',
+      signalColor: '#334155', signalTextColor: '#0f172a',
+      noteBkgColor: '#fef3c7', noteBorderColor: '#fcd34d', noteTextColor: '#92400e',
+      sequenceNumberColor: '#ffffff'
+    },
+    sequence: { showSequenceNumbers: true, wrap: true, width: 168, mirrorActors: false }
+  });
+</script>
+
+</body>
+</html>

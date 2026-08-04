@@ -1,0 +1,78 @@
+//
+// For guidance on how to add CSS and SCSS see:
+// https://prototype-kit.service.gov.uk/docs/adding-css-javascript-and-images
+//
+
+// Add extra styles here
+
+// ── Prototype tile ──────────────────────────────────────────────────────────
+//
+// Used on the index to lift a clickable prototype out of the list of
+// artefacts around it. The Design System has no card or tile component, so
+// this is built from GOV.UK colours and spacing rather than invented ones:
+// $govuk-brand-colour for the accent, the standard focus yellow on focus.
+//
+// The whole tile is a link. The heading sits inside the <a>, so there is one
+// tab stop and one target rather than a heading plus a separate "open" link.
+
+.app-prototype-tile {
+  display: block;
+  padding: govuk-spacing(5);
+  margin-bottom: govuk-spacing(6);
+  text-decoration: none;
+  color: $govuk-text-colour;
+  background-color: govuk-colour("light-grey");
+  border-left: 8px solid $govuk-brand-colour;
+
+  &:hover {
+    background-color: govuk-shade(govuk-colour("light-grey"), 8);
+  }
+
+  // Keep the standard GOV.UK focus state — a yellow block with a black
+  // underline — rather than letting the link reset remove it.
+  &:focus {
+    outline: 3px solid rgba(0, 0, 0, 0);
+    background-color: $govuk-focus-colour;
+    box-shadow:
+      0 -2px $govuk-focus-colour,
+      0 4px $govuk-focus-text-colour;
+    text-decoration: none;
+  }
+
+  // Nothing inside should look separately clickable.
+  * {
+    color: inherit;
+  }
+}
+
+.app-prototype-tile__label {
+  @include govuk-font($size: 16, $weight: bold);
+
+  display: block;
+  margin-bottom: govuk-spacing(1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $govuk-brand-colour;
+}
+
+.app-prototype-tile__title {
+  @include govuk-font($size: 24, $weight: bold);
+
+  display: block;
+  margin-bottom: govuk-spacing(2);
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+}
+
+.app-prototype-tile__description {
+  @include govuk-font($size: 19);
+
+  margin-bottom: 0;
+}
+
+.app-prototype-tile__cta {
+  @include govuk-font($size: 19, $weight: bold);
+
+  display: block;
+  margin-top: govuk-spacing(3);
+}

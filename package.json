@@ -1,0 +1,16 @@
+{
+  "name": "circular-economy",
+  "private": true,
+  "description": "Cross-cutting GOV.UK prototypes and design artefacts for Waste and Circular Economy (W&CE)",
+  "scripts": {
+    "dev": "govuk-prototype-kit dev",
+    "serve": "govuk-prototype-kit serve",
+    "start": "govuk-prototype-kit start"
+  },
+  "dependencies": {
+    "@govuk-prototype-kit/common-templates": "2.0.1",
+    "express": "^4.22.2",
+    "govuk-frontend": "5.11.0",
+    "govuk-prototype-kit": "13.20.2"
+  }
+}

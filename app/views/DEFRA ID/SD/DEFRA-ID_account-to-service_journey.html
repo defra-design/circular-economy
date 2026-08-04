@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defra ID → ReEx — account-to-service journey (TA Phase 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#0e7490; --stage-dark:#0a4d5c; --stage-tint:#ecfeff;
+  --col-min:252px; --label-w:178px; --cols:6;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:12px; font-weight:700; letter-spacing:0.02em; text-align:center; line-height:1.05; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+/* ─── TOGGLE CHROME ─── */
+.vt-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; margin-right:8px; }
+.view-toggle { display:inline-flex; border:1.5px solid #cbd5e1; border-radius:999px; overflow:hidden; background:#f8fafc; flex-shrink:0; }
+.view-toggle button { font-family:var(--font); font-size:12px; font-weight:700; padding:7px 15px; border:none; background:transparent; color:#475569; cursor:pointer; white-space:nowrap; transition:all 0.12s; }
+.view-toggle button + button { border-left:1.5px solid #cbd5e1; }
+.view-toggle button.on { background:var(--stage); color:#fff; }
+.view-toggle button:not(.on):hover { background:#eef2f7; color:#0f172a; }
+
+/* ─── DELIVERY-PHASE TOGGLE (Tactical P1 / Strategic P2) ─── */
+/* P1 = ReEx owns delivery, roles stay in Defra ID, W&CE record populated but invisible.
+   P2 = Manage Account owns the org store, registrations & roles; 2nd sub-system + dashboard.
+   See insights/manage-account-tactical.md and insights/manage-account-strategy.md. */
+/* ─── USER-TYPE TOGGLE (first-time ReEx / additional service) ─── */
+/* The only journey distinction that matters. A Tactical-P1 / Strategic-P2 toggle
+   used to sit alongside this, but 29 of 36 cells were identical between the two
+   and every difference was backstage data-ownership wording — so the canvas now
+   shows the target (P2) state only, and the phase story lives in the strategy
+   docs and the screens artefact. */
+body.user-first  [data-user="additional"] { display:none !important; }
+/* In the additional-service journey, show ONLY the cells authored for it. */
+body.user-additional .sh:not([data-user="additional"]),
+body.user-additional .cell:not([data-user="additional"]) { display:none !important; }
+
+body.user-first      { --cols:6; }
+body.user-additional { --cols:5; } /* shorter returning-user journey */
+
+/* ─── SCREENSHOT STRIP (Screen lane) ─── */
+.shots { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.shot { flex:0 0 auto; width:80px; border:1px solid #cfd6dd; border-radius:4px; overflow:hidden; background:#fff;
+  text-decoration:none; display:block; box-shadow:0 1px 2px rgba(15,23,42,0.12); transition:box-shadow .12s, border-color .12s; }
+.shot img { display:block; width:100%; height:58px; object-fit:cover; object-position:top center; background:#f6f8fa; }
+.shot span { display:block; font-size:8.5px; line-height:1.25; font-weight:600; color:#475569; padding:3px 4px; border-top:1px solid #eef2f7; }
+.shot:hover { border-color:var(--stage); box-shadow:0 3px 10px rgba(15,23,42,0.22); }
+.shot:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.shots-note { font-size:10px; color:var(--g-grey-3); font-style:italic; margin-bottom:7px; }
+body.shots-off .shots, body.shots-off .shots-note { display:none !important; }
+
+/* Placeholder for a screen that hasn't been designed yet */
+.todo { border:2px dashed var(--g-grey-2); border-radius:5px; padding:10px 11px; font-size:11.5px; font-weight:700;
+  color:var(--g-grey-3); background:repeating-linear-gradient(45deg,#fafafa,#fafafa 7px,#f1f1f1 7px,#f1f1f1 14px);
+  text-align:center; line-height:1.35; margin-bottom:5px; }
+.todo span { display:block; font-weight:400; font-size:11px; margin-top:3px; }
+
+/* ─── KEY TAKEAWAY ─── */
+.takeaway { background:linear-gradient(180deg,#f0fdff,#fff); border-bottom:1px solid #e5e7eb; padding:14px 20px 15px; }
+.takeaway-inner { max-width:1080px; display:flex; gap:12px; align-items:flex-start; }
+.takeaway-icon { flex-shrink:0; width:30px; height:30px; border-radius:7px; background:var(--stage); color:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; }
+.takeaway p { font-size:13.5px; color:#0f172a; line-height:1.55; }
+.takeaway p strong { color:var(--stage-dark); }
+.takeaway details { flex:1; }
+.takeaway summary { list-style:none; cursor:pointer; font-size:13.5px; color:#0f172a; line-height:1.55; -webkit-tap-highlight-color:transparent; }
+.takeaway summary::-webkit-details-marker { display:none; }
+.takeaway summary strong { color:var(--stage-dark); }
+.takeaway summary:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; border-radius:3px; }
+.takeaway .ta-more { display:inline-block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--stage-dark); background:var(--stage-tint); border:1px solid #a5f3fc; border-radius:3px; padding:1px 7px; margin-left:6px; vertical-align:1px; }
+.takeaway details[open] .ta-more { display:none; }
+.takeaway details p { margin-top:8px; }
+
+/* ─── LEGEND ─── */
+.legend { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:10px 20px; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); }
+.legend-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#64748b; }
+.legend-item { display:flex; align-items:center; gap:6px; font-size:12px; color:#0f172a; }
+.db { display:inline-block; font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; line-height:1.4; white-space:nowrap; }
+.db-id      { background:#dbeafe; color:#1e40af; border:1px solid #93c5fd; }
+.db-personal{ background:#ccfbf1; color:#115e59; border:1px solid #5eead4; }
+.db-org     { background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd; }
+.db-role    { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+.db-svc     { background:#f3f4f6; color:#374151; border:1px solid #d1d5db; }
+.db-inherit { background:#dcfce7; color:#14532d; border:1px solid #86efac; }
+/* Data-owner badges — which tier is the source of truth */
+.own { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:2px 6px; border-radius:3px; line-height:1.4; white-space:nowrap; color:#fff; margin-right:2px; vertical-align:1px; }
+.own-id  { background:#0e7490; }
+.own-mw  { background:#6d28d9; }
+.own-svc { background:#166534; }
+
+/* ─── CANVAS ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:40px; }
+
+/* Step header row */
+.step-hdr { display:flex; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); position:sticky; top:0; z-index:80; }
+.step-hdr-label { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; background:var(--stage-dark); display:flex; align-items:flex-end; padding:12px 12px 10px; }
+.step-hdr-label span { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.7); }
+.sh { flex:1; min-width:var(--col-min); border-right:1px solid rgba(255,255,255,0.15); padding:12px 14px 11px; color:#fff; }
+.sh:last-child { border-right:none; }
+.sh-num { font-size:11px; font-weight:700; letter-spacing:0.04em; color:rgba(255,255,255,0.82); margin-bottom:4px; }
+.sh-name { font-size:13.5px; font-weight:700; line-height:1.3; }
+.sh-route { display:inline-block; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; background:rgba(255,255,255,0.24); padding:1px 6px; border-radius:3px; margin-top:6px; }
+
+/* Lane rows */
+.lane { display:flex; border-bottom:1px solid #e5e7eb; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); }
+.lane-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:13px 13px 13px 16px; border-right:3px solid #d1d5db; background:#fff; position:sticky; left:0; z-index:40; display:flex; flex-direction:column; justify-content:flex-start; }
+.lane-lbl-t { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-grey-3); line-height:1.3; }
+.lane-lbl-s { font-size:10.5px; color:#6b7280; margin-top:3px; line-height:1.35; }
+.cell { flex:1; min-width:var(--col-min); padding:11px 12px; border-right:1px solid #e9ecef; }
+.cell:last-child { border-right:none; }
+
+/* Lane tints + chip accents */
+.lane-user    { background:#fffbf0; } .lane-user    .lane-lbl { border-right-color:#fcd34d; } .lane-user    .lane-lbl-t { color:#92400e; }
+.lane-screen  { background:#f0f6ff; } .lane-screen  .lane-lbl { border-right-color:#60a5fa; } .lane-screen  .lane-lbl-t { color:#1e3a5f; }
+.lane-data    { background:#fbfdff; } .lane-data    .lane-lbl { border-right-color:#7dd3fc; } .lane-data    .lane-lbl-t { color:#0c4a6e; }
+.lane-sys     { background:#fef0e7; } .lane-sys     .lane-lbl { border-right-color:#fbbf24; } .lane-sys     .lane-lbl-t { color:#92400e; }
+.lane-handover{ background:#eef2ff; } .lane-handover .lane-lbl { border-right-color:#818cf8; } .lane-handover .lane-lbl-t { color:#3730a3; }
+.lane-inherit { background:#f0fdf4; } .lane-inherit .lane-lbl { border-right-color:#4ade80; } .lane-inherit .lane-lbl-t { color:#14532d; }
+.lane-reex    { background:#effcfb; } .lane-reex    .lane-lbl { border-right-color:#14b8a6; } .lane-reex    .lane-lbl-t { color:#115e59; }
+
+/* Line of visibility */
+.lov { display:flex; min-width:calc(var(--label-w) + var(--cols) * var(--col-min)); border-top:2px solid var(--g-red); border-bottom:2px solid var(--g-red); background:#fff5f5; }
+.lov-lbl { width:var(--label-w); min-width:var(--label-w); flex-shrink:0; padding:7px 13px 7px 16px; border-right:3px solid var(--g-red); position:sticky; left:0; z-index:40; background:#fff0f0; }
+.lov-lbl span { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--g-red); }
+.lov-body { flex:1; padding:7px 14px; font-size:11.5px; font-style:italic; color:#7f1d1d; display:flex; align-items:center; }
+
+/* Chips */
+.chip { font-size:12.5px; padding:7px 9px; border-radius:3px; line-height:1.45; background:#fff; border:1px solid rgba(0,0,0,0.06); margin-bottom:5px; }
+.chip:last-child { margin-bottom:0; }
+.chip strong { color:#0f172a; }
+.lane-user     .chip { border-left:3px solid #d97706; }
+.lane-screen   .chip { border-left:3px solid #2563eb; }
+.lane-data     .chip { border-left:3px solid #0891b2; }
+.lane-sys      .chip { border-left:3px solid #d4351c; }
+.lane-handover .chip { border-left:3px solid #4f46e5; }
+.lane-inherit  .chip { border-left:3px solid #16a34a; }
+.lane-inherit  .chip strong { color:#14532d; }
+.lane-reex     .chip { border-left:3px solid #0d9488; }
+.lane-reex     .chip strong { color:#115e59; }
+.cell.na { color:#9ca3af; font-style:italic; font-size:12px; }
+.chip .db { margin-bottom:3px; }
+
+code { font-family:'DM Sans',monospace; background:#e0f2fe; color:#0c4a6e; padding:1px 4px; border-radius:2px; font-size:11.5px; }
+
+/* ─── MENTAL MODEL ─── */
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 20px; }
+.mm { max-width:1080px; margin-bottom:10px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--stage-dark); background:var(--stage-tint); border:1px solid #a5f3fc; padding:1px 6px; border-radius:3px; }
+.mm-body { background:var(--stage-tint); border:1px solid #a5f3fc; border-left:4px solid var(--stage); border-radius:6px; padding:13px 16px; margin-top:8px; max-width:1080px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:var(--stage-dark); text-transform:uppercase; letter-spacing:0.04em; margin:10px 0 5px; }
+.mm-body h3:first-child { margin-top:0; }
+.mm-body p, .mm-body li { font-size:13px; color:#0c4a5c; line-height:1.6; }
+.mm-body ul { margin:4px 0 4px 18px; }
+.mm-body p { margin-bottom:4px; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+/* ─── COPY ROW ─── */
+.copy-row { margin-top:9px; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; font-family:var(--font); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#475569; background:#fff; border:1.5px solid #cbd5e1; border-radius:999px; padding:4px 9px; cursor:pointer; transition:all 0.12s; }
+.copy-row:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+.copy-row:focus-visible { outline:3px solid var(--g-blue); outline-offset:2px; }
+.copy-row.copied { border-color:var(--stage); background:var(--stage-tint); color:var(--stage-dark); }
+.copy-row svg { width:11px; height:11px; flex-shrink:0; }
+.copy-toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(8px); background:#0f172a; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:8px; box-shadow:0 8px 24px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.18s, transform 0.18s; z-index:1000; }
+.copy-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@page { size:1300mm 560mm landscape; margin:10mm; }
+@media print { body { background:#fff; } .shell, .copy-row, .copy-toast { display:none !important; } }
+</style>
+</head>
+<body class="user-first shots-on">
+
+<!-- ══ SHELL ══ -->
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">Defra&nbsp;ID</span>
+      <div>
+        <h1>Account-to-service journey — creating an account → enrolling &amp; landing on ReEx</h1>
+        <p>First-time <strong>ReEx</strong> registration vs an <strong>additional service</strong> · Defra ID identity &amp; Manage Account · Circular Economy</p>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <span class="vt-label">Screenshots</span>
+      <div class="view-toggle" role="group" aria-label="Show or hide screenshots">
+        <button id="shots-on" class="on" onclick="setShots(true)" aria-pressed="true">Show</button>
+        <button id="shots-off" onclick="setShots(false)" aria-pressed="false">Hide</button>
+      </div>
+      <span class="vt-label">Registering</span>
+      <div class="view-toggle" role="group" aria-label="Choose who is registering">
+        <button id="user-first" class="on" onclick="setUser('first')" aria-pressed="true">First time · ReEx</button>
+        <button id="user-additional" onclick="setUser('additional')" aria-pressed="false">Additional service · EPR Packaging</button>
+      </div>
+      <a class="back-link" href="/">← W&amp;CE index</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KEY TAKEAWAY ══ -->
+<div class="takeaway">
+  <div class="takeaway-inner">
+    <div class="takeaway-icon">★</div>
+    <details class="takeaway-details">
+      <summary><strong>Defra ID captures the foundational identity, organisation and role data once.</strong> On handover the service inherits it and asks only for its own delta.<span class="ta-more">Read more</span></summary>
+      <p>This is <strong>TA proposal Phase 1</strong> — the <strong>ReEx</strong> (reprocessor / exporter) registration journey. On enrolment, ReEx <strong>inherits</strong> the authenticated identity, the validated organisation link and the user's roles (roles stay in Defra ID in Phase 1) — and asks only for what is genuinely service-specific. Today the <strong>"Your Defra account"</strong> landing page (<code>your-defra-account.defra.gov.uk</code>) is the hub, with a <strong>"Your services"</strong> list routing users straight to each tool. Use the <strong>Registering</strong> toggle to compare the <strong>first-time</strong> journey (6 steps — ReEx) with an <strong>additional service</strong> (5 steps — EPR Packaging), where almost all of the account set-up disappears. The canvas shows the <strong>target state</strong>, with Manage Account owning the organisation record; the tactical-vs-strategic phasing is set out in <code>insights/manage-account-strategy.md</code>. <strong>ReEx does no work until the person has a Defra account and has <em>enrolled</em> ReEx</strong> — so its lane stays empty until Step 5. The same foundation will hand over into other CE services (batteries, packaging) as they come, each a separate relying party inheriting the same identity, organisation and roles.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ══ LEGEND ══ -->
+<div class="legend">
+  <span class="legend-label">Data captured</span>
+  <span class="legend-item"><span class="db db-id">Identity</span> from the identity provider</span>
+  <span class="legend-item"><span class="db db-personal">Personal</span> Your Defra account</span>
+  <span class="legend-item"><span class="db db-org">Organisation</span> if representing a business</span>
+  <span class="legend-item"><span class="db db-role">Roles</span> account &amp; service permissions</span>
+  <span class="legend-item"><span class="db db-inherit">Inherited</span> passed to the service</span>
+  <span class="legend-item"><span class="db db-svc">Service-specific</span> asked by the service only</span>
+  <span class="legend-label" style="margin-left:10px">Data owner</span>
+  <span class="legend-item"><span class="own own-id">Defra ID</span> identity · org · roles</span>
+  <span class="legend-item"><span class="own own-mw">Manage Account</span> W&amp;CE organisation record</span>
+  <span class="legend-item"><span class="own own-svc">Service</span> operational data (ReEx)</span>
+</div>
+
+<!-- ══ CANVAS ══ -->
+<div class="canvas">
+
+  <!-- Step headers -->
+  <div class="step-hdr">
+    <div class="step-hdr-label"><span>Step →</span></div>
+    <div class="sh" style="background:#334155"><div class="sh-num">STEP 1</div><div class="sh-name">Find the service</div><span class="sh-route">GOV.UK</span></div>
+    <div class="sh" style="background:#0e7490"><div class="sh-num">STEP 2</div><div class="sh-name">Authenticate</div><span class="sh-route">GOV.UK One Login</span></div>
+    <div class="sh" style="background:#0f766e"><div class="sh-num">STEP 3</div><div class="sh-name">Set up Your Defra account</div><span class="sh-route">Personal</span></div>
+    <div class="sh" style="background:#6d28d9"><div class="sh-num">STEP 4</div><div class="sh-name">Add your organisation</div><span class="sh-route">Business path</span></div>
+    <div class="sh" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Add ReEx &amp; hand over</div><span class="sh-route">Enrolment + claims</span></div>
+    <div class="sh" style="background:#166534"><div class="sh-num">STEP 6</div><div class="sh-name">ReEx — org registration</div><span class="sh-route">Confirm + register</span></div>
+    <div class="sh" data-user="additional" style="background:#334155"><div class="sh-num">STEP 1</div><div class="sh-name">Find the service</div><span class="sh-route">GOV.UK · EPR Packaging</span></div>
+    <div class="sh" data-user="additional" style="background:#0f766e"><div class="sh-num">STEP 2</div><div class="sh-name">Sign in to Defra ID</div><span class="sh-route">No One Login step</span></div>
+    <div class="sh" data-user="additional" style="background:#166534"><div class="sh-num">STEP 3</div><div class="sh-name">Enrol for Packaging EPR</div><span class="sh-route">Confirm · declare · submit</span></div>
+    <div class="sh" data-user="additional" style="background:#4338ca"><div class="sh-num">STEP 4</div><div class="sh-name">Lands in the service account</div><span class="sh-route">Enrolment ends here</span></div>
+    <div class="sh" data-user="additional" style="background:#6d28d9"><div class="sh-num">STEP 5</div><div class="sh-name">Up to the W&amp;CE cross-service view</div><span class="sh-route">Reached from the service · indicative</span></div>
+  </div>
+
+  <!-- LANE: User action -->
+  <div class="lane lane-user">
+    <div class="lane-lbl"><div class="lane-lbl-t">User action</div><div class="lane-lbl-s">what the person does</div></div>
+    <div class="cell"><div class="chip">Search GOV.UK for the service (e.g. <strong>Record reprocessed or exported packaging waste</strong> / ReEx); read the guidance; click <strong>Start now</strong></div></div>
+    <div class="cell"><div class="chip"><strong>Sign in with GOV.UK One Login</strong> — for work, use a work email address</div><div class="chip"><strong>New:</strong> Create a GOV.UK One Login — enter email → <strong>verify by 6-digit code</strong> → create password → choose MFA (SMS / authenticator) → add mobile → <strong>verify by code</strong>. <strong>Returning:</strong> sign in + MFA</div></div>
+    <div class="cell"><div class="chip">Accept the <strong>Defra account T&amp;Cs</strong> → choose <strong>who you're using the service for</strong> (yourself · a business / organisation · a professional representative) → give <strong>your name</strong>, whether you <strong>live in the UK</strong>, and your <strong>address</strong> (postcode lookup) → <strong>Check your answers</strong> → Create account <em>(amended flow — no memorable word; One Login now provides MFA &amp; recovery)</em></div></div>
+    <div class="cell"><div class="chip">(Business path) Is the organisation registered with <strong>Companies House</strong>, a <strong>Charity Commission</strong>, or <strong>neither?</strong> Companies House → enter the <strong>CRN</strong> → <strong>confirm</strong> the name &amp; registered address it pulls in; charity / neither → give the name &amp; look up the address → add <strong>organisation contact</strong> (phone &amp; email, or reuse your personal details)</div></div>
+    <div class="cell"><div class="chip">From your Defra account, <strong>add ReEx</strong> under "Your services" (<strong>enrolment</strong>) → you're taken straight into ReEx — no second sign-in</div></div>
+    <div class="cell"><div class="chip">Land in the service (e.g. <strong>ReEx</strong>). <strong>Confirm</strong> the details pulled through — name, organisation, registered address — then answer only the <strong>service-specific questions</strong> (ReEx: regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title) → Check your answers → submit</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Search GOV.UK for <strong>EPR Packaging</strong>; read the guidance; click <strong>Start now</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip"><strong>Sign straight in to Defra ID</strong> with the account they already have. <strong>No GOV.UK One Login to set up</strong> — that happened the first time. No organisation to set up, no Companies House check</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><strong>Check your answers</strong> — the organisation block and approved person are <strong>already filled in</strong>, each with a <em>Change</em> link, so they confirm rather than retype → accept the <strong>declaration</strong> → their <strong>request to enrol is submitted</strong> for regulator approval</div></div>
+    <div class="cell" data-user="additional"><div class="chip">They land in their <strong>Packaging EPR account</strong> — the home for that regime. <strong>This journey ends here</strong>, but the shared layer does not: the producer's <strong>annual registration</strong> (org/registration data + POM data + fee) <strong>reuses the W&amp;CE organisation record</strong> every year. The service's own part is the operational delta — packaging data, fee, obligations</div></div>
+    <div class="cell" data-user="additional"><div class="chip">From inside the service, the breadcrumb <strong>"Waste and Circular Economy › Packaging EPR"</strong> takes them <strong>up</strong> to the cross-service view — now worth having, because they hold two services. They go up <em>from</em> the service; they never had to come <em>through</em> it</div></div>
+  </div>
+
+  <!-- LANE: Screen / touchpoint -->
+  <div class="lane lane-screen">
+    <div class="lane-lbl"><div class="lane-lbl-t">Screen</div><div class="lane-lbl-s">what the user sees</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/01-www.gov.uk_guidance_import-of-products-animals-food-and-feed-system%201.png"><img loading="lazy" alt="GOV.UK service start page" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/01-www.gov.uk_guidance_import-of-products-animals-food-and-feed-system%201.png"><span>Start page</span></a>
+      </div>
+      <div class="chip">GOV.UK service start page with a <strong>Start now</strong> button</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><img loading="lazy" alt="Create or sign in to GOV.UK One Login" src="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(3).png"><span>Create / sign in</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(4).png"><img loading="lazy" alt="Enter your email address" src="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(4).png"><span>Enter email</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(7).png"><img loading="lazy" alt="Choose how to get security codes" src="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(7).png"><span>MFA method</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(10).png"><img loading="lazy" alt="One Login created" src="../screens/01%20-%20GOV%20ONE%20LOGIN/image%20(10).png"><span>Created</span></a>
+      </div>
+      <div class="chip">GOV.UK One Login create/sign-in — <strong>email → email code → password → MFA method (SMS / authenticator) → mobile → phone code</strong> <em>(screen-validated)</em></div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/04%20-%20Org.png"><img loading="lazy" alt="We need more information — account type" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/04%20-%20Org.png"><span>Account type</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/05%20-%20Register.png"><img loading="lazy" alt="What we need and terms and conditions" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/05%20-%20Register.png"><span>What we need</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png"><img loading="lazy" alt="What is your name?" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.1%20Details%20for%20OL%20route.png"><span>Your name</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.3%20Org%20(2).png"><img loading="lazy" alt="Your postcode and address" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/06%20-%20personal-details/06.3%20Org%20(2).png"><span>Address</span></a>
+      </div>
+      <div class="chip">"Create a Defra account" journey — T&amp;Cs, <strong>who you're using the service for</strong>, name, UK residence, address, and a <strong>Check your answers</strong> screen <em>(amended screens)</em></div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.1%20Org%20(1).png"><img loading="lazy" alt="Who is the organisation registered with?" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.1%20Org%20(1).png"><span>Registered with?</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.2%20Org%20(2).png"><img loading="lazy" alt="Company registration number" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.2%20Org%20(2).png"><span>CRN</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.3%20Org%20(3).png"><img loading="lazy" alt="Confirm Companies House details" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.3%20Org%20(3).png"><span>Confirm CH</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.7%20Org%20(7).png"><img loading="lazy" alt="Organisation contact details" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.7%20Org%20(7).png"><span>Org contact</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.8%20Confirmation%20-%20new%20org.png"><img loading="lazy" alt="Check your answers" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/07%20-organisation/07.8%20Confirmation%20-%20new%20org.png"><span>Check answers</span></a>
+      </div>
+      <div class="chip">Organisation set-up screens, with a <strong>Companies House</strong> company lookup</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/08%20-%20Confirmation%20-%20new%20org%20(1).png"><img loading="lazy" alt="Defra account created — continue to the service" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/08%20-%20Confirmation%20-%20new%20org%20(1).png"><span>Account created</span></a>
+      </div>
+      <div class="shots-note">No screenshot captured of the "Your services" enrolment step itself.</div>
+      <div class="chip">Brief redirect → the service's own entry screen</div></div>
+    <div class="cell">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><img loading="lazy" alt="Which UK regulator?" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><span>Regulator</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><img loading="lazy" alt="Companies House details — re-asked today" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><span>CH details ⚠</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><img loading="lazy" alt="Your contact details — re-asked today" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><span>Contact ⚠</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(20).png"><img loading="lazy" alt="Check your answers" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(20).png"><span>Check answers</span></a>
+      </div>
+      <div class="shots-note">⚠ = AS-IS screens that re-ask data the account already holds.</div>
+      <div class="chip">ReEx interface — <strong>organisation registration details</strong> (confirm inherited + service-specific screens)</div></div>
+    <div class="cell" data-user="additional">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/00%20-%20Gov%20EPR.png"><img loading="lazy" alt="GOV.UK — Report packaging data guidance" src="../screens/04%20-%20EPR%20Packaging/00%20-%20Gov%20EPR.png"><span>Report packaging data</span></a>
+      </div>
+      <div class="chip">GOV.UK guidance with <strong>Start now</strong> — and a separate "<strong>sign in to your account</strong>" link for people who already have one</div></div>
+    <div class="cell" data-user="additional"><div class="todo">Screen not captured<span>Defra ID sign-in — returning user</span></div><div class="chip">A <strong>straight Defra ID sign-in</strong>. <em>Not</em> the GOV.UK One Login create flow — that belongs to the first-time journey only</div></div>
+    <div class="cell" data-user="additional">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/01%20-%20create.png"><img loading="lazy" alt="Create an account — check your answers" src="../screens/04%20-%20EPR%20Packaging/01%20-%20create.png"><span>Check answers</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/02-%20declar.png"><img loading="lazy" alt="Create an account — declaration" src="../screens/04%20-%20EPR%20Packaging/02-%20declar.png"><span>Declaration</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/03%20-%20confirmation.png"><img loading="lazy" alt="Your request to enrol for EPR Packaging has been submitted" src="../screens/04%20-%20EPR%20Packaging/03%20-%20confirmation.png"><span>Enrol submitted</span></a>
+      </div>
+      <div class="chip">Organisation + approved person shown <strong>to confirm</strong>, each with a <em>Change</em> link — then a declaration, then "<strong>your request to enrol has been submitted</strong>"</div></div>
+    <div class="cell" data-user="additional">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><img loading="lazy" alt="Packaging EPR account — your compliance tasks" src="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><span>EPR account</span></a>
+      </div>
+      <div class="chip"><strong>Packaging EPR</strong> account — the destination. Its compliance tasks and <em>Account actions</em> (report packaging data, obligations, invoices) are shown for context only; <strong>this artefact stops at enrolment</strong></div></div>
+    <div class="cell" data-user="additional">
+      <div class="shots">
+        <a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/01-dashboard.png"><img loading="lazy" alt="Waste and Circular Economy — indicative dashboard" src="../screens/05%20-%20WCE/01-dashboard.png"><span>W&amp;CE (indicative)</span></a>
+        <a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/02%20-%20org-details.png"><img loading="lazy" alt="Waste and Circular Economy — organisation details" src="../screens/05%20-%20WCE/02%20-%20org-details.png"><span>Org details</span></a>
+      </div>
+      <div class="shots-note">⚠ Indicative of potential, not the proposed design — ignore the specifics.</div>
+      <div class="chip">Worth noting from the sketch: <strong>organisation details are read-only</strong> — "to update this section, go to your <strong>Companies House account</strong>", with a <strong>Refresh details</strong> button</div></div>
+  </div>
+
+  <!-- LANE: Data & ownership -->
+  <div class="lane lane-data">
+    <div class="lane-lbl"><div class="lane-lbl-t">Data &amp; ownership</div><div class="lane-lbl-s">captured · surfaced · who owns it</div></div>
+    <div class="cell"><div class="chip"><span class="db db-svc">None</span> Anonymous browsing — <strong>no data owned yet</strong>; the chosen service is set as the return target</div></div>
+    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> Full name (middle names optional) · Email = <strong>unique account identifier</strong> (also receives activation codes) · Password (10+ chars)</div><div class="chip"><span class="db db-id">Identity</span> → One Login owns <strong>email + password + MFA/mobile only</strong> (subject identifier issued) — <em>no name, org or address</em></div></div>
+    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-personal">Personal</span> <strong>Account type</strong> (personal · business / organisation · professional representative) · First &amp; last name · Telephone · Address via <strong>postcode lookup</strong> or manual (sub-building, building number/name, street, town/city, county, postcode or intl. zip, country)</div><div class="chip"><span class="db db-personal">Personal</span> <em>(legacy — dropped in the amended screens)</em> <strong>Memorable word</strong> (8–32 alphanumeric) <em>or</em> security word (6–12 chars) + <strong>Hint question</strong> (≤100 chars) · <strong>Contact Support ID</strong> (in the completion email)</div></div>
+    <div class="cell"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-org">Organisation</span> Type sets the path — <strong>Sole trader</strong> · <strong>Companies House company</strong> · <strong>Non-UK org</strong> · <strong>Charity</strong> — each with its own fields</div><div class="chip"><span class="db db-org">Organisation</span> Company: <strong>Company Registration Number</strong> (8-char alphanumeric, e.g. <code>AC012345</code>) → name, type &amp; registered address pulled from <strong>Companies House</strong> (manual address only if CH holds none). Charity: nation (E&amp;W / Scotland / NI) + charity number + name</div><div class="chip"><span class="db db-org">Organisation</span> Main business contact (telephone + email) · a reusable <strong>Address object</strong> across personal / business / charity · <em>surfaced &amp; reused</em> by every service the org uses</div></div>
+    <div class="cell">
+      <div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-role">Roles</span> <strong>Account role</strong> (Admin / Standard) · <strong>Service entitlement</strong> granted (e.g. ReEx, UK REACH, IPAFFS) · <strong>Service role</strong> (e.g. Reprocessor, Exporter, Approved Person)</div>
+      <div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-svc">W&amp;CE enrolment</span> Adding ReEx <strong>also enrols the organisation in W&amp;CE</strong> — domain-level enrolment happens <em>behind</em> the service the user actually asked for. <strong>The user is never asked to "add W&amp;CE"</strong>. Manage Account now holds the <strong>single Defra ID connection</strong>; services stop connecting directly</div>
+      <div class="chip"><span class="db db-inherit">Handover payload</span> The minimal claims to route the user into <strong>any</strong> sub-service: <strong>authenticated identity + acting organisation + roles / entitlement</strong>. <strong>No sub-service data needed</strong> — the account layer (Defra ID + Manage Account) needs nothing about ReEx, Batteries or POM to hand over successfully</div>
+    </div>
+    <div class="cell">
+      <div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Service-specific</span> Only the delta the account layer (Defra ID / Manage Account) doesn't hold — for ReEx: <strong>reprocessor / exporter accreditation, sites, material categories, PRN / PERN</strong>. Captured, stored &amp; surfaced <strong>inside the service</strong></div>
+      <div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-svc">Organisation record</span> Registering the <strong>first</strong> sub-system creates the <strong>W&amp;CE organisation record</strong> — the single source of truth for shared org data. Organisation edits made in ReEx <strong>write through</strong> to it. <strong>Invisible at this point</strong>: one sub-system, nothing to aggregate, so no dashboard</div>
+    </div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="db db-svc">None</span> Anonymous browsing — <strong>no data owned yet</strong>; EPR Packaging is set as the return target</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> Authenticates the returning user — <strong>nothing new captured</strong>, and no One Login account creation</div><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-org">Organisation</span> The <strong>W&amp;CE organisation record</strong> already exists, and already knows which services this organisation holds</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-inherit">Pre-populate</span> The record <strong>pre-fills the enrolment</strong> — charity status, Companies House registration, CRN, name and registered address shown <strong>to confirm, not re-asked</strong>. This is the payoff the invisible layer was built for</div><div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Delta</span> <strong>Shorter, not empty</strong> — a second service can still ask for what the record doesn't hold, and it can be <strong>org- or people-shaped</strong> (e.g. brands, a PRN signatory), not just operational. Asked once, here</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-svc">Sub-service owns</span> <span class="db db-svc">Operational data</span> Compliance tasks, <strong>packaging (POM) data</strong>, recycling obligations and invoices — all the service's own, none of it in the shared record. <em>Out of scope here</em></div><div class="chip"><span class="db db-svc">Worth noting</span> "Update organisation details" in the service points back at the <strong>shared</strong> record, not a service-only copy — ask-once holding after enrolment, not just during it</div></div>
+    <div class="cell" data-user="additional"><div class="chip"><span class="own own-mw">Manage Account owns</span> <span class="db db-org">Organisation record</span> Two services now read the <strong>same</strong> record, so a view above them earns its place. A visible <strong>Organisation ID</strong>, and details that are <strong>Companies-House-mastered</strong></div><div class="chip"><span class="db db-svc">Read-only</span> "To update this section, go to your <strong>Companies House account</strong>" + a <strong>Refresh details</strong> button — the layer <strong>displays and re-pulls, it does not edit</strong>. Write-back stays an open question only for fields Companies House doesn't hold</div></div>
+  </div>
+
+  <!-- LINE OF VISIBILITY -->
+  <div class="lov">
+    <div class="lov-lbl"><span>Line of visibility</span></div>
+    <div class="lov-body">Above: GOV.UK, the identity provider and "Your Defra account" screens the user sees. Below: identity federation, the canonical person / organisation records, role entitlements and the OIDC handover — the plumbing the user never sees.</div>
+  </div>
+
+  <!-- LANE: Defra ID (backstage) -->
+  <div class="lane lane-sys">
+    <div class="lane-lbl"><div class="lane-lbl-t">Defra ID</div><div class="lane-lbl-s">backstage · the account hub</div></div>
+    <div class="cell"><div class="chip">The service is a registered relying party; the <strong>return URL</strong> is set for after sign-in</div></div>
+    <div class="cell"><div class="chip"><strong>GOV.UK One Login</strong> authenticates the user and <strong>federates the verified identity</strong> into Defra ID · MFA enforced</div></div>
+    <div class="cell"><div class="chip">Creates the canonical <strong>person record</strong>; links it to the authenticated identity; issues the Contact Support ID</div></div>
+    <div class="cell"><div class="chip">Creates / links the canonical <strong>organisation record</strong>; validates against <strong>Companies House</strong>; sets this user as <strong>Account Administrator</strong></div></div>
+    <div class="cell"><div class="chip">Issues the <strong>ReEx service entitlement</strong> and assembles the identity + organisation + role <strong>claims</strong> for handover. The <strong>W&amp;CE enrolment</strong> is recorded at the same time — backstage, no extra user step</div></div>
+    <div class="cell"><div class="chip">Not involved in service-specific data — remains the <strong>source of truth</strong> for <strong>identity</strong> and proofing. From Phase 2, <strong>Manage Account</strong> becomes the source of truth for organisation and authorisation</div></div>
+    <div class="cell" data-user="additional"><div class="chip">EPR Packaging is a registered relying party; the <strong>return URL</strong> is set for after sign-in</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Authenticates the returning user. <strong>No new person or organisation record</strong>, and <strong>no Companies House re-check</strong> — the same person ↔ organisation link is reused</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Still the <strong>source of truth for identity</strong> and for Companies House proofing — which is why the organisation block can be shown as already-verified</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Not involved in service data. In P2 any entitlement change is requested <em>through Manage Account</em>, which holds the single Defra ID connection</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Not involved — the dashboard is a <strong>Manage Account</strong> surface, not a Defra ID one</div></div>
+  </div>
+
+  <!-- LANE: Handover & access -->
+  <div class="lane lane-handover">
+    <div class="lane-lbl"><div class="lane-lbl-t">Handover &amp; access</div><div class="lane-lbl-s">how the user reaches the tool</div></div>
+    <div class="cell"><div class="chip">OIDC client config — the service originally selected is the redirect target</div></div>
+    <div class="cell"><div class="chip">Authenticated session established; an identity token is issued to Defra ID</div></div>
+    <div class="cell"><div class="chip">The person profile is now <strong>reusable across every Defra service</strong> — captured once, never re-keyed</div></div>
+    <div class="cell"><div class="chip">Person ↔ organisation link set; the Admin can later <strong>invite members</strong> and use <strong>"Give service access"</strong> to assign roles</div></div>
+    <div class="cell"><div class="chip">On <strong>enrolment</strong>, an <strong>OIDC redirect</strong> carries identity + acting-organisation + roles to <strong>ReEx</strong>; the service now appears under <strong>"Your services"</strong>. <strong>No extra hop</strong> — the user goes straight to what they came for. The connection now runs <strong>via Manage Account</strong>, not service-to-Defra-ID</div></div>
+    <div class="cell"><div class="chip">Ongoing access still via <strong>"Your services"</strong> — with one sub-system there is <strong>no dashboard yet</strong>, so nothing changes for the user</div></div>
+    <div class="cell" data-user="additional"><div class="chip">OIDC client config — EPR Packaging is the redirect target</div></div>
+    <div class="cell" data-user="additional"><div class="chip">Authenticated session established via <strong>Manage Account's single Defra ID connection</strong> — a straight sign-in, <strong>no identity set-up</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip">Enrolment is a <strong>request pending regulator approval</strong>, not an instant grant — the user continues into registration while approval is outstanding</div></div>
+    <div class="cell" data-user="additional"><div class="chip">No further handover — the <strong>Packaging EPR account</strong> is now the user's home for this regime, reached directly or from W&amp;CE</div></div>
+    <div class="cell" data-user="additional"><div class="chip">From now on the <strong>W&amp;CE dashboard</strong> is available as an <em>additional</em> entry point alongside "Your services". <em>Open: link, not landing page — see the strategy note</em></div></div>
+  </div>
+
+  <!-- LANE: ReEx service inherits -->
+  <div class="lane lane-reex">
+    <div class="lane-lbl"><div class="lane-lbl-t">ReEx service</div><div class="lane-lbl-s">Reprocessor / exporter registration · <strong>not involved</strong> until the Defra account exists and ReEx is enrolled</div></div>
+    <div class="cell na">—</div>
+    <div class="cell na">—</div>
+    <div class="cell na">—</div>
+    <div class="cell na">—</div>
+    <div class="cell"><div class="chip"><span class="db db-inherit">Enrolment + handover</span> — the user <strong>adds ReEx</strong> to their Defra account ("Your services"). Now a <strong>registered relying party</strong>, ReEx receives its own OIDC handover and pulls <strong>identity + organisation (name, CRN, registered address) + role</strong> (e.g. Reprocessor / Exporter / Approved Person) via <strong>CustomerSync</strong> — all at once, pre-filled to confirm, nothing re-keyed</div></div>
+    <div class="cell"><div class="chip"><strong>ReEx — organisation registration details.</strong> <strong>Confirm</strong> the inherited details, then answer <strong>only</strong> the ReEx-specific delta — <strong>regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title</strong> — then accreditation, sites, evidence &amp; <strong>PRN/PERN</strong>. Completing this registration is what <strong>creates the W&amp;CE organisation record</strong> — invisibly, as a by-product</div></div>
+    <div class="cell na" data-user="additional">—</div>
+    <div class="cell na" data-user="additional">—</div>
+    <div class="cell na" data-user="additional">—</div>
+    <div class="cell" data-user="additional"><div class="chip"><strong>ReEx is not involved in this journey</strong> — but it is affected. Both services now read the <strong>same organisation record</strong>, so a change made in either is reflected in the other: <strong>one source of truth, no divergence</strong></div></div>
+    <div class="cell" data-user="additional"><div class="chip">ReEx appears on the dashboard alongside EPR Packaging — each still owns its own accreditation, sites and PRN/PERN</div></div>
+  </div>
+
+</div>
+
+<!-- ══ MENTAL MODEL ══ -->
+<div class="mm-wrap">
+  <details class="mm" open>
+    <summary><span class="mm-tag">Model</span> Three layers — and why "Your Defra account" is the hub</summary>
+    <div class="mm-body">
+      <h3>Don't conflate the three layers</h3>
+      <p><strong>Identity</strong> (GOV.UK One Login) authenticates the <em>person</em>. <strong>Defra ID — "Your Defra account"</strong> is the <em>account hub</em>: it links person ↔ organisation ↔ service access, roles and delegation. The <strong>service</strong> (ReEx, and other CE tools later) is a standalone app that trusts Defra ID for who-you-are, which-org and what-role.</p>
+      <p>A "Waste &amp; Circular dashboard" and the "Your Defra account" page sit at <em>different</em> layers. Defra ID <em>is</em> the hub — so the real question isn't "hub vs no hub", it's "do we need a domain-level home on top of it <em>yet</em>?"</p>
+      <h3>Tactical (P1) vs Strategic (P2) — the layer is invisible first</h3>
+      <p>The canvas shows the <strong>target state</strong>: Manage Account owns the organisation record, and the user is <em>never</em> asked to "add W&amp;CE" — the layer is built <strong>backstage</strong> at Steps 5–6 as a by-product of registering for the service they actually came for.</p>
+      <p><strong>Why build an invisible layer at all?</strong> Because the alternative — ReEx storing organisation data privately and migrating later — turns the strategic step into a data-migration problem instead of a switch-on. The layer costs little while invisible and de-risks what follows.</p>
+      <p><strong>Where did the Tactical / Strategic toggle go?</strong> It was removed. For a first-time user, <strong>29 of 36 cells were identical</strong> between the two phases, and every single difference was backstage wording about <em>who owns the organisation data</em> — not one changed what the user does or sees. That is an annotation, not a journey, so it no longer earns a top-level control. The phasing is set out properly in <code>insights/manage-account-strategy.md</code> and <code>insights/manage-account-tactical.md</code>.</p>
+      <p>What remains is the distinction that <em>does</em> change the journey: the <strong>Registering</strong> toggle, switching between the <strong>first-time</strong> journey (6 steps, ReEx) and an <strong>additional service</strong> (5 steps). The second is much shorter because nothing about identity or the organisation needs doing again.</p>
+      <p><strong>EPR Packaging is used as an example</strong> of a second service — the same shape applies to Batteries EPR, DWT or any other W&amp;CE service. The additional-service view covers <strong>enrolment only</strong>: it ends when the user lands in their service account. The registration application, packaging (POM) data submission, obligations and fees all belong to the service and are deliberately not drawn here. The <strong>W&amp;CE layer sits above</strong> the service account as a cross-service view, reached <em>from</em> the service via its breadcrumb — not passed <em>through</em> on the way in.</p>
+      <p><strong>Surfacing rule:</strong> the organisation record <em>always exists</em>; the <strong>dashboard</strong> is surfaced only when it has something to aggregate — i.e. when the organisation holds <strong>more than one</strong> sub-system registration. A single-service user never sees it and loses nothing. <em>(An earlier version of this artefact showed an up-front "add Waste &amp; Circular Economy service" step and a dashboard hop before ReEx — that has been retired: it put the account layer in front of the user's actual goal.)</em></p>
+      <p style="background:#ecfeff;border:1px solid #67e8f9;border-left:4px solid #0891b2;border-radius:6px;padding:10px 13px;line-height:1.55">
+        <strong>Update · Tech Arch proposal (July 2026, draft).</strong> The programme is building the layer — a central <strong>Manage Account</strong> capability, delivered in phases: <strong>P1</strong> ReEx registration journey (roles stay in Defra ID / CIDM) → <strong>P2</strong> Manage Account owns the organisation store, service registrations and roles, with a <strong>single Defra ID connection via Manage Account</strong> (services stop connecting to Defra ID directly) → <strong>P3</strong> an identity broker. The split becomes <strong>Defra ID = identity &amp; proofing (Companies House); Manage Account = authorisation source of truth</strong>. So the backend "is there a layer?" question is answered — <em>yes</em> — and this canvas shows that layer's data-ownership shape. What remains open is not <em>whether</em> the layer exists but <em>when it becomes visible</em> — answered here by the surfacing rule (second sub-system), and still to be tested with users. Regulators sign in via <strong>Microsoft Entra ID</strong> (per-service, all phases), not Defra ID. Source: <code>insights/TA-proposal.md</code>.</p>
+      <p><strong>Hypothesis to test:</strong> that "Your services" on Defra ID is a sufficient home for a <em>single</em>-sub-system organisation, and the dashboard is only earned at the second. Signals that would challenge it — to explore in research, not decide here:</p>
+      <ul>
+        <li><strong>Cross-regime aggregation</strong> — a user obligated under packaging <em>and</em> batteries wants one combined view of obligations, deadlines and status. Defra ID lists services; it doesn't aggregate their content.</li>
+        <li><strong>Cross-service tasks that belong to no single tool</strong> — "which regimes am I in scope for?", a combined compliance calendar, cross-regime notifications.</li>
+        <li><strong>"Your services" clutter</strong> — if the tile list stops scaling or the mental model confuses users.</li>
+      </ul>
+      <h3>Fact vs hypothesis · open questions</h3>
+      <p><strong>Fact:</strong> the landing page, "Your services" and admin-driven role assignment exist today; the service is redirected back after account creation. <strong>Hypothesis (needs UR):</strong> that "Your services" is a sufficient home for producers / schemes; that no cross-regime aggregation is needed at MVP. <strong>Open:</strong> does Defra ID's "Give service access" support the compliance-scheme "acting-for-member, legal accountability retained" model, or only simple roles? What claims can the handover carry? What is the return journey after a service task?</p>
+    </div>
+  </details>
+
+  <details class="mm">
+    <summary><span class="mm-tag">Principle</span> Ask once — don't collect data we already hold (screen-validated)</summary>
+    <div class="mm-body">
+      <p>Walking the real screens — <strong>One Login</strong> (auth), <strong>Defra ID</strong> (account) and <strong>ReEx</strong> (service) — confirms the three layers and exposes the gap. One Login holds only <strong>email + password + MFA</strong>; Defra ID captures <strong>identity + organisation once</strong>, validating the company against Companies House.</p>
+      <p><strong>AS-IS:</strong> the ReEx "submit your organisation details" form <em>re-collects</em> what the account already holds — registered-charity status, Companies House registration &amp; CRN, organisation name, trading name, registered address, and the person's name, email and telephone. Roughly <strong>7 of ~13 questions are re-asks</strong> of already-validated data, and the user is bounced out to a separate per-regulator Defra form.</p>
+      <p><strong>TO-BE:</strong> the service reads the held person + organisation record via <strong>CustomerSync</strong> (the Defra ID data-sync mechanism the Defra ID team described), <strong>pre-fills it to confirm</strong>, and asks only the genuinely new, service-specific fields (for ReEx: regulator/nation, reprocessor vs exporter, reprocessing-site nations, partnership, job title). Zero re-asks; one seamless journey. <em>Assumption to validate: CustomerSync exposes org name, CRN and registered address, not just identity.</em></p>
+      <p>Two smaller findings from the screens: Defra ID's <strong>memorable word</strong> is likely redundant once One Login provides MFA + account recovery; and the One Login <strong>mobile is an MFA number, not a contact number</strong> — don't reuse it as one.</p>
+      <p>Field-by-field detail: the <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse matrix</a> (AS-IS ↔ TO-BE, One Login phase toggle) and <code>insights/reex-onboarding-journey.md</code>.</p>
+    </div>
+  </details>
+
+  <details class="mm">
+    <summary><span class="mm-tag">Data</span> What Defra ID captures once — the schema the service inherits</summary>
+    <div class="mm-body">
+      <h3>1 · Identity (GOV.UK One Login)</h3>
+      <p>Email (unique identifier; receives verification codes) · Password · MFA method and mobile. One Login issues a subject identifier — it holds <em>no</em> name, organisation or address.</p>
+      <h3>2 · Personal — "About you"</h3>
+      <p>Account type (Individual / Business) · First &amp; last name · Telephone · a <strong>Memorable word</strong> (8–32 alphanumeric) <em>or</em> security word (6–12 chars) with a Hint question (≤100 chars).</p>
+      <h3>3 · Address object (reusable — personal, business &amp; charity)</h3>
+      <p>Sub-building name · Building number · Building name · Street · Town/city · County · Postcode (UK) or Zip (international) · Country. Populated via UK postcode lookup or manual entry.</p>
+      <h3>4 · Organisation — "About your organisation" (conditional on type)</h3>
+      <p><em>Common:</em> main business telephone + email. <strong>Sole trader</strong> — business name + address. <strong>Companies House company</strong> — Company Registration Number (8-char alphanumeric, e.g. <code>01234567</code> / <code>AC012345</code>); name, type &amp; registered address pulled from Companies House (manual address only if CH holds none). <strong>Non-UK organisation</strong> — name + address. <strong>Charity</strong> — nation (England &amp; Wales / Scotland / NI) + registered charity number + name + address.</p>
+      <h3>5 · Access &amp; roles</h3>
+      <p>Account role (Admin / Standard) · Service granted (e.g. ReEx, Comply with UK REACH, IPAFFS, Export Health Certificate) · Service role (e.g. Reprocessor, Exporter, Approved Person).</p>
+      <p style="margin-top:6px"><em>On handover the service inherits identity, organisation and roles — and asks only for what is genuinely service-specific.</em></p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>Defra ID · account-to-service journey · exploration.</strong>
+  Maps an end-to-end user journey from creating an account to enrolling &amp; landing on <strong>ReEx</strong> (TA proposal Phase 1), using Defra ID's existing architecture. Built from <code>insights/initialflow.md</code> and <code>insights/data.md</code>. Identity is <strong>GOV.UK One Login</strong> throughout — Defra ID abstracts the identity provider, so the service is unaffected by that choice.
+  This is a discovery artefact, not a system spec; the TO-BE service blueprints are intentionally <em>not</em> updated here. User needs are assumptions pending direct UR.
+</footer>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+<script>
+/* ─── Screenshot toggle (Screen lane thumbnails) ─── */
+function setShots(show) {
+  document.body.classList.toggle('shots-on', show);
+  document.body.classList.toggle('shots-off', !show);
+  const on = document.getElementById('shots-on');
+  const off = document.getElementById('shots-off');
+  on.classList.toggle('on', show);   on.setAttribute('aria-pressed', String(show));
+  off.classList.toggle('on', !show); off.setAttribute('aria-pressed', String(!show));
+}
+
+/* ─── User-type toggle (first-time ReEx / additional service) ─── */
+function setUser(type) {
+  const isAdditional = type === 'additional';
+  document.body.classList.toggle('user-additional', isAdditional);
+  document.body.classList.toggle('user-first', !isAdditional);
+  const f = document.getElementById('user-first');
+  const a = document.getElementById('user-additional');
+  f.classList.toggle('on', !isAdditional); f.setAttribute('aria-pressed', String(!isAdditional));
+  a.classList.toggle('on', isAdditional);  a.setAttribute('aria-pressed', String(isAdditional));
+}
+
+/* ─── Copy a lane's steps to the clipboard in left→right order (for Mural etc.) ─── */
+(function () {
+  const stepNums = [...document.querySelectorAll('.step-hdr .sh .sh-num')].map(n => n.textContent.trim());
+  const range = stepNums.length ? `${stepNums[0]} → ${stepNums[stepNums.length - 1]}` : 'left → right';
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const visibleChips = cell => [...cell.querySelectorAll('.chip')].filter(c => c.offsetParent !== null);
+
+  function laneSteps(lane) {
+    const cells = [...lane.querySelectorAll(':scope > .cell')];
+    const out = [];
+    cells.forEach((cell, i) => {
+      const chips = visibleChips(cell);
+      if (!chips.length) return;
+      const text = chips.map(c => c.textContent.replace(/\s+/g, ' ').trim()).join(' — ');
+      out.push({ n: stepNums[i] || String(i + 1), text });
+    });
+    return out;
+  }
+  function flash(msg) {
+    const t = document.getElementById('copyToast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(flash._t); flash._t = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  async function writeClip(text) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } }
+    catch (e) { /* fall back */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function onCopy(lane, btn) {
+    const steps = laneSteps(lane);
+    if (!steps.length) { flash('Nothing to copy in this row'); return; }
+    const text = steps.map(s => `${s.n}  ${s.text}`).join('\n');
+    writeClip(text).then(ok => {
+      const name = (lane.querySelector('.lane-lbl-t') || {}).textContent || 'Row';
+      if (ok) { flash(`Copied ${steps.length} steps · ${name.trim()} · left → right`); btn.classList.add('copied'); setTimeout(() => btn.classList.remove('copied'), 1400); }
+      else { flash('Copy failed — select the row and copy manually'); }
+    });
+  }
+  document.querySelectorAll('.lane').forEach(lane => {
+    const lbl = lane.querySelector('.lane-lbl');
+    if (!lbl) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'copy-row';
+    btn.innerHTML = ICON + '<span>Copy row</span>';
+    btn.title = `Copy this row’s steps in order (${range}) — paste into Mural as ordered sticky notes`;
+    btn.addEventListener('click', () => onCopy(lane, btn));
+    lbl.appendChild(btn);
+  });
+})();
+</script>
+
+</body>
+</html>

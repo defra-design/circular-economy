@@ -1,0 +1,39 @@
+{% extends "DEFRA ID/prototype/v1-0-0/_layout.html" %}
+{% set heading = "GOV.UK One Login" %}
+{% set back = "/defra-id/v1-0-0/apply/start" %}
+{% set imgBase = "/DEFRA%20ID/screens/01%20-%20GOV%20ONE%20LOGIN/" %}
+
+{% block content %}
+<style>
+  .oos{ background:#f3f2f1; border-left:5px solid #505a5f; padding:12px 16px; margin-bottom:20px; font-size:16px; }
+  .montage{ display:flex; gap:12px; overflow-x:auto; padding:6px 2px 14px; margin-bottom:10px; }
+  .montage figure{ flex:0 0 200px; margin:0; }
+  .montage a{ display:block; border:1px solid #b1b4b6; border-radius:4px; overflow:hidden; background:#fff; }
+  .montage a:hover{ border-color:#1d70b8; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .montage img{ display:block; width:100%; height:150px; object-fit:cover; object-position:top; }
+  .montage figcaption{ font-size:13px; color:#505a5f; padding:6px 4px 0; }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <div class="govuk-grid-column-two-thirds govuk-!-padding-left-0">
+      <p class="govuk-body">GOV.UK One Login proves who you are. The user signs in, or creates a One Login with their email, a password and multi-factor authentication.</p>
+      <div class="oos"><strong>Out of scope for this prototype.</strong> These screens already exist. They are shown here for context. Skip to continue.</div>
+    </div>
+
+    <div class="montage">
+      <figure><a href="{{ imgBase }}image%20(3).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(3).png" alt="Create or sign in"></a><figcaption>1. Create or sign in</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(4).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(4).png" alt="Enter email"></a><figcaption>2. Enter email</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(5).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(5).png" alt="Verify email"></a><figcaption>3. Verify email</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(6).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(6).png" alt="Create password"></a><figcaption>4. Create password</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(7).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(7).png" alt="Choose MFA method"></a><figcaption>5. Security codes</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(8).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(8).png" alt="Enter mobile"></a><figcaption>6. Enter mobile</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(10).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(10).png" alt="One Login created"></a><figcaption>7. Created</figcaption></figure>
+    </div>
+
+    {{ govukButton({ text: "Skip GOV.UK One Login", href: "/defra-id/v1-0-0/apply/defra-id" }) }}
+
+  </div>
+</div>
+{% endblock %}

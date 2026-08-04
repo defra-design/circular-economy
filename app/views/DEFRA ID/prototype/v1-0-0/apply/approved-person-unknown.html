@@ -1,0 +1,25 @@
+{% extends "DEFRA ID/prototype/v1-0-0/_layout.html" %}
+{% set heading = "You need an approved person to continue" %}
+{% set back = "/defra-id/v1-0-0/apply/know-approved-person" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Every registration needs an approved person who is legally accountable for it. We cannot submit your application without one.</p>
+
+    <p class="govuk-body">Your organisation's details have been saved. You can come back and finish when you know who the approved person is.</p>
+
+    {{ govukButton({ text: "Save and finish later", href: "/defra-id/v1-0-0" }) }}
+
+    <p class="govuk-body"><a class="govuk-link" href="#">Get help finding your approved person</a></p>
+
+    {{ govukInsetText({
+      html: "<strong>Open question for the prototype.</strong> This path is not yet defined. Options include: save as a draft (shown here), block until they know, or route to guidance. Needs a decision."
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

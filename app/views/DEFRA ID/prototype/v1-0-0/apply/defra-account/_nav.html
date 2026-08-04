@@ -1,0 +1,4 @@
+<div class="govuk-button-group">
+  {{ govukButton({ text: primaryLabel or "Continue", href: nextHref }) }}
+  {% if not isLast %}{{ govukButton({ text: "Skip Defra account setup", href: skipHref, classes: "govuk-button--secondary" }) }}{% endif %}
+</div>

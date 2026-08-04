@@ -1,0 +1,31 @@
+{% extends "DEFRA ID/prototype/v1-0-0/_layout.html" %}
+{% set heading = "Are you the approved person for this organisation?" %}
+{% set back = "/defra-id/v1-0-0/apply/partnership" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">The approved person is legally accountable for this registration. They must be a director, partner, or someone else with authority to act for the organisation.</p>
+
+    <form method="POST" action="/defra-id/v1-0-0/apply/approved-person">
+
+      {{ govukRadios({
+        name: "approved-person-is-you",
+        fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
+        value: data['approved-person-is-you'],
+        items: [
+          { value: "yes", text: "Yes, I am the approved person" },
+          { value: "no", text: "No, it is someone else" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = svcName or "Record reprocessed or exported packaging waste" %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({ serviceName: serviceName }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: 'Scenario prototype. <a class="govuk-link" href="/defra-id/v1-0-0">Back to scenarios</a>.'
+  }) }}
+  {% if back %}
+    {{ govukBackLink({ text: "Back", href: back }) }}
+  {% endif %}
+{% endblock %}
+
+{% block pageTitle %}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}

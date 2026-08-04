@@ -1,0 +1,9 @@
+{
+  "serviceName": "Waste and Circular Economy",
+  "useServiceNavigation": true,
+  "plugins": {
+    "govuk-frontend": {
+      "rebrand": true
+    }
+  }
+}

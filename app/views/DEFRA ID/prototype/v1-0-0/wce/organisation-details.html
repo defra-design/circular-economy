@@ -1,0 +1,41 @@
+{% extends "DEFRA ID/prototype/v1-0-0/_layout.html" %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% set svcName = "Waste and Circular Economy" %}
+{% set heading = "Organisation details" %}
+{% set back = "/defra-id/v1-0-0" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if updated %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<h3 class="govuk-notification-banner__heading">' + updated + ' updated</h3>'
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Waste and Circular Economy account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Organisation ID: <strong>103508</strong></p>
+
+    <p class="govuk-body">These details are held in your Waste and Circular Economy account and shared with every service you use, so you only give them once. They are not specific to any one service.</p>
+
+    {{ govukInsetText({ text: "This organisation is not linked to Companies House, so these details were provided during registration. You can change them here." }) }}
+
+    {% for s in sections %}
+      {{ govukSummaryList({
+        card: {
+          title: { text: s.title },
+          actions: { items: [{ href: s.changeHref, text: "Change", visuallyHiddenText: s.title }] }
+        },
+        rows: s.rows
+      }) }}
+    {% endfor %}
+
+    <p class="govuk-body govuk-!-margin-top-6">Job title is not shown here. It is specific to the reprocessor or exporter registration, so it is held by that service, not in your account.</p>
+
+  </div>
+</div>
+{% endblock %}

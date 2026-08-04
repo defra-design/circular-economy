@@ -1,0 +1,19 @@
+{% extends "DEFRA ID/prototype/v1-0-0/_layout.html" %}
+{% set heading = "Is your organisation registered with Companies House?" %}
+{% set back = "/defra-id/v1-0-0/apply/activity" if data['activity'] == 'exporter' else "/defra-id/v1-0-0/apply/site-nations" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/defra-id/v1-0-0/apply/companies-house">
+      {{ govukRadios({
+        name: "companies-house", classes: "govuk-radios--inline",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        value: data['companies-house'],
+        items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

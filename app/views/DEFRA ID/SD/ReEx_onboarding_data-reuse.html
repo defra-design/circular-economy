@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReEx onboarding — data reuse across One Login · Defra ID · ReEx</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:'GDS Transport',Arial,system-ui,sans-serif;--ink:#0b0c0c;--muted:#505a5f;--line:#e2e8f0;
+  --auth:#4c2c92; --defra:#00703c; --reex:#1d70b8;
+  --cap:#1d70b8; --pre:#00703c; --derive:#0f8a86; --reask:#d4351c; --ask:#946b00; --redun:#6b7280;
+}
+body{font-family:var(--font);background:#eceef0;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.shell{position:sticky;top:0;z-index:50;background:#0b0c0c;color:#fff}
+.hd{padding:16px 22px 10px}
+.hd h1{font-size:19px;font-weight:700;letter-spacing:-0.01em}
+.hd p{font-size:12.5px;color:rgba(255,255,255,0.7);margin-top:3px;max-width:1000px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:0 22px 14px}
+.tg{display:flex;align-items:center;gap:7px}
+.tg-l{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.55)}
+.seg{display:inline-flex;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:2px}
+.seg button{font-family:var(--font);font-size:12px;font-weight:700;padding:5px 12px;border:none;background:transparent;color:rgba(255,255,255,0.8);cursor:pointer;border-radius:999px}
+.seg button.on{background:#fff;color:#0b0c0c}
+.wrap{padding:16px 22px 50px}
+.story{background:#fff;border:1px solid var(--line);border-left:4px solid var(--reex);border-radius:8px;padding:12px 15px;margin-bottom:14px;font-size:13.5px;line-height:1.55;max-width:1100px}
+.story strong{color:var(--ink)}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.stat-c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:150px}
+.stat-n{font-size:24px;font-weight:800;line-height:1}
+.stat-l{font-size:11px;color:var(--muted);margin-top:3px}
+.stat-c.red .stat-n{color:var(--reask)} .stat-c.green .stat-n{color:var(--pre)} .stat-c.amber .stat-n{color:var(--ask)}
+.grid-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table.g{border-collapse:collapse;width:100%;min-width:720px}
+table.g th,table.g td{text-align:left;vertical-align:middle;padding:0}
+.ph{color:#fff;padding:12px 14px;border-right:2px solid #fff}
+.ph .ph-n{font-size:14px;font-weight:700} .ph .ph-d{font-size:11px;opacity:0.85;margin-top:2px;font-weight:400}
+.ph.auth{background:var(--auth)} .ph.defra{background:var(--defra)} .ph.reex{background:var(--reex)}
+.ph.fld{background:#1c2b3a}
+th.colhead{position:sticky;top:0;z-index:2}
+.cat td{background:#f3f6f9;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#334155;padding:8px 14px;border-top:1px solid var(--line)}
+.frow td{border-top:1px solid #eef2f6;padding:9px 12px}
+.frow:hover td{background:#fafcfd}
+.flab{font-size:13px;font-weight:600;color:#0b0c0c;min-width:230px;max-width:280px}
+.flab .note{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.35}
+.cell{text-align:center;min-width:150px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:5px;line-height:1.2;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto;opacity:0.85}
+.c-cap{background:#e8f1fb;color:var(--cap)} .c-pre{background:#e4f2ea;color:var(--pre)} .c-derive{background:#e2f4f3;color:var(--derive)}
+.c-reask{background:#fbe9e7;color:var(--reask)} .c-ask{background:#fdf3dc;color:var(--ask)} .c-redun{background:#eef0f2;color:var(--redun)}
+.c-na{color:#c3c9cf;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend .chip{cursor:default}
+.foot{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.6;max-width:1100px}
+.foot code{background:#eef2f6;padding:1px 5px;border-radius:3px}
+.cs{display:inline-block;background:#e4f2ea;color:var(--pre);font-weight:700;font-size:10px;padding:1px 6px;border-radius:3px;letter-spacing:0.02em}
+@media(max-width:620px){.flab{min-width:150px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hd">
+    <h1>ReEx onboarding — the same data, asked once</h1>
+    <p>A new reprocessor/exporter signs in, sets up a Defra account, then enters ReEx. Every field is shown once, across the three phases — with what each phase <em>captures</em>, <em>inherits</em>, or <em>re-asks</em>. Toggle <strong>AS-IS → TO-BE</strong> to see what we no longer need to ask.</p>
+  </div>
+  <div class="bar">
+    <div class="tg"><span class="tg-l">View</span>
+      <span class="seg"><button id="v-asis" class="on" onclick="setView('asis')">AS-IS</button><button id="v-tobe" onclick="setView('tobe')">TO-BE</button></span>
+    </div>
+    <div class="tg"><span class="tg-l">One Login phase</span>
+      <span class="seg"><button id="ol-on" class="on" onclick="setOL(true)">Show</button><button id="ol-off" onclick="setOL(false)">Hide</button></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="story" id="story"></div>
+  <div class="stat" id="stat"></div>
+
+  <div class="grid-wrap">
+    <table class="g" id="grid"></table>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="foot">
+    <p><strong>Phases</strong> — <span style="color:var(--auth);font-weight:700">One Login</span> authenticates (email · password · MFA — strategic; Government Gateway today, hide the phase to see today's shape). <span style="color:var(--defra);font-weight:700">Defra ID</span> is the account: it captures identity + organisation <em>once</em>, validating the company against Companies House. <span style="color:var(--reex);font-weight:700">ReEx</span> is the service.</p>
+    <p style="margin-top:8px"><span class="cs">CustomerSync</span> In TO-BE, ReEx reads the held person + organisation record via <strong>CustomerSync</strong> (the Defra ID data-sync mechanism) and shows it to <em>confirm</em>, rather than re-asking. <strong>Now corroborated by the real schema</strong> (<code>insights/customer-sync.md</code>): the <em>Organisation</em> entity holds name, company number (<code>defra_cmcrn</code>), registered address and org email/phone, and <em>Contact</em> holds first/last name, email and phone — so the organisation record (not just identity) is exposed.</p>
+    <p style="margin-top:8px">Draft · built from the screen sets in <code>../screens/</code> (One Login, Defra ID, Re:Ex). Companion to <code>insights/reex-onboarding-journey.md</code>. Not a system spec.</p>
+  </div>
+</div>
+
+<script>
+const STATE = {
+  cap:   {t:'Captured',                 c:'c-cap'},
+  pre:   {t:'Pre-filled · CustomerSync',c:'c-pre'},
+  derive:{t:'Derived — not asked',      c:'c-derive'},
+  reask: {t:'Re-asked',                 c:'c-reask'},
+  ask:   {t:'Asked — new',              c:'c-ask'},
+  redun: {t:'Redundant with One Login', c:'c-redun'},
+  na:    {t:'—',                        c:'c-na'},
+};
+
+const DATA = [
+  {cat:'Authentication', rows:[
+    {label:'Email address', note:'The one field the auth layer passes down — inherit, never re-ask.', auth:'cap', defra:'pre', asis:'reask', tobe:'pre'},
+    {label:'Password', auth:'cap', defra:'na', asis:'na', tobe:'na'},
+    {label:'Two-factor method + mobile', note:'A security-code number for MFA — not a contact number.', auth:'cap', defra:'na', asis:'na', tobe:'na'},
+  ]},
+  {cat:'Your details (the approved person)', rows:[
+    {label:'Full name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Contact email', note:'Inherited from sign-in at Defra ID.', auth:'na', defra:'pre', asis:'reask', tobe:'pre'},
+    {label:'Contact telephone', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Memorable word + hint', note:'Gateway-era helpdesk check — dropped in the amended Defra ID screens now One Login provides MFA + account recovery.', auth:'na', defra:'na', asis:'na', tobe:'redun'},
+    {label:'Job title', note:'Genuinely new — not held by any layer.', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+  ]},
+  {cat:'Organisation', rows:[
+    {label:'Account type (personal / business / professional rep)', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
+    {label:'Charity / organisation type', note:'AS-IS re-asks “Registered charity?”; it is known from the account (and drives the exempt exit).', auth:'na', defra:'cap', asis:'reask', tobe:'derive'},
+    {label:'Registered with Companies House / Charity / neither?', auth:'na', defra:'cap', asis:'reask', tobe:'derive'},
+    {label:'Company registration number (CRN)', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Organisation / company name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Trading name', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Registered / business address', note:'Companies House–validated at Defra ID.', auth:'na', defra:'cap', asis:'reask', tobe:'pre'},
+    {label:'Business telephone + email', note:'Amended screens capture an organisation contact (“a way to reach the org if you leave”), with an option to reuse the personal details.', auth:'na', defra:'cap', asis:'na', tobe:'pre'},
+  ]},
+  {cat:'ReEx activity (service-specific)', rows:[
+    {label:'UK regulator / nation', note:'New — or derive from the registered-address nation.', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+    {label:'Reprocessing or exporting', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+    {label:'UK nations with reprocessing sites', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+    {label:'Partnership + partner names', note:'New — a candidate for Manage Account org↔org relationships later.', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+    {label:'Confirmation email (optional)', auth:'na', defra:'na', asis:'ask', tobe:'ask'},
+  ]},
+];
+
+let view = 'asis';   // asis | tobe
+let showOL = true;
+
+function chip(key){
+  const s = STATE[key];
+  if(key==='na') return '<span class="c-na">—</span>';
+  return `<span class="chip ${s.c}">${s.t}</span>`;
+}
+
+function render(){
+  const reexKey = r => view==='asis' ? r.asis : r.tobe;
+
+  // header
+  let head = `<tr>
+    <th class="colhead"><div class="ph fld"><div class="ph-n">Field</div><div class="ph-d">shown once</div></div></th>`;
+  if(showOL) head += `<th class="colhead"><div class="ph auth"><div class="ph-n">1 · One Login</div><div class="ph-d">authentication</div></div></th>`;
+  head += `<th class="colhead"><div class="ph defra"><div class="ph-n">${showOL?'2':'1'} · Defra ID</div><div class="ph-d">account — identity + organisation</div></div></th>`;
+  head += `<th class="colhead"><div class="ph reex"><div class="ph-n">${showOL?'3':'2'} · ReEx</div><div class="ph-d">service — ${view==='asis'?'submit org details (AS-IS)':'confirm + ask new (TO-BE)'}</div></div></th></tr>`;
+
+  let body = '';
+  for(const grp of DATA){
+    const span = showOL ? 4 : 3;
+    body += `<tr class="cat"><td colspan="${span}">${grp.cat}</td></tr>`;
+    for(const r of grp.rows){
+      body += `<tr class="frow"><td class="flab">${r.label}${r.note?`<span class="note">${r.note}</span>`:''}</td>`;
+      if(showOL) body += `<td class="cell">${chip(r.auth)}</td>`;
+      body += `<td class="cell">${chip(r.defra)}</td>`;
+      body += `<td class="cell">${chip(reexKey(r))}</td></tr>`;
+    }
+  }
+  document.getElementById('grid').innerHTML = head + body;
+
+  // story
+  const asisReask = DATA.flatMap(g=>g.rows).filter(r=>r.asis==='reask').length;
+  const asisAsk   = DATA.flatMap(g=>g.rows).filter(r=>r.asis==='reask'||r.asis==='ask').length;
+  const tobeAsk   = DATA.flatMap(g=>g.rows).filter(r=>r.tobe==='ask').length;
+  const tobePre   = DATA.flatMap(g=>g.rows).filter(r=>r.tobe==='pre').length;
+  const tobeDer   = DATA.flatMap(g=>g.rows).filter(r=>r.tobe==='derive').length;
+
+  document.getElementById('story').innerHTML = view==='asis'
+    ? `<strong>AS-IS — ReEx re-collects what Defra ID already holds.</strong> The “submit your organisation details” form asks <strong>${asisAsk}</strong> things, of which <strong style="color:var(--reask)">${asisReask}</strong> are data the account already captured and Companies House already validated — charity status, CRN, organisation name, address and the person's name, email and phone. It also bounces the user out to a separate per-regulator Defra form.`
+    : `<strong>TO-BE — ask once, then confirm.</strong> ReEx pulls the held record via <span class="cs">CustomerSync</span> — <strong style="color:var(--pre)">${tobePre}</strong> fields pre-filled to confirm, <strong style="color:var(--derive)">${tobeDer}</strong> derived (not asked) — and asks only the <strong style="color:var(--ask)">${tobeAsk}</strong> genuinely new, service-specific questions. Zero re-asks; one seamless journey.`;
+
+  // stats
+  const stats = view==='asis'
+    ? [['red',asisReask,'fields re-asked'],['',asisAsk,'ReEx questions (AS-IS)'],['',0,'pre-filled']]
+    : [['green',tobePre+tobeDer,'inherited / derived'],['amber',tobeAsk,'new questions'],['red',0,'re-asks']];
+  document.getElementById('stat').innerHTML = stats.map(s=>`<div class="stat-c ${s[0]}"><div class="stat-n">${s[1]}</div><div class="stat-l">${s[2]}</div></div>`).join('');
+
+  // legend
+  const keys = view==='asis' ? ['cap','pre','reask','ask','na'] : ['cap','pre','derive','ask','redun','na'];
+  document.getElementById('legend').innerHTML = '<span class="tg-l" style="color:var(--muted)">Key</span>' + keys.map(k=>chip(k)).join('');
+}
+
+function setView(v){ view=v; document.getElementById('v-asis').classList.toggle('on',v==='asis'); document.getElementById('v-tobe').classList.toggle('on',v==='tobe'); render(); }
+function setOL(b){ showOL=b; document.getElementById('ol-on').classList.toggle('on',b); document.getElementById('ol-off').classList.toggle('on',!b); render(); }
+render();
+</script>
+</body>
+</html>

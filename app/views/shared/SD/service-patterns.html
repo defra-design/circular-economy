@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service patterns — cross-regime reuse map</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;font-size:14px}
+
+.hdr{background:#1a2332;color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:200;border-bottom:3px solid #2e86c1}
+.hdr-title{font-size:17px;font-weight:700}
+.hdr-sub{font-size:11.5px;color:#94a3b8;margin-top:3px}
+
+/* ── Tabs ── */
+.tabs{background:#0f172a;display:flex;border-bottom:1px solid #1e293b;position:sticky;top:50px;z-index:199}
+.tab{flex:0 0 auto;padding:11px 22px;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#94a3b8;background:transparent;border:none;border-bottom:3px solid transparent;cursor:pointer;font-family:inherit;transition:all .12s;text-transform:uppercase}
+.tab:hover{color:#cbd5e1;background:#1e293b}
+.tab.on{color:#fff;background:#1a2332;border-bottom-color:#2e86c1}
+.tab .tab-n{display:inline-block;font-size:11.5px;background:#334155;color:#cbd5e1;padding:1px 7px;border-radius:9px;margin-left:6px;letter-spacing:0;vertical-align:1px}
+.tab.on .tab-n{background:#2e86c1;color:#fff}
+
+.stats{display:flex;gap:0;background:#fff;border-bottom:1px solid #cbd5e1}
+.stat{flex:1;padding:10px 14px;border-right:1px solid #cbd5e1;min-width:0}
+.stat:last-child{border-right:none}
+.stat-n{font-size:24px;font-weight:700;color:#1a252f;line-height:1}
+.stat-n span{font-size:15px;font-weight:400;color:#94a3b8}
+.stat-l{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+.filters{padding:8px 18px;background:#fff;border-bottom:1px solid #cbd5e1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:96px;z-index:198}
+.fl{font-size:11.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;min-width:48px}
+.fb{font-size:11.5px;padding:3px 10px;border-radius:16px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600;transition:all .12s;white-space:nowrap;color:#475569;font-family:inherit}
+.fb:hover{border-color:#94a3b8;color:#1a252f}
+.fb.on{color:#fff;border-color:transparent}
+.fb[data-f="all"].on,.fb[data-f="expand"].on{background:#1a2332}
+.fb[data-f="same"].on,.fb[data-f="universal"].on{background:#1e5631}
+.fb[data-f="param"].on,.fb[data-f="broad"].on{background:#1a5276}
+.fb[data-f="formula"].on,.fb[data-f="specific"].on{background:#92400e}
+.fb[data-f="emerging"].on,.fb[data-f="frag"].on{background:#641e16}
+.fb[data-f="dwt"].on{background:#4c2c92}
+.fb[data-f="now"].on{background:#1a5276}
+.fb[data-f="batpkg"].on{background:#1e3a5f}
+.fsep{width:1px;height:18px;background:#cbd5e1;margin:0 2px;flex-shrink:0}
+
+.ctx{background:#1a2332;color:#94a3b8;font-size:12px;line-height:1.65;padding:8px 18px;display:flex;gap:8px;align-items:flex-start}
+.ctx-icon{color:#2e86c1;font-size:14px;flex-shrink:0;margin-top:1px}
+.ctx strong{color:#7dd3fc}
+
+.wrap{overflow-x:auto;padding:0 18px}
+
+table{border-collapse:collapse;width:100%;min-width:980px;margin-top:14px}
+thead th{background:#1a2332;color:#fff;font-size:11.5px;font-weight:700;padding:8px 10px;text-align:left;border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+thead th.tc{text-align:center}
+thead th:first-child{width:34px;text-align:center}
+thead th.regime-col{font-size:11px}
+
+tbody tr.pat-row{cursor:pointer;transition:background .1s}
+tbody tr.pat-row:hover td{background:#eef5fd !important}
+tbody tr.pat-row.open td{background:#e8f3fc !important}
+tbody tr.pat-row td{border:0.5px solid #cbd5e1;padding:8px 10px;vertical-align:middle}
+tbody tr.pat-row td:first-child{text-align:center;font-weight:700;font-size:12px;color:#94a3b8;border-left:3px solid transparent}
+tbody tr.pat-row.s-same td:first-child,tbody tr.pat-row.s-universal td:first-child{border-left-color:#27ae60}
+tbody tr.pat-row.s-param td:first-child,tbody tr.pat-row.s-broad td:first-child{border-left-color:#2e86c1}
+tbody tr.pat-row.s-formula td:first-child,tbody tr.pat-row.s-specific td:first-child{border-left-color:#f59e0b}
+tbody tr.pat-row.s-emerging td:first-child,tbody tr.pat-row.s-frag td:first-child{border-left-color:#e74c3c}
+tbody tr.pat-row.s-dwt td:first-child{border-left-color:#6d28d9}
+tbody tr.pat-row:nth-child(4n+1) td,tbody tr.pat-row:nth-child(4n+2) td{background:#fff}
+tbody tr.pat-row:nth-child(4n+3) td,tbody tr.pat-row:nth-child(4n+4) td{background:#f8fafc}
+
+.pat-title{font-size:13px;font-weight:600;color:#1a252f;line-height:1.35}
+.pat-sub{font-size:11px;color:#64748b;margin-top:2px;font-style:italic}
+.chev{display:inline-block;margin-left:6px;font-size:10px;color:#94a3b8;transition:transform .18s;vertical-align:middle}
+.open .chev{transform:rotate(90deg)}
+
+.cell-r{text-align:center;font-size:12px;line-height:1.4}
+.cell-r .marker{display:inline-block;font-weight:700;font-size:15px;line-height:1}
+.cell-r .marker.now,.cell-r .marker.full{color:#1e5631}
+.cell-r .marker.future{color:#2e86c1}
+.cell-r .marker.partial{color:#f59e0b;font-size:13px}
+.cell-r .marker.likely{color:#94a3b8;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.cell-r .marker.none{color:#cbd5e1}
+.cell-r .qual{display:block;font-size:10.5px;color:#64748b;margin-top:1px;font-style:italic}
+
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;line-height:1.5}
+.b-same,.b-universal{background:#d5f5e3;color:#1e5631}
+.b-param,.b-broad{background:#d6eaf8;color:#1a5276}
+.b-formula,.b-specific{background:#fef3c7;color:#92400e}
+.b-emerging,.b-frag{background:#f5b7b1;color:#641e16}
+.b-dwt{background:#e0d9f6;color:#4c2c92}
+
+tr.pat-detail{display:none}
+tr.pat-detail.show{display:table-row}
+tr.pat-detail td{padding:10px 14px 14px 50px;border:0.5px solid #cbd5e1;border-top:none;background:#e8f3fc !important}
+.detail-inner{font-size:12.5px;line-height:1.65;color:#334155;max-width:920px}
+.detail-inner strong{color:#1a252f;font-weight:600}
+.detail-inner .saving{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#1a2332;color:#fff;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.detail-inner .universals{display:block;margin-top:6px;font-size:11.5px;color:#64748b}
+.detail-inner .universals strong{color:#1a5276}
+
+.legend{background:#fff;border-top:1px solid #cbd5e1;padding:14px 18px;display:flex;gap:32px;flex-wrap:wrap}
+.leg-grp{display:flex;flex-direction:column;gap:5px}
+.leg-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:1px}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#334155}
+.leg-marker{display:inline-flex;align-items:center;justify-content:center;width:18px;height:14px;font-weight:700}
+.leg-marker.now,.leg-marker.full{color:#1e5631;font-size:15px}
+.leg-marker.future{color:#2e86c1;font-size:15px}
+.leg-marker.partial{color:#f59e0b;font-size:13px}
+.leg-marker.likely{color:#94a3b8;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.leg-marker.none{color:#cbd5e1;font-size:15px}
+
+.foot{padding:14px 18px 36px;font-size:12px;color:#64748b;line-height:1.6;background:#fff;border-top:1px solid #cbd5e1}
+.foot strong{color:#1a252f}
+
+tr.grp td{background:#1a2332;color:#cbd5e1;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border:0.5px solid #cbd5e1}
+tr.pat-row.filtered-out{display:none}
+tr.pat-detail.filtered-out{display:none !important}
+
+/* EPR-tab focus mode */
+table.bat-pkg .tc-wee,table.bat-pkg .tc-reex,table.bat-pkg .tc-dwt,table.bat-pkg .tc-fut{display:none}
+table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
+
+/* Per-tab show/hide */
+.view{display:none}
+.view.on{display:block}
+
+/* ── Universal patterns tab — GOV.UK / GDS guidance style ── */
+.gds-view{background:#fff}
+.gds-view .gds-wrap{max-width:920px;margin:0 auto;padding:44px 24px 80px;font-family:arial,"Helvetica Neue",Helvetica,sans-serif;color:#0b0c0c;font-size:19px;line-height:1.31}
+.gds-view .gds-caption{display:block;font-size:19px;color:#505a5f;font-weight:400;margin-bottom:5px}
+.gds-view h1{font-size:43px;line-height:1.09;font-weight:700;letter-spacing:-.01em;margin:0 0 22px}
+.gds-view .gds-lead{font-size:24px;line-height:1.32;margin:0 0 20px;max-width:30em}
+.gds-view .gds-body{font-size:19px;line-height:1.31;margin:0 0 20px;max-width:38em}
+.gds-view .gds-h2{font-size:32px;line-height:1.13;font-weight:700;margin:0 0 16px;scroll-margin-top:120px}
+.gds-view a{color:#1d70b8;text-decoration:underline;text-underline-offset:.1em}
+.gds-view a:hover{color:#003078}
+.gds-view strong{font-weight:700}
+.gds-view .gds-break{border:0;border-top:2px solid #b1b4b6;margin:44px 0}
+.gds-view .gds-contents{border-top:1px solid #b1b4b6;padding-top:10px;margin-bottom:14px}
+.gds-view .gds-contents-h{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.gds-view .gds-contents ol{padding-left:22px;margin:0}
+.gds-view .gds-contents li{margin-bottom:7px}
+.gds-view table.govuk-table{border-collapse:collapse;width:100%;min-width:0;margin:0 0 26px;font-size:19px}
+.gds-view table.govuk-table caption{text-align:left;font-weight:700;font-size:15px;color:#505a5f;text-transform:uppercase;letter-spacing:.04em;padding:0 0 10px}
+.gds-view table.govuk-table th,.gds-view table.govuk-table td{padding:11px 20px 11px 0;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #b1b4b6;line-height:1.3;white-space:normal}
+.gds-view table.govuk-table thead th{position:static;background:#fff;color:#0b0c0c;font-weight:700;font-size:19px;z-index:auto}
+.gds-view table.govuk-table thead th:first-child{width:auto;text-align:left}
+.gds-view table.govuk-table tbody th{font-weight:700;width:240px}
+.gds-view .gds-includes{display:block;margin-top:6px;font-size:16px;color:#505a5f;line-height:1.3}
+.gds-view .gds-only{display:inline-block;font-size:13px;font-weight:700;color:#594d00;background:#fff7bf;padding:1px 7px;border-radius:3px;margin-left:6px;letter-spacing:.02em;vertical-align:2px}
+.gds-view .gds-dash{color:#b1b4b6}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-title">Service patterns — cross-regime reuse map</div>
+  <div class="hdr-sub">Two lenses on what can be built once and reused &nbsp;·&nbsp; EPR service composites + regulator patterns across waste &amp; circular economy &nbsp;·&nbsp; DEFRA Discovery Phase &nbsp;·&nbsp; May 2026</div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="universal" onclick="setTab('universal')">Universal patterns <span class="tab-n">7+7</span></button>
+  <button class="tab"    data-tab="epr" onclick="setTab('epr')">Service composites <span class="tab-n">18</span></button>
+  <button class="tab"    data-tab="dwt" onclick="setTab('dwt')">DWT by actor <span class="tab-n">13</span></button>
+  <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">12</span></button>
+</div>
+
+<!-- ══════════ TAB 0 — Universal patterns (GDS guidance style) ══════════ -->
+<div class="view gds-view on" id="view-universal">
+  <div class="gds-wrap">
+
+    <span class="gds-caption">Cross-regime service design · DEFRA Discovery 2026</span>
+    <h1>Universal service patterns</h1>
+
+    <p class="gds-lead">Across batteries, packaging, WEEE, permitting and waste tracking, the interactions people have with a regulatory service reduce to a small, repeatable set of patterns.</p>
+
+    <p class="gds-body">Designing and building these <strong>once</strong> — rather than per task or per regime — is the basis for a shared, reusable platform. Every regulated interaction has two sides: <strong>front-stage actors</strong> (producers, compliance schemes, operators) perform seven patterns, and <strong>regulators</strong> perform seven in response. Most regulator patterns are the mirror image of a front-stage one, plus two that only regulators perform.</p>
+
+    <nav class="gds-contents" aria-label="Contents">
+      <div class="gds-contents-h">Contents</div>
+      <ol>
+        <li><a href="#u-front">Front-stage actor patterns</a></li>
+        <li><a href="#u-reg">Regulator patterns</a></li>
+        <li><a href="#u-mirror">How the two sides mirror</a></li>
+        <li><a href="#u-test">Platform or service — the test</a></li>
+        <li><a href="#u-account">The shared account layer</a></li>
+        <li><a href="#u-teams">Platform team or service team</a></li>
+      </ol>
+    </nav>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-front">Front-stage actor patterns</h2>
+    <p class="gds-body">What a producer, compliance scheme or operator is trying to do when they use the service — regardless of which regime they are in.</p>
+    <table class="govuk-table">
+      <caption>Eight patterns · producers, ReExers, carriers, schemes, operators</caption>
+      <thead><tr><th>Pattern</th><th>What the user is doing</th><th>Team</th></tr></thead>
+      <tbody>
+        <tr><th>Proving identity &amp; authority</th><td>Confirming who the user is and whether they're authorised to act.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Giving organisation details once</th><td>Providing the organisation record once, to be reused across every service.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Submitting information</th><td>Providing data, evidence or declarations to the service.</td><td><span class="badge b-broad">Platform + edge</span></td></tr>
+        <tr><th>Making a payment</th><td>Paying fees, charges or liabilities in a traceable way.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Making changes</th><td>Checking, correcting or updating previously submitted information.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Tracking status</th><td>Understanding progress, deadlines and what happens next.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Receiving notifications</th><td>Being informed about decisions, deadlines or issues.</td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Managing submitted information</th><td>Viewing, reviewing and reusing past submissions and records.</td><td><span class="badge b-universal">Platform</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-reg">Regulator patterns</h2>
+    <p class="gds-body">What a regulator is doing in response. These are abstracted from the RPD, DWT and ReEx task lists so a single pattern covers every regime — rather than a task-specific action such as “approve a registration or accreditation”. The <span class="gds-includes" style="display:inline">grey text</span> shows the task-specific work each pattern absorbs.</p>
+    <table class="govuk-table">
+      <caption>Seven patterns · any regulator, any regime</caption>
+      <thead><tr><th>Pattern</th><th>What the regulator is doing</th><th>Team</th></tr></thead>
+      <tbody>
+        <tr><th>Setting the rules</th><td>Defining, publishing and maintaining the requirements, guidance and validation logic that regulated parties must meet.<span class="gds-includes">Includes: publish guidance · define reporting, validation &amp; classification rules · maintain permitting frameworks.</span></td><td><span class="badge b-specific">Service</span></td></tr>
+        <tr><th>Authorising participants</th><td>Granting, refusing, suspending or revoking the registrations, accreditations, permits and access that let an organisation operate.<span class="gds-includes">Includes: review, approve &amp; reject registrations and accreditations · approve delegated users and permissions · suspend or revoke.</span></td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Maintaining records</th><td>Holding accurate, current records of regulated organisations, their status, relationships and history.<span class="gds-includes">Includes: maintain producer, operator &amp; site records · manage scheme relationships · review organisation changes · access audit trails.</span></td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Assessing submissions</th><td>Receiving, validating and verifying data, evidence and declarations, and determining whether they meet the rules.<span class="gds-includes">Includes: receive &amp; validate submissions · review anomalies and resubmissions · verify evidence · confirm evidence against physical material · reconcile obligations.</span></td><td><span class="badge b-broad">Platform + edge</span></td></tr>
+        <tr><th>Monitoring activity</th><td>Watching flows, balances, payments and risk indicators across the system to surface anomalies and trends.<span class="gds-includes">Includes: monitor risk indicators, waste movements, evidence balances, fee status &amp; market activity · compare historical patterns · identify non-compliance.</span></td><td><span class="badge b-universal">Platform</span></td></tr>
+        <tr><th>Investigating and enforcing</th><td>Probing suspected non-compliance and taking graduated action — from queries and interventions through to sanctions and case management.<span class="gds-includes">Includes: open investigations &amp; cases · request additional evidence · coordinate interventions · escalate, suspend or revoke · manage end-to-end cases.</span></td><td><span class="badge b-broad">Platform + edge</span></td></tr>
+        <tr><th>Communicating and reporting</th><td>Issuing decisions, notices and queries to organisations, and producing assurance reporting and trend insight for oversight and policy.<span class="gds-includes">Includes: contact organisations · support dispute resolution · produce operational, compliance, assurance &amp; intelligence reporting · analyse trends.</span></td><td><span class="badge b-broad">Platform + edge</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-mirror">How the two sides mirror</h2>
+    <p class="gds-body">Most regulator patterns are the inverse of a front-stage one — two sides of the same interaction. Two regulator patterns have no front-stage equivalent, because only the regulator performs them.</p>
+    <table class="govuk-table">
+      <caption>Front-stage ↔ regulator</caption>
+      <thead><tr><th>Front-stage actor does…</th><th>Regulator does…</th></tr></thead>
+      <tbody>
+        <tr><th>Proving identity</th><td>Authorising participants</td></tr>
+        <tr><th>Submitting information</th><td>Assessing submissions</td></tr>
+        <tr><th>Making a payment</th><td>Monitoring activity <span class="gds-includes" style="display:inline">(fees &amp; payment oversight)</span></td></tr>
+        <tr><th>Making changes</th><td>Maintaining records</td></tr>
+        <tr><th>Tracking status</th><td>Monitoring activity</td></tr>
+        <tr><th>Receiving notifications</th><td>Communicating and reporting</td></tr>
+        <tr><th>Managing submitted information</th><td>Communicating and reporting</td></tr>
+        <tr><th><span class="gds-dash">—</span></th><td>Setting the rules <span class="gds-only">regulator-only</span></td></tr>
+        <tr><th><span class="gds-dash">—</span></th><td>Investigating and enforcing <span class="gds-only">regulator-only</span></td></tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-test">Platform or service — the test</h2>
+    <p class="gds-body">These patterns are the same whichever actor performs them — a packaging producer, a ReExer, a DWT carrier, a compliance scheme or a treatment operator. The actor and the regime are the variables; the pattern is the constant. For any capability, ask: <strong>does it change when the actor or regime changes?</strong></p>
+    <table class="govuk-table">
+      <caption>Classification</caption>
+      <thead><tr><th>If…</th><th>Then it is…</th></tr></thead>
+      <tbody>
+        <tr><th>It does not change</th><td><span class="badge b-universal">Platform</span> Build once, serve every actor and regime.</td></tr>
+        <tr><th>Only the data or the rule changes</th><td><span class="badge b-broad">Platform + edge</span> Shared engine, with a service- or policy-owned edge.</td></tr>
+        <tr><th>The whole thing changes</th><td><span class="badge b-specific">Service</span> Owned by a regime or policy team.</td></tr>
+      </tbody>
+    </table>
+    <p class="gds-body">The <strong>Team</strong> column in the two tables above applies this test to each pattern.</p>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-account">The shared account layer</h2>
+    <p class="gds-body">Under every pattern on both sides sits one record: the <strong>organisation, and the people authorised to act for it</strong>. Give the details once, reuse them across every service — a producer, a ReExer and a carrier all rely on the same record. It is the most cross-cutting capability in the estate, and the clearest single thing a platform team would own. This is the Defra ID / Manage Account layer.</p>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-teams">Platform team or service team</h2>
+    <p class="gds-body">The constants belong to the platform; the variables belong to the service.</p>
+    <table class="govuk-table">
+      <caption>Who owns what</caption>
+      <thead><tr><th>A W&amp;CE platform team owns</th><th>A digital service (regime / policy) team owns</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Identity and the shared organisation record; the submission lifecycle; payments; evidence notes; the assessment &amp; determination workflow; registers; investigations; cross-regulator coordination.</td>
+          <td>POM and declaration schemas; obligation formulas; regime guidance and validation rules; statutory enforcement powers; regime-specific content and editorial.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="gds-break">
+
+    <p class="gds-body" style="color:#505a5f;font-size:16px">Open the <a href="#" onclick="setTab('epr');return false;">Service composites</a> and <a href="#" onclick="setTab('reg');return false;">Regulator patterns</a> tabs to see how these patterns map to concrete, reusable services across each regime — including ReEx and DWT.</p>
+
+  </div>
+</div>
+
+<!-- ══════════ TAB 1 — EPR service composites ══════════ -->
+<div class="view" id="view-epr">
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="epr-count">18<span>/18</span></div><div class="stat-l">Patterns shown</div></div>
+    <div class="stat"><div class="stat-n">6</div><div class="stat-l">Same shape — high reuse</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Parameterised reuse</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">Same pattern, regime formula</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">Emerging horizontals</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">DWT waste-tracking loop</div></div>
+  </div>
+
+  <div class="filters">
+    <span class="fl">Reuse</span>
+    <button class="fb on" data-f="all"      onclick="eprReuse('all',this)">All</button>
+    <button class="fb"    data-f="same"     onclick="eprReuse('same',this)">Same shape</button>
+    <button class="fb"    data-f="param"    onclick="eprReuse('param',this)">Parameterised</button>
+    <button class="fb"    data-f="formula"  onclick="eprReuse('formula',this)">Regime formula</button>
+    <button class="fb"    data-f="emerging" onclick="eprReuse('emerging',this)">Emerging</button>
+    <button class="fb"    data-f="dwt"      onclick="eprReuse('dwt',this)">DWT-specific</button>
+    <span class="fsep"></span>
+    <button class="fb" data-f="now"    onclick="eprToggleNow(this)">Live in 2+ regimes today</button>
+    <button class="fb" data-f="batpkg" onclick="eprToggleBatPkg(this)">Bat + Pkg focus</button>
+    <span class="fsep"></span>
+    <button class="fb" data-f="expand" onclick="eprExpand(true)">Expand all</button>
+    <button class="fb" onclick="eprExpand(false)">Collapse</button>
+  </div>
+
+  <div class="ctx">
+    <span class="ctx-icon">ⓘ</span>
+    <span>Front-stage regimes are organised vertically by policy team but the underlying <strong>service composites</strong> are largely the same. <strong>ReEx</strong> (the reprocessor / exporter side of packaging EPR) and <strong>DWT</strong> (Digital Waste Tracking / carriers) are shown alongside the EPR regimes: ReEx lights up the accreditation and evidence-note composites; DWT reuses the universal onboarding composites (register, identity, pay, public register) and adds its own <strong>waste-tracking loop</strong> (rows 14–18) — create a record, assign a movement, confirm handover, confirm receipt, record the outcome — which has no EPR equivalent. <strong>Same shape</strong> = build once, reuse directly. <strong>Parameterised</strong> = same flow, regime-specific data. <strong>Regime formula</strong> = engine reusable, content owned by policy. <strong>Emerging</strong> = horizontal capabilities not yet implemented anywhere.</span>
+  </div>
+
+  <div class="wrap">
+  <table id="epr-table">
+    <thead>
+      <tr>
+        <th class="tc">#</th>
+        <th style="min-width:240px">Composite pattern</th>
+        <th class="tc tc-pkg" style="min-width:82px">Packaging</th>
+        <th class="tc tc-bat" style="min-width:82px">Batteries</th>
+        <th class="tc tc-wee" style="min-width:82px">WEEE</th>
+        <th class="tc tc-reex" style="min-width:82px">ReEx</th>
+        <th class="tc tc-dwt" style="min-width:82px">DWT</th>
+        <th class="tc tc-fut" style="min-width:82px">Future EPRs</th>
+        <th style="min-width:150px">Sharedness</th>
+      </tr>
+    </thead>
+    <tbody id="epr-tbody"></tbody>
+  </table>
+  </div>
+
+  <div class="legend">
+    <div class="leg-grp">
+      <div class="leg-lbl">Regime status</div>
+      <div class="leg-item"><span class="leg-marker now">●</span>Live today</div>
+      <div class="leg-item"><span class="leg-marker future">○</span>Upcoming / future obligation</div>
+      <div class="leg-item"><span class="leg-marker likely">likely</span>Projected for future EPRs</div>
+      <div class="leg-item"><span class="leg-marker none">—</span>Not applicable in this regime</div>
+    </div>
+    <div class="leg-grp">
+      <div class="leg-lbl">Sharedness category</div>
+      <div class="leg-item"><span class="badge b-same">Same shape</span>Build once, reuse directly across regimes</div>
+      <div class="leg-item"><span class="badge b-param">Parameterised</span>Same flow, regime-specific schema or units</div>
+      <div class="leg-item"><span class="badge b-formula">Regime formula</span>Engine shared, calculation owned by policy</div>
+      <div class="leg-item"><span class="badge b-emerging">Emerging</span>Horizontal capability — not yet built anywhere</div>
+      <div class="leg-item"><span class="badge b-dwt">DWT-specific</span>The waste-tracking loop — unique to Digital Waste Tracking</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <strong>How to read the savings argument.</strong> Patterns with green left-edges are pure horizontal plumbing — UR done for one regime largely transfers to the others, and a single technical implementation serves all. Blue and amber rows save development effort but require regime-specific content design. Red rows are net-new capabilities that will need to be built somewhere — building them as horizontals from the outset avoids three parallel implementations later.
+  </div>
+</div>
+
+<!-- ══════════ TAB — DWT by actor (composite × actor matrix) ══════════ -->
+<div class="view" id="view-dwt">
+  <div class="stats">
+    <div class="stat"><div class="stat-n">13</div><div class="stat-l">DWT composites</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Onboarding — reused</div></div>
+    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Waste-tracking loop</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Front-stage actors</div></div>
+  </div>
+
+  <div class="ctx">
+    <span class="ctx-icon">ⓘ</span>
+    <span>The same 13 DWT composites as the <strong>Service composites</strong> tab, but broken down by <strong>actor</strong> rather than by regime. <strong>Onboarding</strong> (register, identity, account, pay) is reused from the shared library and looks like every other scheme. The <strong>waste-tracking loop</strong> is DWT's own: a record passes from producer to carrier to receiver, each confirming their step. No single actor does the whole loop — that hand-off structure is what makes DWT different. The <strong>receiver</strong> is where DWT meets ReEx: a reprocessor or exporter takes waste in as a receiver and records the outcome.</span>
+  </div>
+
+  <div class="wrap">
+  <table id="dwt-table">
+    <thead>
+      <tr>
+        <th class="tc">#</th>
+        <th style="min-width:260px">Composite pattern</th>
+        <th class="tc" style="min-width:90px">Producer</th>
+        <th class="tc" style="min-width:90px">Carrier</th>
+        <th class="tc" style="min-width:90px">Receiver</th>
+        <th class="tc" style="min-width:90px">Broker</th>
+        <th style="min-width:150px">Sharedness</th>
+      </tr>
+    </thead>
+    <tbody id="dwt-tbody"></tbody>
+  </table>
+  </div>
+
+  <div class="legend">
+    <div class="leg-grp">
+      <div class="leg-lbl">Actor performs the composite</div>
+      <div class="leg-item"><span class="leg-marker full">●</span>Yes — this actor does it</div>
+      <div class="leg-item"><span class="leg-marker none">—</span>Not this actor</div>
+    </div>
+    <div class="leg-grp">
+      <div class="leg-lbl">Sharedness</div>
+      <div class="leg-item"><span class="badge b-same">Same shape</span>Reused directly from the shared library</div>
+      <div class="leg-item"><span class="badge b-param">Parameterised</span>Same flow, DWT-specific data</div>
+      <div class="leg-item"><span class="badge b-dwt">DWT-specific</span>The waste-tracking loop — unique to DWT</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <strong>How to read this.</strong> Read across a row to see which actors touch a composite; read down an actor to see their journey. The onboarding block is identical to every other scheme — a strong reuse case. The waste-tracking loop is a chain of single-actor steps joined by confirmations and notifications, which is structurally unlike the submit-and-assess shape of the EPR regimes. Source: <code>data/dwt-capabilities.json</code>.
+  </div>
+</div>
+
+<!-- ══════════ TAB 2 — Regulator patterns ══════════ -->
+<div class="view" id="view-reg">
+  <div class="stats">
+    <div class="stat"><div class="stat-n" id="reg-count">12<span>/12</span></div><div class="stat-l">Patterns shown</div></div>
+    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Universal — every regime</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Broad reuse</div></div>
+    <div class="stat"><div class="stat-n">1</div><div class="stat-l">EPR-specific</div></div>
+    <div class="stat"><div class="stat-n">1</div><div class="stat-l">Fragmented today</div></div>
+  </div>
+
+  <div class="filters">
+    <span class="fl">Reuse</span>
+    <button class="fb on" data-f="all"       onclick="regReuse('all',this)">All</button>
+    <button class="fb"    data-f="universal" onclick="regReuse('universal',this)">Universal</button>
+    <button class="fb"    data-f="broad"     onclick="regReuse('broad',this)">Broad reuse</button>
+    <button class="fb"    data-f="specific"  onclick="regReuse('specific',this)">EPR-specific</button>
+    <button class="fb"    data-f="frag"      onclick="regReuse('frag',this)">Fragmented today</button>
+    <span class="fsep"></span>
+    <button class="fb" data-f="expand" onclick="regExpand(true)">Expand all</button>
+    <button class="fb" onclick="regExpand(false)">Collapse</button>
+  </div>
+
+  <div class="ctx">
+    <span class="ctx-icon">ⓘ</span>
+    <span>Regulator work is structurally repeatable across regimes. An <strong>EA officer</strong> assessing a packaging producer registration is doing the same task as an <strong>OPSS</strong> officer reviewing a battery scheme application or a <strong>SEPA</strong> officer approving a waste carrier. Each row is a composite pattern built from the seven universal regulator patterns: authenticating, assessing, determining, communicating, monitoring, investigating, generating insight. The columns show coverage across the main waste and circular economy regimes.</span>
+  </div>
+
+  <div class="wrap">
+  <table id="reg-table">
+    <thead>
+      <tr>
+        <th class="tc">#</th>
+        <th style="min-width:240px">Composite pattern</th>
+        <th class="tc regime-col" style="min-width:78px">EPR (pkg / bat / WEEE)</th>
+        <th class="tc regime-col" style="min-width:78px">Permitting</th>
+        <th class="tc regime-col" style="min-width:78px">Waste carriers / brokers</th>
+        <th class="tc regime-col" style="min-width:78px">Digital Waste Tracking</th>
+        <th class="tc regime-col" style="min-width:78px">Future EPRs</th>
+        <th style="min-width:140px">Reuse category</th>
+      </tr>
+    </thead>
+    <tbody id="reg-tbody"></tbody>
+  </table>
+  </div>
+
+  <div class="legend">
+    <div class="leg-grp">
+      <div class="leg-lbl">Coverage in regime</div>
+      <div class="leg-item"><span class="leg-marker full">●</span>Pattern is in active regulator use</div>
+      <div class="leg-item"><span class="leg-marker partial">◐</span>Partial — present in some sub-regimes only</div>
+      <div class="leg-item"><span class="leg-marker likely">likely</span>Projected for future EPRs</div>
+      <div class="leg-item"><span class="leg-marker none">—</span>Not applicable in this regime</div>
+    </div>
+    <div class="leg-grp">
+      <div class="leg-lbl">Reuse category</div>
+      <div class="leg-item"><span class="badge b-universal">Universal</span>Applies in every regime — highest consolidation prize</div>
+      <div class="leg-item"><span class="badge b-broad">Broad reuse</span>Applies in most regimes with minor variation</div>
+      <div class="leg-item"><span class="badge b-specific">EPR-specific</span>Unique to producer responsibility regimes</div>
+      <div class="leg-item"><span class="badge b-frag">Fragmented today</span>Applies everywhere but currently siloed across regulators</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <strong>How to read this.</strong> Green-edged rows are the strongest case for shared regulator services — universal patterns where the same officer task repeats across packaging, batteries, WEEE, permitting, waste carriers and DWT. The red-edged row is the most fragmented composite in the matrix today: devolved regulator coordination is largely email-and-Excel across every regime, a ready-made horizontal opportunity. <strong>Caveat:</strong> statutory powers vary by regulator and regime — a shared workspace must respect, not flatten, those differences.
+  </div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════
+   Tab switching
+   ════════════════════════════════════════ */
+function setTab(t){
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + t));
+  syncStickyTops();
+}
+
+/* ════════════════════════════════════════
+   EPR — service composites (13 patterns)
+   ════════════════════════════════════════ */
+const EPR_PATTERNS = [
+  {n:'01', title:'Register an organisation as a producer', sub:'Universal: proving identity + submitting information + notifications',
+   pkg:{s:'now'}, bat:{s:'now'}, wee:{s:'now'}, reex:{s:'now'}, dwt:{s:'now', q:'carrier / operator'}, fut:{s:'now'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Every EPR regime opens with this. The interaction pattern, validation needs, and post-registration flow are identical across packaging, batteries and WEEE — only the regime-specific identifiers (BPRN, etc.) differ. <strong>Build once as a Producer Identity Service.</strong> Resolves the AS-IS gap flagged in the discovery summary: no shared producer ID across batteries, packaging and WEEE obligations, and duplicate identity risk when schemes submit members without existing codes.'},
+
+  {n:'02', title:'Prove identity + delegate authority', sub:'Universal: proving identity (with authorisation overlay)',
+   pkg:{s:'now'}, bat:{s:'now'}, wee:{s:'now'}, reex:{s:'now'}, dwt:{s:'now'}, fut:{s:'now'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Authorised Signatory, Delegated Authority, and acting-on-behalf-of (BCS, agent, parent company) are concepts present in every EPR regime. Currently fragmented and largely out-of-service — batteries managed via paper form and Excel tracking. <strong>One Authorisation & Delegation Service serves all regimes.</strong> Plays into the wider Defra ID direction.'},
+
+  {n:'03', title:'Submit POM data (annual or periodic)', sub:'Universal: submitting information + tracking status',
+   pkg:{s:'now', q:'quarterly'}, bat:{s:'now', q:'annual / quarterly'}, wee:{s:'now', q:'quarterly'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'now'},
+   shared:'param', label:'Parameterised',
+   detail:'<span class="saving">Partial reuse</span> The submission lifecycle is identical: Started → Submitted → Failed validation → Awaiting review → Accepted/Rejected. The cadence and data schema (materials vs chemistries vs EEE categories) differ. <strong>UR on the interaction pattern transfers; UR on the content design does not.</strong> The state machine is a strong shared component candidate — it appears in every NPWD flow today.'},
+
+  {n:'04', title:'Pay a fee', sub:'Universal: making a payment',
+   pkg:{s:'now'}, bat:{s:'now'}, wee:{s:'now'}, reex:{s:'now'}, dwt:{s:'now'}, fut:{s:'now'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Already shared across government via GOV.UK Pay. Worth being explicit that the AS-IS WorldPay integration in NPWD is regime-specific tech debt that retires in any TO-BE shared model. Fee structure is policy-owned per regime; payment mechanics are not.'},
+
+  {n:'05', title:'Apply for accreditation / approval', sub:'Universal: proving identity + submitting information + tracking status + notifications',
+   pkg:{s:'now', q:'reprocessor'}, bat:{s:'now', q:'ABTO/ABE'}, wee:{s:'now', q:'AATF/AE'}, reex:{s:'now', q:'reprocessor / exporter'}, dwt:{s:'none'}, fut:{s:'likely'},
+   shared:'param', label:'Parameterised',
+   detail:'<span class="saving">Partial reuse</span> The application pipeline (Started → Submitted → Queried → Updated → Approved/Refused) is the same in every regime. The approved actor type and the documentary requirements differ. <strong>Workflow engine shared, application schema regime-specific.</strong> Removes duplicated UR on the application experience; allows a unified regulator workspace for approval determinations.'},
+
+  {n:'06', title:'Issue / accept / transfer evidence notes', sub:'Composite: identity + submitting information + state transitions + notifications',
+   pkg:{s:'now', q:'PRN / PERN'}, bat:{s:'now', q:'BEN'}, wee:{s:'now', q:'WEEE evidence'}, reex:{s:'now', q:'issues PRN / PERN'}, dwt:{s:'none'}, fut:{s:'likely'},
+   shared:'param', label:'Parameterised',
+   detail:'<span class="saving">Partial reuse</span> The full lifecycle — issue, accept, reject, transfer, cancel, reconcile — is identical across packaging, batteries and WEEE. The unit (PRN/BEN) and issuing actor type differ. <strong>An Evidence Note Service is one of the highest-value shared components.</strong> Discovery pain points (no acceptance date, can\'t amend, not exportable) are shared with packaging — fixing once fixes everywhere.'},
+
+  {n:'07', title:'Calculate obligation from POM', sub:'Composite: managing submitted information + computation',
+   pkg:{s:'now', q:'material × activity'}, bat:{s:'now', q:'3-yr avg × rate'}, wee:{s:'now', q:'category × target'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'likely'},
+   shared:'formula', label:'Regime formula',
+   detail:'<span class="saving">Engine shared</span> The pattern — input POM data + targets, output a number that drives behaviour — is shared. The formula is regime-specific and policy-owned. <strong>Design as a configurable engine, not a hardcoded calculator.</strong> Critical for batteries given the EU divergence risk and the multi-year arithmetic. The discovery summary explicitly flags this as the must-have capability for batteries — getting the engine right benefits packaging and WEEE simultaneously.'},
+
+  {n:'08', title:'Publish a public register', sub:'Universal: managing submitted information + publication',
+   pkg:{s:'now'}, bat:{s:'now'}, wee:{s:'now'}, reex:{s:'now'}, dwt:{s:'now', q:'carrier register'}, fut:{s:'now'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Public registers of producers, schemes and approved operators are mandated in every EPR regime. Batteries currently uses a manual compile-and-publish flow flagged for automation; packaging and WEEE have similar friction. <strong>One auto-generation capability serves all regimes.</strong> Reduces regulator admin burden and improves register accuracy across the portfolio.'},
+
+  {n:'09', title:'Manage compliance scheme membership', sub:'Composite: managing submitted information + bulk submission + lifecycle',
+   pkg:{s:'now'}, bat:{s:'now'}, wee:{s:'now'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'likely'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Scheme membership management — joiners, leavers, member detail submissions, validation cycles — has the same structure in every regime that uses compliance schemes. The Excel-template-and-validate pattern is identical. <strong>Build the membership lifecycle once.</strong> Note that UK 2009 Regs and EU 2023/1542 both retain compliance scheme structures, so this remains relevant under either policy direction.'},
+
+  {n:'10', title:'Maintain a digital product passport', sub:'Emerging: submitting information + managing submitted information across the product life',
+   pkg:{s:'none'}, bat:{s:'future'}, wee:{s:'future', q:'ESPR'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'now', q:'textiles, ESPR'},
+   shared:'emerging', label:'Emerging horizontal',
+   detail:'<span class="saving">Net new</span> The Digital Product Passport framework under EU Regulation 2024/1781 (ESPR) is explicitly horizontal — it spans batteries, textiles, electronics and other product categories. Battery passports are the first implementation (Feb 2027). <strong>Building this once as a horizontal capability is far cheaper than retrofitting per regime.</strong> Strong argument to take this out of the batteries-specific build and stand it up as a Defra-wide service from the outset.'},
+
+  {n:'11', title:'Supply chain due diligence attestation', sub:'Emerging: identity + submitting information + third-party verification + tracking status',
+   pkg:{s:'none'}, bat:{s:'future'}, wee:{s:'likely'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'likely'},
+   shared:'emerging', label:'Emerging horizontal',
+   detail:'<span class="saving">Net new</span> EU Regulation 2023/1542 Art. 48–52 introduces this for batteries from August 2025. The Critical Raw Materials Act extends it. The pattern — operator threshold check, policy attestation, third-party audit, annual refresh — will likely repeat for any product category with material supply chain risk. <strong>Worth scoping as a horizontal early.</strong> Avoids a batteries-only implementation that has to be rebuilt for the next regime.'},
+
+  {n:'12', title:'Marketplace operator obligations', sub:'Composite: identity + submitting information + tracking status',
+   pkg:{s:'future'}, bat:{s:'future'}, wee:{s:'now'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'now'},
+   shared:'same', label:'Same shape',
+   detail:'<span class="saving">High reuse</span> Online marketplaces (Amazon, eBay, etc.) face near-identical compliance obligations across all EPR regimes — registration, monitoring third-party sellers, liability for non-compliance. WEEE has the most mature implementation; batteries and packaging will follow. <strong>One marketplace operator service across all EPR regimes.</strong> The actor population is largely the same — the same dozen platforms appear in every regime.'},
+
+  {n:'13', title:'Material-specific declarations', sub:'Composite: submitting information + per-product/per-batch declarations',
+   pkg:{s:'now', q:'recyclability'}, bat:{s:'now', q:'chemistry, recycled content'}, wee:{s:'now', q:'substances'}, reex:{s:'none'}, dwt:{s:'none'}, fut:{s:'now'},
+   shared:'formula', label:'Regime formula',
+   detail:'<span class="saving">Pattern shared</span> Every regime requires producers to declare material/substance-level information about what they place on the market. The pattern (per-product declaration with version history) is shared; the regime-specific schemas (recyclability classes, battery chemistries, RoHS substances) are not. <strong>Declaration framework shared, content schemas regime-specific.</strong> Useful as a shared technical capability with regime-owned reference data.'},
+
+  // ── DWT-specific waste-tracking loop (from data/dwt-capabilities.json) ──
+  // DWT reuses the onboarding composites above (register, prove identity, pay a
+  // fee); these five are its distinctive core, with no EPR equivalent.
+  {n:'14', title:'Create a waste record / describe the waste', sub:'DWT loop: submitting information + tracking status',
+   pkg:{s:'none'}, bat:{s:'none'}, wee:{s:'none'}, reex:{s:'none'}, dwt:{s:'now', q:'producer / broker'}, fut:{s:'none'},
+   shared:'dwt', label:'DWT-specific',
+   detail:'<span class="saving">DWT core</span> The producer (or a broker on their behalf) opens a waste record and describes the waste before it moves. No EPR regime has this — it is the entry point to the waste-tracking loop. <strong>Actors: producer, broker.</strong> The record then travels through assignment, handover, receipt and final outcome.'},
+
+  {n:'15', title:'Assign & accept a movement', sub:'DWT loop: submitting information + notifications',
+   pkg:{s:'none'}, bat:{s:'none'}, wee:{s:'none'}, reex:{s:'none'}, dwt:{s:'now', q:'producer / broker → carrier'}, fut:{s:'none'},
+   shared:'dwt', label:'DWT-specific',
+   detail:'<span class="saving">DWT core</span> The producer or broker nominates a carrier and a destination; the carrier accepts the movement. A two-party handshake with notifications — structurally distinct from a single-actor submission. <strong>Actors: producer, broker, carrier.</strong>'},
+
+  {n:'16', title:'Confirm handover / collection', sub:'DWT loop: confirming an action + updating a record + notifications',
+   pkg:{s:'none'}, bat:{s:'none'}, wee:{s:'none'}, reex:{s:'none'}, dwt:{s:'now', q:'producer / carrier'}, fut:{s:'none'},
+   shared:'dwt', label:'DWT-specific',
+   detail:'<span class="saving">DWT core</span> At the point the waste physically changes hands, the producer and/or carrier confirm collection and update the record. A confirm-and-update pattern tied to a real-world event. <strong>Actors: producer, carrier.</strong>'},
+
+  {n:'17', title:'Confirm receipt & flag discrepancy / rejection', sub:'DWT loop: confirming an action + submitting information + notifications',
+   pkg:{s:'none'}, bat:{s:'none'}, wee:{s:'none'}, reex:{s:'none'}, dwt:{s:'now', q:'receiver'}, fut:{s:'none'},
+   shared:'dwt', label:'DWT-specific',
+   detail:'<span class="saving">DWT core</span> The receiving site confirms what actually arrived, and flags any discrepancy or rejection against what was described. The reconciliation point of the loop. <strong>Actor: receiver</strong> (a reprocessor, treatment, recycling, transfer, disposal site or exporter — the ReEx operator participates here as a receiver).'},
+
+  {n:'18', title:'Record final outcome / destination', sub:'DWT loop: submitting information + tracking status',
+   pkg:{s:'none'}, bat:{s:'none'}, wee:{s:'none'}, reex:{s:'none'}, dwt:{s:'now', q:'receiver'}, fut:{s:'none'},
+   shared:'dwt', label:'DWT-specific',
+   detail:'<span class="saving">DWT core</span> The receiver records what finally happened to the waste — recovery, recycling, disposal or export — closing the loop. <strong>Actor: receiver.</strong> This is where DWT touches ReEx: an exported or reprocessed outcome is the same event ReEx evidences with a PERN/PRN. Beyond these five, DWT also reuses the universal patterns — track status, correct a record, view/export for duty of care — which apply across regimes and live in the Universal patterns tab.'},
+];
+
+const EPR_REUSE_BADGE = {same:'b-same', param:'b-param', formula:'b-formula', emerging:'b-emerging', dwt:'b-dwt'};
+const EPR_REUSE_ROW   = {same:'s-same', param:'s-param', formula:'s-formula', emerging:'s-emerging', dwt:'s-dwt'};
+
+let eprActiveReuse = 'all';
+let eprNowOnly = false;
+let eprBatPkgFocus = false;
+
+function eprRenderCell(cell){
+  if(!cell || cell.s === 'none')  return '<div class="cell-r"><span class="marker none">—</span></div>';
+  if(cell.s === 'likely')          return '<div class="cell-r"><span class="marker likely">likely</span></div>';
+  const marker = cell.s === 'future' ? '○' : '●';
+  const cls    = cell.s === 'future' ? 'future' : 'now';
+  const qual   = cell.q ? `<span class="qual">${cell.q}</span>` : '';
+  return `<div class="cell-r"><span class="marker ${cls}">${marker}</span>${qual}</div>`;
+}
+
+function eprBuild(){
+  const tb = document.getElementById('epr-tbody');
+  EPR_PATTERNS.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.className = 'pat-row ' + EPR_REUSE_ROW[p.shared];
+    tr.dataset.reuse = p.shared;
+    const nowCount = ['pkg','bat','wee','reex','dwt','fut'].filter(k => p[k] && p[k].s === 'now').length;
+    tr.dataset.now = nowCount >= 2;
+    const hasPkg = p.pkg && p.pkg.s !== 'none';
+    const hasBat = p.bat && p.bat.s !== 'none';
+    tr.dataset.batpkg = hasPkg && hasBat;
+    tr.innerHTML =
+      `<td>${p.n}</td>` +
+      `<td><div class="pat-title">${p.title}<span class="chev">▶</span></div><div class="pat-sub">${p.sub}</div></td>` +
+      `<td class="tc-pkg">${eprRenderCell(p.pkg)}</td>` +
+      `<td class="tc-bat">${eprRenderCell(p.bat)}</td>` +
+      `<td class="tc-wee">${eprRenderCell(p.wee)}</td>` +
+      `<td class="tc-reex">${eprRenderCell(p.reex)}</td>` +
+      `<td class="tc-dwt">${eprRenderCell(p.dwt)}</td>` +
+      `<td class="tc-fut">${eprRenderCell(p.fut)}</td>` +
+      `<td><span class="badge ${EPR_REUSE_BADGE[p.shared]}">${p.label}</span></td>`;
+    tr.addEventListener('click', () => eprToggleDetail(p.n, tr));
+    tb.appendChild(tr);
+
+    const det = document.createElement('tr');
+    det.className = 'pat-detail';
+    det.id = 'epr-d-' + p.n;
+    det.innerHTML = `<td colspan="9"><div class="detail-inner">${p.detail}</div></td>`;
+    tb.appendChild(det);
+  });
+}
+
+function eprToggleDetail(n, tr){
+  const det = document.getElementById('epr-d-' + n);
+  const isOpen = det.classList.contains('show');
+  det.classList.toggle('show', !isOpen);
+  tr.classList.toggle('open', !isOpen);
+}
+
+function eprReuse(val, btn){
+  eprActiveReuse = val;
+  document.querySelectorAll('#view-epr .fb[data-f="all"],#view-epr .fb[data-f="same"],#view-epr .fb[data-f="param"],#view-epr .fb[data-f="formula"],#view-epr .fb[data-f="emerging"],#view-epr .fb[data-f="dwt"]')
+    .forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  eprApplyFilters();
+}
+
+function eprToggleNow(btn){
+  eprNowOnly = !eprNowOnly;
+  btn.classList.toggle('on', eprNowOnly);
+  eprApplyFilters();
+}
+
+function eprToggleBatPkg(btn){
+  eprBatPkgFocus = !eprBatPkgFocus;
+  btn.classList.toggle('on', eprBatPkgFocus);
+  document.getElementById('epr-table').classList.toggle('bat-pkg', eprBatPkgFocus);
+  eprApplyFilters();
+}
+
+function eprExpand(open){
+  document.querySelectorAll('#view-epr .pat-row').forEach(r => r.classList.toggle('open', open));
+  document.querySelectorAll('#view-epr .pat-detail:not(.filtered-out)').forEach(d => d.classList.toggle('show', open));
+}
+
+function eprApplyFilters(){
+  let visible = 0;
+  document.querySelectorAll('#view-epr tr.pat-row').forEach(row => {
+    const reuse = row.dataset.reuse;
+    const isNow = row.dataset.now === 'true';
+    const isBatPkg = row.dataset.batpkg === 'true';
+    const det = row.nextElementSibling;
+    let show = true;
+    if(eprActiveReuse !== 'all' && reuse !== eprActiveReuse) show = false;
+    if(eprNowOnly && !isNow) show = false;
+    if(eprBatPkgFocus && !isBatPkg) show = false;
+    row.classList.toggle('filtered-out', !show);
+    if(det && det.classList.contains('pat-detail')){
+      det.classList.toggle('filtered-out', !show);
+      if(!show) det.classList.remove('show');
+    }
+    if(show) visible++;
+  });
+  document.getElementById('epr-count').innerHTML = visible + '<span>/' + EPR_PATTERNS.length + '</span>';
+}
+
+/* ════════════════════════════════════════
+   REG — regulator patterns (12 patterns)
+   ════════════════════════════════════════ */
+const REG_PATTERNS = [
+  {n:'01', title:'Approving a registration or accreditation', sub:'Authenticating + Assessing + Determining + Communicating',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> The most common single regulator task across the entire portfolio. Producer registrations (packaging, batteries, WEEE), ABTO/ABE/AATF approvals, reprocessor accreditation, waste carrier and broker registration, environmental permit applications — all follow the same shape. <strong>A shared assessment-and-determination workflow is the highest-leverage architectural move on the regulator side.</strong> Discovery findings flag NPWD\'s approval workflow as repeatable across compliance schemes, ABTOs and ABEs already; extending the pattern across regimes is the next logical step.<span class="universals"><strong>Universals:</strong> Authenticating + Assessing + Determining + Communicating</span>'},
+
+  {n:'02', title:'Approving (or rejecting) a periodic return', sub:'Authenticating + Assessing + Determining + Communicating',
+   epr:'full', perm:'full', wc:'none', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> BCS quarterly returns, member detail submissions, ABTO quarterly returns, annual industrial/automotive returns, waste tracking returns. Same review-and-decide loop. The Started → Submitted → Failed validation → Awaiting review → Accepted/Rejected state machine is identical across regimes. Notably absent in waste carriers (which is registration-only, not periodic returns).<span class="universals"><strong>Universals:</strong> Authenticating + Assessing + Determining + Communicating</span>'},
+
+  {n:'03', title:'Returning a submission for amendment', sub:'Assessing + Communicating (without final determination)',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> NPWD\'s "return to Started" via PIN; query loops in approval applications; data quality challenges on POM submissions. Today\'s implementations differ by regime — batteries cannot reopen quarterly returns for amendment (must reject and resubmit) while small producer submissions can be returned via PIN. <strong>Inconsistent UX across regimes is itself the case for consolidation.</strong><span class="universals"><strong>Universals:</strong> Assessing + Communicating</span>'},
+
+  {n:'04', title:'Reconciling evidence against obligation', sub:'Assessing + Monitoring',
+   epr:'full', perm:'partial', wc:'none', dwt:'none', fut:'full',
+   shared:'specific', label:'EPR-specific',
+   detail:'<span class="saving">Engine shared</span> PRN/PERN reconciliation against packaging obligations; BEN reconciliation against scheme indicative obligation; WEEE evidence against producer compliance. The pattern is unique to producer responsibility regimes — there is no equivalent in waste carriers or DWT. Within EPR it is highly shareable: a single reconciliation engine with regime-configurable rules serves all three live regimes. Discovery flagged this as a current pain point: regulators run separate reports as assurance because the system doesn\'t automatically flag suspect data.<span class="universals"><strong>Universals:</strong> Assessing + Monitoring</span>'},
+
+  {n:'05', title:'Validating data quality', sub:'Assessing + Monitoring',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Companies House cross-checks, SIC code validation, tonnage outliers, chemistry mix anomalies, reporting-type changes mid-year. Today this is largely manual cross-checking via separate reports — a clear automation candidate. <strong>The same anomaly detection capability serves every regime</strong> with regime-specific rules layered on top. Discovery flagged duplicate registration risk and weak small-producer field validation as live issues; both are validation problems generalising across regimes.<span class="universals"><strong>Universals:</strong> Assessing + Monitoring</span>'},
+
+  {n:'06', title:'Investigating an anomaly or breach', sub:'Monitoring + Investigating + Determining + Communicating',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Non-payers and non-submitters chase, suspected misclassification (large pretending to be small), evidence note fraud or duplication, unpermitted treatment activity, illegal waste movements. The case-management pattern is identical across regimes. Today this is split across SmartView (a NPWD plugin), EA case management, and regime-specific tools. <strong>A unified investigations workspace is a major consolidation opportunity</strong> — and one that already crosses regime boundaries operationally (a single operator may breach permitting, EPR, and waste carrier obligations simultaneously).<span class="universals"><strong>Universals:</strong> Monitoring + Investigating + Determining + Communicating</span>'},
+
+  {n:'07', title:'Issuing an enforcement notice', sub:'Investigating + Determining + Communicating',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Variation notices, suspension, revocation of approval, civil sanctions, prosecution referral. Sits largely outside NPWD today (EA case management). The procedural framework — draft, internal review, sign-off, serve, publish — is the same across regimes, but statutory powers differ by regulator and regime. <strong>A shared notice-issuance service must respect those statutory differences</strong>, which is harder than producer-side workflow design but achievable with regime-specific configuration.<span class="universals"><strong>Universals:</strong> Investigating + Determining + Communicating</span>'},
+
+  {n:'08', title:'Maintaining a public register', sub:'Determining + Communicating (at portfolio scale)',
+   epr:'full', perm:'full', wc:'full', dwt:'none', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Producer register, scheme register, ABTO/ABE register, permitted facility register, waste carrier register. Currently regime-specific, manually compiled in places. Batteries flagged a manual compile-and-publish flow as a clear automation candidate; the same is true elsewhere. <strong>Public registers should be a downstream view automatically generated from regulatory decisions</strong>, not a separate workflow with its own permissions and bottlenecks. One capability removes this for all public register obligations.<span class="universals"><strong>Universals:</strong> Determining + Communicating</span>'},
+
+  {n:'09', title:'Calculating and assuring an obligation', sub:'Assessing + Monitoring + Insight',
+   epr:'full', perm:'none', wc:'none', dwt:'none', fut:'full',
+   shared:'specific', label:'EPR-specific',
+   detail:'<span class="saving">Engine shared</span> Indicative obligation calculation in batteries (3-yr POM × collection rate target); packaging obligation calculation; WEEE obligation. The "assurance" half is what regulators do beyond what the system computes — running additional reports to verify data quality. Unique to producer responsibility regimes. <strong>Build the calculation engine as configurable infrastructure with policy-owned rules</strong>; this is the must-have capability for batteries identified in discovery and benefits packaging and WEEE simultaneously.<span class="universals"><strong>Universals:</strong> Assessing + Monitoring + Insight</span>'},
+
+  {n:'10', title:'Coordinating across devolved regulators', sub:'Communicating + Insight (across organisations)',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'frag', label:'Fragmented today',
+   detail:'<span class="saving">Highest fragmentation</span> Bilateral data sharing between EA and SEPA / NRW / DAERA-NIEA; OPSS access to NPWD; joint enforcement on cross-border operators. Today largely email and Excel — the most fragmented composite in the matrix. The pattern applies in every regime; nowhere is it well served. <strong>Designing this once as a proper cross-regulator service has portfolio-wide value</strong> and is the clearest case for a horizontal capability that doesn\'t need policy reform to justify it. Discovery flagged data segmentation as England-centric in NPWD with devolved nations receiving data via bilateral sharing — symptomatic of the wider issue.<span class="universals"><strong>Universals:</strong> Communicating + Insight</span>'},
+
+  {n:'11', title:'Reporting to government and the public', sub:'Insight + Communicating',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'broad', label:'Broad reuse',
+   detail:'<span class="saving">Pattern shared</span> UK statistics returns, Defra-facing performance reporting, public progress reports against EU targets and UK reform commitments, ad hoc ministerial briefings. The reporting <em>infrastructure</em> generalises across regimes; the <em>editorial choice</em> of what to report and how to frame it is regime- and politically-specific. <strong>Build neutral insight infrastructure with regime-specific editorial</strong> — that boundary needs careful design but the underlying capability is shared.<span class="universals"><strong>Universals:</strong> Insight + Communicating</span>'},
+
+  {n:'12', title:'Responding to information requests', sub:'Authenticating + Managing submitted information + Communicating',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'broad', label:'Broad reuse',
+   detail:'<span class="saving">Pattern shared</span> Freedom of Information requests, Environmental Information Regulations requests, parliamentary questions, ministerial correspondence, data sharing with HMRC, NCA, fire authorities on safety incidents. The handling pattern — receive, scope, retrieve, redact, respond, log — is identical across regimes. Today handled separately per regulator and per regime. <strong>One handling service across the regulator estate</strong> reduces duplicated work and improves consistency of public response.<span class="universals"><strong>Universals:</strong> Authenticating + Managing submitted information + Communicating</span>'},
+];
+
+const REG_REUSE_BADGE = {universal:'b-universal', broad:'b-broad', specific:'b-specific', frag:'b-frag'};
+const REG_REUSE_ROW   = {universal:'s-universal', broad:'s-broad', specific:'s-specific', frag:'s-frag'};
+
+let regActiveReuse = 'all';
+
+function regRenderCell(state){
+  if(state === 'full')    return '<div class="cell-r"><span class="marker full">●</span></div>';
+  if(state === 'partial') return '<div class="cell-r"><span class="marker partial">◐</span></div>';
+  if(state === 'likely')  return '<div class="cell-r"><span class="marker likely">likely</span></div>';
+  return '<div class="cell-r"><span class="marker none">—</span></div>';
+}
+
+function regBuild(){
+  const tb = document.getElementById('reg-tbody');
+  REG_PATTERNS.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.className = 'pat-row ' + REG_REUSE_ROW[p.shared];
+    tr.dataset.reuse = p.shared;
+    tr.innerHTML =
+      `<td>${p.n}</td>` +
+      `<td><div class="pat-title">${p.title}<span class="chev">▶</span></div><div class="pat-sub">${p.sub}</div></td>` +
+      `<td>${regRenderCell(p.epr)}</td>` +
+      `<td>${regRenderCell(p.perm)}</td>` +
+      `<td>${regRenderCell(p.wc)}</td>` +
+      `<td>${regRenderCell(p.dwt)}</td>` +
+      `<td>${regRenderCell(p.fut)}</td>` +
+      `<td><span class="badge ${REG_REUSE_BADGE[p.shared]}">${p.label}</span></td>`;
+    tr.addEventListener('click', () => regToggleDetail(p.n, tr));
+    tb.appendChild(tr);
+
+    const det = document.createElement('tr');
+    det.className = 'pat-detail';
+    det.id = 'reg-d-' + p.n;
+    det.innerHTML = `<td colspan="8"><div class="detail-inner">${p.detail}</div></td>`;
+    tb.appendChild(det);
+  });
+}
+
+function regToggleDetail(n, tr){
+  const det = document.getElementById('reg-d-' + n);
+  const isOpen = det.classList.contains('show');
+  det.classList.toggle('show', !isOpen);
+  tr.classList.toggle('open', !isOpen);
+}
+
+function regReuse(val, btn){
+  regActiveReuse = val;
+  document.querySelectorAll('#view-reg .fb[data-f="all"],#view-reg .fb[data-f="universal"],#view-reg .fb[data-f="broad"],#view-reg .fb[data-f="specific"],#view-reg .fb[data-f="frag"]')
+    .forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  regApplyFilters();
+}
+
+function regExpand(open){
+  document.querySelectorAll('#view-reg .pat-row').forEach(r => r.classList.toggle('open', open));
+  document.querySelectorAll('#view-reg .pat-detail:not(.filtered-out)').forEach(d => d.classList.toggle('show', open));
+}
+
+function regApplyFilters(){
+  let visible = 0;
+  document.querySelectorAll('#view-reg tr.pat-row').forEach(row => {
+    const reuse = row.dataset.reuse;
+    const det = row.nextElementSibling;
+    let show = true;
+    if(regActiveReuse !== 'all' && reuse !== regActiveReuse) show = false;
+    row.classList.toggle('filtered-out', !show);
+    if(det && det.classList.contains('pat-detail')){
+      det.classList.toggle('filtered-out', !show);
+      if(!show) det.classList.remove('show');
+    }
+    if(show) visible++;
+  });
+  document.getElementById('reg-count').innerHTML = visible + '<span>/' + REG_PATTERNS.length + '</span>';
+}
+
+/* ════════════════════════════════════════
+   Init + sticky offsets
+   ════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   DWT — composite × actor matrix (data/dwt-capabilities.json)
+   ════════════════════════════════════════ */
+const DWT_ACTORS = ['producer','carrier','receiver','broker'];
+const DWT_GROUPS = { onboard:'Onboarding / account — reused from the shared library', loop:'DWT-specific waste-tracking loop' };
+const DWT_SHARED_BADGE = { 'Same shape':'b-same', 'Parameterised':'b-param', 'DWT-specific':'b-dwt' };
+const DWT_SHARED_ROW   = { 'Same shape':'s-same', 'Parameterised':'s-param', 'DWT-specific':'s-dwt' };
+const DWT_COMPONENTS = [
+  {n:'01', group:'onboard', pattern:'Register an organisation (producer / carrier / broker / receiver)', universal:'proving identity + submitting information + notifications', actors:['producer','carrier','receiver','broker'], shared:'Same shape'},
+  {n:'02', group:'onboard', pattern:'Prove identity + delegate authority', universal:'proving identity + authorisation overlay', actors:['producer','carrier','receiver','broker'], shared:'Same shape'},
+  {n:'03', group:'onboard', pattern:'Link a registration, permit or accreditation (CBD reg / permit / exemption / ReEx)', universal:'submitting information + validation / lookup + tracking status', actors:['carrier','broker','receiver'], shared:'Parameterised'},
+  {n:'04', group:'onboard', pattern:'Manage account, users & organisation', universal:'managing an account', actors:['producer','carrier','receiver','broker'], shared:'Same shape'},
+  {n:'05', group:'onboard', pattern:'Pay a fee (where charged)', universal:'making a payment', actors:['producer','carrier','receiver','broker'], shared:'Same shape'},
+  {n:'06', group:'loop', pattern:'Create a waste record / describe the waste', universal:'submitting information + tracking status', actors:['producer','broker'], shared:'DWT-specific'},
+  {n:'07', group:'loop', pattern:'Assign & accept a movement (nominate carrier + destination; carrier accepts)', universal:'submitting information + notifications', actors:['producer','broker','carrier'], shared:'DWT-specific'},
+  {n:'08', group:'loop', pattern:'Confirm handover / collection', universal:'confirming an action + updating a record + notifications', actors:['producer','carrier'], shared:'DWT-specific'},
+  {n:'09', group:'loop', pattern:'Confirm receipt & flag discrepancy / rejection', universal:'confirming an action + submitting information + notifications', actors:['receiver'], shared:'DWT-specific'},
+  {n:'10', group:'loop', pattern:'Record final outcome / destination (recovery, recycling, disposal, export)', universal:'submitting information + tracking status', actors:['receiver'], shared:'DWT-specific'},
+  {n:'11', group:'loop', pattern:'Track status of records & movements', universal:'tracking status + notifications', actors:['producer','carrier','receiver','broker'], shared:'Parameterised'},
+  {n:'12', group:'loop', pattern:'Correct / amend a record', universal:'submitting information (edit) + notifications', actors:['producer','carrier','receiver','broker'], shared:'Parameterised'},
+  {n:'13', group:'loop', pattern:'View & export data for duty-of-care / reporting', universal:'retrieving information + reporting', actors:['producer','broker','receiver'], shared:'Parameterised'},
+];
+
+function dwtBuild(){
+  const tb = document.getElementById('dwt-tbody');
+  let lastGroup = null;
+  DWT_COMPONENTS.forEach(c => {
+    if(c.group !== lastGroup){
+      const gr = document.createElement('tr');
+      gr.className = 'grp';
+      gr.innerHTML = `<td colspan="7">${DWT_GROUPS[c.group]}</td>`;
+      tb.appendChild(gr);
+      lastGroup = c.group;
+    }
+    const tr = document.createElement('tr');
+    tr.className = 'pat-row ' + DWT_SHARED_ROW[c.shared];
+    const cells = DWT_ACTORS.map(a => c.actors.includes(a)
+      ? '<td><div class="cell-r"><span class="marker full">●</span></div></td>'
+      : '<td><div class="cell-r"><span class="marker none">—</span></div></td>').join('');
+    tr.innerHTML =
+      `<td>${c.n}</td>` +
+      `<td><div class="pat-title">${c.pattern}</div><div class="pat-sub">${c.universal}</div></td>` +
+      cells +
+      `<td><span class="badge ${DWT_SHARED_BADGE[c.shared]}">${c.shared}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+eprBuild();
+regBuild();
+dwtBuild();
+
+function syncStickyTops() {
+  const hdrH    = document.querySelector('.hdr').offsetHeight;
+  const tabsH   = document.querySelector('.tabs').offsetHeight;
+  document.querySelectorAll('.tabs').forEach(el => el.style.top = hdrH + 'px');
+  document.querySelectorAll('.filters').forEach(f => f.style.top = (hdrH + tabsH) + 'px');
+  // The tabs and filters bars stay pinned to the top. The table header is not
+  // sticky: it sits inside the horizontally-scrolling .wrap, so a sticky header
+  // would anchor to that scroller and float mid-page instead of the viewport.
+}
+syncStickyTops();
+window.addEventListener('resize', syncStickyTops);
+</script>
+</body>
+</html>

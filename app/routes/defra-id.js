@@ -1,0 +1,509 @@
+/**
+ * DEFRA ID - ReEx onboarding prototype (three scenarios).
+ * Scenario 1 (/defra-id/<ver>/apply): a new user sets up the organisation and
+ *   applies for ReEx, naming the approved person (who may be them, or invited
+ *   by email).
+ * Scenario 2 (/defra-id/<ver>/confirm): the invited approved person confirms
+ *   their role.
+ * Scenario 3 (/defra-id/<ver>/wce): an existing user views and updates the
+ *   organisation details held in their account.
+ * Built with the GOV.UK Prototype Kit + Design System.
+ *
+ * Views: app/views/DEFRA ID/prototype/<version>/
+ * URLs:  /defra-id/<version>/<page>   (/defra-id redirects to the latest)
+ *
+ * Versioning is handled by ./versioned-prototype. To start a new version when
+ * there are significant changes: copy the view folder (e.g.
+ * cp -r prototype/v1-0-0 prototype/v2-0-0), update its internal links to the
+ * new version prefix, then add the id to VERSIONS below. The last entry is the
+ * latest, and /defra-id redirects to it.
+ *
+ * Pages that only need rendering do not need a route here — the catch-all in
+ * ./versioned-prototype serves any view in the version folder. The routes
+ * below exist for form handling and branching.
+ */
+const mountVersionedPrototype = require('./versioned-prototype')
+
+const VIEW_ROOT = 'DEFRA ID/prototype'
+
+// Versions, oldest first — the last entry is the latest. `updated` and
+// `status` are shown on the version page at /defra-id and are hand-maintained:
+// nothing derives them, so change them when the version changes.
+// status is one of DESIGN, TESTED or DEV.
+const VERSIONS = [
+  {
+    id: 'v1-0-0',
+    updated: '2026-08-04',
+    status: 'DESIGN',
+    summary: 'Three scenarios: registering for ReEx, the approved-person handoff, and updating an organisation record from the account.'
+  }
+]
+
+const BASE = VIEW_ROOT + '/'
+
+module.exports = function (router) {
+  mountVersionedPrototype(router, {
+    urlPrefix: 'defra-id',
+    viewRoot: VIEW_ROOT,
+    versions: VERSIONS,
+    routes: mountVersion
+  })
+}
+
+// All routes for one version. `router` is that version's sub-router; `VER` is its id.
+function mountVersion (router, VER) {
+const V = BASE + VER + '/'
+const go = (res, path) => res.redirect('/defra-id/' + VER + path)
+
+// ── Scenario chooser (this version's index) ──
+router.get('/', (req, res) => res.render(V + 'index'))
+
+// ── Shared account-creation steps, rendered per scenario ──
+function account (mount, afterCreate) {
+  router.get(mount + '/sign-in', (req, res) => res.render(V + 'shared/sign-in', {
+    action: '/defra-id/' + VER + mount + '/sign-in', back: '/defra-id/' + VER + mount + (mount === '/apply' ? '/start' : '/email')
+  }))
+  router.post(mount + '/sign-in', (req, res) => go(res, mount + '/create-defra-id'))
+
+  router.get(mount + '/create-defra-id', (req, res) => res.render(V + 'shared/create-defra-id', {
+    action: '/defra-id/' + VER + mount + '/create-defra-id', back: '/defra-id/' + VER + mount + '/sign-in'
+  }))
+  router.post(mount + '/create-defra-id', (req, res) => go(res, mount + afterCreate))
+}
+
+/* ════════════════ SCENARIO 1 - apply ════════════════ */
+// Front end: GOV.UK guidance → One Login (visual, skippable) → Defra account
+// (visual, skippable) → then the in-scope service (screen 15 on).
+// GOV.UK One Login is the only sign-in route, so there is no "how do you want
+// to sign in?" chooser.
+// Prototype set-up (entry point): asked as soon as the user picks scenario 1,
+// so the data-pull choice is known before the journey starts.
+router.get('/apply/set-up', (req, res) => res.render(V + 'apply/set-up'))
+router.post('/apply/set-up', (req, res) => go(res, '/apply/start'))
+
+router.get('/apply/start', (req, res) => res.render(V + 'apply/start'))
+router.get('/apply/one-login', (req, res) => res.render(V + 'apply/one-login'))
+
+// Defra account creation - the out-of-scope screens rebuilt as prototype pages,
+// stepped through one at a time (no validation, just a click-through). Each has
+// Continue and a secondary "Skip" that jumps past the whole process.
+const DEFRA_ACCOUNT_STEPS = ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'confirm-company', 'check-answers', 'account-created']
+router.get('/apply/defra-id', (req, res) => go(res, '/apply/defra-id/1'))
+router.get('/apply/defra-id/:step', (req, res) => {
+  const total = DEFRA_ACCOUNT_STEPS.length
+  let step = parseInt(req.params.step, 10)
+  if (isNaN(step) || step < 1) step = 1
+  if (step > total) return go(res, '/apply/registered-charity')
+  const isLast = step === total
+  res.render(V + 'apply/defra-account/' + DEFRA_ACCOUNT_STEPS[step - 1], {
+    step,
+    total,
+    isLast,
+    back: step === 1 ? '/defra-id/' + VER + '/apply/one-login' : '/defra-id/' + VER + '/apply/defra-id/' + (step - 1),
+    nextHref: isLast ? '/defra-id/' + VER + '/apply/registered-charity' : '/defra-id/' + VER + '/apply/defra-id/' + (step + 1),
+    skipHref: '/defra-id/' + VER + '/apply/registered-charity'
+  })
+})
+
+// In-scope service: the ReEx registration questions (screen map 15 on).
+// Several steps branch, so routing is explicit. GET renders, POST decides.
+const view = (name) => (req, res) => res.render(V + 'apply/' + name)
+const linear = (name, to) => { router.get('/apply/' + name, view(name)); router.post('/apply/' + name, (req, res) => go(res, '/apply/' + to)) }
+
+// Kick-out (dead-end) pages
+router.get('/apply/charity-kickout', view('charity-kickout'))
+router.get('/apply/not-reex-kickout', view('not-reex-kickout'))
+
+// 1. Registered charity? - first screen. Yes = exempt (kick out).
+router.get('/apply/registered-charity', view('registered-charity'))
+router.post('/apply/registered-charity', (req, res) => {
+  go(res, req.session.data['registered-charity'] === 'yes' ? '/apply/charity-kickout' : '/apply/activity')
+})
+
+// The data-pull choice was made on the set-up screen.
+// Pulled: organisation and personal details are confirmed on their own pages (read-only).
+// Not pulled: ask the Companies House question and enter details.
+const pulled = (req) => req.session.data['defra-data'] === 'yes'
+const orgGate = (req, res) => go(res, pulled(req) ? '/apply/organisation-details' : '/apply/companies-house')
+// After organisation details are confirmed/entered: skip the partnership question
+// only when the pulled data already includes the partnership status.
+const afterOrg = (req, res) => {
+  const d = req.session.data
+  if (d['defra-data'] === 'yes' && d['partnership-known'] === 'yes') return go(res, '/apply/approved-person')
+  go(res, '/apply/partnership')
+}
+// After partnership: on to the approved person questions.
+const afterPartnership = (req, res) => go(res, '/apply/approved-person')
+
+// 2. Reprocessing or exporting? "neither" = kick out. Export-only skips site nations.
+router.get('/apply/activity', view('activity'))
+router.post('/apply/activity', (req, res) => {
+  const a = req.session.data['activity']
+  if (a === 'neither') return go(res, '/apply/not-reex-kickout')
+  if (a === 'exporter') return orgGate(req, res) // export-only: no reprocessing sites
+  go(res, '/apply/site-nations')
+})
+
+// 3. Nations with reprocessing sites (reprocessor / both) → org gate
+router.get('/apply/site-nations', view('site-nations'))
+router.post('/apply/site-nations', orgGate)
+
+// 4. Registered with Companies House? (only asked when no data pulled)
+//    Yes → enter the CH number; No → UK main address.
+router.get('/apply/companies-house', view('companies-house'))
+router.post('/apply/companies-house', (req, res) => {
+  go(res, req.session.data['companies-house'] === 'yes' ? '/apply/companies-house-number' : '/apply/uk-main-address')
+})
+
+// 5. Companies House number - enter it, then we "look up" the organisation. The
+//    lookup is simulated: name and registered address are populated so the next
+//    screen confirms them read-only, the same as when data is pulled from DEFRA ID.
+router.get('/apply/companies-house-number', view('companies-house-number'))
+router.post('/apply/companies-house-number', (req, res) => {
+  const d = req.session.data
+  d['org-name'] = 'Direct Producer Ltd'
+  d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
+  go(res, '/apply/organisation-details')
+})
+
+// "One of these is wrong" on a confirm page pauses the application and sends them to DEFRA ID.
+router.get('/apply/details-wrong', view('details-wrong'))
+
+// 6. Organisation details - a confirm screen either way: pulled from DEFRA ID, or
+//    looked up from Companies House. Only trading name is entered here.
+router.get('/apply/organisation-details', view('organisation-details'))
+router.post('/apply/organisation-details', afterOrg)
+
+// UK main address? Yes → UK company details; No → non-UK company details
+router.get('/apply/uk-main-address', view('uk-main-address'))
+router.post('/apply/uk-main-address', (req, res) => {
+  go(res, req.session.data['uk-main-address'] === 'yes' ? '/apply/uk-address' : '/apply/non-uk-address')
+})
+router.get('/apply/uk-address', view('uk-address'))
+router.post('/apply/uk-address', afterOrg)
+router.get('/apply/non-uk-address', view('non-uk-address'))
+router.post('/apply/non-uk-address', afterOrg)
+
+// 7. Partnership? Yes → add partners (add-another pattern), No → next
+const PARTNER_TYPES = { company: 'Company partner', individual: 'Individual partner' }
+const getPartners = (req) => Array.isArray(req.session.data.partners) ? req.session.data.partners : []
+
+router.get('/apply/partnership', view('partnership'))
+router.post('/apply/partnership', (req, res) => {
+  if (req.session.data['partnership'] === 'yes') return go(res, '/apply/partners')
+  afterPartnership(req, res)
+})
+
+// Add a partner (name + type). Blank single-entry fields so each add starts clean.
+router.get('/apply/partners', (req, res) => res.render(V + 'apply/partners', { partnerNumber: getPartners(req).length + 1 }))
+router.post('/apply/partners', (req, res) => {
+  const d = req.session.data
+  d.partners = getPartners(req)
+  const name = (d['partner-name'] || '').trim()
+  const type = d['partner-type']
+  const idx = d['edit-index']
+  if (name) {
+    if (idx !== undefined && idx !== '' && d.partners[idx]) d.partners[parseInt(idx, 10)] = { name: name, type: type }
+    else d.partners.push({ name: name, type: type })
+  }
+  d['partner-name'] = ''; d['partner-type'] = ''; d['edit-index'] = ''
+  go(res, '/apply/partners-list')
+})
+
+// Change an existing partner - reuse the add form, pre-filled.
+router.get('/apply/partners/:i/edit', (req, res) => {
+  const i = parseInt(req.params.i, 10)
+  const p = getPartners(req)[i]
+  if (!p) return go(res, '/apply/partners-list')
+  res.render(V + 'apply/partners', { partnerNumber: i + 1, editIndex: i, editName: p.name, editType: p.type })
+})
+
+// Remove a partner.
+router.get('/apply/partners/:i/remove', (req, res) => {
+  const d = req.session.data
+  const i = parseInt(req.params.i, 10)
+  if (Array.isArray(d.partners) && d.partners[i]) d.partners.splice(i, 1)
+  go(res, '/apply/partners-list')
+})
+
+// View the partners added so far, then ask whether to add another.
+router.get('/apply/partners-list', (req, res) => {
+  const d = req.session.data
+  const partners = getPartners(req)
+  if (partners.length === 0) return go(res, '/apply/partners')
+  d['add-another-partner'] = '' // reset the radio on each visit
+  const rows = partners.map((p, i) => ({
+    key: { text: p.name },
+    value: { text: PARTNER_TYPES[p.type] || 'Partner' },
+    actions: { items: [
+      { href: '/defra-id/' + VER + '/apply/partners/' + i + '/edit', text: 'Change', visuallyHiddenText: p.name },
+      { href: '/defra-id/' + VER + '/apply/partners/' + i + '/remove', text: 'Remove', visuallyHiddenText: p.name }
+    ] }
+  }))
+  res.render(V + 'apply/partners-list', { rows: rows, count: partners.length })
+})
+router.post('/apply/partners-list', (req, res) => {
+  if (req.session.data['add-another-partner'] === 'yes') return go(res, '/apply/partners')
+  afterPartnership(req, res)
+})
+
+// 8. Approved person - asked before contact details, so that if the applicant
+//    is the approved person their name/email/telephone can be reused as the
+//    contact for this registration (no need to ask twice).
+router.get('/apply/approved-person', (req, res) => res.render(V + 'apply/approved-person'))
+router.post('/apply/approved-person', (req, res) => {
+  go(res, req.session.data['approved-person-is-you'] === 'yes' ? '/apply/approved-person-confirm' : '/apply/know-approved-person')
+})
+
+// Applicant is the approved person: this is their "Your details" page - name,
+// email, telephone (or held from DEFRA ID), plus role and job title. The separate
+// contact-details step is skipped, since these details are the contact.
+router.get('/apply/approved-person-confirm', (req, res) => res.render(V + 'apply/approved-person-confirm'))
+router.post('/apply/approved-person-confirm', (req, res) => go(res, '/apply/check-answers'))
+
+router.get('/apply/know-approved-person', (req, res) => res.render(V + 'apply/know-approved-person'))
+router.post('/apply/know-approved-person', (req, res) => {
+  go(res, req.session.data['know-approved-person'] === 'yes' ? '/apply/approved-person-details' : '/apply/approved-person-unknown')
+})
+
+router.get('/apply/approved-person-details', (req, res) => res.render(V + 'apply/approved-person-details'))
+router.post('/apply/approved-person-details', (req, res) => go(res, '/apply/contact-details'))
+
+router.get('/apply/approved-person-unknown', (req, res) => res.render(V + 'apply/approved-person-unknown'))
+
+// 9. Contact for this registration. If the applicant is the approved person we
+//    reuse the details they just gave (or the pulled details); otherwise we ask.
+router.get('/apply/contact-details', (req, res) => res.render(V + 'apply/contact-details'))
+router.post('/apply/contact-details', (req, res) => go(res, '/apply/check-answers'))
+
+// Check your answers - build display rows from session data
+function row (key, value, page) {
+  return {
+    key: { text: key },
+    value: { html: value || 'Not provided' },
+    actions: { items: [{ href: '/defra-id/' + VER + '/apply/' + page, text: 'Change', visuallyHiddenText: key }] }
+  }
+}
+// A held value from DEFRA ID: shown, but not changeable here (no change link).
+function held (key, value) {
+  return { key: { text: key }, value: { html: value || 'Not provided' } }
+}
+const ORG_TYPES = { 'limited-company': 'Limited company', partnership: 'Partnership', 'sole-trader': 'Sole trader', charity: 'Charity', 'non-uk': 'Non-UK organisation' }
+const REGULATORS = { ea: 'Environment Agency (England)', niea: 'Northern Ireland Environment Agency', sepa: 'Scottish Environment Protection Agency', nrw: 'Natural Resources Wales' }
+const ACTIVITIES = { reprocessor: 'Reprocess packaging waste', exporter: 'Export packaging waste', both: 'Both reprocess and export' }
+const NATIONS = { england: 'England', scotland: 'Scotland', wales: 'Wales', 'northern-ireland': 'Northern Ireland' }
+const yes = (x) => x === 'yes' ? 'Yes' : (x === 'no' ? 'No' : '')
+const arr = (x) => Array.isArray(x) ? x : (x ? [x] : [])
+
+router.get('/apply/check-answers', (req, res) => {
+  const d = req.session.data
+  const isAp = d['approved-person-is-you'] === 'yes'
+  const pulled = d['defra-data'] === 'yes'
+  // The applicant's own name/telephone: from DEFRA ID when pulled, otherwise from
+  // what they typed (as the approved person, or on the contact details form).
+  const you = pulled
+    ? [(d['user-first-name'] || 'Jim'), (d['user-last-name'] || 'Wilson')].join(' ')
+    : (d['contact-name'] || 'Jim Wilson')
+
+  const orgEntryPage = d['companies-house'] === 'no'
+    ? (d['uk-main-address'] === 'no' ? 'non-uk-address' : 'uk-address')
+    : 'organisation-details'
+  // Address may be a single textarea (Companies House path) or separate fields (UK / non-UK)
+  const address = [d['org-address'], d['address-line-1'], d['address-line-2'], d['town'], d['county'], d['country'], d['state'], d['postcode']]
+    .filter(Boolean).join('<br>')
+
+  // Registration - the service-specific questions
+  const registration = [
+    row('Registered charity', yes(d['registered-charity']), 'registered-charity'),
+    row('Activity', ACTIVITIES[d['activity']], 'activity')
+  ]
+  if (d['activity'] !== 'exporter') { // reprocessing sites only apply when reprocessing
+    registration.push(row('Reprocessing site nations', arr(d['site-nations']).map(n => NATIONS[n]).join('<br>'), 'site-nations'))
+  }
+
+  // Organisation - values from DEFRA ID (pulled) or looked up from Companies House
+  // are held (no change link); only manually-entered UK / non-UK details are editable.
+  let organisation
+  if (pulled) {
+    organisation = [
+      held('Organisation name', 'Direct Producer Ltd'),
+      held('Companies House number', '12345678'),
+      held('Registered address', '123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA')
+    ]
+  } else if (d['companies-house'] === 'yes') {
+    // Looked up from Companies House - held, the same as pulled
+    organisation = [
+      held('Organisation name', d['org-name'] || 'Direct Producer Ltd'),
+      held('Companies House number', d['org-crn'] || '12345678'),
+      held('Registered address', (d['org-address'] || '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA').replace(/\n/g, '<br>'))
+    ]
+  } else {
+    // Manually entered (non-Companies-House organisation)
+    organisation = [
+      row('Organisation name', d['org-name'], orgEntryPage),
+      row(d['uk-main-address'] === 'no' ? 'Address' : 'Registered address', address, orgEntryPage)
+    ]
+  }
+  // Trading name is an additional field - always changeable, shown before partnership.
+  // It lives on the confirm page (organisation-details) for pulled and CH-lookup, or
+  // on the UK / non-UK address form when the org is not on Companies House.
+  organisation.push(row('Trading name', d['trading-name'], (pulled || d['companies-house'] === 'yes') ? 'organisation-details' : orgEntryPage))
+  // Partnership (moved into Organisation): known from Companies House when pulled, else asked
+  organisation.push(pulled && d['partnership-known'] === 'yes'
+    ? held('Partnership', 'Not a partnership')
+    : row('Partnership', yes(d['partnership']), 'partnership'))
+  // Partners - the added partners, shown when the org is a partnership
+  if (d['partnership'] === 'yes' && Array.isArray(d.partners) && d.partners.length) {
+    organisation.push(row('Partners', d.partners.map(p => p.name).join('<br>'), 'partners-list'))
+  }
+
+  // Approved person + Your details.
+  let contact, approvedPerson
+  if (isAp) {
+    // The applicant is the approved person: a single "Yes" line, then their
+    // details captured on approved-person-confirm - Name, Email, Telephone,
+    // Role, Job title, in that order.
+    approvedPerson = [row('Are you the approved person?', 'Yes', 'approved-person')]
+    const nameRow = pulled ? held('Name', you) : row('Name', d['contact-name'], 'approved-person-confirm')
+    const emailRow = pulled ? held('Email', d['one-login-email'] || 'jim.wilson@gmail.com') : row('Email', d['contact-email'], 'approved-person-confirm')
+    const phoneRow = pulled ? held('Telephone', d['user-telephone'] || '01189 000 000') : row('Telephone', d['contact-telephone'], 'approved-person-confirm')
+    contact = [
+      nameRow,
+      emailRow,
+      phoneRow,
+      row('Role', d['approved-person-role'], 'approved-person-confirm'),
+      row('Job title', d['job-title'], 'approved-person-confirm')
+    ]
+  } else {
+    // Someone else is the approved person: capture them, then the applicant's
+    // own contact details (pulled = held + job title; otherwise entered).
+    approvedPerson = [
+      row('Name', d['ap-name'], 'approved-person-details'),
+      row('Email', d['ap-email'], 'approved-person-details'),
+      row('Role', d['ap-role'], 'approved-person-details'),
+      { key: { text: 'Status' }, value: { html: 'We will email them to confirm their role' } }
+    ]
+    contact = pulled
+      ? [
+          held('Name', you),
+          held('Email', d['one-login-email'] || 'jim.wilson@gmail.com'),
+          held('Telephone', d['user-telephone'] || '01189 000 000'),
+          row('Job title', d['job-title'], 'contact-details')
+        ]
+      : [
+          row('Name', d['contact-name'] || you, 'contact-details'),
+          row('Job title', d['job-title'], 'contact-details'),
+          row('Email', d['contact-email'], 'contact-details'),
+          row('Telephone', d['contact-telephone'], 'contact-details')
+        ]
+  }
+
+  res.render(V + 'apply/check-answers', {
+    registration, organisation, contact, approvedPerson, pulled,
+    backLink: isAp ? '/defra-id/' + VER + '/apply/approved-person-confirm' : '/defra-id/' + VER + '/apply/contact-details'
+  })
+})
+router.post('/apply/check-answers', (req, res) => {
+  req.session.data['reex-application-submitted'] = true
+  go(res, '/apply/confirmation')
+})
+router.get('/apply/confirmation', (req, res) => res.render(V + 'apply/confirmation', {
+  invited: req.session.data['approved-person-is-you'] === 'no'
+}))
+
+/* ════════════════ SCENARIO 2 - confirm ════════════════ */
+router.get('/confirm/email', (req, res) => res.render(V + 'confirm/invite-email'))
+account('/confirm', '/add-service')
+router.get('/confirm/add-service', (req, res) => res.render(V + 'confirm/add-service'))
+router.get('/confirm/confirm-role', (req, res) => res.render(V + 'confirm/confirm-role'))
+router.post('/confirm/confirm-role', (req, res) => go(res, '/confirm/check-answers'))
+router.get('/confirm/check-answers', (req, res) => res.render(V + 'confirm/check-answers'))
+router.post('/confirm/check-answers', (req, res) => go(res, '/confirm/confirmation-approved'))
+router.get('/confirm/confirmation-approved', (req, res) => res.render(V + 'confirm/confirmation-approved'))
+
+/* ════════════════ SCENARIO 3 - update org details from the account layer ════════════════ */
+// A user already registered for a service opens their Waste and Circular Economy
+// account to view/update the organisation details held centrally. Shown for the
+// case where data was entered manually (not pulled from DEFRA ID), so the account
+// holds Company details, Approved person and Your details - none of it ReEx-specific.
+// Config-driven so the section summary and per-field edit pages are generic.
+const WCE_SECTIONS = {
+  company: {
+    title: 'Company details',
+    fields: [
+      { key: 'wce-org-name', label: 'Organisation name', default: 'Direct Producer Ltd' },
+      { key: 'wce-crn', label: 'Companies House number', default: '12345678' },
+      { key: 'wce-trading', label: 'Trading name', default: 'Not provided' },
+      { key: 'wce-type', label: 'Organisation type', default: 'Private limited company', type: 'select', options: ['Private limited company', 'Public limited company', 'Limited liability partnership', 'Partnership', 'Sole trader'] },
+      { key: 'wce-nation', label: 'Home nation', default: 'England', type: 'select', options: ['England', 'Scotland', 'Wales', 'Northern Ireland'] },
+      { key: 'wce-address', label: 'Registered address', default: '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA', type: 'textarea' }
+    ]
+  },
+  'approved-person': {
+    title: 'Approved person',
+    fields: [
+      { key: 'wce-ap-name', label: 'Name', default: 'Jim Wilson' },
+      { key: 'wce-ap-email', label: 'Email', default: 'jim.wilson@gmail.com' },
+      { key: 'wce-ap-role', label: 'Role in the organisation', default: 'Director' },
+      { key: 'wce-ap-phone', label: 'Telephone', default: '01189 000 000' }
+    ]
+  },
+  'your-details': {
+    title: 'Your details',
+    fields: [
+      { key: 'wce-you-name', label: 'Name', default: 'Jim Wilson' },
+      { key: 'wce-you-email', label: 'Email', default: 'jim.wilson@gmail.com' },
+      { key: 'wce-you-phone', label: 'Telephone', default: '01189 000 000' }
+    ]
+  }
+}
+const wceVal = (d, f) => (d[f.key] !== undefined && d[f.key] !== '') ? d[f.key] : f.default
+const nl2br = (s) => String(s).replace(/\n/g, '<br>')
+
+// Top level: the account record, one summary card per section (Change → section).
+router.get('/wce/organisation-details', (req, res) => {
+  const d = req.session.data
+  const sections = Object.keys(WCE_SECTIONS).map((id) => ({
+    id,
+    title: WCE_SECTIONS[id].title,
+    changeHref: '/defra-id/' + VER + '/wce/section/' + id,
+    rows: WCE_SECTIONS[id].fields.map((f) => ({ key: { text: f.label }, value: { html: nl2br(wceVal(d, f)) } }))
+  }))
+  const updated = d['wce-updated']
+  d['wce-updated'] = '' // clear the success banner after showing it once
+  res.render(V + 'wce/organisation-details', { sections, updated })
+})
+
+// Second level: a check-your-answers for one section, each row Change → edit.
+router.get('/wce/section/:section', (req, res) => {
+  const s = WCE_SECTIONS[req.params.section]
+  if (!s) return go(res, '/wce/organisation-details')
+  const d = req.session.data
+  const rows = s.fields.map((f) => ({
+    key: { text: f.label },
+    value: { html: nl2br(wceVal(d, f)) },
+    actions: { items: [{ href: '/defra-id/' + VER + '/wce/section/' + req.params.section + '/edit/' + f.key, text: 'Change', visuallyHiddenText: f.label.toLowerCase() }] }
+  }))
+  res.render(V + 'wce/section', { section: req.params.section, title: s.title, rows })
+})
+// Submit the section: return to the record with a success banner.
+router.post('/wce/section/:section', (req, res) => {
+  const s = WCE_SECTIONS[req.params.section]
+  req.session.data['wce-updated'] = s ? s.title : ''
+  go(res, '/wce/organisation-details')
+})
+
+// Third level: edit a single field, then return to the section summary.
+router.get('/wce/section/:section/edit/:field', (req, res) => {
+  const s = WCE_SECTIONS[req.params.section]
+  if (!s) return go(res, '/wce/organisation-details')
+  const f = s.fields.find((x) => x.key === req.params.field)
+  if (!f) return go(res, '/wce/section/' + req.params.section)
+  const cur = wceVal(req.session.data, f)
+  const selectItems = f.type === 'select' ? f.options.map((o) => ({ value: o, text: o, selected: o === cur })) : null
+  res.render(V + 'wce/edit-field', { section: req.params.section, sectionTitle: s.title, field: f, value: cur, selectItems })
+})
+// The posted input is named after the field key, so the kit persists it for us.
+router.post('/wce/section/:section/edit/:field', (req, res) => go(res, '/wce/section/' + req.params.section))
+
+} // end mountVersion
