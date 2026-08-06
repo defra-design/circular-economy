@@ -1,0 +1,37 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = svcName or "Record reprocessed or exported packaging waste" %}
+
+{# Account pages (the wce scenario) set wceNav to get the account navigation.
+   The journey pages sit inside a service, so they only show the service name. #}
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {% if wceNav %}
+    {{ govukServiceNavigation({
+      serviceName: serviceName,
+      navigation: [
+        { href: "/manage-account/v2-0-0/wce/organisation-details", text: "Organisation details" },
+        { href: "/manage-account/v2-0-0", text: "Sign out" }
+      ]
+    }) }}
+  {% else %}
+    {{ govukServiceNavigation({ serviceName: serviceName }) }}
+  {% endif %}
+{% endblock %}
+
+{# The dashboard and organisation details are shown as the account itself, so they
+   set noPhaseBanner to drop the prototype banner. Sign out still leads back to
+   the scenarios. #}
+{% block beforeContent %}
+  {% if not noPhaseBanner %}
+    {{ govukPhaseBanner({
+      tag: { text: "Prototype" },
+      html: 'Scenario prototype. <a class="govuk-link" href="/manage-account/v2-0-0">Back to scenarios</a>.'
+    }) }}
+  {% endif %}
+  {% if back %}
+    {{ govukBackLink({ text: "Back", href: back }) }}
+  {% endif %}
+{% endblock %}
+
+{% block pageTitle %}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}

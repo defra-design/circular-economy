@@ -1,0 +1,29 @@
+{% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set heading = "Non-UK company details" %}
+{% set back = "/manage-account/v2-0-0/apply/uk-main-address" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="/manage-account/v2-0-0/apply/non-uk-address">
+
+      {{ govukInput({ label: { text: "What is the name of your business?", classes: "govuk-label--s" }, id: "org-name", name: "org-name", value: data['org-name'] }) }}
+      {{ govukInput({ label: { text: "What is the trading name of your business? (optional)", classes: "govuk-label--s" }, id: "trading-name", name: "trading-name", value: data['trading-name'] }) }}
+
+      {{ govukInput({ label: { text: "Address line 1", classes: "govuk-label--s" }, hint: { text: "This is the registered office or head office or principal place of business address" }, id: "address-line-1", name: "address-line-1", value: data['address-line-1'] }) }}
+      {{ govukInput({ label: { text: "Address line 2 (optional)", classes: "govuk-label--s" }, id: "address-line-2", name: "address-line-2", value: data['address-line-2'] }) }}
+      {{ govukInput({ label: { text: "Town or city", classes: "govuk-label--s" }, id: "town", name: "town", value: data['town'], classes: "govuk-!-width-two-thirds" }) }}
+      {{ govukInput({ label: { text: "Country", classes: "govuk-label--s" }, id: "country", name: "country", value: data['country'], classes: "govuk-!-width-two-thirds" }) }}
+      {{ govukInput({ label: { text: "State, province or region (optional)", classes: "govuk-label--s" }, hint: { text: "Leave blank if the address does not have a state, province or region" }, id: "state", name: "state", value: data['state'] }) }}
+      {{ govukInput({ label: { text: "Postcode or equivalent (optional)", classes: "govuk-label--s" }, id: "postcode", name: "postcode", value: data['postcode'], classes: "govuk-input--width-10" }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

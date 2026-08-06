@@ -38,7 +38,13 @@ const VERSIONS = [
     id: 'v1-0-0',
     updated: '2026-08-04',
     status: 'DESIGN',
-    summary: 'Three scenarios: registering for ReEx, the approved-person handoff, and updating an organisation record from the account.'
+    summary: 'Four scenarios: registering for ReEx, the approved-person handoff, updating an organisation record from the account, and the account dashboard for an organisation with more than one service.'
+  },
+  {
+    id: 'v2-0-0',
+    updated: '2026-08-06',
+    status: 'DESIGN',
+    summary: 'In progress. An iteration on v1-0-0 — the screens are carried over unchanged and the scenario content is placeholder until the direction is set.'
   }
 ]
 

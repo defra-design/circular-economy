@@ -1,0 +1,46 @@
+{% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set heading = "ReEx onboarding: scenario prototypes" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Prototype" }, html: 'Built for the DEFRA ID onboarding work. <a class="govuk-link" href="/Manage%20Account/index.html">Back to the Manage Account index</a>.' }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukInsetText({ html: 'Version 2.0.0 is an iteration on <a class="govuk-link" href="/manage-account/v1-0-0">version 1.0.0</a>. The screens behind each scenario are still the v1-0-0 ones, and the scenario descriptions below are placeholder. Use v1-0-0 for research until this version is written up.' }) }}
+
+    <p class="govuk-body">Clickable journeys for registering as a reprocessor or exporter, the approved-person handoff between them, and the account layer an organisation shares across services.</p>
+
+    <h2 class="govuk-heading-m">Scenario 1: New user sets up the organisation and applies</h2>
+    <p class="govuk-body">Placeholder. Carried over from v1-0-0: a person who has never used a Defra service creates their account, sets up the organisation, and applies for ReEx. What changes in this version has not been decided yet.</p>
+    {{ govukButton({ text: "Start scenario 1", href: "/manage-account/v2-0-0/apply/set-up" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 2: Approved person confirms their role</h2>
+    <p class="govuk-body">Placeholder. Carried over from v1-0-0: the person named as the approved person receives an email, creates their own account, and confirms their role. What changes in this version has not been decided yet.</p>
+    {{ govukButton({ text: "Start scenario 2", href: "/manage-account/v2-0-0/confirm/email", classes: "govuk-button--secondary" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 3: Update organisation details from another service</h2>
+    <p class="govuk-body">Placeholder. Carried over from v1-0-0: someone already registered for a service opens their Waste and Circular Economy account to update the organisation details held centrally. What changes in this version has not been decided yet.</p>
+    {{ govukButton({ text: "Start scenario 3", href: "/manage-account/v2-0-0/wce/organisation-details", classes: "govuk-button--secondary" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 4: Organisation with more than one service</h2>
+    <p class="govuk-body">Placeholder. Carried over from v1-0-0: an organisation enrolled in more than one Waste and Circular Economy service reaches the account dashboard from links in those services and from their start pages. What changes in this version has not been decided yet.</p>
+    {{ govukButton({ text: "Start scenario 4", href: "/manage-account/v2-0-0/wce/dashboard", classes: "govuk-button--secondary" }) }}
+
+    <h2 class="govuk-heading-m">Open questions</h2>
+    <p class="govuk-body">Placeholder — the open questions carried over from v1-0-0. Replace these with what this version sets out to answer.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The "No" dead-end in scenario 1: what happens when the user does not know who the approved person is?</li>
+      <li>How the journeys join up: does the approved person's confirmation feed the same application, and when does the 24-hour clock start?</li>
+      <li>What "leave" means in scenario 2: can the approved person do anything afterwards, or is it one-and-done?</li>
+      <li>Identity matching: is the email link tied to a specific person, and what if the wrong person opens it?</li>
+      <li>The 24-hour outcome: is there a screen or email for both approved and rejected, and where does an approved user land next?</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

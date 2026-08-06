@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set heading = "Create your Defra account" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">This is your personal record with Defra. You only do this once. We reuse it for any Defra service you use in future.</p>
+
+    <form method="POST" action="{{ action }}">
+
+      {{ govukInput({
+        label: { text: "First name", classes: "govuk-label--s" },
+        id: "user-first-name", name: "user-first-name", value: data['user-first-name'],
+        autocomplete: "given-name", classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Last name", classes: "govuk-label--s" },
+        id: "user-last-name", name: "user-last-name", value: data['user-last-name'],
+        autocomplete: "family-name", classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number", classes: "govuk-label--s" },
+        hint: { text: "We use this if we need to contact you about your account." },
+        id: "user-telephone", name: "user-telephone", type: "tel",
+        value: data['user-telephone'], autocomplete: "tel", classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

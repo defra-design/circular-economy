@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set heading = "Check your answers" %}
+{% set primaryLabel = "Create account" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <h2 class="govuk-heading-m">Your details</h2>
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Email address" }, value: { text: "jim.wilson@gmail.com" } },
+        { key: { text: "Name" }, value: { text: "Jim Wilson" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "name" }] } },
+        { key: { text: "Phone number" }, value: { text: "01189 000 000" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "phone number" }] } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Business or organisation details</h2>
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Account type" }, value: { text: "Business or organisation" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "account type" }] } },
+        { key: { text: "Business or organisation registered with" }, value: { text: "Companies House" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "what the business is registered with" }] } },
+        { key: { text: "Company number" }, value: { text: "12345678" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "company number" }] } },
+        { key: { text: "Business name" }, value: { text: "Direct Producer Ltd" } },
+        { key: { text: "Registered address" }, value: { html: "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" } },
+        { key: { text: "Email address" }, value: { text: "info@directproducer.com" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "business email address" }] } },
+        { key: { text: "Phone number" }, value: { text: "01189 000 000" }, actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "business phone number" }] } }
+      ]
+    }) }}
+
+    {% include "Manage Account/prototype/v2-0-0/apply/defra-account/_nav.html" %}
+
+  </div>
+</div>
+{% endblock %}
