@@ -4,3 +4,29 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 #}
 
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{#
+  The kit's footer links to /manage-prototype/clear-data — and in production that
+  is the only link it renders. The whole /manage-prototype area is dev-only: on the
+  deployed prototype it renders "to manage this prototype it needs to run locally".
+  Worse, the kit's password gate returns you to whichever URL you asked for, so
+  clicking Clear data on the deployed site sends you through sign-in and strands you
+  on that dead end.
+
+  The route can't be intercepted — the kit registers /manage-prototype before app
+  routes — so remove the link instead. Production gets a plain GOV.UK footer;
+  locally the kit's own footer is left alone, where Clear data and Manage your
+  prototype both work and are useful.
+
+  Frontend is pinned to 5.x, so the `footer` block is the one that renders. From
+  Frontend 6 the kit switches to its `govukFooter` block — revisit this then.
+#}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block footer %}
+  {% if GOVUKPrototypeKit.isDevelopment %}
+    {{ super() }}
+  {% else %}
+    {{ govukFooter({}) }}
+  {% endif %}
+{% endblock %}
