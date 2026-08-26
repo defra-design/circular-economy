@@ -11,7 +11,7 @@
 
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    {{ govukInsetText({ html: 'Version 2.0.0 is an iteration on <a class="govuk-link" href="/manage-account/v1-0-0">version 1.0.0</a>. The screens behind each scenario are still the v1-0-0 ones, and the scenario descriptions below are placeholder. Use v1-0-0 for research until this version is written up.' }) }}
+    {{ govukInsetText({ html: 'Version 2.0.0 is an iteration on <a class="govuk-link" href="/manage-account/v1-0-0">version 1.0.0</a>. <strong>Scenarios 3 and 4</strong> have changed — the organisation details now split by who masters the data. Scenarios 1 and 2 are still the v1-0-0 screens and their descriptions are placeholder.' }) }}
 
     <p class="govuk-body">Clickable journeys for registering as a reprocessor or exporter, the approved-person handoff between them, and the account layer an organisation shares across services.</p>
 
@@ -24,12 +24,13 @@
     {{ govukButton({ text: "Start scenario 2", href: "/manage-account/v2-0-0/confirm/email", classes: "govuk-button--secondary" }) }}
 
     <h2 class="govuk-heading-m">Scenario 3: Update organisation details from another service</h2>
-    <p class="govuk-body">Placeholder. Carried over from v1-0-0: someone already registered for a service opens their Waste and Circular Economy account to update the organisation details held centrally. What changes in this version has not been decided yet.</p>
-    {{ govukButton({ text: "Start scenario 3", href: "/manage-account/v2-0-0/wce/organisation-details", classes: "govuk-button--secondary" }) }}
+    <p class="govuk-body">Someone already registered for a service opens their Waste and Circular Economy account to update the organisation details held centrally. <strong>Changed in this version:</strong> the company details now come from Companies House and are read-only, pointing the user there to change them. Trading name and home nation are not Companies House data, so they sit in their own section and stay editable.</p>
+    <p class="govuk-body">The set-up screen first asks whether the organisation is on Companies House. Answer <strong>no</strong> and there is no master to defer to, so the company details become editable in the service.</p>
+    {{ govukButton({ text: "Start scenario 3", href: "/manage-account/v2-0-0/wce/set-up?next=organisation-details", classes: "govuk-button--secondary" }) }}
 
     <h2 class="govuk-heading-m">Scenario 4: Organisation with more than one service</h2>
-    <p class="govuk-body">Placeholder. Carried over from v1-0-0: an organisation enrolled in more than one Waste and Circular Economy service reaches the account dashboard from links in those services and from their start pages. What changes in this version has not been decided yet.</p>
-    {{ govukButton({ text: "Start scenario 4", href: "/manage-account/v2-0-0/wce/dashboard", classes: "govuk-button--secondary" }) }}
+    <p class="govuk-body">An organisation enrolled in more than one Waste and Circular Economy service reaches the account dashboard from links in those services and from their start pages. The dashboard shows every service and which of them the organisation has added; organisation details are reached from the account navigation and behave as in scenario 3.</p>
+    {{ govukButton({ text: "Start scenario 4", href: "/manage-account/v2-0-0/wce/set-up?next=dashboard", classes: "govuk-button--secondary" }) }}
 
     <h2 class="govuk-heading-m">Open questions</h2>
     <p class="govuk-body">Placeholder — the open questions carried over from v1-0-0. Replace these with what this version sets out to answer.</p>

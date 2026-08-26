@@ -24,16 +24,27 @@
 
     <p class="govuk-body">These details are held in your Waste and Circular Economy account and shared with every service you use, so you only give them once. They are not specific to any one service.</p>
 
-    {{ govukInsetText({ text: "This organisation is not linked to Companies House, so these details were provided during registration. You can change them here." }) }}
+    {% if onCompaniesHouse %}
+      <p class="govuk-body">Your company details come from Companies House. Everything else is held in your account, and you can change it here.</p>
+    {% else %}
+      <p class="govuk-body">This organisation is not registered with Companies House, so these details were provided during registration. You can change them here.</p>
+    {% endif %}
 
+    {# A read-only section is mastered elsewhere: no Change link, and the guidance
+       that follows says where to go instead. #}
     {% for s in sections %}
-      {{ govukSummaryList({
-        card: {
-          title: { text: s.title },
-          actions: { items: [{ href: s.changeHref, text: "Change", visuallyHiddenText: s.title }] }
-        },
-        rows: s.rows
-      }) }}
+      {% if s.readOnly %}
+        {{ govukSummaryList({ card: { title: { text: s.title } }, rows: s.rows }) }}
+        {{ govukInsetText({ html: s.guidanceHtml }) }}
+      {% else %}
+        {{ govukSummaryList({
+          card: {
+            title: { text: s.title },
+            actions: { items: [{ href: s.changeHref, text: "Change", visuallyHiddenText: s.title }] }
+          },
+          rows: s.rows
+        }) }}
+      {% endif %}
     {% endfor %}
 
     <p class="govuk-body govuk-!-margin-top-6">Job title is not shown here. It is specific to the reprocessor or exporter registration, so it is held by that service, not in your account.</p>

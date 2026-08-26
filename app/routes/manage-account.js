@@ -42,9 +42,9 @@ const VERSIONS = [
   },
   {
     id: 'v2-0-0',
-    updated: '2026-08-06',
+    updated: '2026-08-26',
     status: 'DESIGN',
-    summary: 'In progress. An iteration on v1-0-0 — the screens are carried over unchanged and the scenario content is placeholder until the direction is set.'
+    summary: 'In progress. Organisation details split by who masters the data — Companies House details read-only, everything else editable, with a set-up toggle for organisations not on Companies House. Scenarios 1 and 2 are still carried over from v1-0-0.'
   }
 ]
 
@@ -430,13 +430,38 @@ router.get('/confirm/check-answers', (req, res) => res.render(V + 'confirm/check
 router.post('/confirm/check-answers', (req, res) => go(res, '/confirm/confirmation-approved'))
 router.get('/confirm/confirmation-approved', (req, res) => res.render(V + 'confirm/confirmation-approved'))
 
-/* ════════════════ SCENARIO 3 - update org details from the account layer ════════════════ */
+/* ════════════════ SCENARIOS 3 & 4 - the W&CE account record ════════════════ */
 // A user already registered for a service opens their Waste and Circular Economy
-// account to view/update the organisation details held centrally. Shown for the
-// case where data was entered manually (not pulled from DEFRA ID), so the account
-// holds Company details, Approved person and Your details - none of it ReEx-specific.
+// account to view/update the organisation details held centrally - Company details,
+// Approved person and Your details, none of it ReEx-specific.
 // Config-driven so the section summary and per-field edit pages are generic.
-const WCE_SECTIONS = {
+//
+// The two versions differ in how the organisation is split:
+//
+// v1-0-0 - one editable "Company details" section holding everything.
+//
+// v2-0-0 - split by who masters the data. Companies House is the source of truth
+//   for a registered company's legal identity, so those fields are read-only here
+//   and the user is sent to Companies House to change them. Trading name and home
+//   nation are not Companies House data, so the account owns them and they stay
+//   editable. An organisation that is not on Companies House has no master to defer
+//   to, so the same fields become editable in the service - chosen on the wce
+//   set-up screen and held in `wce-companies-house`.
+const AP_FIELDS = [
+  { key: 'wce-ap-name', label: 'Name', default: 'Jim Wilson' },
+  { key: 'wce-ap-email', label: 'Email', default: 'jim.wilson@gmail.com' },
+  { key: 'wce-ap-role', label: 'Role in the organisation', default: 'Director' },
+  { key: 'wce-ap-phone', label: 'Telephone', default: '01189 000 000' }
+]
+const YOU_FIELDS = [
+  { key: 'wce-you-name', label: 'Name', default: 'Jim Wilson' },
+  { key: 'wce-you-email', label: 'Email', default: 'jim.wilson@gmail.com' },
+  { key: 'wce-you-phone', label: 'Telephone', default: '01189 000 000' }
+]
+
+// v1-0-0 - kept exactly as released. Don't fold this into the v2 config; the field
+// order differs and a released version is not edited in place.
+const WCE_SECTIONS_V1 = {
   company: {
     title: 'Company details',
     fields: [
@@ -448,45 +473,83 @@ const WCE_SECTIONS = {
       { key: 'wce-address', label: 'Registered address', default: '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA', type: 'textarea' }
     ]
   },
-  'approved-person': {
-    title: 'Approved person',
-    fields: [
-      { key: 'wce-ap-name', label: 'Name', default: 'Jim Wilson' },
-      { key: 'wce-ap-email', label: 'Email', default: 'jim.wilson@gmail.com' },
-      { key: 'wce-ap-role', label: 'Role in the organisation', default: 'Director' },
-      { key: 'wce-ap-phone', label: 'Telephone', default: '01189 000 000' }
-    ]
-  },
-  'your-details': {
-    title: 'Your details',
-    fields: [
-      { key: 'wce-you-name', label: 'Name', default: 'Jim Wilson' },
-      { key: 'wce-you-email', label: 'Email', default: 'jim.wilson@gmail.com' },
-      { key: 'wce-you-phone', label: 'Telephone', default: '01189 000 000' }
-    ]
+  'approved-person': { title: 'Approved person', fields: AP_FIELDS },
+  'your-details': { title: 'Your details', fields: YOU_FIELDS }
+}
+
+// v2-0-0 - the organisation's legal identity, as Companies House holds it.
+const CH_FIELDS = [
+  { key: 'wce-org-name', label: 'Organisation name', default: 'Direct Producer Ltd' },
+  { key: 'wce-crn', label: 'Companies House number', default: '12345678' },
+  { key: 'wce-type', label: 'Organisation type', default: 'Private limited company', type: 'select', options: ['Private limited company', 'Public limited company', 'Limited liability partnership', 'Partnership', 'Sole trader'] },
+  { key: 'wce-address', label: 'Registered address', default: '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA', type: 'textarea' }
+]
+// Companies House does not hold these, so the account owns them either way.
+const ACCOUNT_ORG_FIELDS = [
+  { key: 'wce-trading', label: 'Trading name', default: 'Not provided' },
+  { key: 'wce-nation', label: 'Home nation', default: 'England', type: 'select', options: ['England', 'Scotland', 'Wales', 'Northern Ireland'] }
+]
+const CH_GUIDANCE = 'To update the information in this section, go to ' +
+  '<a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">your Companies House account (opens in new tab)</a>.'
+
+function wceSectionsV2 (onCompaniesHouse) {
+  return {
+    company: onCompaniesHouse
+      // Read-only: no Change link, and the section pages refuse to open.
+      ? { title: 'Company details', readOnly: true, guidanceHtml: CH_GUIDANCE, fields: CH_FIELDS }
+      // Not on Companies House: no registration number to show, and nothing to
+      // defer to, so the account holds these and they can be changed here.
+      : {
+          title: 'Company details',
+          fields: CH_FIELDS
+            .filter((f) => f.key !== 'wce-crn')
+            .map((f) => (f.key === 'wce-address' ? Object.assign({}, f, { label: 'Address' }) : f))
+        },
+    other: { title: 'Other organisation details', fields: ACCOUNT_ORG_FIELDS },
+    'approved-person': { title: 'Approved person', fields: AP_FIELDS },
+    'your-details': { title: 'Your details', fields: YOU_FIELDS }
   }
 }
+
+// Default to being on Companies House - most organisations are.
+const onCompaniesHouse = (req) => req.session.data['wce-companies-house'] !== 'no'
+const wceSections = (req) => (VER === 'v1-0-0' ? WCE_SECTIONS_V1 : wceSectionsV2(onCompaniesHouse(req)))
 const wceVal = (d, f) => (d[f.key] !== undefined && d[f.key] !== '') ? d[f.key] : f.default
 const nl2br = (s) => String(s).replace(/\n/g, '<br>')
 
+// Prototype control for scenarios 3 and 4 (v2-0-0 on): is this organisation on
+// Companies House? It decides whether the company details are read-only here or
+// editable. Not mounted for v1-0-0, which has no such screen and no such split.
+const WCE_NEXT = ['dashboard', 'organisation-details']
+const wceNext = (v) => (WCE_NEXT.indexOf(v) !== -1 ? v : 'dashboard')
+if (VER !== 'v1-0-0') {
+  router.get('/wce/set-up', (req, res) => res.render(V + 'wce/set-up', { next: wceNext(req.query.next) }))
+  router.post('/wce/set-up', (req, res) => go(res, '/wce/' + wceNext(req.body.next)))
+}
+
 // Top level: the account record, one summary card per section (Change → section).
+// A read-only section shows no Change link and carries its own guidance instead.
 router.get('/wce/organisation-details', (req, res) => {
   const d = req.session.data
-  const sections = Object.keys(WCE_SECTIONS).map((id) => ({
+  const SECTIONS = wceSections(req)
+  const sections = Object.keys(SECTIONS).map((id) => ({
     id,
-    title: WCE_SECTIONS[id].title,
+    title: SECTIONS[id].title,
+    readOnly: !!SECTIONS[id].readOnly,
+    guidanceHtml: SECTIONS[id].guidanceHtml,
     changeHref: '/manage-account/' + VER + '/wce/section/' + id,
-    rows: WCE_SECTIONS[id].fields.map((f) => ({ key: { text: f.label }, value: { html: nl2br(wceVal(d, f)) } }))
+    rows: SECTIONS[id].fields.map((f) => ({ key: { text: f.label }, value: { html: nl2br(wceVal(d, f)) } }))
   }))
   const updated = d['wce-updated']
   d['wce-updated'] = '' // clear the success banner after showing it once
-  res.render(V + 'wce/organisation-details', { sections, updated })
+  res.render(V + 'wce/organisation-details', { sections, updated, onCompaniesHouse: onCompaniesHouse(req) })
 })
 
 // Second level: a check-your-answers for one section, each row Change → edit.
+// A read-only section has no edit pages, so typing the URL bounces back.
 router.get('/wce/section/:section', (req, res) => {
-  const s = WCE_SECTIONS[req.params.section]
-  if (!s) return go(res, '/wce/organisation-details')
+  const s = wceSections(req)[req.params.section]
+  if (!s || s.readOnly) return go(res, '/wce/organisation-details')
   const d = req.session.data
   const rows = s.fields.map((f) => ({
     key: { text: f.label },
@@ -497,15 +560,15 @@ router.get('/wce/section/:section', (req, res) => {
 })
 // Submit the section: return to the record with a success banner.
 router.post('/wce/section/:section', (req, res) => {
-  const s = WCE_SECTIONS[req.params.section]
-  req.session.data['wce-updated'] = s ? s.title : ''
+  const s = wceSections(req)[req.params.section]
+  req.session.data['wce-updated'] = (s && !s.readOnly) ? s.title : ''
   go(res, '/wce/organisation-details')
 })
 
 // Third level: edit a single field, then return to the section summary.
 router.get('/wce/section/:section/edit/:field', (req, res) => {
-  const s = WCE_SECTIONS[req.params.section]
-  if (!s) return go(res, '/wce/organisation-details')
+  const s = wceSections(req)[req.params.section]
+  if (!s || s.readOnly) return go(res, '/wce/organisation-details')
   const f = s.fields.find((x) => x.key === req.params.field)
   if (!f) return go(res, '/wce/section/' + req.params.section)
   const cur = wceVal(req.session.data, f)
