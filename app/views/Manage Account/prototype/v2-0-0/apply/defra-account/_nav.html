@@ -1,4 +1,12 @@
+{#
+  Step navigation for the Defra account steps.
+
+  The primary button submits rather than linking, so what the user types is stored
+  in the session and can be reused later in the journey — the whole point of "pull
+  data from DEFRA ID". Skip stays a link-styled button: it jumps out of account
+  set-up without saving.
+#}
 <div class="govuk-button-group">
-  {{ govukButton({ text: primaryLabel or "Continue", href: nextHref }) }}
+  {{ govukButton({ text: primaryLabel or "Continue" }) }}
   {% if not isLast %}{{ govukButton({ text: "Skip Defra account setup", href: skipHref, classes: "govuk-button--secondary" }) }}{% endif %}
 </div>

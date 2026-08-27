@@ -46,5 +46,8 @@ fs.readdirSync(VIEWS, { withFileTypes: true })
 // published — only allowlisted files are committed, so only those exist on the
 // published site. See the allowlist in .gitignore.
 
+// Site chrome
+require('./routes/clear-data')(router)
+
 // Prototypes
 require('./routes/manage-account')(router)

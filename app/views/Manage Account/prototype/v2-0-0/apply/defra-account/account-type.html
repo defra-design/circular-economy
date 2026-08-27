@@ -10,7 +10,7 @@
 
     <p class="govuk-body">You do not have a Defra account yet, so we need to ask you a few more questions. You will only need to provide this information once, then we will reuse it across <a class="govuk-link" href="#">other Defra services (opens in a new tab)</a> you access with the same email.</p>
 
-    <form>
+    <form method="POST" action="{{ action }}">
       {{ govukRadios({
         name: "account-type-choice",
         fieldset: { legend: { text: "Who are you using this service for?", classes: "govuk-fieldset__legend--m" } },

@@ -3,9 +3,12 @@
 {% set heading = "Confirm your organisation details" %}
 {% set back = (("/manage-account/v2-0-0/apply/activity" if data['activity'] == 'exporter' else "/manage-account/v2-0-0/apply/site-nations") if pulled else "/manage-account/v2-0-0/apply/companies-house-number") %}
 
-{% set orgName = "Direct Producer Ltd" if pulled else (data['org-name'] or "Direct Producer Ltd") %}
-{% set crn     = "12345678" if pulled else (data['org-crn'] or "12345678") %}
-{% set address = "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" if pulled else ((data['org-address'] or "123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA") | replace("\n", "<br>")) %}
+{# Read from the session either way. When data is pulled these were captured on the
+   Defra account steps; when it is not, they come from the Companies House lookup.
+   Hard-coding the pulled branch meant nothing the user entered ever showed up. #}
+{% set orgName = data['org-name'] or "Direct Producer Ltd" %}
+{% set crn     = data['org-crn'] or "12345678" %}
+{% set address = (data['org-address'] or "123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA") | replace("\n", "<br>") %}
 
 {% block content %}
 <div class="govuk-grid-row">

@@ -6,27 +6,33 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
 {% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
 
 {#
-  The kit's footer links to /manage-prototype/clear-data — and in production that
-  is the only link it renders. The whole /manage-prototype area is dev-only: on the
-  deployed prototype it renders "to manage this prototype it needs to run locally".
-  Worse, the kit's password gate returns you to whichever URL you asked for, so
-  clicking Clear data on the deployed site sends you through sign-in and strands you
-  on that dead end.
+  The footer, replacing the kit's.
 
-  The route can't be intercepted — the kit registers /manage-prototype before app
-  routes — so remove the link instead. Production gets a plain GOV.UK footer;
-  locally the kit's own footer is left alone, where Clear data and Manage your
-  prototype both work and are useful.
+  The kit links Clear data at /manage-prototype/clear-data, and in production that
+  is the only link it renders. But the whole /manage-prototype area is dev-only:
+  deployed, it renders "to manage this prototype it needs to run locally", and
+  because the password gate returns you to whichever URL you asked for, clicking it
+  sent you through sign-in and stranded you there. The route can't be intercepted —
+  the kit registers /manage-prototype before app routes — so we link our own
+  /clear-data instead (app/routes/clear-data.js), which works in both modes.
+
+  Manage your prototype stays a dev-only link, because that one genuinely is.
 
   Frontend is pinned to 5.x, so the `footer` block is the one that renders. From
   Frontend 6 the kit switches to its `govukFooter` block — revisit this then.
 #}
 {% from "govuk/components/footer/macro.njk" import govukFooter %}
 
+{# The items are set inside the block on purpose: a `set` at the top level of a
+   child template is not in scope inside an overridden block, so the links come
+   out empty if you hoist it. #}
 {% block footer %}
+  {% set footerItems = [{ href: "/clear-data", text: "Clear data" }] %}
   {% if GOVUKPrototypeKit.isDevelopment %}
-    {{ super() }}
-  {% else %}
-    {{ govukFooter({}) }}
+    {% set footerItems = [
+      { href: "/manage-prototype", text: "Manage your prototype" },
+      { href: "/clear-data", text: "Clear data" }
+    ] %}
   {% endif %}
+  {{ govukFooter({ meta: { items: footerItems, visuallyHiddenTitle: "Footer links" } }) }}
 {% endblock %}

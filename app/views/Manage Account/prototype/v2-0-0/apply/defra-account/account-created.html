@@ -10,14 +10,16 @@
       html: "Your Defra account is created"
     }) }}
 
-    <p class="govuk-body">We have sent you a confirmation email to ***.wilson@gmail.com</p>
+    <p class="govuk-body">We have sent you a confirmation email to {{ data['one-login-email'] or "***.wilson@gmail.com" }}</p>
 
     <h2 class="govuk-heading-m">Continue to service</h2>
     <p class="govuk-body">You can now continue to the Record reprocessed or exported packaging waste service.</p>
 
     <p class="govuk-body"><a class="govuk-link" href="#">What did you think of this service (opens in a new tab)?</a> (takes 30 seconds)</p>
 
-    {% include "Manage Account/prototype/v2-0-0/apply/defra-account/_nav.html" %}
+    <form method="POST" action="{{ action }}">
+      {% include "Manage Account/prototype/v2-0-0/apply/defra-account/_nav.html" %}
+    </form>
 
   </div>
 </div>

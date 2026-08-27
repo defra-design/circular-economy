@@ -1,0 +1,29 @@
+{#
+  Confirm step for the footer's "Clear data" link. Served by app/routes/clear-data.js,
+  which replaces the kit's dev-only /manage-prototype/clear-data.
+#}
+
+{% extends "layouts/main.html" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName = "Are you sure you want to clear your data?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    <p class="govuk-body">This clears everything you have entered in the prototype and starts the scenarios again from their defaults. It cannot be undone.</p>
+
+    <form method="POST" action="/clear-data">
+      <input type="hidden" name="returnURL" value="{{ returnURL }}">
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Clear data", classes: "govuk-button--warning" }) }}
+        <a class="govuk-link" href="{{ returnURL }}">Cancel</a>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

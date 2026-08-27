@@ -96,7 +96,23 @@ router.get('/apply/one-login', (req, res) => res.render(V + 'apply/one-login'))
 // Defra account creation - the out-of-scope screens rebuilt as prototype pages,
 // stepped through one at a time (no validation, just a click-through). Each has
 // Continue and a secondary "Skip" that jumps past the whole process.
-const DEFRA_ACCOUNT_STEPS = ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'confirm-company', 'check-answers', 'account-created']
+// v2-0-0 inserts `company-number`: the user enters the CRN, and only then does the
+// confirm page show what that number resolved to. v1-0-0 went straight from
+// "registered with?" to an already-populated confirmation, with nothing entered.
+const DEFRA_ACCOUNT_STEPS = VER === 'v1-0-0'
+  ? ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'confirm-company', 'check-answers', 'account-created']
+  : ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'company-number', 'confirm-company', 'check-answers', 'account-created']
+const stepNumber = (name) => DEFRA_ACCOUNT_STEPS.indexOf(name) + 1
+const stepUrl = (n) => '/manage-account/' + VER + '/apply/manage-account/' + n
+// Name → URL, so check-answers can link Change at the step that asked.
+const DEFRA_ACCOUNT_STEP_URLS = {}
+DEFRA_ACCOUNT_STEPS.forEach((n, i) => { DEFRA_ACCOUNT_STEP_URLS[n] = stepUrl(i + 1) })
+// Only a Companies House organisation has a number to enter and a company to
+// confirm. Anyone answering charity or neither skips both.
+const skipsCompanySteps = (req) => DEFRA_ACCOUNT_STEPS.indexOf('company-number') !== -1 &&
+  req.session.data['registered-with'] !== undefined &&
+  req.session.data['registered-with'] !== 'companies-house'
+
 router.get('/apply/manage-account', (req, res) => go(res, '/apply/manage-account/1'))
 router.get('/apply/manage-account/:step', (req, res) => {
   const total = DEFRA_ACCOUNT_STEPS.length
@@ -104,14 +120,43 @@ router.get('/apply/manage-account/:step', (req, res) => {
   if (isNaN(step) || step < 1) step = 1
   if (step > total) return go(res, '/apply/registered-charity')
   const isLast = step === total
-  res.render(V + 'apply/defra-account/' + DEFRA_ACCOUNT_STEPS[step - 1], {
+  const name = DEFRA_ACCOUNT_STEPS[step - 1]
+  // Back has to follow the same branch the user came forward through, or it
+  // points at a company step they never saw.
+  let back = step === 1 ? '/manage-account/' + VER + '/apply/one-login' : stepUrl(step - 1)
+  if (name === 'check-answers' && skipsCompanySteps(req)) back = stepUrl(stepNumber('registered-with'))
+  res.render(V + 'apply/defra-account/' + name, {
     step,
     total,
     isLast,
-    back: step === 1 ? '/manage-account/' + VER + '/apply/one-login' : '/manage-account/' + VER + '/apply/manage-account/' + (step - 1),
-    nextHref: isLast ? '/manage-account/' + VER + '/apply/registered-charity' : '/manage-account/' + VER + '/apply/manage-account/' + (step + 1),
+    action: stepUrl(step),
+    stepUrls: DEFRA_ACCOUNT_STEP_URLS,
+    back,
+    nextHref: isLast ? '/manage-account/' + VER + '/apply/registered-charity' : stepUrl(step + 1),
     skipHref: '/manage-account/' + VER + '/apply/registered-charity'
   })
+})
+
+// The steps POST so that what the user types is stored and reused later in the
+// journey — without this the "pull data from DEFRA ID" answers were thrown away
+// and every later page fell back to its hard-coded example. v1-0-0's buttons are
+// still links, so it never reaches here.
+router.post('/apply/manage-account/:step', (req, res) => {
+  const d = req.session.data
+  const total = DEFRA_ACCOUNT_STEPS.length
+  let step = parseInt(req.params.step, 10)
+  if (isNaN(step) || step < 1) step = 1
+  const name = DEFRA_ACCOUNT_STEPS[step - 1]
+
+  // Simulate the Companies House lookup, the same way /apply/companies-house-number
+  // does: the number the user gave resolves to a name and registered address.
+  if (name === 'company-number') {
+    d['org-name'] = 'Direct Producer Ltd'
+    d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
+  }
+  if (name === 'registered-with' && skipsCompanySteps(req)) return go(res, '/apply/manage-account/' + stepNumber('check-answers'))
+  if (step >= total) return go(res, '/apply/registered-charity')
+  go(res, '/apply/manage-account/' + (step + 1))
 })
 
 // In-scope service: the ReEx registration questions (screen map 15 on).
@@ -334,10 +379,12 @@ router.get('/apply/check-answers', (req, res) => {
   // are held (no change link); only manually-entered UK / non-UK details are editable.
   let organisation
   if (pulled) {
+    // From the Defra account steps the user just walked through. Hard-coding these
+    // meant the pulled journey ignored everything they had entered.
     organisation = [
-      held('Organisation name', 'Direct Producer Ltd'),
-      held('Companies House number', '12345678'),
-      held('Registered address', '123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA')
+      held('Organisation name', d['org-name'] || 'Direct Producer Ltd'),
+      held('Companies House number', d['org-crn'] || '12345678'),
+      held('Registered address', (d['org-address'] || '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA').replace(/\n/g, '<br>'))
     ]
   } else if (d['companies-house'] === 'yes') {
     // Looked up from Companies House - held, the same as pulled

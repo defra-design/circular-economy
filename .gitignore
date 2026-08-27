@@ -54,6 +54,12 @@ app/views/**
 !app/views/index.html
 !app/views/layouts/**
 
+# Site chrome, not artefacts — the footer's "Clear data" pages. These are not
+# optional: the footer links them on every page, so leaving them ignored means
+# the published site renders a missing template.
+!app/views/clear-data.html
+!app/views/clear-data-success.html
+
 
 # --- Published artefacts ----------------------------------------------------
 #

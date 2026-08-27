@@ -1,0 +1,27 @@
+{#
+  Shown after the footer's "Clear data" is confirmed. Served by
+  app/routes/clear-data.js.
+#}
+
+{% extends "layouts/main.html" %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% set pageName = "Your data has been cleared" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({ titleText: pageName }) }}
+
+    <p class="govuk-body govuk-!-margin-top-6">The prototype has been reset to its defaults. Any answers entered in a scenario have gone.</p>
+
+    <ul class="govuk-list">
+      <li><a class="govuk-link" href="{{ returnURL }}">Go back to where you were</a></li>
+      <li><a class="govuk-link" href="/manage-account">Start a Manage Account scenario again</a></li>
+      <li><a class="govuk-link" href="/">Go to the index</a></li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

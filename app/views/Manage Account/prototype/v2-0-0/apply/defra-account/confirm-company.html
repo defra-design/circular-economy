@@ -8,8 +8,11 @@
     <span class="govuk-caption-l">Create a Defra account</span>
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
+    {# What the number the user gave on the previous step resolved to. #}
     {{ govukInsetText({ html:
-      '12345678<br><br>DIRECT PRODUCER LTD<br>123 Business Park, Unit 4A, Reading, Berkshire, RG1 1AA<br>United Kingdom'
+      (data['org-crn'] or "12345678") + '<br><br>' +
+      (data['org-name'] or "Direct Producer Ltd") | upper + '<br>' +
+      (data['org-address'] or "123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA") | replace("\n", ", ") + '<br>United Kingdom'
     }) }}
 
     {{ govukDetails({
@@ -17,7 +20,7 @@
       html: '<p class="govuk-body">We must use the address that is registered with Companies House.</p><p class="govuk-body">If your registered address has changed then you must tell <a class="govuk-link" href="#">Companies House (opens in a new tab)</a>.</p><p class="govuk-body">Once Companies House have updated your details you can return and continue your registration.</p>'
     }) }}
 
-    <form>
+    <form method="POST" action="{{ action }}">
       {{ govukRadios({
         name: "confirm-company",
         fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },

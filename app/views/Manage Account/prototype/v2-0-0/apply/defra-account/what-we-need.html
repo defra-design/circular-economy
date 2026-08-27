@@ -28,7 +28,7 @@
 
     <p class="govuk-body">To find out how we use, process and store your personal information, read our <a class="govuk-link" href="#">privacy notice (opens in a new tab)</a>.</p>
 
-    <form>
+    <form method="POST" action="{{ action }}">
       {{ govukCheckboxes({
         name: "agree-terms",
         items: [

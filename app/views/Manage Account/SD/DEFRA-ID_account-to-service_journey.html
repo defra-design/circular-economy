@@ -382,7 +382,7 @@ footer a { color:var(--g-blue); }
         <a class="shot" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><img loading="lazy" alt="Your contact details — re-asked today" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><span>Contact ⚠</span></a>
       </div>
       <div class="shots-note">⚠ = AS-IS ReEx screens that re-ask data the account already holds. The pivot's whole point is that these stop being asked.</div>
-      <div class="protos"><a class="proto" href="/manage-account/v1-0-0/wce/dashboard">W&amp;CE account</a></div>
+      <div class="protos"><a class="proto" href="/manage-account/v2-0-0/wce/dashboard">W&amp;CE account</a></div>
       <div class="chip">The <strong>W&amp;CE account</strong> lists the services, then ReEx asks its own delta. <em>The ReEx registration screens themselves are prototyped in the ReEx repo, not here</em></div></div>
     <!-- Journey 2 -->
     <div class="cell" data-j="approved">
@@ -416,7 +416,7 @@ footer a { color:var(--g-blue); }
         <a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/01-dashboard.png"><img loading="lazy" alt="Waste and Circular Economy — indicative dashboard" src="../screens/05%20-%20WCE/01-dashboard.png"><span>W&amp;CE (indicative)</span></a>
       </div>
       <div class="shots-note">⚠ Indicative sketch, not the proposed design — the prototype below is the current thinking.</div>
-      <div class="protos"><a class="proto" href="/manage-account/v1-0-0/wce/dashboard">W&amp;CE account</a></div>
+      <div class="protos"><a class="proto" href="/manage-account/v2-0-0/wce/dashboard">W&amp;CE account</a></div>
       <div class="chip">Services grouped by regime with <strong>Added</strong> / <strong>Not added</strong> tags and an <em>Add</em> action. <strong>EPR Packaging has sub-services</strong> (Submit, Manage liabilities) that sit inside it, not on this list</div></div>
     <div class="cell" data-j="additional">
       <div class="shots">
@@ -431,11 +431,12 @@ footer a { color:var(--g-blue); }
         <a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/02%20-%20org-details.png"><img loading="lazy" alt="Waste and Circular Economy — organisation details" src="../screens/05%20-%20WCE/02%20-%20org-details.png"><span>Org details</span></a>
       </div>
       <div class="protos">
-        <a class="proto" href="/manage-account/v1-0-0/wce/organisation-details">Organisation details</a>
-        <a class="proto" href="/manage-account/v1-0-0/wce/section/company">Change a section</a>
+        <a class="proto" href="/manage-account/v2-0-0/wce/organisation-details">Organisation details</a>
+        <a class="proto" href="/manage-account/v2-0-0/wce/set-up?next=organisation-details">Companies House toggle</a>
       </div>
-      <div class="chip"><strong>Packaging EPR</strong> account — the destination for that regime. Organisation details stay in the <strong>W&amp;CE account</strong>, editable section by section</div>
-      <div class="chip new">The sketch showed org details as <strong>read-only</strong> — "go to your Companies House account" + <em>Refresh details</em>. The prototype makes them <strong>editable</strong>, because an organisation that isn't on Companies House has nowhere else to change them. <strong>Unresolved</strong></div></div>
+      <div class="chip"><strong>Packaging EPR</strong> account — the destination for that regime. Organisation details stay in the <strong>W&amp;CE account</strong>, split by <strong>who masters the data</strong></div>
+      <div class="chip new">The sketch's <strong>read-only</strong> org details and the earlier editable ones were treated as a contradiction. <strong>v2-0-0 resolves it:</strong> Companies House masters the legal identity — name, registration number, company type, registered address — so those are <strong>read-only</strong>, pointing the user to their Companies House account. <strong>Trading name and home nation are not Companies House data</strong>, so the account owns them and they stay editable</div>
+      <div class="chip new">An organisation <strong>not on Companies House</strong> has no master to defer to, so the same fields become <strong>editable in the service</strong> and there is no registration number to show. Toggled on the prototype's set-up screen</div></div>
   </div>
 
   <!-- LANE: Data & ownership -->
@@ -628,9 +629,17 @@ footer a { color:var(--g-blue); }
         <li><strong>"I don't know who the approved person is"</strong> is a dead end in the prototype. Under the pivot it blocks the account, not just a service registration — so it blocks everything.</li>
         <li><strong>Identity matching on the invitation.</strong> Is the emailed link tied to a specific person, and what happens if the wrong person opens it?</li>
         <li><strong>What the approved person can do afterwards.</strong> One-and-done, or do they get their own view of the account?</li>
-        <li><strong>Editable or read-only organisation details.</strong> The W&amp;CE sketch said read-only, mastered by Companies House with a <em>Refresh</em>; the prototype makes them editable, because organisations not on Companies House have nowhere else to go. Both cannot be right.</li>
+        <li><strong>Whether an organisation can be absent from Companies House at all.</strong> <em>(The editable-or-read-only question this replaces is now settled — see below.)</em> The design assumes most are registered, and the not-registered case is the exception the toggle exists to test. If that exception is common, the read-only path is the minority case, not the default.</li>
         <li><strong>Whether "service" and "sub-service" hold.</strong> The dashboard lists services; EPR Packaging's Submit and Manage liabilities sit inside it. Untested with users.</li>
       </ul>
+      <h3>Settled since — who masters the organisation record</h3>
+      <p>This artefact previously carried "editable or read-only organisation details — both cannot be right" as an open question. <strong>v2-0-0 answers it: both, conditionally,</strong> by splitting the record on who masters each field.</p>
+      <ul>
+        <li><strong>Companies House masters the legal identity</strong> — organisation name, registration number, company type, registered address. Read-only in the account, with "to update the information in this section, go to your Companies House account".</li>
+        <li><strong>The account owns what Companies House does not hold</strong> — trading name and home nation. Their own section, editable.</li>
+        <li><strong>No Companies House registration, no master</strong> — the same fields become editable in the service, and there is no registration number to show.</li>
+      </ul>
+      <p>What this does <em>not</em> settle: write-back. The account never writes to Companies House, so a user who changes their registered address has to do it in two places and wait for the pull. The <em>Refresh details</em> button from the original sketch is not in the prototype, and nothing yet says how or when the record re-pulls.</p>
       <p><strong>Fact:</strong> Defra ID's landing page, "Your services" and admin-driven role assignment exist today. <strong>Hypothesis (needs UR):</strong> that an explicit W&amp;CE account gives users a durable model of shared organisation data, and that it pays for the friction it adds.</p>
     </div>
   </details>
@@ -638,7 +647,7 @@ footer a { color:var(--g-blue); }
 
 <footer>
   <strong>W&amp;CE · account-to-service journey · exploration.</strong>
-  Maps the end-to-end journey from creating an account to registering for a service, under the <strong>Manage Account pivot</strong> — organisation details set up as their own step, before any service. Built from <code>insights/manage-account-pivot.md</code>, <code>insights/initialflow.md</code> and <code>insights/data.md</code>, and aligned to the <a href="/manage-account/v1-0-0">Manage Account prototype</a> scenarios (1 · set up and register, 2 · approved person, 4 · additional service). The ▶ links in the Screen row open the prototype page for that step.
+  Maps the end-to-end journey from creating an account to registering for a service, under the <strong>Manage Account pivot</strong> — organisation details set up as their own step, before any service. Built from <code>insights/manage-account-pivot.md</code>, <code>insights/initialflow.md</code> and <code>insights/data.md</code>, and aligned to the <a href="/manage-account">Manage Account prototype</a> scenarios (1 · set up and register, 2 · approved person, 4 · additional service). The ▶ links in the Screen row open the prototype page for that step. <strong>They span two versions</strong>, deliberately: the W&amp;CE account links go to <a href="/manage-account/v2-0-0">v2-0-0</a>, where the organisation record was split by who masters the data, and everything else stays on <a href="/manage-account/v1-0-0">v1-0-0</a>, where those screens are unchanged.
   Identity is <strong>GOV.UK One Login</strong> throughout — Defra ID abstracts the identity provider, so the service is unaffected by that choice.
   This is a discovery artefact, not a system spec; the TO-BE service blueprints are intentionally <em>not</em> updated here. User needs are assumptions pending direct UR.
 </footer>

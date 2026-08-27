@@ -14,7 +14,7 @@
     <span class="govuk-caption-l">Create a Defra account</span>
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    <form>
+    <form method="POST" action="{{ action }}">
       {{ govukRadios({
         name: "registered-with",
         fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
