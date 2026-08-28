@@ -1,6 +1,8 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set heading = "Is your organisation registered with Companies House?" %}
-{% set back = "/manage-account/v2-0-0/apply/activity" if data['activity'] == 'exporter' else "/manage-account/v2-0-0/apply/site-nations" %}
+{# Straight back to the account steps — the ReEx screening questions that used to
+   sit between them are service questions and were removed in v2-0-0. #}
+{% set back = accountDoneHref %}
 
 {% block content %}
 <div class="govuk-grid-row">

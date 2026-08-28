@@ -102,6 +102,10 @@ router.get('/apply/one-login', (req, res) => res.render(V + 'apply/one-login'))
 const DEFRA_ACCOUNT_STEPS = VER === 'v1-0-0'
   ? ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'confirm-company', 'check-answers', 'account-created']
   : ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'company-number', 'confirm-company', 'check-answers', 'account-created']
+// Where the Defra account steps hand over. v1-0-0 asks the ReEx screening
+// questions first (charity, activity, site nations); v2-0-0 does not — those are
+// service questions, not account ones — so it goes straight to the organisation.
+const AFTER_ACCOUNT = VER === 'v1-0-0' ? '/apply/registered-charity' : '/apply/org-gate'
 const stepNumber = (name) => DEFRA_ACCOUNT_STEPS.indexOf(name) + 1
 const stepUrl = (n) => '/manage-account/' + VER + '/apply/manage-account/' + n
 // Name → URL, so check-answers can link Change at the step that asked.
@@ -118,7 +122,7 @@ router.get('/apply/manage-account/:step', (req, res) => {
   const total = DEFRA_ACCOUNT_STEPS.length
   let step = parseInt(req.params.step, 10)
   if (isNaN(step) || step < 1) step = 1
-  if (step > total) return go(res, '/apply/registered-charity')
+  if (step > total) return go(res, AFTER_ACCOUNT)
   const isLast = step === total
   const name = DEFRA_ACCOUNT_STEPS[step - 1]
   // Back has to follow the same branch the user came forward through, or it
@@ -132,8 +136,8 @@ router.get('/apply/manage-account/:step', (req, res) => {
     action: stepUrl(step),
     stepUrls: DEFRA_ACCOUNT_STEP_URLS,
     back,
-    nextHref: isLast ? '/manage-account/' + VER + '/apply/registered-charity' : stepUrl(step + 1),
-    skipHref: '/manage-account/' + VER + '/apply/registered-charity'
+    nextHref: isLast ? '/manage-account/' + VER + AFTER_ACCOUNT : stepUrl(step + 1),
+    skipHref: '/manage-account/' + VER + AFTER_ACCOUNT
   })
 })
 
@@ -155,24 +159,31 @@ router.post('/apply/manage-account/:step', (req, res) => {
     d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
   }
   if (name === 'registered-with' && skipsCompanySteps(req)) return go(res, '/apply/manage-account/' + stepNumber('check-answers'))
-  if (step >= total) return go(res, '/apply/registered-charity')
+  if (step >= total) return go(res, AFTER_ACCOUNT)
   go(res, '/apply/manage-account/' + (step + 1))
 })
 
 // In-scope service: the ReEx registration questions (screen map 15 on).
 // Several steps branch, so routing is explicit. GET renders, POST decides.
-const view = (name) => (req, res) => res.render(V + 'apply/' + name)
+const view = (name) => (req, res) => res.render(V + 'apply/' + name, { accountDoneHref: stepUrl(DEFRA_ACCOUNT_STEPS.length) })
 const linear = (name, to) => { router.get('/apply/' + name, view(name)); router.post('/apply/' + name, (req, res) => go(res, '/apply/' + to)) }
 
-// Kick-out (dead-end) pages
-router.get('/apply/charity-kickout', view('charity-kickout'))
-router.get('/apply/not-reex-kickout', view('not-reex-kickout'))
+// ── ReEx screening questions - v1-0-0 only ──
+// Registered charity, reprocessor-or-exporter and reprocessing-site nations are
+// questions the ReEx service asks, not things the W&CE account holds. v2-0-0 drops
+// them (and their dead-ends) so the account journey captures only shared data.
+// Charity status is already asked once, on the Defra account steps.
+if (VER === 'v1-0-0') {
+  // Kick-out (dead-end) pages
+  router.get('/apply/charity-kickout', view('charity-kickout'))
+  router.get('/apply/not-reex-kickout', view('not-reex-kickout'))
 
-// 1. Registered charity? - first screen. Yes = exempt (kick out).
-router.get('/apply/registered-charity', view('registered-charity'))
-router.post('/apply/registered-charity', (req, res) => {
-  go(res, req.session.data['registered-charity'] === 'yes' ? '/apply/charity-kickout' : '/apply/activity')
-})
+  // 1. Registered charity? - first screen. Yes = exempt (kick out).
+  router.get('/apply/registered-charity', view('registered-charity'))
+  router.post('/apply/registered-charity', (req, res) => {
+    go(res, req.session.data['registered-charity'] === 'yes' ? '/apply/charity-kickout' : '/apply/activity')
+  })
+}
 
 // The data-pull choice was made on the set-up screen.
 // Pulled: organisation and personal details are confirmed on their own pages (read-only).
@@ -189,18 +200,24 @@ const afterOrg = (req, res) => {
 // After partnership: on to the approved person questions.
 const afterPartnership = (req, res) => go(res, '/apply/approved-person')
 
-// 2. Reprocessing or exporting? "neither" = kick out. Export-only skips site nations.
-router.get('/apply/activity', view('activity'))
-router.post('/apply/activity', (req, res) => {
-  const a = req.session.data['activity']
-  if (a === 'neither') return go(res, '/apply/not-reex-kickout')
-  if (a === 'exporter') return orgGate(req, res) // export-only: no reprocessing sites
-  go(res, '/apply/site-nations')
-})
+// v2-0-0 comes straight here from the account steps; the gate itself picks the
+// route, so the account steps can link to one static URL.
+router.get('/apply/org-gate', orgGate)
 
-// 3. Nations with reprocessing sites (reprocessor / both) → org gate
-router.get('/apply/site-nations', view('site-nations'))
-router.post('/apply/site-nations', orgGate)
+if (VER === 'v1-0-0') {
+  // 2. Reprocessing or exporting? "neither" = kick out. Export-only skips site nations.
+  router.get('/apply/activity', view('activity'))
+  router.post('/apply/activity', (req, res) => {
+    const a = req.session.data['activity']
+    if (a === 'neither') return go(res, '/apply/not-reex-kickout')
+    if (a === 'exporter') return orgGate(req, res) // export-only: no reprocessing sites
+    go(res, '/apply/site-nations')
+  })
+
+  // 3. Nations with reprocessing sites (reprocessor / both) → org gate
+  router.get('/apply/site-nations', view('site-nations'))
+  router.post('/apply/site-nations', orgGate)
+}
 
 // 4. Registered with Companies House? (only asked when no data pulled)
 //    Yes → enter the CH number; No → UK main address.
@@ -366,13 +383,17 @@ router.get('/apply/check-answers', (req, res) => {
   const address = [d['org-address'], d['address-line-1'], d['address-line-2'], d['town'], d['county'], d['country'], d['state'], d['postcode']]
     .filter(Boolean).join('<br>')
 
-  // Registration - the service-specific questions
-  const registration = [
-    row('Registered charity', yes(d['registered-charity']), 'registered-charity'),
-    row('Activity', ACTIVITIES[d['activity']], 'activity')
-  ]
-  if (d['activity'] !== 'exporter') { // reprocessing sites only apply when reprocessing
-    registration.push(row('Reprocessing site nations', arr(d['site-nations']).map(n => NATIONS[n]).join('<br>'), 'site-nations'))
+  // Registration - the ReEx screening questions. v2-0-0 does not ask them here, so
+  // the section is empty and the template drops the heading with it.
+  const registration = []
+  if (VER === 'v1-0-0') {
+    registration.push(
+      row('Registered charity', yes(d['registered-charity']), 'registered-charity'),
+      row('Activity', ACTIVITIES[d['activity']], 'activity')
+    )
+    if (d['activity'] !== 'exporter') { // reprocessing sites only apply when reprocessing
+      registration.push(row('Reprocessing site nations', arr(d['site-nations']).map(n => NATIONS[n]).join('<br>'), 'site-nations'))
+    }
   }
 
   // Organisation - values from DEFRA ID (pulled) or looked up from Companies House

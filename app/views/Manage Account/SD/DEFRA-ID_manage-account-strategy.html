@@ -130,25 +130,58 @@ figure.ig figcaption{ font-size:16px; color:var(--grey3); line-height:1.5; margi
   background:#f0f6fc; border-left:5px solid var(--blue); padding:11px 14px; border-radius:0 5px 5px 0; margin:4px 0; }
 .stack-up b{ color:var(--dark-blue); }
 
-/* 4 · surfacing threshold */
-.thresh{ display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:stretch; border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
-.th-col{ padding:18px 18px 20px; }
-.th-col h4{ font-size:17px; font-weight:700; margin-bottom:6px; }
-.th-col p{ font-size:15px; line-height:1.45; margin:0 0 8px; color:var(--grey3); }
-.th-a{ background:#fafafa; }
-.th-b{ background:#e8f5ee; }
-.th-mid{ width:56px; background:var(--grey1); display:flex; align-items:center; justify-content:center;
-  font-size:22px; color:var(--grey3); border-left:1px solid var(--grey2); border-right:1px solid var(--grey2); }
-.th-state{ display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:700; padding:4px 9px; border-radius:4px; }
-.th-off{ background:var(--grey1); color:#383f43; }
-.th-on{ background:#cce2d8; color:#005a30; }
+/* 4 · step-by-step comparison of the two journeys
+   A semantic table, styled as a comparison grid — so the chart and its accessible
+   table view are the same object rather than two things to keep in step.
+   State is carried by three independent channels, not colour alone: hue, dot
+   shape, and a written label. That is what lets the blue/green pair stand, since
+   their tritan separation (ΔE 7.4) sits in the band that requires a second cue. */
+.cmp{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.cmp caption{ text-align:left; font-size:14px; font-weight:400; color:var(--grey3); padding:0 0 10px; margin:0; }
+.cmp th, .cmp td{ padding:12px 14px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--grey4); }
+.cmp tr:last-child th, .cmp tr:last-child td{ border-bottom:0; }
+.cmp thead th{ background:var(--grey1); font-size:14px; line-height:1.3; border-bottom:1px solid var(--grey2); vertical-align:bottom; }
+.cmp thead th b{ display:block; font-size:16px; margin-top:2px; }
+.cmp tbody th{ font-weight:400; font-size:16px; line-height:1.35; background:#fff; width:30%; }
+.cmp tbody th span{ display:block; font-size:13px; color:var(--grey3); margin-top:2px; }
+.cmp td{ background:#fff; }
+.cmp td:nth-of-type(1){ width:27%; }
+.cmp td:nth-of-type(2){ width:43%; }
+/* The state chip: a dot beside a stacked label + note. The note must sit in its
+   own wrapper — as a bare sibling in the flex row it becomes a second flex item
+   and squeezes the label into one word per line. */
+.st{ display:flex; align-items:flex-start; gap:9px; font-size:15px; line-height:1.3; font-weight:700; }
+.st::before{ content:""; width:14px; height:14px; border-radius:50%; flex:0 0 auto; margin-top:2px; }
+.st__t{ display:block; min-width:0; }
+.st small{ display:block; font-weight:400; font-size:13px; color:var(--grey3); margin-top:3px; }
+.st-do{ color:var(--dark-blue); }
+.st-do::before{ background:var(--blue); }
+/* easier: a ring, so the shape differs from "do it" as well as the hue */
+.st-easy{ color:#005a30; }
+.st-easy::before{ background:var(--white); border:4px solid var(--green); }
+/* gone: hollow ring, greyed, struck through — three cues that it is absent */
+.st-gone{ color:var(--grey3); font-weight:400; }
+.st-gone .st__t{ text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:var(--grey3); }
+.st-gone::before{ background:transparent; border:2px solid var(--grey2); }
+.cmp tr.is-gone td, .cmp tr.is-gone th{ background:#fbfbfa; }
+/* the count sits in the table, so the headline number is never colour-only */
+.cmp tfoot td, .cmp tfoot th{ background:var(--grey1); font-size:15px; font-weight:700; border-top:1px solid var(--grey2); }
+/* legend swatches mirror the dot shapes exactly, so the key reads as the chart does */
+.ig-key i.k-do{ border-radius:50%; background:var(--blue); }
+.ig-key i.k-easy{ width:16px; height:16px; border-radius:50%; background:var(--white); border:4px solid var(--green); }
+.ig-key i.k-gone{ width:16px; height:16px; border-radius:50%; background:transparent; border:2px solid var(--grey2); }
 
 @media (max-width:640px){
   .jc-row,.tier{ grid-template-columns:1fr; }
-  .thresh{ grid-template-columns:1fr; }
-  .th-mid{ width:auto; height:40px; border:0; border-top:1px solid var(--grey2); border-bottom:1px solid var(--grey2); }
   .hero__n{ font-size:44px; }
   .unit{ width:32px; height:32px; }
+  /* The comparison grid keeps its columns rather than stacking — the whole point
+     is reading across — so it scrolls inside itself instead of the page. */
+  .cmp-scroll{ overflow-x:auto; }
+  .cmp{ min-width:520px; }
+  .cmp th, .cmp td{ padding:10px 11px; }
+  .cmp tbody th{ font-size:15px; }
+  .st{ font-size:14px; }
 }
 
 /* ── questions for tech arch ── */
@@ -202,7 +235,15 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="panel">
       <h2>The idea in one line</h2>
-      <p>Build the shared layer from day one. Keep it hidden until it earns its place.</p>
+      <p>Build the shared layer from day one, and <strong>introduce it</strong> from day one, so people know where their organisation details live before they ever need to change them.</p>
+    </div>
+
+    <div class="warning">
+      <span class="warning__icon" aria-hidden="true">!</span>
+      <strong class="warning__text">
+        This paper has changed its position.
+        <span style="font-weight:400; display:block; margin-top:8px;">It previously argued the opposite: build the record silently during the first registration, and withhold the dashboard until the organisation held a second service. That kept the way in short, but it left people with no idea the shared layer existed — which becomes a problem the first time they try to change an address. <strong>We now think the account has to be introduced up front, and we accept the friction that adds.</strong> The old argument is kept in <a href="#what-changed">what changed and why</a>, because it is still the strongest case against this one.</span>
+      </strong>
     </div>
 
     <h2>Start with what people actually came to do</h2>
@@ -211,26 +252,60 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>Before they can, they have to create a GOV.UK One Login. Then a Defra ID. Then find their company number. None of that is why they came. They will do it, because they have to, but every step we add before they reach their goal is a step they did not ask for.</p>
 
+    <p>That argument used to take us somewhere else. If the account layer is pure overhead, hide it — build the record quietly and never mention it. The trouble is what happens next. A person who was never told the layer exists has no model of it, so when they come to change their registered address they look for it inside the service they know. They find a copy, or they find nothing. Either way we then have to explain, at the worst possible moment, that these details are shared across every waste service they hold.</p>
+
     <blockquote>
-      <p>The account must never become a task someone has to finish <strong>before</strong> they reach what they came for.</p>
+      <p>Friction you remove on the way in gets repaid, with interest, the first time someone needs to change something.</p>
     </blockquote>
 
-    <p>This is the test we apply to everything below. If a change makes the account layer more visible without making the person's job easier, it fails.</p>
+    <p>So the test is no longer "is the account invisible". It is <strong>"does the person know what they have set up, and where to go back to it"</strong>. That justifies a step before the service, but only one, and only if it is clearly named.</p>
 
     <div class="principle">
       <span>GDS design principle 1</span>
-      <b>Start with user needs.</b> The need is "register my organisation for a waste service", not "manage my Defra account". Everything the account layer does has to serve that, or get out of the way.
+      <b>Start with user needs.</b> The need is "register my organisation for a waste service" — but it is also "keep my organisation's details right", which is a need that shows up later and lasts longer. A model people cannot see is a model they cannot use.
     </div>
 
-    <h2>The first time: we build the layer, they never see it</h2>
+    <h2>The first time: they set up a W&amp;CE account, and they know they have</h2>
 
-    <p>When someone registers for ReEx, we quietly create a <strong>Waste and Circular Economy organisation record</strong>. It holds their organisation details: name, company number, registered address.</p>
+    <p>The first journey now has a named account step in it. In order:</p>
 
-    <p>They do not see it. There is no dashboard. Nothing about their journey changes. As far as they are concerned, they registered for ReEx and that was that.</p>
+    <figure class="ig">
+      <div class="ig-title">The first journey, end to end</div>
+      <div class="jc">
+        <div class="jc-row">
+          <div class="jc-lbl">First service<br><b>ReEx</b></div>
+          <ol class="jc-steps">
+            <li>Start on GOV.UK</li>
+            <li>Sign in with GOV.UK One Login</li>
+            <li>Create a Defra ID, if they do not have one</li>
+            <li class="keep">Enrol for Waste and Circular Economy<small>on Defra ID — W&amp;CE is what they join, services sit inside it</small></li>
+            <li class="keep">Set up the W&amp;CE account<small>organisation details, personal details, approved person</small></li>
+            <li>Continue to the service they came for</li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>Steps 4 and 5 are the change. Enrolment says <em>which domain you belong to</em>; the account set-up captures the details every service in that domain will read. Only then does the person reach ReEx, which asks for what only ReEx needs.</figcaption>
+    </figure>
 
-    <h3>Why build something nobody can see</h3>
+    <p><strong>Enrolment and account set-up are two different things</strong>, and it is worth keeping them apart. Enrolling for W&amp;CE on Defra ID is an entitlement: it records that this organisation belongs to the waste domain. Setting up the W&amp;CE account is the data: the organisation record, the person's own details, and who the approved person is. The first is plumbing the user barely notices. The second is the bit they need to remember, because it is what they will come back to.</p>
 
-    <p>The alternative costs more. If ReEx holds organisation data privately, moving to a shared model later becomes a <strong>data migration project</strong>. Building the record now, while nothing is reading it, reduces that to a configuration change. It is cheap while it stays invisible, which is what makes the sequencing worth arguing for.</p>
+    <div class="panel">
+      <h2>The account is not approved. The registrations that read it are.</h2>
+      <p>Setting up the W&amp;CE account completes immediately. Nobody assesses it, nothing is pending, and the person carries straight on to the service they came for.</p>
+      <p>Approval belongs one layer up, to the <strong>service registrations</strong> that read the record. An EPR registration or a ReEx accreditation is a regulatory claim — it can be assessed and it can be refused. Giving your organisation's name and address is not a claim about anything; it is the raw material those claims are made from.</p>
+    </div>
+
+    <p>That boundary is doing real work, and it is worth stating why. If the account needed approving, the pivot would have added not just a step but a <strong>stop</strong> — the person would submit, leave, and have to be brought back by email, with every abandonment risk in the journey concentrated at that one point. Because it does not, the account step lengthens the first journey without interrupting it. <strong>The cost is a longer run-up, not a broken one</strong>, and that is a materially easier thing to defend.</p>
+
+    <p>It also sets a rule for what may go in the account: <strong>if a question needs assessing, it belongs to a service, not to the account</strong>. Put an assessable question in the account set-up and the whole step acquires the wait it was designed not to have.</p>
+
+    <h3>Why introduce it rather than hide it</h3>
+
+    <p>Two reasons, and only the second is new.</p>
+
+    <p><strong>It still avoids a migration.</strong> If ReEx holds organisation data privately, moving to a shared model later becomes a data migration project. Building the record now reduces that to a configuration change. That was always true and it is still true.</p>
+
+    <p><strong>It gives people somewhere to go back to.</strong> This is the reason we changed our minds. Organisation details are not write-once. They change: addresses, trading names, the approved person leaves. Every one of those changes affects every service the organisation holds. A person who understands they have a <strong>Waste and Circular Economy account</strong> can go and change it in one place. A person who does not will go looking in a service, and we will have to teach them the model anyway — later, under pressure, and one at a time.</p>
 
     <h2>The second time: the layer pays off</h2>
 
@@ -238,36 +313,71 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <figure class="ig">
       <div class="ig-title">What drops away the second time</div>
-      <div class="jc">
-        <div class="jc-row">
-          <div class="jc-lbl">First service<br><b>ReEx</b></div>
-          <ol class="jc-steps">
-            <li>Find it on GOV.UK</li>
-            <li>Create a GOV.UK One Login</li>
-            <li>Create a Defra ID</li>
-            <li>Add your organisation</li>
-            <li>Enrol for the service</li>
-            <li>Answer every question</li>
-          </ol>
-        </div>
-        <div class="jc-row">
-          <div class="jc-lbl">Second service<br><b>e.g. EPR Packaging</b></div>
-          <ol class="jc-steps">
-            <li>Find it on GOV.UK</li>
-            <li class="keep">Just sign in<small>the account already exists</small></li>
-            <li class="gone">Create a Defra ID</li>
-            <li class="gone">Add your organisation</li>
-            <li class="keep">Enrol for the service<small>details pre-filled to check</small></li>
-            <li class="keep">Answer only the extra bits<small>what this service needs and the record doesn't hold</small></li>
-          </ol>
-        </div>
+
+      <div class="hero">
+        <span class="hero__n">3 of 6</span>
+        <span class="hero__t">steps <strong>disappear entirely</strong> on the second service, and of the three that remain, two get shorter.</span>
       </div>
+
+      <div class="cmp-scroll">
+      <table class="cmp">
+        <caption>Each step in the first journey, and what is left of it the second time.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Step</th>
+            <th scope="col">First service<b>ReEx</b></th>
+            <th scope="col">Second service<b>e.g. EPR Packaging</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Find it on GOV.UK</th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">GOV.UK One Login</th>
+            <td><span class="st st-do"><span class="st__t">Create one</span></span></td>
+            <td><span class="st st-easy"><span class="st__t">Just sign in<small>the account already exists</small></span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Create a Defra ID</th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Enrol for W&amp;CE<span>on Defra ID</span></th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Set up the W&amp;CE account<span>organisation, personal details, approved person</span></th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Answer what the service needs</th>
+            <td><span class="st st-do"><span class="st__t">Every question</span></span></td>
+            <td><span class="st st-easy"><span class="st__t">Only the extra bits<small>what this service needs and the record doesn't hold</small></span></span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Steps to do</th>
+            <td>6</td>
+            <td>3</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+
       <div class="ig-key">
-        <span><i style="background:#1d70b8"></i> Step they have to do</span>
-        <span><i style="background:#00703c"></i> Easier the second time</span>
-        <span><i style="background:#b1b4b6"></i> Gone entirely</span>
+        <span><i class="k-do"></i> Step they have to do</span>
+        <span><i class="k-easy"></i> Easier the second time</span>
+        <span><i class="k-gone"></i> Gone entirely</span>
       </div>
-      <figcaption>Two whole steps disappear, and the rest get easier. Their shared details are already there, and there is finally something worth putting on a cross-service view. Neither could have happened without the invisible first step.</figcaption>
+
+      <figcaption>The three that vanish are the whole account layer — identity, enrolment and set-up — which is the point of building it once. Note what this figure does <strong>not</strong> show: the first column got <em>longer</em> under the pivot, and no second journey exists for an organisation that only ever needs one service.</figcaption>
     </figure>
 
     <p><strong>Shorter, not empty.</strong> A new service can still need details the shared record never held. It might ask for all your brands, or for a role that only exists here, like a PRN signatory. You provide those, but only those. You never again give the name, company number or address you gave the first time. The saving is that you only ever fill in the <strong>delta</strong>: the bit that is genuinely new to this service.</p>
@@ -286,25 +396,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h2>When do we show the dashboard?</h2>
 
-    <p>It would be easy to say "on the second registration". That is too brittle. It strands the person who only ever needs one service, and it gets confusing if someone later drops back to one. The rule is that the record <strong>always exists</strong>, and the view appears only when it has something to bring together.</p>
+    <p>From the start. If the person sets the account up as a named step, they have to be able to get back to it, and that means it exists from the first service rather than the second.</p>
 
-    <figure class="ig">
-      <div class="ig-title">The record always exists; the view arrives later</div>
-      <div class="thresh">
-        <div class="th-col th-a">
-          <h4>One service</h4>
-          <p>Registering the first service quietly creates the organisation record. It holds their details and nothing reads it yet.</p>
-          <span class="th-state th-off">No cross-service view</span>
-        </div>
-        <div class="th-mid" aria-hidden="true">→</div>
-        <div class="th-col th-b">
-          <h4>Two services</h4>
-          <p>The same record now fills in the second service, and there is finally more than one thing to bring together.</p>
-          <span class="th-state th-on">View earns its place</span>
-        </div>
-      </div>
-      <figcaption>The trigger is not "they registered twice". It is whether there is anything worth aggregating, which is why a person who only ever needs one service loses nothing by never seeing it.</figcaption>
-    </figure>
+    <p>This is the part of the paper that reversed. The old rule — the record always exists, the view arrives once it has something to aggregate — was a good answer to the wrong question. It optimised for what the dashboard <em>displays</em>. The thing that actually matters is what it <em>teaches</em>: that these details are held once and shared. A person with one service still needs to know that, because they will still need to change their address.</p>
 
     <table>
       <caption>What this means in practice</caption>
@@ -312,22 +406,22 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><th scope="col">Situation</th><th scope="col">What they see</th></tr>
       </thead>
       <tbody>
-        <tr><td class="t-num"><strong>One service</strong></td><td>No dashboard, and they lose nothing, because there is nothing to bring together. They manage their details inside the service.</td></tr>
-        <tr><td class="t-num"><strong>Two or more</strong></td><td>A dashboard appears as a new way in. Nothing about their existing journey breaks.</td></tr>
-        <tr><td class="t-num"><strong>Back down to one</strong></td><td>The dashboard stays. Taking away something people have learned to use is more disorienting than leaving it. <strong class="tag tag--yellow">Needs testing</strong></td></tr>
+        <tr><td class="t-num"><strong>One service</strong></td><td>The account exists and is reachable. It lists the one service they hold, and their organisation details. It aggregates little, but it is where their details live and it says so. <strong class="tag tag--yellow">Needs testing</strong></td></tr>
+        <tr><td class="t-num"><strong>Two or more</strong></td><td>The same page, now doing the job it was designed for: several services in one view, one shared set of details behind them.</td></tr>
+        <tr><td class="t-num"><strong>Back down to one</strong></td><td>Nothing changes. Under the old rule this was an awkward edge case; now there is no threshold to fall back across.</td></tr>
       </tbody>
     </table>
 
-    <div class="inset">
-      <p><strong class="tag tag--grey">Parked</strong></p>
-      <p>There are indicative W&amp;CE screens in <code>../screens/05 - WCE/</code> that show a dashboard listing every service as <em>Added</em> or <em>Not added</em> with an <em>Add</em> link. Treat those as <strong>a sketch of what is possible, not the proposed design</strong>. People are expected to arrive through a <strong>GOV.UK start page</strong> for the service they want, so the dashboard is not the way in. Whether a dashboard with <em>add a service</em> also earns its place at <strong>one</strong> service is worth revisiting later, but it is not needed to make this work.</p>
-    </div>
+    <p><strong>The way in is still the GOV.UK start page.</strong> Introducing the account does not make it the front door. People arrive for a service, pass through the account once to set it up, and afterwards reach it from inside a service or from a link — not by being routed through it every time.</p>
 
-    <p>One related question is unsettled: after a second registration, do we <em>take</em> someone to the dashboard, or just offer a link? Taking them there says the account matters more than the service they came for. <strong>We suggest a link, not a landing page</strong>, but it needs testing.</p>
+    <div class="inset">
+      <p><strong class="tag tag--grey">No longer parked</strong></p>
+      <p>The indicative W&amp;CE screens in <code>../screens/05 - WCE/</code> show a dashboard listing every service as <em>Added</em> or <em>Not added</em>. Those were parked as "a sketch of what is possible, not the proposed design" while the dashboard was being withheld. With the account introduced up front, that shape is now roughly what we are proposing, and it is built in the <a href="/manage-account/v2-0-0/wce/dashboard">prototype</a>. The specifics of the sketch — particularly its read-only organisation details — are superseded by the prototype, not by this paper.</p>
+    </div>
 
     <div class="principle">
       <span>GDS design principle 2</span>
-      <b>Do less.</b> A dashboard for someone with one service is a page that aggregates nothing. Not building it until it has a job is cheaper to build, cheaper to maintain, and one less thing between people and what they came for.
+      <b>Do less.</b> Still the constraint, just pointed differently. One account step, clearly named, and then out of the way. The risk we are now carrying is that "do less" argued against this page, and we have overruled it on the strength of a problem we have reasoned about but not yet watched anyone have.
     </div>
 
     <h2>Who owns what</h2>
@@ -343,7 +437,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         </div>
         <div class="stack-up">
           <span aria-hidden="true">↑</span>
-          <span>People reach the layer above <b>from inside a service</b>; they never pass through it on the way in.</span>
+          <span>People pass through the layer below <b>once, on the way in</b>, to set it up — then reach it again <b>from inside a service</b> whenever their details change.</span>
         </div>
         <div class="tier t-ma">
           <div class="tier__n"><b>Manage Account</b><span>the W&amp;CE layer</span></div>
@@ -358,7 +452,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
           <div class="tier__d"><strong>Master for proved details.</strong> Name, number and registered address are owned here. Everything above <em>displays and refreshes</em> them; nothing edits them.</div>
         </div>
       </div>
-      <figcaption>The bottom layers answer "who are you, and which organisation", so every service above them can stop asking. The service screens carry a breadcrumb reading <em>Waste and Circular Economy › Packaging EPR</em>, so the route up exists from wherever someone is working. The cross-service view is available, not imposed.</figcaption>
+      <figcaption>The bottom layers answer "who are you, and which organisation", so every service above them can stop asking. The service screens carry a breadcrumb reading <em>Waste and Circular Economy › Packaging EPR</em>, so the route up exists from wherever someone is working — and now means something, because the person has been there before.</figcaption>
     </figure>
 
     <div class="principle">
@@ -416,17 +510,40 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr>
           <td class="t-num"><strong class="tag tag--grey">Phase 1</strong><br>Tactical</td>
           <td>ReEx builds its registration journey. People sign in per service, and their roles stay in Defra ID. Organisation details start landing in the shared record.</td>
-          <td><strong>Nothing.</strong> No dashboard, no second service. The record is there but invisible.</td>
+          <td><strong>The account set-up step.</strong> Named, and reachable afterwards. What it cannot yet do is aggregate — there is only one service to show.</td>
         </tr>
         <tr>
           <td class="t-num"><strong class="tag tag--purple">Phase 2</strong><br>Strategic</td>
           <td>Manage Account takes ownership of the organisation record, of which services an organisation has, and of who can do what.</td>
-          <td><strong>The payoff.</strong> A second service fills itself in, and the dashboard appears.</td>
+          <td><strong>The payoff.</strong> A second service fills itself in, and the account they already know starts holding more than one thing.</td>
         </tr>
       </tbody>
     </table>
 
-    <p>You can walk both phases screen by screen in the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>. Use the <strong>Registering</strong> toggle there to compare a first-time registration with an additional service.</p>
+    <p><strong>The pivot moves work into Phase 1.</strong> Under the old plan Phase 1 shipped no account interface at all, which is what made it cheap. Now Phase 1 has to ship the set-up journey and a page people can return to. That is a real cost, and it lands on the phase that was meant to be the light one.</p>
+
+    <p>You can walk the journeys screen by screen in the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, and click through them in the <a href="/manage-account">Manage Account prototype</a>.</p>
+
+    <h2 id="what-changed">What changed, and why</h2>
+
+    <p>This paper used to argue for an invisible layer. It is worth keeping that argument intact, because it was deliberate and it is the strongest case against what we are now proposing.</p>
+
+    <table>
+      <caption>The old position and the new one</caption>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Previously</th><th scope="col">Now</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t-num"><strong>When is the record created?</strong></td><td>Silently, as a side effect of the first service registration.</td><td>By the person, as a named step, before the service.</td></tr>
+        <tr><td class="t-num"><strong>When does the dashboard appear?</strong></td><td>At the second service, when it has something to aggregate.</td><td>From the first, because it is where their details live.</td></tr>
+        <tr><td class="t-num"><strong>What does the first journey cost?</strong></td><td>Nothing above the identity steps.</td><td>An enrolment step and an account set-up step.</td></tr>
+        <tr><td class="t-num"><strong>What is the account for?</strong></td><td>Aggregating services.</td><td>Holding shared details — aggregation is the second job, not the first.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>The old argument, stated fairly:</strong> a person with one service gains nothing from a page that aggregates one thing, so every second spent setting it up is a second taken from the task they came for. Withholding it costs them nothing they can perceive. That reasoning is sound as far as it goes — it just stops at enrolment, and people's relationship with their organisation details does not.</p>
+
+    <p><strong>What would send us back:</strong> if research shows people set the account up, complete their service registration, and six months later still go looking inside the service to change an address, then the up-front step bought us nothing and we should return to hiding it. This pivot is a bet on comprehension, and comprehension is exactly the sort of thing we are bad at predicting from a desk.</p>
 
     <h2>What we know, and what we are guessing</h2>
 
@@ -445,12 +562,20 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <tbody>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form re-asks things the account already holds. We checked, screen by screen.</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the home for organisation details in Phase 2. This is in the architecture proposal.</td></tr>
-        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>That hiding the layer until the second service is the right call, and that people expect their organisation details to be shared between services rather than owned by each one.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>That people expect their organisation details to be shared between services rather than owned by each one.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That introducing the account up front is worth the friction — that people understand what they have set up, remember it, and come back to it rather than hunting inside a service. <strong>This is the pivot, and it is a bet.</strong></td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That a service can <em>write back</em> to the shared record at all. If it turns out to be read-only, rule 2 above does not work as written.</td></tr>
       </tbody>
     </table>
 
-    <p>That last row is the one to settle first. If a service cannot write back, services will drift apart from the shared record and rule 2 needs rethinking. It is a question for the Defra ID team, and it is <a href="#tech-questions">question 4</a> below.</p>
+    <p>The first unproven row is the one this paper now rests on. It replaced a row that said the opposite — that hiding the layer until the second service was the right call — and swapping one untested assumption for another is not progress on its own. What makes it worth doing is that this one is <strong>testable in a usability session</strong>: set someone up, then a week later ask them to change their registered address and watch where they go.</p>
+
+    <p>The second is a question for the Defra ID team, and it is <a href="#tech-questions">question 4</a> below.</p>
+
+    <div class="inset">
+      <p><strong class="tag tag--yellow">Watch this case</strong></p>
+      <p><strong>The organisation that only ever needs one service pays the whole cost of this pivot and collects none of the cross-service benefit.</strong> If most reprocessors and exporters are only ever reprocessors and exporters, we have added steps to the common journey to serve the uncommon one. Worth knowing the real distribution before committing — it is a data question, not a research one, and someone probably already knows the answer.</p>
+    </div>
 
     <hr>
 
@@ -480,12 +605,24 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </div>
 
     <div class="qgroup">
-      <h3>3. The record is created as a side effect of registering</h3>
-      <p class="assume"><span class="lbl">We are assuming</span>Registering the first service quietly creates the shared record.</p>
-      <p class="why"><strong>If that is wrong:</strong> this is a write into a store the writing service does not own, so ownership and timing need answers or we get orphans and duplicates.</p>
+      <h3>3. The record is created by the person, before any service</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE account set-up creates the shared record directly, and the service registration that follows reads it.</p>
+      <p class="why"><strong>What the pivot changes:</strong> this used to be a write performed by ReEx into a store it did not own, which raised ownership and atomicity problems. Creating it up front removes those — but introduces a record that exists with <strong>no service attached to it</strong>, which nothing in the architecture proposal describes.</p>
       <ul class="q">
-        <li><strong>Who performs the write</strong>, and does it happen atomically with the registration?</li>
-        <li>Two people from the same organisation registering at once: one record or two? And what identifies an organisation with no company number?</li>
+        <li>Can an organisation record exist with a W&amp;CE enrolment but <strong>no service registration</strong>? What is its state, and how long can it stay there?</li>
+        <li>Two people from the same organisation setting one up at once: one record or two? And what identifies an organisation with no company number?</li>
+        <li>If someone sets up the account and never continues to a service, does anything ever clean that up?</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>3a. The account needs no approval, but the registrations reading it do</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE account completes without assessment, and approval sits on the service registrations that consume the record — an EPR registration, a ReEx accreditation.</p>
+      <p class="why"><strong>Why it matters:</strong> it is what keeps the up-front account step from becoming a stop. It also means a record can be <strong>edited while a registration that quoted it is under assessment</strong>, which nothing currently describes.</p>
+      <ul class="q">
+        <li>When a service registration is submitted for approval, does it take a <strong>snapshot</strong> of the organisation record, or read it live at assessment time?</li>
+        <li>If someone changes their registered address mid-assessment, does the regulator see what they were given or what is current — and is the applicant told it matters?</li>
+        <li>Does an approved registration need re-approving when the record behind it changes?</li>
       </ul>
     </div>
 
@@ -511,19 +648,21 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </div>
 
     <div class="qgroup">
-      <h3>6. "Invisible" is a presentation decision, not a data one</h3>
-      <p class="assume"><span class="lbl">We are assuming</span>The record and its API exist in Phase 1, and only the interface is withheld.</p>
-      <p class="why"><strong>If that is wrong:</strong> if there is nothing to read until Phase 2, the cross-service view is a far bigger piece of work than this document implies.</p>
+      <span class="risk-flag">Changed by the pivot</span>
+      <h3>6. Phase 1 can ship an account interface, not just a record</h3>
+      <p class="assume"><span class="lbl">We are assuming</span>Phase 1 delivers the set-up journey <em>and</em> a page people can return to, while Manage Account does not yet own the store.</p>
+      <p class="why"><strong>What the pivot changes:</strong> this question used to ask whether the API existed while the UI was withheld. Now the UI is the point. If organisation details are still mastered in Defra ID during Phase 1, the account page is reading and writing somebody else's store while presenting itself to the user as the home for that data.</p>
       <ul class="q">
-        <li>Does the organisation API exist and return the same data in Phase 1, with only the UI held back?</li>
-        <li>The view is meant to show obligations and deadlines from each service. Does that require every service to expose an API, and who defines that contract?</li>
+        <li>In Phase 1, where do edits made on the account page actually land — Defra ID, or a Manage Account store that does not own the data yet?</li>
+        <li>Is there a version of Phase 1 where the account page is <strong>read-only</strong>, and would that still teach people the model?</li>
+        <li>The view is eventually meant to show obligations and deadlines from each service. Does that require every service to expose an API, and who defines that contract?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
       <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
-      <p class="why"><strong>Why it matters:</strong> this is the main justification for doing invisible work in Phase 1. If it is not true, the argument for building early gets much weaker.</p>
+      <p class="why"><strong>Why it matters:</strong> this was the main justification for doing invisible work in Phase 1. It survives the pivot — the record is still built early — but the stake is higher now, because Phase 1 also ships an interface people will have learned. A Phase 2 that reshapes the record is no longer just a data problem; it is a change to something users can see.</p>
       <ul class="q">
         <li>What is the migration for ReEx&rsquo;s existing Defra ID connection, and for services that already have their own?</li>
         <li>Will the Phase 1 record be in the shape Phase 2 needs, or is a transform unavoidable?</li>
@@ -552,11 +691,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <tbody>
         <tr><td><strong>Manage Account</strong></td><td>The shared capability behind the scenes</td><td>Registration &amp; Enrolment, Manage Waste layer</td></tr>
         <tr><td><strong>W&amp;CE organisation record</strong></td><td>The organisation details themselves</td><td>W&amp;CE data layer</td></tr>
-        <tr><td><strong>W&amp;CE dashboard</strong></td><td>The page people see, once they have two services</td><td>Manage Waste dashboard</td></tr>
+        <tr><td><strong>W&amp;CE account</strong></td><td>What the person sets up and comes back to, from their first service onwards</td><td>Manage Waste dashboard</td></tr>
       </tbody>
     </table>
 
-    <p><strong>Manage Account</strong> comes from the architecture proposal, because that is the name the people building it will use. <strong>W&amp;CE dashboard</strong> is a working title only; what we actually call it on screen is a question for content design and user research, not for this paper.</p>
+    <p><strong>Manage Account</strong> comes from the architecture proposal, because that is the name the people building it will use. We have moved from <strong>W&amp;CE dashboard</strong> to <strong>W&amp;CE account</strong>: "dashboard" describes a page that aggregates, which is its second job, and it made no sense to a person with one service. "Account" describes the thing they set up and own. Both are working titles — what we call it on screen is a question for content design and research, and it now matters more, because the pivot depends on the name doing explanatory work.</p>
+
+    <p>The layering also needs its own vocabulary, and it has to hold up in front of users. <strong>Waste and Circular Economy</strong> is the domain you enrol in. A <strong>service</strong> is what sits inside it — ReEx, Packaging EPR, Batteries EPR, DWT. A <strong>sub-service</strong> sits inside a service, like Packaging EPR's <em>Submit</em> and <em>Manage liabilities</em>, and does not belong on the account page. If service and sub-service blur, the account lists things at inconsistent altitude and the model stops explaining anything.</p>
 
     <hr>
 
@@ -564,11 +705,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>The technical questions are in <a href="#tech-questions">the section above</a>. These are the ones for design and research:</p>
     <ol>
-      <li>After the second registration, is the dashboard a <strong>link or a destination</strong>? We suggest a link, but it needs testing.</li>
+      <li><strong>Does the up-front step actually work?</strong> Set someone up, come back a week later, ask them to change their registered address, and watch where they go. If they go to the account, the pivot is justified. If they go into the service, it is not. This is the one that decides whether the rest of this paper stands.</li>
+      <li>Do people understand <strong>why</strong> they are giving organisation details before choosing a service, or does it read as a form standing between them and their task?</li>
+      <li>Does <strong>"Waste and Circular Economy"</strong> mean anything to a reprocessor, or is it Defra's word for Defra's own structure? The pivot asks people to learn this label.</li>
       <li>Do people think of their organisation details as <strong>shared across services</strong>, or as belonging separately to each one? The whole model assumes the first.</li>
-      <li>If someone only ever needs one service, does never seeing a dashboard cost them anything?</li>
+      <li>How many organisations hold <strong>more than one</strong> W&amp;CE service? If the answer is "very few", the trade this paper makes is a bad one.</li>
       <li>When someone changes a detail that other services rely on, <strong>how and when do we tell them</strong>?</li>
-      <li>What do we actually call the dashboard on screen?</li>
+      <li>What do we actually call the account on screen?</li>
     </ol>
 
   </div>
@@ -577,7 +720,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 <footer>
   <div class="wrap">
     <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification, and the service blueprints have deliberately not been updated to match it. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
-    <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. The Phase 1 view is in <code>insights/manage-account-tactical.md</code>, and the two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a>.</p>
+    <p><strong>Revised August 2026</strong> to introduce the W&amp;CE account up front rather than build it invisibly. The reversal, and the argument it replaced, are set out in <a href="#what-changed">what changed and why</a>. Source: <code>insights/manage-account-pivot.md</code>.</p>
+    <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. <strong>That note still carries the old position and needs the same revision.</strong> The Phase 1 view is in <code>insights/manage-account-tactical.md</code>, and the two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> · <a href="/manage-account">Manage Account prototype</a>.</p>
   </div>
 </footer>
 

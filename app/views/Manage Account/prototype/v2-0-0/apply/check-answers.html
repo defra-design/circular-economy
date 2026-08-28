@@ -8,8 +8,12 @@
 
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    <h2 class="govuk-heading-m">Registration</h2>
-    {{ govukSummaryList({ rows: registration }) }}
+    {# v2-0-0 asks no registration questions in the account journey, so the
+       section disappears rather than rendering an empty card. #}
+    {% if registration.length %}
+      <h2 class="govuk-heading-m">Registration</h2>
+      {{ govukSummaryList({ rows: registration }) }}
+    {% endif %}
 
     <h2 class="govuk-heading-m">Organisation</h2>
     {{ govukSummaryList({ rows: organisation }) }}
