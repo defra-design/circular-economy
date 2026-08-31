@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Non-UK company details" %}
 {% set back = "/manage-account/v2-0-0/apply/uk-main-address" %}
 
@@ -20,7 +21,7 @@
       {{ govukInput({ label: { text: "State, province or region (optional)", classes: "govuk-label--s" }, hint: { text: "Leave blank if the address does not have a state, province or region" }, id: "state", name: "state", value: data['state'] }) }}
       {{ govukInput({ label: { text: "Postcode or equivalent (optional)", classes: "govuk-label--s" }, id: "postcode", name: "postcode", value: data['postcode'], classes: "govuk-input--width-10" }) }}
 
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
 
     </form>
 

@@ -1,19 +1,25 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
-{% set heading = "Application submitted" %}
+{% set wceNav = true %}
+{% set heading = "Organisation details submitted" %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     {{ govukPanel({
-      titleText: "Application submitted",
+      titleText: "Organisation details submitted",
       html: "Your reference number<br><strong>REX-2026-0041</strong>"
     }) }}
 
-    <p class="govuk-body">We have sent a confirmation email to <strong>{{ data['one-login-email'] or "you" }}</strong>.</p>
+    <p class="govuk-body">We’ve sent a confirmation email to <strong>{{ data['contact-email'] or data['one-login-email'] or "a.person@company.com" }}</strong> with your organisation ID and system reference number.</p>
 
     <h2 class="govuk-heading-m">What happens next</h2>
-    <p class="govuk-body">The regulator will review your application and email you a decision within <strong>24 hours</strong>.</p>
+    <p class="govuk-body">
+      You must apply to register as a reprocessor or exporter.
+    </p>
+    <p class="govuk-body">
+      You'll need the organisation ID and system reference number we've emailed to complete your application.   
+    </p>
 
     {% if invited %}
       {{ govukInsetText({
@@ -25,7 +31,14 @@
       }) }}
     {% endif %}
 
-    <p class="govuk-body"><a class="govuk-link" href="/manage-account/v2-0-0">Return to the scenarios</a></p>
+    <ul class="govuk-list">
+      <li>
+          <a class="govuk-link" href="https://submit-form-to-defra.service.gov.uk/form/extended-producer-responsibilities-exporter-accreditation-starter-form/which-uk-regulator-do-you-want-to-apply-for-accreditation-as-an-exporter-with">Apply to register as a reprocessor</a>
+      </li>
+      <li>
+          <a class="govuk-link" href="https://submit-form-to-defra.service.gov.uk/form/extended-producer-responsibilities-exporter-accreditation-starter-form/which-uk-regulator-do-you-want-to-apply-for-accreditation-as-an-exporter-with">Apply to register as an exporter</a>
+      </li>
+    </ul>
 
   </div>
 </div>

@@ -1,0 +1,37 @@
+{% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set heading = "Before you start" %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Prototype" }, html: 'GOV.UK guidance page, the entry point. <a class="govuk-link" href="/manage-account/v2-0-0">Back to scenarios</a>.' }) }}
+  {{ govukBackLink({ text: "Back", href: "/manage-account/v2-0-0/apply/start" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Your organisation's details are held in a <strong>Manage waste account</strong>. This is the account every Waste and circular economy service reads from, so you only need to set it up once.</p>
+
+    <p class="govuk-body">If your organisation has applied for or used another Waste and circular economy service before, you can sign in and add this application to the same account.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Sign in with GOV.UK One Login, or create one if you do not have one.</li>
+      <li>Add your organisation's details, including its Companies House or registration number.</li>
+      <li>Name your approved person, if that is not you.</li>
+      <li>Apply for registration or accreditation as a reprocessor or exporter.</li>
+    </ol>
+
+    <p class="govuk-body">This takes about 10 minutes. You can save your answers and come back to finish later.</p>
+
+    {{ govukButton({ text: "Continue", href: "/manage-account/v2-0-0/apply/one-login" }) }}
+
+  </div>
+</div>
+{% endblock %}

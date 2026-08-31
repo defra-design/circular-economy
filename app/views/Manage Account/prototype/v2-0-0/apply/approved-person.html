@@ -1,6 +1,14 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Are you the approved person for this organisation?" %}
-{% set back = "/manage-account/v2-0-0/apply/partnership" %}
+{# Same branching as afterOrg/afterPartnership in the route file: pulled data
+   that already knows the partnership status skips straight here from the
+   organisation confirm page; a partnership comes from the partners list;
+   anything else comes from the organisation type question. #}
+{% set back = "/manage-account/v2-0-0/apply/organisation-details" %}
+{% if not (data['defra-data'] == 'yes' and data['partnership-known'] == 'yes') %}
+  {% set back = "/manage-account/v2-0-0/apply/partners-list" if data['orgType'] == 'orgTypePartnership' else "/manage-account/v2-0-0/apply/organisation-type" %}
+{% endif %}
 
 {% block content %}
 <div class="govuk-grid-row">
@@ -8,7 +16,23 @@
 
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    <p class="govuk-body">The approved person is legally accountable for this registration. They must be a director, partner, or someone else with authority to act for the organisation.</p>
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Approved person requirement</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">The <strong>approved person</strong> is legally responsible for this registration. They can be:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>the company director or secretary at a registered company</li>
+          <li>any partner - or the company secretary or company director of a corporate partner - at a partnership or limited partnership</li>
+          <li>any member of a limited liability partnership (LLP)</li>
+          <li>a sole trader</li>
+          <li>a person with management or control of an unincorporated association</li>
+          <li>a person with management or control of an organisation's UK operations, where the organisation is not based in the UK and does not have a UK registered addresses of main place of business</li>
+        </ul>
+        <p class="govuk-body"><a href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter#approved-person-requirement" class="govuk-link" target="_blank" rel="noopener noreferrer">Find out more about who can be an approved person on GOV.UK</a>.</p>
+      </div>
+    </details>
 
     <form method="POST" action="/manage-account/v2-0-0/apply/approved-person">
 
@@ -17,12 +41,12 @@
         fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
         value: data['approved-person-is-you'],
         items: [
-          { value: "yes", text: "Yes, I am the approved person" },
-          { value: "no", text: "No, it is someone else" }
+          { value: "yes", text: "Yes I am" },
+          { value: "no", text: "No, it's someone else" }
         ]
       }) }}
 
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
 
     </form>
 

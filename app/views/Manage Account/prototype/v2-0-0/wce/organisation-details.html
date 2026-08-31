@@ -1,10 +1,14 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
-{% set svcName = "Waste and Circular Economy" %}
+{% set svcName = "Manage waste account" %}
 {% set wceNav = true %}
+{% set wceOrgLink = true %}
 {% set noPhaseBanner = true %}
 {% set heading = "Organisation details" %}
-{% set back = "/manage-account/v2-0-0/wce/dashboard" %}
+{# Only the dashboard scenario has anywhere to go back to - a single-service
+   org reaches this page directly from wce/set-up, so it is the account home
+   and gets no back link (as dashboard.html itself gets none). #}
+{% set back = "/manage-account/v2-0-0/wce/dashboard" if backToDashboard %}
 
 {% block content %}
 <div class="govuk-grid-row">

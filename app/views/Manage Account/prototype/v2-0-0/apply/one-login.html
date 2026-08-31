@@ -1,6 +1,6 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set heading = "GOV.UK One Login" %}
-{% set back = "/manage-account/v2-0-0/apply/start" %}
+{% set back = "/manage-account/v2-0-0/apply/guidance" %}
 {% set imgBase = "/Manage%20Account/screens/01%20-%20GOV%20ONE%20LOGIN/" %}
 
 {% block content %}
@@ -19,17 +19,17 @@
     <h1 class="govuk-heading-l">{{ heading }}</h1>
     <div class="govuk-grid-column-two-thirds govuk-!-padding-left-0">
       <p class="govuk-body">GOV.UK One Login proves who you are. The user signs in, or creates a One Login with their email, a password and multi-factor authentication.</p>
-      <div class="oos"><strong>Out of scope for this prototype.</strong> These screens already exist. They are shown here for context. Skip to continue.</div>
+      <div class="oos govuk-body"><strong>Out of scope for this prototype.</strong> These screens already exist. They are shown here for context. Skip to continue.</div>
     </div>
 
     <div class="montage">
-      <figure><a href="{{ imgBase }}image%20(3).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(3).png" alt="Create or sign in"></a><figcaption>1. Create or sign in</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(4).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(4).png" alt="Enter email"></a><figcaption>2. Enter email</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(5).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(5).png" alt="Verify email"></a><figcaption>3. Verify email</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(6).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(6).png" alt="Create password"></a><figcaption>4. Create password</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(7).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(7).png" alt="Choose MFA method"></a><figcaption>5. Security codes</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(8).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(8).png" alt="Enter mobile"></a><figcaption>6. Enter mobile</figcaption></figure>
-      <figure><a href="{{ imgBase }}image%20(10).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(10).png" alt="One Login created"></a><figcaption>7. Created</figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(3).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(3).png" alt="Create or sign in"></a><figcaption><span class="govuk-body">1. Create or sign in</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(4).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(4).png" alt="Enter email"></a><figcaption><span class="govuk-body">2. Enter email</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(5).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(5).png" alt="Verify email"></a><figcaption><span class="govuk-body">3. Verify email</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(6).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(6).png" alt="Create password"></a><figcaption><span class="govuk-body">4. Create password</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(7).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(7).png" alt="Choose MFA method"></a><figcaption><span class="govuk-body">5. Security codes</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(8).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(8).png" alt="Enter mobile"></a><figcaption><span class="govuk-body">6. Enter mobile</span></figcaption></figure>
+      <figure><a href="{{ imgBase }}image%20(10).png" target="_blank"><img loading="lazy" src="{{ imgBase }}image%20(10).png" alt="One Login created"></a><figcaption><span class="govuk-body">7. Created</span></figcaption></figure>
     </div>
 
     {{ govukButton({ text: "Skip GOV.UK One Login", href: "/manage-account/v2-0-0/apply/manage-account" }) }}

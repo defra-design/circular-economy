@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Company details" %}
 {% set back = "/manage-account/v2-0-0/apply/uk-main-address" %}
 
@@ -20,7 +21,7 @@
       {{ govukInput({ label: { text: "County (optional)" }, id: "county", name: "county", value: data['county'] }) }}
       {{ govukInput({ label: { text: "Postcode" }, id: "postcode", name: "postcode", value: data['postcode'], classes: "govuk-input--width-10", autocomplete: "postal-code" }) }}
 
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
 
     </form>
 

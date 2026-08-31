@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set pulled = data['defra-data'] == 'yes' %}
 {% set heading = "Your details" if pulled else "Your contact details" %}
 {% set back = "/manage-account/v2-0-0/apply/approved-person-details" %}
@@ -33,7 +34,7 @@
         {{ govukInput({ label: { text: "Job title", classes: "govuk-label--s" }, id: "job-title", name: "job-title", value: data['job-title'], classes: "govuk-!-width-two-thirds" }) }}
         {{ govukInput({ label: { text: "Email address", classes: "govuk-label--s" }, id: "contact-email", name: "contact-email", value: data['contact-email'], type: "email", autocomplete: "email" }) }}
         {{ govukInput({ label: { text: "Telephone number", classes: "govuk-label--s" }, id: "contact-telephone", name: "contact-telephone", value: data['contact-telephone'], type: "tel", classes: "govuk-!-width-two-thirds", autocomplete: "tel" }) }}
-        {{ govukButton({ text: "Continue" }) }}
+        {{ govukButton({ text: "Save and continue" }) }}
       </form>
     {% endif %}
   </div>

@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "You need an approved person to continue" %}
 {% set back = "/manage-account/v2-0-0/apply/know-approved-person" %}
 
@@ -16,9 +17,11 @@
 
     <p class="govuk-body"><a class="govuk-link" href="#">Get help finding your approved person</a></p>
 
-    {{ govukInsetText({
+   <!--
+   {{ govukInsetText({
       html: "<strong>Open question for the prototype.</strong> This path is not yet defined. Options include: save as a draft (shown here), block until they know, or route to guidance. Needs a decision."
     }) }}
+    -->
 
   </div>
 </div>

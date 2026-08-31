@@ -191,11 +191,13 @@ if (VER === 'v1-0-0') {
 const pulled = (req) => req.session.data['defra-data'] === 'yes'
 const orgGate = (req, res) => go(res, pulled(req) ? '/apply/organisation-details' : '/apply/companies-house')
 // After organisation details are confirmed/entered: skip the partnership question
-// only when the pulled data already includes the partnership status.
+// only when the pulled data already includes the partnership status. Otherwise
+// v2-0-0 asks the organisation type first; v1-0-0 has no such page and goes
+// straight to the partnership question.
 const afterOrg = (req, res) => {
   const d = req.session.data
   if (d['defra-data'] === 'yes' && d['partnership-known'] === 'yes') return go(res, '/apply/approved-person')
-  go(res, '/apply/partnership')
+  go(res, VER === 'v1-0-0' ? '/apply/partnership' : '/apply/organisation-type')
 }
 // After partnership: on to the approved person questions.
 const afterPartnership = (req, res) => go(res, '/apply/approved-person')
@@ -255,7 +257,25 @@ router.post('/apply/uk-address', afterOrg)
 router.get('/apply/non-uk-address', view('non-uk-address'))
 router.post('/apply/non-uk-address', afterOrg)
 
-// 7. Partnership? Yes → add partners (add-another pattern), No → next
+// 7. Organisation type (v2-0-0 only). The answer already covers whether the
+//    organisation is a partnership, so the separate partnership question is
+//    skipped either way: "Partnership" goes straight to adding partners,
+//    anything else goes straight to the approved person. The partnership page
+//    itself is left in place (reachable from Change on check-answers) rather
+//    than removed.
+if (VER !== 'v1-0-0') {
+  router.get('/apply/organisation-type', view('organisation-type'))
+  router.post('/apply/organisation-type', (req, res) => {
+    if (req.session.data['orgType'] === 'orgTypePartnership') {
+      req.session.data['partnership'] = 'yes'
+      return go(res, '/apply/partners')
+    }
+    req.session.data['partnership'] = 'no'
+    go(res, '/apply/approved-person')
+  })
+}
+
+// 7a. Partnership? Yes → add partners (add-another pattern), No → next
 const PARTNER_TYPES = { company: 'Company partner', individual: 'Individual partner' }
 const getPartners = (req) => Array.isArray(req.session.data.partners) ? req.session.data.partners : []
 
@@ -360,6 +380,15 @@ function held (key, value) {
   return { key: { text: key }, value: { html: value || 'Not provided' } }
 }
 const ORG_TYPES = { 'limited-company': 'Limited company', partnership: 'Partnership', 'sole-trader': 'Sole trader', charity: 'Charity', 'non-uk': 'Non-UK organisation' }
+// Labels for the organisation-type radios (v2-0-0's org-type gate) - keys match
+// the values on that page exactly.
+const ORGANISATION_TYPES = {
+  orgTypeUKLtdCompaniesHouse: 'UK Limited company, registered at Companies House',
+  orgTypeSoleTraderIndividual: 'Sole trader or individual',
+  orgTypePartnership: 'Partnership',
+  orgTypeLLP: 'Limited liability partnership',
+  orgTypeOverseas: 'Overseas company'
+}
 const REGULATORS = { ea: 'Environment Agency (England)', niea: 'Northern Ireland Environment Agency', sepa: 'Scottish Environment Protection Agency', nrw: 'Natural Resources Wales' }
 const ACTIVITIES = { reprocessor: 'Reprocess packaging waste', exporter: 'Export packaging waste', both: 'Both reprocess and export' }
 const NATIONS = { england: 'England', scotland: 'Scotland', wales: 'Wales', 'northern-ireland': 'Northern Ireland' }
@@ -425,12 +454,13 @@ router.get('/apply/check-answers', (req, res) => {
   // It lives on the confirm page (organisation-details) for pulled and CH-lookup, or
   // on the UK / non-UK address form when the org is not on Companies House.
   organisation.push(row('Trading name', d['trading-name'], (pulled || d['companies-house'] === 'yes') ? 'organisation-details' : orgEntryPage))
-  // Partnership (moved into Organisation): known from Companies House when pulled, else asked
+  // Organisation type (moved into Organisation): known from Companies House when
+  // pulled, else the answer given on organisation-type.
   organisation.push(pulled && d['partnership-known'] === 'yes'
-    ? held('Partnership', 'Not a partnership')
-    : row('Partnership', yes(d['partnership']), 'partnership'))
-  // Partners - the added partners, shown when the org is a partnership
-  if (d['partnership'] === 'yes' && Array.isArray(d.partners) && d.partners.length) {
+    ? held('Organisation type', 'Not a partnership')
+    : row('Organisation type', ORGANISATION_TYPES[d['orgType']], 'organisation-type'))
+  // Partners - the added partners, shown only when "Partnership" was chosen
+  if (d['orgType'] === 'orgTypePartnership' && Array.isArray(d.partners) && d.partners.length) {
     organisation.push(row('Partners', d.partners.map(p => p.name).join('<br>'), 'partners-list'))
   }
 
@@ -592,7 +622,13 @@ const WCE_NEXT = ['dashboard', 'organisation-details']
 const wceNext = (v) => (WCE_NEXT.indexOf(v) !== -1 ? v : 'dashboard')
 if (VER !== 'v1-0-0') {
   router.get('/wce/set-up', (req, res) => res.render(V + 'wce/set-up', { next: wceNext(req.query.next) }))
-  router.post('/wce/set-up', (req, res) => go(res, '/wce/' + wceNext(req.body.next)))
+  router.post('/wce/set-up', (req, res) => {
+    // Remembered so organisation-details knows whether it was reached via the
+    // dashboard (scenario 4, Back should return there) or directly (scenario 3,
+    // single-service org - there is no dashboard to go back to).
+    req.session.data['wce-has-dashboard'] = wceNext(req.body.next) === 'dashboard'
+    go(res, '/wce/' + wceNext(req.body.next))
+  })
 }
 
 // Top level: the account record, one summary card per section (Change → section).
@@ -610,7 +646,7 @@ router.get('/wce/organisation-details', (req, res) => {
   }))
   const updated = d['wce-updated']
   d['wce-updated'] = '' // clear the success banner after showing it once
-  res.render(V + 'wce/organisation-details', { sections, updated, onCompaniesHouse: onCompaniesHouse(req) })
+  res.render(V + 'wce/organisation-details', { sections, updated, onCompaniesHouse: onCompaniesHouse(req), backToDashboard: !!d['wce-has-dashboard'] })
 })
 
 // Second level: a check-your-answers for one section, each row Change → edit.

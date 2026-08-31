@@ -1,6 +1,11 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Partner details" %}
-{% set back = "/manage-account/v2-0-0/apply/partners-list" if editIndex is defined else "/manage-account/v2-0-0/apply/partnership" %}
+{# Editing an existing partner, or adding another, both come from the list.
+   Adding the first partner comes straight from organisation-type - the list
+   does not exist yet, so it always redirects back here when empty. #}
+{% set partnersExist = data.partners and data.partners.length > 0 %}
+{% set back = "/manage-account/v2-0-0/apply/partners-list" if (editIndex is defined or partnersExist) else "/manage-account/v2-0-0/apply/organisation-type" %}
 {% set nameVal = editName if editName is defined else data['partner-name'] %}
 {% set typeVal = editType if editType is defined else data['partner-type'] %}
 

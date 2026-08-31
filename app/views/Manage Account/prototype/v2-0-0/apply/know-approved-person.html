@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Do you know the approved person's details?" %}
 {% set back = "/manage-account/v2-0-0/apply/approved-person" %}
 
@@ -22,7 +23,7 @@
         ]
       }) }}
 
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
 
     </form>
 

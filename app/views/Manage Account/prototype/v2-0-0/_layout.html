@@ -1,19 +1,19 @@
 {% extends "layouts/main.html" %}
 
-{% set serviceName = svcName or "Record reprocessed or exported packaging waste" %}
+{% set serviceName = svcName or "Manage waste account" %}
 
-{# Account pages (the wce scenario) set wceNav to get the account navigation.
-   The journey pages sit inside a service, so they only show the service name. #}
+{# Account pages set wceNav to get the account navigation (Sign out) instead of
+   just the service name. The wce scenario's own pages also set wceOrgLink, so
+   the nav additionally links back to Organisation details - the apply flow
+   doesn't, since that account doesn't exist to link to until it's submitted. #}
 {% block header %}
   {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
   {% if wceNav %}
-    {{ govukServiceNavigation({
-      serviceName: serviceName,
-      navigation: [
-        { href: "/manage-account/v2-0-0/wce/organisation-details", text: "Organisation details" },
-        { href: "/manage-account/v2-0-0", text: "Sign out" }
-      ]
-    }) }}
+    {% set navigation = [{ href: "/manage-account/v2-0-0", text: "Sign out" }] %}
+    {% if wceOrgLink %}
+      {% set navigation = [{ href: "/manage-account/v2-0-0/wce/organisation-details", text: "Organisation details" }, { href: "/manage-account/v2-0-0", text: "Sign out" }] %}
+    {% endif %}
+    {{ govukServiceNavigation({ serviceName: serviceName, navigation: navigation }) }}
   {% else %}
     {{ govukServiceNavigation({ serviceName: serviceName }) }}
   {% endif %}

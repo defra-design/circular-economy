@@ -1,4 +1,5 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
+{% set wceNav = true %}
 {% set heading = "Is your organisation registered with Companies House?" %}
 {# Straight back to the account steps — the ReEx screening questions that used to
    sit between them are service questions and were removed in v2-0-0. #}
@@ -14,7 +15,7 @@
         value: data['companies-house'],
         items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
       }) }}
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>
