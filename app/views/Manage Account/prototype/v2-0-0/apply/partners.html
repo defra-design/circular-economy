@@ -21,7 +21,7 @@
       {% if editIndex is defined %}<input type="hidden" name="edit-index" value="{{ editIndex }}">{% endif %}
 
       {{ govukInput({
-        label: { text: "Full name of the company or individual partner", classes: "govuk-label--s" },
+        label: { text: "Partner's full name", classes: "govuk-label--s" },
         id: "partner-name", name: "partner-name", value: nameVal
       }) }}
 

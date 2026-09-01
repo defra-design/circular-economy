@@ -469,17 +469,17 @@ router.get('/apply/check-answers', (req, res) => {
   if (isAp) {
     // The applicant is the approved person: a single "Yes" line, then their
     // details captured on approved-person-confirm - Name, Email, Telephone,
-    // Role, Job title, in that order.
-    approvedPerson = [row('Are you the approved person?', 'Yes', 'approved-person')]
+    // Role, in that order.
+    approvedPerson = [row('Are you an approved person?', 'Yes', 'approved-person')]
     const nameRow = pulled ? held('Name', you) : row('Name', d['contact-name'], 'approved-person-confirm')
     const emailRow = pulled ? held('Email', d['one-login-email'] || 'jim.wilson@gmail.com') : row('Email', d['contact-email'], 'approved-person-confirm')
     const phoneRow = pulled ? held('Telephone', d['user-telephone'] || '01189 000 000') : row('Telephone', d['contact-telephone'], 'approved-person-confirm')
+    // Job title is no longer asked on approved-person-confirm (pulled or not).
     contact = [
       nameRow,
       emailRow,
       phoneRow,
-      row('Role', d['approved-person-role'], 'approved-person-confirm'),
-      row('Job title', d['job-title'], 'approved-person-confirm')
+      row('Role', d['approved-person-role'], 'approved-person-confirm')
     ]
   } else {
     // Someone else is the approved person: capture them, then the applicant's
