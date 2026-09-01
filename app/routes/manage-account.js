@@ -104,8 +104,10 @@ const DEFRA_ACCOUNT_STEPS = VER === 'v1-0-0'
   : ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'company-number', 'confirm-company', 'check-answers', 'account-created']
 // Where the Defra account steps hand over. v1-0-0 asks the ReEx screening
 // questions first (charity, activity, site nations); v2-0-0 does not — those are
-// service questions, not account ones — so it goes straight to the organisation.
-const AFTER_ACCOUNT = VER === 'v1-0-0' ? '/apply/registered-charity' : '/apply/org-gate'
+// service questions, not account ones — so it goes straight to the organisation
+// type question, asked (whether via Skip or completing account creation) before
+// the organisation's own details are gathered.
+const AFTER_ACCOUNT = VER === 'v1-0-0' ? '/apply/registered-charity' : '/apply/organisation-type'
 const stepNumber = (name) => DEFRA_ACCOUNT_STEPS.indexOf(name) + 1
 const stepUrl = (n) => '/manage-account/' + VER + '/apply/manage-account/' + n
 // Name → URL, so check-answers can link Change at the step that asked.
@@ -165,7 +167,10 @@ router.post('/apply/manage-account/:step', (req, res) => {
 
 // In-scope service: the ReEx registration questions (screen map 15 on).
 // Several steps branch, so routing is explicit. GET renders, POST decides.
-const view = (name) => (req, res) => res.render(V + 'apply/' + name, { accountDoneHref: stepUrl(DEFRA_ACCOUNT_STEPS.length) })
+const view = (name) => (req, res) => res.render(V + 'apply/' + name, {
+  accountDoneHref: stepUrl(DEFRA_ACCOUNT_STEPS.length),
+  orgTypeLabel: ORGANISATION_TYPES[req.session.data['orgType']]
+})
 const linear = (name, to) => { router.get('/apply/' + name, view(name)); router.post('/apply/' + name, (req, res) => go(res, '/apply/' + to)) }
 
 // ── ReEx screening questions - v1-0-0 only ──
@@ -190,20 +195,19 @@ if (VER === 'v1-0-0') {
 // Not pulled: ask the Companies House question and enter details.
 const pulled = (req) => req.session.data['defra-data'] === 'yes'
 const orgGate = (req, res) => go(res, pulled(req) ? '/apply/organisation-details' : '/apply/companies-house')
-// After organisation details are confirmed/entered: skip the partnership question
-// only when the pulled data already includes the partnership status. Otherwise
-// v2-0-0 asks the organisation type first; v1-0-0 has no such page and goes
-// straight to the partnership question.
-const afterOrg = (req, res) => {
-  const d = req.session.data
-  if (d['defra-data'] === 'yes' && d['partnership-known'] === 'yes') return go(res, '/apply/approved-person')
-  go(res, VER === 'v1-0-0' ? '/apply/partnership' : '/apply/organisation-type')
-}
-// After partnership: on to the approved person questions.
-const afterPartnership = (req, res) => go(res, '/apply/approved-person')
+// After organisation details are confirmed/entered: on to the partnership
+// question (v1-0-0). v2-0-0 asks organisation type (and, for a partnership, the
+// partners) straight after the Defra account steps instead, so by the time the
+// organisation's own details are gathered here that's already answered - go
+// straight on to the approved person questions.
+const afterOrg = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/partnership' : '/apply/approved-person')
+// After partnership: on to the approved person questions (v1-0-0). v2-0-0 still
+// needs the organisation's own details, so it goes to the org gate instead.
+const afterPartnership = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/approved-person' : '/apply/org-gate')
 
-// v2-0-0 comes straight here from the account steps; the gate itself picks the
-// route, so the account steps can link to one static URL.
+// v2-0-0 arrives here after the organisation type question (and, for a
+// partnership, after the partners list); the gate itself picks the route, so
+// those pages can link to one static URL.
 router.get('/apply/org-gate', orgGate)
 
 if (VER === 'v1-0-0') {
@@ -257,21 +261,35 @@ router.post('/apply/uk-address', afterOrg)
 router.get('/apply/non-uk-address', view('non-uk-address'))
 router.post('/apply/non-uk-address', afterOrg)
 
-// 7. Organisation type (v2-0-0 only). The answer already covers whether the
+// 7. Organisation type (v2-0-0 only) - asked straight after the Defra account
+//    steps (Skip or completing to account-created), before the organisation's
+//    own details are gathered. The answer already covers whether the
 //    organisation is a partnership, so the separate partnership question is
-//    skipped either way: "Partnership" goes straight to adding partners,
-//    anything else goes straight to the approved person. The partnership page
-//    itself is left in place (reachable from Change on check-answers) rather
-//    than removed.
+//    skipped either way: "Partnership" and "Limited liability partnership" both
+//    go to adding partners first (an LLP's members are its partners), anything
+//    else goes straight to the org gate. The partnership page itself is left in
+//    place (reachable from Change on check-answers) rather than removed.
+//    A UK limited company is always on Companies House, so that answer goes
+//    straight to the Companies House question rather than through the org
+//    gate's pulled/not-pulled check. An overseas company is never on Companies
+//    House either, so that answer goes straight to the UK main address
+//    question - the one Companies House "No" would have led to anyway.
 if (VER !== 'v1-0-0') {
   router.get('/apply/organisation-type', view('organisation-type'))
   router.post('/apply/organisation-type', (req, res) => {
-    if (req.session.data['orgType'] === 'orgTypePartnership') {
+    const orgType = req.session.data['orgType']
+    if (orgType === 'orgTypePartnership' || orgType === 'orgTypeLLP') {
       req.session.data['partnership'] = 'yes'
       return go(res, '/apply/partners')
     }
     req.session.data['partnership'] = 'no'
-    go(res, '/apply/approved-person')
+    if (orgType === 'orgTypeUKLtdCompaniesHouse') {
+      return go(res, '/apply/companies-house')
+    }
+    if (orgType === 'orgTypeOverseas') {
+      return go(res, '/apply/uk-main-address')
+    }
+    go(res, '/apply/org-gate')
   })
 }
 
@@ -387,7 +405,9 @@ const ORGANISATION_TYPES = {
   orgTypeSoleTraderIndividual: 'Sole trader or individual',
   orgTypePartnership: 'Partnership',
   orgTypeLLP: 'Limited liability partnership',
-  orgTypeOverseas: 'Overseas company'
+  orgTypeCharity: 'Charity',
+  orgTypeOverseas: 'Overseas company',
+  orgTypeOther: 'Other'
 }
 const REGULATORS = { ea: 'Environment Agency (England)', niea: 'Northern Ireland Environment Agency', sepa: 'Scottish Environment Protection Agency', nrw: 'Natural Resources Wales' }
 const ACTIVITIES = { reprocessor: 'Reprocess packaging waste', exporter: 'Export packaging waste', both: 'Both reprocess and export' }
@@ -454,13 +474,12 @@ router.get('/apply/check-answers', (req, res) => {
   // It lives on the confirm page (organisation-details) for pulled and CH-lookup, or
   // on the UK / non-UK address form when the org is not on Companies House.
   organisation.push(row('Trading name', d['trading-name'], (pulled || d['companies-house'] === 'yes') ? 'organisation-details' : orgEntryPage))
-  // Organisation type (moved into Organisation): known from Companies House when
-  // pulled, else the answer given on organisation-type.
-  organisation.push(pulled && d['partnership-known'] === 'yes'
-    ? held('Organisation type', 'Not a partnership')
-    : row('Organisation type', ORGANISATION_TYPES[d['orgType']], 'organisation-type'))
-  // Partners - the added partners, shown only when "Partnership" was chosen
-  if (d['orgType'] === 'orgTypePartnership' && Array.isArray(d.partners) && d.partners.length) {
+  // Organisation type (moved into Organisation): always the answer given on
+  // organisation-type - it's asked regardless of what the Defra ID pages knew.
+  organisation.push(row('Organisation type', ORGANISATION_TYPES[d['orgType']], 'organisation-type'))
+  // Partners - the added partners, shown only when "Partnership" or "Limited
+  // liability partnership" was chosen - both collect partners the same way.
+  if ((d['orgType'] === 'orgTypePartnership' || d['orgType'] === 'orgTypeLLP') && Array.isArray(d.partners) && d.partners.length) {
     organisation.push(row('Partners', d.partners.map(p => p.name).join('<br>'), 'partners-list'))
   }
 

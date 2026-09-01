@@ -1,9 +1,10 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "Is your organisation registered with Companies House?" %}
-{# Straight back to the account steps — the ReEx screening questions that used to
-   sit between them are service questions and were removed in v2-0-0. #}
-{% set back = accountDoneHref %}
+{# Reached from the organisation type question, or from the partners list when
+   that answer was "Partnership" or "Limited liability partnership". #}
+{% set isPartnershipType = data['orgType'] == 'orgTypePartnership' or data['orgType'] == 'orgTypeLLP' %}
+{% set back = "/manage-account/v2-0-0/apply/partners-list" if isPartnershipType else "/manage-account/v2-0-0/apply/organisation-type" %}
 
 {% block content %}
 <div class="govuk-grid-row">

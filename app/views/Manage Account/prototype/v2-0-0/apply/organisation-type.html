@@ -1,13 +1,12 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "Select your organisation type" %}
-{# Reached from organisation-details when the org is on Companies House (pulled or
-   looked up), or from uk-address / non-uk-address when it isn't - same branching
-   as orgEntryPage in the check-answers route. #}
-{% set back = "/manage-account/v2-0-0/apply/organisation-details" %}
-{% if data['companies-house'] == 'no' %}
-  {% set back = "/manage-account/v2-0-0/apply/non-uk-address" if data['uk-main-address'] == 'no' else "/manage-account/v2-0-0/apply/uk-address" %}
-{% endif %}
+{# Reached straight after the Defra account steps (Skip, or completing to
+   account-created) - before the organisation's own details are gathered.
+   Skip can be clicked from any step, not just the last, so a fixed href would
+   point at the wrong one - browser history goes back to wherever the user
+   actually came from. #}
+{% set back = "javascript:history.back()" %}
 
 {% block content %}
 <div class="govuk-grid-row">

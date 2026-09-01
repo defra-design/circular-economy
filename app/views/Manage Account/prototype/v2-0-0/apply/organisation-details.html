@@ -2,7 +2,12 @@
 {% set wceNav = true %}
 {% set pulled = data['defra-data'] == 'yes' %}
 {% set heading = "Confirm your organisation details" %}
-{% set back = accountDoneHref if pulled else "/manage-account/v2-0-0/apply/companies-house-number" %}
+{# Pulled: reached straight from the org gate, after the organisation type
+   question (or the partners list, for a partnership or LLP). Not pulled:
+   reached after looking up the Companies House number. #}
+{% set isPartnershipType = data['orgType'] == 'orgTypePartnership' or data['orgType'] == 'orgTypeLLP' %}
+{% set orgGateBack = "/manage-account/v2-0-0/apply/partners-list" if isPartnershipType else "/manage-account/v2-0-0/apply/organisation-type" %}
+{% set back = orgGateBack if pulled else "/manage-account/v2-0-0/apply/companies-house-number" %}
 
 {# Read from the session either way. When data is pulled these were captured on the
    Defra account steps; when it is not, they come from the Companies House lookup.
@@ -27,7 +32,7 @@
       { key: { text: "Organisation name" }, value: { text: orgName } },
       { key: { text: "Company number" }, value: { text: crn } },
       { key: { text: "Registered address" }, value: { html: address } },
-      { key: { text: "Organisation type" }, value: { text: "orgType" } }
+      { key: { text: "Organisation type" }, value: { text: orgTypeLabel or "Not provided" } }
     ] %}
 
     <!--{% if pulled and data['partnership-known'] == 'yes' %}

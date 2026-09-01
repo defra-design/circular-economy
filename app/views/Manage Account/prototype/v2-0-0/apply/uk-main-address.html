@@ -1,7 +1,10 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "Is your organisation's main address in the UK?" %}
-{% set back = "/manage-account/v2-0-0/apply/companies-house" %}
+{# Reached from companies-house ("No"), or straight from organisation-type when
+   the answer was "Overseas company" - that org type is never on Companies
+   House, so it skips the question rather than asking it just to answer No. #}
+{% set back = "/manage-account/v2-0-0/apply/organisation-type" if data['orgType'] == 'orgTypeOverseas' else "/manage-account/v2-0-0/apply/companies-house" %}
 
 {% block content %}
 <div class="govuk-grid-row">
