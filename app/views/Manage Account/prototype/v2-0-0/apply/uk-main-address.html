@@ -1,10 +1,13 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "Is your organisation's main address in the UK?" %}
-{# Reached from companies-house ("No"), or straight from organisation-type when
-   the answer was "Overseas company" - that org type is never on Companies
-   House, so it skips the question rather than asking it just to answer No. #}
-{% set back = "/manage-account/v2-0-0/apply/organisation-type" if data['orgType'] == 'orgTypeOverseas' else "/manage-account/v2-0-0/apply/companies-house" %}
+{# Every organisation-type answer that isn't UK limited company or LLP ends up
+   here, none of them asked the Companies House yes/no question first - an
+   overseas company comes from the companies-house-number question instead
+   (it's on Companies House too, just looked up rather than asked about), a
+   partnership comes from the partners list once its partners are added, and
+   sole trader, charity or other come straight from organisation-type. #}
+{% set back = "/manage-account/v2-0-0/apply/companies-house-number" if data['orgType'] == 'orgTypeOverseas' else ("/manage-account/v2-0-0/apply/partners-list" if data['orgType'] == 'orgTypePartnership' else "/manage-account/v2-0-0/apply/organisation-type") %}
 
 {% block content %}
 <div class="govuk-grid-row">

@@ -1,7 +1,10 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "What is your company number?" %}
-{% set back = "/manage-account/v2-0-0/apply/companies-house" %}
+{# Reached from the companies-house yes/no question, or - for a UK limited
+   company or overseas company - straight from organisation-type, or - for an
+   LLP - from the partners list once its partners are added. #}
+{% set back = "/manage-account/v2-0-0/apply/partners-list" if data['orgType'] == 'orgTypeLLP' else ("/manage-account/v2-0-0/apply/organisation-type" if (data['orgType'] == 'orgTypeUKLtdCompaniesHouse' or data['orgType'] == 'orgTypeOverseas') else "/manage-account/v2-0-0/apply/companies-house") %}
 
 {% block content %}
 <div class="govuk-grid-row">

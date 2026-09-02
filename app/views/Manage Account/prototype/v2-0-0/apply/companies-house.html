@@ -1,10 +1,13 @@
 {% extends "Manage Account/prototype/v2-0-0/_layout.html" %}
 {% set wceNav = true %}
 {% set heading = "Is your organisation registered with Companies House?" %}
-{# Reached from the organisation type question, or from the partners list when
-   that answer was "Partnership" or "Limited liability partnership". #}
-{% set isPartnershipType = data['orgType'] == 'orgTypePartnership' or data['orgType'] == 'orgTypeLLP' %}
-{% set back = "/manage-account/v2-0-0/apply/partners-list" if isPartnershipType else "/manage-account/v2-0-0/apply/organisation-type" %}
+{# Not reached from the organisation type question any more - every answer is
+   now known to be on Companies House or not without asking, so all of them
+   skip straight to companies-house-number or uk-main-address instead (see the
+   organisation-type and afterPartnership routes). This page (and the org gate
+   that led to it) is unreachable in v2-0-0's journey as it stands - left in
+   place rather than removed. #}
+{% set back = "/manage-account/v2-0-0/apply/organisation-type" %}
 
 {% block content %}
 <div class="govuk-grid-row">

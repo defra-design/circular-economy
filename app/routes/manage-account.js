@@ -201,13 +201,24 @@ const orgGate = (req, res) => go(res, pulled(req) ? '/apply/organisation-details
 // organisation's own details are gathered here that's already answered - go
 // straight on to the approved person questions.
 const afterOrg = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/partnership' : '/apply/approved-person')
-// After partnership: on to the approved person questions (v1-0-0). v2-0-0 still
-// needs the organisation's own details, so it goes to the org gate instead.
-const afterPartnership = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/approved-person' : '/apply/org-gate')
+// After partnership: on to the approved person questions (v1-0-0). v2-0-0
+// still needs the organisation's own details, so it skips the org gate
+// entirely for both partnership types - neither is asked the pulled/not-pulled
+// question. An LLP is always on Companies House, so it goes straight to the CH
+// number question; a plain partnership is not, so it goes straight to the UK
+// main address question instead (the one Companies House "No" would have led
+// to anyway).
+const afterPartnership = (req, res) => {
+  if (VER === 'v1-0-0') return go(res, '/apply/approved-person')
+  const orgType = req.session.data['orgType']
+  if (orgType === 'orgTypeLLP') return go(res, '/apply/companies-house-number')
+  if (orgType === 'orgTypePartnership') return go(res, '/apply/uk-main-address')
+  go(res, '/apply/org-gate')
+}
 
-// v2-0-0 arrives here after the organisation type question (and, for a
-// partnership, after the partners list); the gate itself picks the route, so
-// those pages can link to one static URL.
+// v1-0-0 only now - every v2-0-0 organisation-type answer bypasses the gate
+// (see the organisation-type and afterPartnership routes), reached here after
+// the reprocessing-site questions instead.
 router.get('/apply/org-gate', orgGate)
 
 if (VER === 'v1-0-0') {
@@ -240,6 +251,9 @@ router.post('/apply/companies-house-number', (req, res) => {
   const d = req.session.data
   d['org-name'] = 'Direct Producer Ltd'
   d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
+  // An overseas company's UK registration doesn't carry a UK main address the
+  // way a domestic one does, so that question still follows the CH lookup.
+  if (d['orgType'] === 'orgTypeOverseas') return go(res, '/apply/uk-main-address')
   go(res, '/apply/organisation-details')
 })
 
@@ -266,14 +280,22 @@ router.post('/apply/non-uk-address', afterOrg)
 //    own details are gathered. The answer already covers whether the
 //    organisation is a partnership, so the separate partnership question is
 //    skipped either way: "Partnership" and "Limited liability partnership" both
-//    go to adding partners first (an LLP's members are its partners), anything
-//    else goes straight to the org gate. The partnership page itself is left in
-//    place (reachable from Change on check-answers) rather than removed.
+//    go to adding partners first (an LLP's members are its partners). The
+//    partnership page itself is left in place (reachable from Change on
+//    check-answers) rather than removed.
 //    A UK limited company is always on Companies House, so that answer goes
-//    straight to the Companies House question rather than through the org
-//    gate's pulled/not-pulled check. An overseas company is never on Companies
-//    House either, so that answer goes straight to the UK main address
-//    question - the one Companies House "No" would have led to anyway.
+//    straight to the CH number question rather than through the org gate's
+//    pulled/not-pulled check (or the CH yes/no question - it's already known).
+//    An overseas company with a UK branch is also on Companies House (as an
+//    overseas company registration), so it goes straight to the CH number
+//    question too, then on to the UK main address question the CH "No" answer
+//    would otherwise have led to. A partnership or LLP first collects partners;
+//    an LLP is on Companies House like the other two, so it then goes straight
+//    to the CH number question as well (see afterPartnership). Every remaining
+//    type - a plain partnership, sole trader, charity or other - is never on
+//    Companies House as itself, so all of them go straight to the UK main
+//    address question instead, bypassing the org gate's pulled/not-pulled check
+//    and the CH yes/no question the same way.
 if (VER !== 'v1-0-0') {
   router.get('/apply/organisation-type', view('organisation-type'))
   router.post('/apply/organisation-type', (req, res) => {
@@ -283,13 +305,10 @@ if (VER !== 'v1-0-0') {
       return go(res, '/apply/partners')
     }
     req.session.data['partnership'] = 'no'
-    if (orgType === 'orgTypeUKLtdCompaniesHouse') {
-      return go(res, '/apply/companies-house')
+    if (orgType === 'orgTypeUKLtdCompaniesHouse' || orgType === 'orgTypeOverseas') {
+      return go(res, '/apply/companies-house-number')
     }
-    if (orgType === 'orgTypeOverseas') {
-      return go(res, '/apply/uk-main-address')
-    }
-    go(res, '/apply/org-gate')
+    go(res, '/apply/uk-main-address')
   })
 }
 
@@ -401,7 +420,7 @@ const ORG_TYPES = { 'limited-company': 'Limited company', partnership: 'Partners
 // Labels for the organisation-type radios (v2-0-0's org-type gate) - keys match
 // the values on that page exactly.
 const ORGANISATION_TYPES = {
-  orgTypeUKLtdCompaniesHouse: 'UK Limited company, registered at Companies House',
+  orgTypeUKLtdCompaniesHouse: 'UK limited company',
   orgTypeSoleTraderIndividual: 'Sole trader or individual',
   orgTypePartnership: 'Partnership',
   orgTypeLLP: 'Limited liability partnership',

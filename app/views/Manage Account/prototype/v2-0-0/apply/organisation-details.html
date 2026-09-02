@@ -3,11 +3,14 @@
 {% set pulled = data['defra-data'] == 'yes' %}
 {% set heading = "Confirm your organisation details" %}
 {# Pulled: reached straight from the org gate, after the organisation type
-   question (or the partners list, for a partnership or LLP). Not pulled:
-   reached after looking up the Companies House number. #}
-{% set isPartnershipType = data['orgType'] == 'orgTypePartnership' or data['orgType'] == 'orgTypeLLP' %}
-{% set orgGateBack = "/manage-account/v2-0-0/apply/partners-list" if isPartnershipType else "/manage-account/v2-0-0/apply/organisation-type" %}
-{% set back = orgGateBack if pulled else "/manage-account/v2-0-0/apply/companies-house-number" %}
+   question (sole trader, charity or other - a partnership never reaches this
+   page, and neither does an LLP or a UK limited company via the gate). Not
+   pulled: reached after looking up the Companies House number - as is a UK
+   limited company or LLP either way, since both bypass the org gate's
+   pulled/not-pulled check and always go through the CH number question (see
+   the organisation-type and afterPartnership routes). #}
+{% set alwaysOnCompaniesHouse = data['orgType'] == 'orgTypeUKLtdCompaniesHouse' or data['orgType'] == 'orgTypeLLP' %}
+{% set back = "/manage-account/v2-0-0/apply/companies-house-number" if (alwaysOnCompaniesHouse or not pulled) else "/manage-account/v2-0-0/apply/organisation-type" %}
 
 {# Read from the session either way. When data is pulled these were captured on the
    Defra account steps; when it is not, they come from the Companies House lookup.
