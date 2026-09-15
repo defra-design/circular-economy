@@ -50,7 +50,7 @@
       {{ govukInsetText({ text: "These come from Companies House and cannot be changed here. To change them, update them with Companies House." }) }}
     {% endif %}-->
 
-    {{ govukInsetText({ html: "These details come from Companies House and cannot be changed here. To updated them, <a href='#/' class='govuk-link'>tell Companies House about any changes</a>." }) }}
+    {{ govukInsetText({ html: "These details come from Companies House and cannot be changed here. To update them, <a href='#/' class='govuk-link'>tell Companies House about any changes</a>." }) }}
 
     <form method="POST" action="/manage-account/v2-0-0/apply/organisation-details">
       {{ govukInput({ label: { text: "Trading name (if different)", classes: "govuk-label--s" }, id: "trading-name", name: "trading-name", value: data['trading-name'], classes: "govuk-!-width-two-thirds" }) }}
