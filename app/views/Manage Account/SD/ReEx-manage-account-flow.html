@@ -9,108 +9,307 @@
   .band{background:#0b0c0c;height:8px;}
   header{background:#fff;border-bottom:1px solid #b1b4b6;padding:24px 32px;}
   header h1{margin:0 0 4px;font-size:1.6rem;}
-  header p{margin:0;color:#505a5f;font-size:.95rem;}
+  header p{margin:0;color:#505a5f;font-size:.95rem;max-width:70ch;}
+  header .back{display:inline-block;margin-top:10px;font-size:.85rem;color:#1d70b8;}
   main{max-width:1200px;margin:0 auto;padding:24px 32px 48px;}
-  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 24px;font-size:.85rem;}
+
+  /* Scenario toggle — same pill control as the account-to-service canvas, so the
+     two artefacts are operated the same way. */
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px;}
+  .vt-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#505a5f;}
+  .view-toggle{display:inline-flex;border:1.5px solid #b1b4b6;border-radius:999px;overflow:hidden;background:#fff;flex-wrap:wrap;}
+  .view-toggle button{font-family:inherit;font-size:12px;font-weight:700;padding:7px 15px;border:none;background:transparent;color:#505a5f;cursor:pointer;white-space:nowrap;}
+  .view-toggle button + button{border-left:1.5px solid #b1b4b6;}
+  .view-toggle button.on{background:#1d70b8;color:#fff;}
+  .view-toggle button:not(.on):hover{background:#f3f2f1;color:#0b0c0c;}
+  .view-toggle button:focus-visible{outline:3px solid #ffdd00;outline-offset:-3px;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 18px;font-size:.85rem;}
   .legend span{display:inline-flex;align-items:center;gap:8px;}
   .swatch{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid #0b0c0c;}
+
+  .scn h2{font-size:1.15rem;margin:0 0 6px;}
+  .scn > p.intro{margin:0 0 14px;font-size:.95rem;color:#505a5f;max-width:78ch;}
   .card{background:#fff;border:1px solid #b1b4b6;border-radius:6px;padding:16px;overflow-x:auto;}
   .mermaid{min-width:900px;}
-  .note{background:#fff;border-left:5px solid #1d70b8;padding:12px 16px;margin-top:24px;font-size:.9rem;}
+  .note{background:#fff;border-left:5px solid #1d70b8;padding:12px 16px;margin-top:18px;font-size:.9rem;}
   .note strong{color:#1d70b8;}
+  .note--green{border-left-color:#00703c;} .note--green strong{color:#00703c;}
+  .note--red{border-left-color:#d4351c;} .note--red strong{color:#942514;}
+  .note--grey{border-left-color:#505a5f;background:#fafafa;} .note--grey strong{color:#383f43;}
+  footer{border-top:1px solid #b1b4b6;margin-top:34px;padding-top:18px;font-size:.85rem;color:#505a5f;line-height:1.55;}
+  footer code{background:#f3f2f1;padding:1px 5px;border-radius:3px;font-size:.95em;}
+  [hidden]{display:none !important;}
 </style>
 </head>
 <body>
 <div class="band"></div>
 <header>
-  <h1>ReEx “Manage account” — journey flow</h1>
-  <p>How Scenario 1 (applicant applies for ReEx) hands off to Scenario 2 (approved person confirms their role). Reflects the current prototype: eligibility gates, questions that skip when organisation data is held in Defra ID, and the approved-person branching.</p>
+  <h1>ReEx &ldquo;Manage account&rdquo; &mdash; journey flow</h1>
+  <p>Every route a person takes to reach a ReEx registration, as branching logic rather than as a happy path. <strong>Redrawn September 2026</strong> to the technical architecture&rsquo;s three routes in &mdash; walk-up, invited by Manage Account, invited by Defra ID &mdash; plus the two routes that happen after arrival. Organisation details are created in <strong>Defra ID</strong>, which remains the identity gate; completing the waste organisation profile <strong>forwards the user into the service</strong> rather than parking them on a dashboard.</p>
+  <a class="back" href="DEFRA-ID_account-to-service_journey.html">&larr; Account-to-service journey (the same routes as a service blueprint)</a>
 </header>
 <main>
-  <div class="legend">
-    <span><span class="swatch" style="background:#00703c"></span> Start / action</span>
-    <span><span class="swatch" style="background:#1d70b8"></span> Shared identity step</span>
-    <span><span class="swatch" style="background:#ffdd00"></span> Decision</span>
-    <span><span class="swatch" style="background:#f3f2f1"></span> Open question</span>
-    <span><span class="swatch" style="background:#4c2c92;"></span> Email / handoff</span>
-    <span><span class="swatch" style="background:#fdf2f2;border-color:#d4351c"></span> Kick-out (exit)</span>
+
+  <div class="toolbar">
+    <span class="vt-label" id="scn-label">Route in</span>
+    <div class="view-toggle" role="group" aria-labelledby="scn-label">
+      <button id="b-p1" class="on" aria-pressed="true" onclick="setScn('p1')">1 · Walk-up</button>
+      <button id="b-p2" aria-pressed="false" onclick="setScn('p2')">2 · Invited by Manage Account</button>
+      <button id="b-p3" aria-pressed="false" onclick="setScn('p3')">3 · Invited by Defra ID</button>
+      <button id="b-e" aria-pressed="false" onclick="setScn('e')">E · Adding a service</button>
+      <button id="b-g" aria-pressed="false" onclick="setScn('g')">G · Approved person</button>
+    </div>
   </div>
-  <div class="card">
-    <pre class="mermaid">
-flowchart TD
 
-  subgraph S1["Scenario 1 — Applicant applies for ReEx"]
-    direction TB
-    A0([GOV.UK guidance page<br/>Start now]):::start --> A1[GOV.UK One Login]:::id
-    A1 --> A2[Create Defra account]:::id
-    A2 --> C1{Registered<br/>charity?}:::decision
-    C1 -- Yes --> K1[/Charities do not<br/>need to register/]:::kick
-    C1 -- No --> C2{Reprocessing<br/>or exporting?}:::decision
-    C2 -- Neither --> K2[/You do not<br/>need to register/]:::kick
-    C2 -- Reprocess<br/>or both --> C3[Nations with<br/>reprocessing sites]:::action
-    C2 -- Export only --> C4{Organisation data<br/>held in Defra ID?}:::decision
-    C3 --> C4
-    C4 -- Yes --> O1[Confirm organisation details<br/>read-only, from Defra ID]:::action
-    C4 -- No --> O2{Registered with<br/>Companies House?}:::decision
-    O2 -- Yes --> O3[Companies House details]:::action
-    O2 -- No --> O4[UK main address]:::action
-    O1 --> P0{Partnership status<br/>already known?}:::decision
-    O3 --> P0
-    O4 --> P0
-    P0 -- Known --> A4{Are you the<br/>approved person?}:::decision
-    P0 -- Not known --> P1{Partnership?}:::decision
-    P1 -- Yes --> P2[Partner names]:::action
-    P1 -- No --> A4
-    P2 --> A4
-    A4 -- Yes --> A5[Your details<br/>name, telephone, role and job title<br/>name/telephone held if pulled]:::action
-    A4 -- No --> A6{Do you know the<br/>approved person?}:::decision
-    A6 -- Yes --> A7[Enter their name,<br/>email and role]:::action
-    A6 -- No --> A8[/Open question:<br/>save, block or route to help/]:::open
-    A5 --> A9[Check your answers]:::action
-    A7 --> CT[Your contact details]:::action
-    CT --> A9
-    A9 --> A10([Application submitted<br/>with reference]):::start
-  end
+  <div class="legend">
+    <span><span class="swatch" style="background:#00703c"></span> Start or end</span>
+    <span><span class="swatch" style="background:#0e7490"></span> Defra ID &middot; the identity gate</span>
+    <span><span class="swatch" style="background:#6d28d9"></span> Manage Account &middot; W&amp;CE roles and waste data</span>
+    <span><span class="swatch" style="background:#166534"></span> The service itself</span>
+    <span><span class="swatch" style="background:#ffdd00"></span> Decision</span>
+    <span><span class="swatch" style="background:#4c2c92"></span> Email</span>
+    <span><span class="swatch" style="background:#e8e8e8"></span> Waiting on someone else</span>
+    <span><span class="swatch" style="background:#f3f2f1;border-color:#505a5f"></span> Leaves this flow</span>
+  </div>
 
-  A10 --> EMAIL[Email the approved person<br/>if a separate person was named]:::email
+  <div class="note note--red" style="margin:0 0 20px">
+    <strong>Read this first &mdash; the three paths converge and split twice.</strong> The invite and walk-up streams are different until identity, meet at <strong>one shared step</strong> &mdash; create or sign in to Defra ID, via GOV.UK One Login or Government Gateway &mdash; then split again for organisation membership, and meet a second time at <strong>Access Waste Manage Account</strong>. Only the Defra ID invite path then has to request service-specific roles. <strong>Defra ID remains the identity gate; Manage Account does not replace it.</strong>
+  </div>
 
-  subgraph S2["Scenario 2 — Approved person confirms role"]
-    direction TB
-    EMAIL --> B1[GOV.UK One Login]:::id
-    B1 --> B2[Create Defra account]:::id
-    B2 --> B3[Add ReEx service<br/>linked org, no org details]:::action
-    B3 --> B4[Confirm role<br/>and declaration]:::action
-    B4 --> B4a[Check your answers]:::action
-    B4a --> B5([Role confirmed]):::start
-  end
-
-  A10 -.-> REG[Regulator reviews]:::reg
-  B5 -.-> REG
-  REG --> DEC([Decision within 24 hours]):::start
+  <!-- ══ PATH 1 ══ -->
+  <section class="scn" id="scn-p1">
+    <h2>1 &middot; Walk-up into Defra ID</h2>
+    <p class="intro">Nobody invited them. GOV.UK One Login and Government Gateway sit <em>inside</em> the shared Defra ID step rather than forming a stream of their own &mdash; which is why every path here has one identity box, not two. It is also the box all three routes converge on.</p>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+  P0([Finds the service<br/>no invitation]):::start --> P2[Create or sign in to Defra ID<br/>via GOV.UK One Login<br/>or Government Gateway]:::idp
+  P2 --> P3[Choose an organisation]:::idp
+  P3 --> P4{Is an admin already captured<br/>for this organisation<br/>on this service?}:::decision
+  P4 -- No --> P5[Captured as<br/>organisation admin]:::idp
+  P4 -- Yes --> P6[Request permission to join]:::idp
+  P6 --> W1[(Waits for the admin<br/>to approve)]:::held
+  W1 --> P7{Approved?}:::decision
+  P7 -- Not yet --> W1
+  P7 -- Yes --> P8[Joins the organisation<br/>for the service]:::idp
+  P5 --> P9[Access Waste and Circular Economy<br/>Manage Account]:::wce
+  P8 --> P9
+  P9 --> P10[Waste organisation profile]:::wce
+  P10 --> P11([Moves over to the ReEx service<br/>dashboard offered as a link]):::start
 
   classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
-  classDef id fill:#1d70b8,stroke:#0b0c0c,color:#fff;
-  classDef action fill:#fff,stroke:#0b0c0c,color:#0b0c0c;
+  classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
+  classDef wce fill:#6d28d9,stroke:#0b0c0c,color:#fff;
+  classDef svc fill:#166534,stroke:#0b0c0c,color:#fff;
   classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
-  classDef open fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef held fill:#e8e8e8,stroke:#505a5f,color:#0b0c0c;
   classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
-  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+  classDef leaves fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
   classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
-    </pre>
-  </div>
-  <div class="note">
-    <strong>Handoff:</strong> The applicant naming a separate approved person at submission is what triggers the email that begins Scenario 2. If the applicant <em>is</em> the approved person (Scenario 1 “Yes”), no email is needed and the declaration is completed inline.
-  </div>
-  <div class="note" style="border-left-color:#00703c;">
-    <strong style="color:#00703c;">Reuse from Defra ID:</strong> When the organisation's data is held in Defra ID, the service skips the Companies House question and pre-fills the organisation and contact details read-only (“change in Defra ID”). Partnership status is skipped when it is already known from Companies House. When no data is held, the applicant is asked, and non-Companies-House organisations give a UK main address instead.
-  </div>
-  <div class="note" style="border-left-color:#00703c;">
-    <strong style="color:#00703c;">Ask the approved person first:</strong> The approved-person question comes before the contact details. If the applicant is the approved person, they go straight to a single "Your details" page (name, email, telephone, role and job title) and the separate contact step is skipped, so nothing is asked twice. Name and telephone are held, not re-asked, when they are already pulled from Defra ID. Only when someone else is the approved person is a separate "Your contact details" step shown.
-  </div>
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+      </pre>
+    </div>
+    <div class="note">
+      <strong>Admin is captured per service, not per organisation.</strong> The first person to register a given organisation <em>for that service</em> becomes its admin there. So the same organisation can have different admins for ReEx and for packaging, and being an admin somewhere does not make you one here.
+    </div>
+    <div class="note note--red">
+      <strong>The approval cycle in the middle is the cost to attack.</strong> Anyone who is not first through the door waits on a colleague who may not be expecting an email, with a reference number and no visibility. A &ldquo;has someone at your organisation already used this service?&rdquo; question on the start page &mdash; with a message they can copy and send &mdash; is what moves people onto path 2 instead, and it is the cheapest change available.
+    </div>
+    <div class="note note--grey">
+      <strong>Where this flow stops.</strong> It covers reaching the service. ReEx&rsquo;s own questions &mdash; eligibility, accreditation, sites, materials, evidence &mdash; are prototyped in the ReEx repo, so drawing them here would put the same logic in two places. The approved person is the exception: it is W&amp;CE&rsquo;s, and it triggers route G.
+    </div>
+  </section>
+
+  <!-- ══ PATH 2 ══ -->
+  <section class="scn" id="scn-p2" hidden>
+    <h2>2 &middot; Invited from Manage Account</h2>
+    <p class="intro">An existing Manage Account admin invites someone by email, for a specific role. Manage Account holds the intent as a <strong>shadow user</strong> until the person authenticates.</p>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+  Q0[Admin in Manage Account<br/>invites by email, for a role]:::wce --> Q1[(Shadow user created &mdash; pending<br/>invite keyed by email, carrying<br/>the intended role · ADR-002)]:::held
+  Q1 --> Q2[GOV.UK Notify sends<br/>the invitation email]:::email
+  Q2 --> Q4[Link opens the shared step &mdash;<br/>create or sign in to Defra ID<br/>with that email]:::idp
+  Q4 --> W2[(Waits for the Approved Person<br/>to approve them into<br/>the organisation)]:::held
+  W2 --> Q5{Approved?}:::decision
+  Q5 -- Not yet --> W2
+  Q5 -- Yes --> Q6[In the organisation]:::idp
+  Q6 --> Q7[Access Waste and Circular Economy<br/>Manage Account]:::wce
+  Q7 --> Q8[Invited roles are picked up<br/>automatically &mdash; nothing to request]:::wce
+  Q8 --> Q9([Moves over to the ReEx service]):::start
+
+  classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
+  classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
+  classDef wce fill:#6d28d9,stroke:#0b0c0c,color:#fff;
+  classDef svc fill:#166534,stroke:#0b0c0c,color:#fff;
+  classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
+  classDef held fill:#e8e8e8,stroke:#505a5f,color:#0b0c0c;
+  classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
+  classDef leaves fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+      </pre>
+    </div>
+    <div class="note note--green">
+      <strong>Manage Account can invite after all.</strong> A shadow user is a pending invite keyed by email, carrying the intended role; it is not a Defra ID identity, and the person only becomes a known user once they authenticate. That is what lets the role be captured <em>before</em> the person exists, so nobody has to remember to grant access afterwards.
+    </div>
+    <div class="note note--red">
+      <strong>Two things to settle here.</strong> First, the shadow user is keyed by <strong>email</strong> &mdash; invited at work, signed up with a personal address, and the invite does not bind. Second, this path waits for the <strong>Approved Person</strong> to approve them into the organisation, which gives a regulatory signatory role a membership-administration job. Whether that is deliberate, or whether it should be the organisation admin, is worth confirming: they are different people in most of the organisations research has seen.
+    </div>
+  </section>
+
+  <!-- ══ PATH 3 ══ -->
+  <section class="scn" id="scn-p3" hidden>
+    <h2>3 &middot; Invited from Defra ID</h2>
+    <p class="intro">A Defra ID admin does the inviting, and the email comes from Defra ID. The organisation role arrives with the invite &mdash; the service roles do not.</p>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+  R0[A Defra ID admin<br/>invites the person]:::idp --> R1[Email comes from Defra ID<br/>not from Manage Account]:::email
+  R1 --> R2[The shared step &mdash; create or<br/>sign in to Defra ID]:::idp
+  R2 --> R3[Back in Defra ID &mdash; picks up<br/>the organisation role]:::idp
+  R3 --> R4[Access Waste and Circular Economy<br/>Manage Account]:::wce
+  R4 --> R5[Request service-specific roles<br/>the Defra ID invite does not grant them]:::wce
+  R5 --> W3[(Waits for the roles<br/>to be granted)]:::held
+  W3 --> R6{Granted?}:::decision
+  R6 -- Not yet --> W3
+  R6 -- Yes --> R7([Moves over to the ReEx service]):::start
+
+  classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
+  classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
+  classDef wce fill:#6d28d9,stroke:#0b0c0c,color:#fff;
+  classDef svc fill:#166534,stroke:#0b0c0c,color:#fff;
+  classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
+  classDef held fill:#e8e8e8,stroke:#505a5f,color:#0b0c0c;
+  classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
+  classDef leaves fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+      </pre>
+    </div>
+    <div class="note note--red">
+      <strong>This is the path with the trap in it.</strong> Someone is invited, accepts, arrives &mdash; and still cannot do anything, because the Defra ID invite carries the organisation role and not the service roles. They have to notice that, work out what to ask for, and then wait again. From the invitee&rsquo;s point of view they were invited once and blocked twice.
+    </div>
+    <div class="note">
+      <strong>Path 2 exists to avoid exactly this.</strong> Where the admin has the choice, inviting from Manage Account carries the role through and removes the second request entirely. Where the invitation has to come from Defra ID, the design job is telling the person what they still need and letting them ask for it in one step rather than discovering it.
+    </div>
+  </section>
+
+  <!-- ══ E ══ -->
+  <section class="scn" id="scn-e" hidden>
+    <h2>E &middot; Adding a service to an organisation already in W&amp;CE</h2>
+    <p class="intro">The payoff route. Identity, organisation and waste profile are all in place, so only the service-specific part is left.</p>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+  E1([Signs in]):::start --> E2[Waste Manage Account<br/>services Added / Not added]:::wce
+  E2 --> E3[Add the service]:::wce
+  E3 --> EV{Does the person hold<br/>roles for this service?}:::decision
+  EV -- Yes --> E4[(Waste profile already complete<br/>read, not re-entered)]:::held
+  EV -- No --> E3b[Request service-specific roles]:::wce
+  E3b --> E4
+  E4 --> E5[Moves over to the service<br/>asks only what it needs on top]:::svc
+  E5 --> E6{Approved person<br/>for this service?}:::decision
+  E6 -- Same person --> E7[Confirm the details held]:::wce
+  E6 -- Someone else --> E8[Name them<br/>go to route G]:::wce
+  E7 --> E9[Declaration]:::svc
+  E8 --> E9
+  E9 --> E10([Enrolment request submitted<br/>pending regulator approval]):::start
+  E10 --> REG[Regulator reviews]:::reg
+
+  classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
+  classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
+  classDef wce fill:#6d28d9,stroke:#0b0c0c,color:#fff;
+  classDef svc fill:#166534,stroke:#0b0c0c,color:#fff;
+  classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
+  classDef held fill:#e8e8e8,stroke:#505a5f,color:#0b0c0c;
+  classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
+  classDef leaves fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+      </pre>
+    </div>
+    <div class="note">
+      <strong>Service roles are the thing that does not come for free.</strong> Holding an organisation and a waste profile says nothing about whether this person may act in <em>this</em> service &mdash; which is the same gap path 3 runs into, surfacing a second time.
+    </div>
+    <div class="note note--red">
+      <strong>Approved person per service, or per organisation?</strong> This flow assumes it may differ by service, because a packaging declaration and a reprocessing accreditation are different regulatory claims. The account-to-service canvas previously said it is held once for the organisation. It cannot be both, and the pre-fill on this route depends on the answer.
+    </div>
+  </section>
+
+  <!-- ══ G ══ -->
+  <section class="scn" id="scn-g" hidden>
+    <h2>G &middot; Approved person brought in for a declaration</h2>
+    <p class="intro">Named by someone else, mid-registration, and possibly new to Defra entirely. With shadow users available, this is a Manage Account invite &mdash; path 2 doing a specific job.</p>
+    <div class="card">
+      <pre class="mermaid">
+flowchart LR
+  G1[Named during a<br/>service registration]:::svc --> G2[(Shadow user &mdash; pending approved-person<br/>role keyed by their email)]:::held
+  G2 --> G3{Already in the<br/>organisation?}:::decision
+  G3 -- Yes --> G4[Notified<br/>no invite needed]:::wce
+  G3 -- No --> G5[GOV.UK Notify sends<br/>the invitation]:::email
+  G5 --> G6[The shared step &mdash; create or<br/>sign in to Defra ID]:::idp
+  G6 --> W4[(Waits for approval<br/>into the organisation)]:::held
+  W4 --> G7[In the organisation]:::idp
+  G7 --> G8[Access Waste Manage Account<br/>role picked up automatically]:::wce
+  G4 --> G9[Approved-person questions<br/>and the declaration, nothing else]:::wce
+  G8 --> G9
+  G9 --> G10([Confirmed &mdash; the application<br/>can proceed]):::start
+  G10 -.-> G11[/Guard &mdash; if they are later removed<br/>in Defra ID, the service must flag it/]:::leaves
+
+  classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
+  classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
+  classDef wce fill:#6d28d9,stroke:#0b0c0c,color:#fff;
+  classDef svc fill:#166534,stroke:#0b0c0c,color:#fff;
+  classDef decision fill:#ffdd00,stroke:#0b0c0c,color:#0b0c0c,font-weight:bold;
+  classDef held fill:#e8e8e8,stroke:#505a5f,color:#0b0c0c;
+  classDef email fill:#4c2c92,stroke:#0b0c0c,color:#fff;
+  classDef leaves fill:#f3f2f1,stroke:#505a5f,color:#505a5f,stroke-dasharray:4 3;
+  classDef kick fill:#fdf2f2,stroke:#d4351c,color:#942514,stroke-dasharray:4 3;
+  classDef reg fill:#d4351c,stroke:#0b0c0c,color:#fff;
+      </pre>
+    </div>
+    <div class="note note--green">
+      <strong>They are asked nothing about the organisation.</strong> No details, no waste profile, no service registration &mdash; they confirm a role, they do not author a record. That part of the design has survived every change around it.
+    </div>
+    <div class="note note--red">
+      <strong>The branch is what decides whether this takes minutes or weeks.</strong> If the named person is already in the organisation &mdash; the common case in a company of any size &mdash; this is a notification and a confirmation. If not, the applicant is waiting on an approval cycle they cannot see or chase, for a declaration that is holding up their own registration. Research has this stalling determination dates today; it is the strongest reason to prototype this branch before anything else here.
+    </div>
+  </section>
+
+  <footer>
+    <strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong>
+    Redrawn September 2026 against the <strong>technical architecture update</strong> on how people reach Manage Account, which supersedes parts of <code>insights/onboarding.md</code> &mdash; see the note below. Also built on <code>insights/manage-account-ur.md</code>. The five scenarios are the same routes as the
+    <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, drawn as branching logic rather than as swimlanes: use this one for the decisions and the dead ends, and that one for who owns what at each step.
+    <strong>What the architecture update changed.</strong> The onboarding note held that there is <em>one invite and it is Defra ID&rsquo;s</em>, because W&amp;CE could not create a membership. That is superseded: <strong>Manage Account can invite</strong>, using a shadow user &mdash; a pending invite keyed by email carrying the intended role, which becomes a real user only on authentication (ADR-002). Two consequences. Path 2 is now the route to design for, because it carries the role through and the Defra ID invite does not. And route G goes back to being a Manage Account invitation, which is what it was before the onboarding note forced it through an admin.
+    <strong>What did not survive contact:</strong> &ldquo;assign before you invite&rdquo; holds on path 2 and is impossible on path 3; the email-as-key fragility is unchanged, because a shadow user is keyed by email too.
+    <strong>Route F (intermediaries) is still drawn nowhere</strong> &mdash; the person-level invitation model does not survive a compliance scheme with twenty staff and several hundred producer clients, and that needs an organisation-to-organisation answer before it is worth drawing. The walk-up path now absorbs what were previously separate routes for an uninvited colleague and an existing Defra user, since both are the same flow with different branches taken.
+    Not a system specification. The prototype is behind this flow in several places.
+  </footer>
+
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
 <script>
-  mermaid.initialize({startOnLoad:true, flowchart:{useMaxWidth:true, htmlLabels:true}, securityLevel:'loose'});
+  /* Diagrams are rendered while every section is still visible — mermaid measures
+     a hidden element as zero-width — and only then is the toggle applied. */
+  const SCNS = ['p1','p2','p3','e','g'];
+  function setScn(id){
+    SCNS.forEach(function(s){
+      const on = s === id;
+      document.getElementById('scn-' + s).hidden = !on;
+      const btn = document.getElementById('b-' + s);
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+  (function(){
+    SCNS.forEach(function(s){ document.getElementById('scn-' + s).hidden = false; });
+    mermaid.initialize({ startOnLoad:false, flowchart:{ useMaxWidth:true, htmlLabels:true }, securityLevel:'loose' });
+    mermaid.run({ nodes: document.querySelectorAll('.mermaid') })
+      .catch(function(e){ console.error(e); })
+      .finally(function(){ setScn('p1'); });
+  })();
 </script>
 </body>
 </html>
