@@ -1,0 +1,52 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "ReEx onboarding: scenario prototypes" %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Prototype" }, html: 'Built for the DEFRA ID onboarding work. <a class="govuk-link" href="/Manage%20Account/index.html">Back to the Manage Account index</a>.' }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukInsetText({ html: 'Version 2.1.0 is an iteration on <a class="govuk-link" href="/manage-account/v2-0-0">version 2.0.0</a>. <strong>Scenarios 3 and 4</strong> have changed — the organisation details now split by who masters the data. Scenarios 1 and 2 are still the v2-0-0 screens and their descriptions are placeholder.' }) }}
+
+    <p class="govuk-body">Clickable journeys for registering as a reprocessor or exporter, the approved-person handoff between them, and the account layer an organisation shares across services.</p>
+
+    <h2 class="govuk-heading-m">Scenario 1: New user sets up the organisation and applies</h2>
+    <p class="govuk-body">A person who has never used a Defra service creates their account, sets up the organisation, and names the approved person. <strong>Changed in this version:</strong> the ReEx screening questions — registered charity, reprocessor or exporter, and reprocessing site nations — have been removed. They are questions the service asks, not things the Waste and Circular Economy account holds, so the journey now goes from the Defra account steps straight to the organisation.</p>
+    <p class="govuk-body">The Defra account steps also now capture what you type and carry it through, and ask for the company registration number before showing what it resolved to.</p>
+    {{ govukButton({ text: "Start scenario 1", href: "/manage-account/v2-1-0/apply/set-up" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 2: Approved person confirms their role</h2>
+    <p class="govuk-body">Placeholder. Carried over from v1-0-0: the person named as the approved person receives an email, creates their own account, and confirms their role. What changes in this version has not been decided yet.</p>
+    {{ govukButton({ text: "Start scenario 2", href: "/manage-account/v2-1-0/confirm/email", classes: "govuk-button--secondary" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 3: Update organisation details from another service</h2>
+    <p class="govuk-body">Someone already registered for a service opens their Waste and Circular Economy account to update the organisation details held centrally. <strong>Changed in this version:</strong> the company details now come from Companies House and are read-only, pointing the user there to change them. Trading name and home nation are not Companies House data, so they sit in their own section and stay editable.</p>
+    <p class="govuk-body">The set-up screen first asks whether the organisation is on Companies House. Answer <strong>no</strong> and there is no master to defer to, so the company details become editable in the service.</p>
+    {{ govukButton({ text: "Start scenario 3", href: "/manage-account/v2-1-0/wce/set-up?next=organisation-details", classes: "govuk-button--secondary" }) }}
+
+    <h2 class="govuk-heading-m">Scenario 4: Organisation with more than one service</h2>
+    <p class="govuk-body">An organisation enrolled in more than one Waste and Circular Economy service reaches the account dashboard from links in those services and from their start pages. The dashboard shows every service and which of them the organisation has added; organisation details are reached from the account navigation and behave as in scenario 3.</p>
+    {{ govukButton({ text: "Start scenario 4", href: "/manage-account/v2-1-0/wce/set-up?next=dashboard", classes: "govuk-button--secondary" }) }}
+
+    {# Scenario 5 (Your Defra account exploration) is built - wce/your-account.html,
+       reachable at /manage-account/v2-1-0/wce/your-account - but deliberately not
+       linked from here yet. Direct link only for now. #}
+
+    <h2 class="govuk-heading-m">Open questions</h2>
+    <p class="govuk-body">Placeholder — the open questions carried over from v1-0-0. Replace these with what this version sets out to answer.</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The "No" dead-end in scenario 1: what happens when the user does not know who the approved person is?</li>
+      <li>How the journeys join up: does the approved person's confirmation feed the same application, and when does the 24-hour clock start?</li>
+      <li>What "leave" means in scenario 2: can the approved person do anything afterwards, or is it one-and-done?</li>
+      <li>Identity matching: is the email link tied to a specific person, and what if the wrong person opens it?</li>
+      <li>The 24-hour outcome: is there a screen or email for both approved and rejected, and where does an approved user land next?</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

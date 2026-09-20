@@ -1,0 +1,33 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "The email you received" %}
+
+{% block content %}
+<style>
+  .email-preview{ border:1px solid #b1b4b6; border-radius:6px; padding:0; max-width:38em; margin-bottom:30px; }
+  .email-preview__head{ background:#f3f2f1; border-bottom:1px solid #b1b4b6; padding:12px 20px; font-size:16px; }
+  .email-preview__head span{ color:#505a5f; }
+  .email-preview__body{ padding:20px; }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">In this scenario you are the <strong>approved person</strong>. Someone at your organisation has named you while registering for a waste service. This is the email you would receive. Select the link to begin.</p>
+
+    <div class="email-preview">
+      <div class="email-preview__head">
+        <div><span>From:</span> Defra &lt;noreply@defra.gov.uk&gt;</div>
+        <div><span>Subject:</span> Confirm you are the approved person for Direct Producer Ltd</div>
+      </div>
+      <div class="email-preview__body">
+        <p class="govuk-body">Dear Sarah Lee,</p>
+        <p class="govuk-body">Jim Wilson has named you as the <strong>approved person</strong> for <strong>Direct Producer Ltd</strong> in an application to register as a reprocessor or exporter of packaging waste.</p>
+        <p class="govuk-body">As the approved person you are legally accountable for this registration. Please confirm your role so the regulator can complete its review.</p>
+        <p class="govuk-body">{{ govukButton({ text: "Confirm your role", href: "/manage-account/v2-1-0/confirm/sign-in", classes: "govuk-!-margin-bottom-2" }) }}</p>
+        <p class="govuk-body-s govuk-!-margin-top-4">If you did not expect this email, or you are not the approved person, contact the person who registered.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

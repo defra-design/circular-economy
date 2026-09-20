@@ -1,0 +1,194 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set svcName = "Manage waste organisation profile" %}
+{% set wceNav = true %}
+{% set wceOrgLink = true %}
+{% set noPhaseBanner = true %}
+{% set heading = "Direct Producer Ltd" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">{{ heading }}</h1>
+
+    <p class="govuk-body-l">Add and manage circular economy services for your organisation.</p>
+
+    <p class="govuk-body">These services help you comply with environmental regulations for waste, recycling and producer responsibility.</p>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Available services</h2>
+
+    <!-- Extended producer responsibility (EPR) -->
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Extended producer responsibility (EPR)</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">Extended producer responsibility makes producers responsible for the full lifecycle of the products they place on the market, including disposal and recycling costs.</p>
+
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if data['service-packaging-epr-added'] %}
+                <a class="govuk-link" href="#">Packaging EPR</a>
+              {% else %}
+                Packaging EPR
+              {% endif %}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['service-packaging-epr-added'] %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if data['service-packaging-epr-added'] %}
+                <a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> packaging EPR</span></a>
+              {% else %}
+                <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> packaging EPR</span></a>
+              {% endif %}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if data['service-batteries-epr-added'] %}
+                <a class="govuk-link" href="#">Batteries EPR</a>
+              {% else %}
+                Batteries EPR
+              {% endif %}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['service-batteries-epr-added'] %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if data['service-batteries-epr-added'] %}
+                <a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> batteries EPR</span></a>
+              {% else %}
+                <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> batteries EPR</span></a>
+              {% endif %}
+            </dd>
+          </div>
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if data['service-tobacco-epr-added'] %}
+                <a class="govuk-link" href="#">Tobacco EPR</a>
+              {% else %}
+                Tobacco EPR
+              {% endif %}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['service-tobacco-epr-added'] %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if data['service-tobacco-epr-added'] %}
+                <a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> tobacco EPR</span></a>
+              {% else %}
+                <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> tobacco EPR</span></a>
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+
+        <details class="govuk-details govuk-!-margin-top-4 govuk-!-margin-bottom-0">
+          <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+              Which EPR service do I need?
+            </span>
+          </summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body"><strong>Packaging EPR</strong> – You need this if your organisation handles, imports, or supplies packaging materials and meets the turnover and tonnage thresholds.</p>
+            <p class="govuk-body"><strong>Batteries EPR</strong> – You need this if your organisation produces, imports, or sells batteries or products containing batteries.</p>
+            <p class="govuk-body govuk-!-margin-bottom-0"><strong>Tobacco EPR</strong> – You need this if your organisation manufactures or imports tobacco products for sale in the UK.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Reprocessors and exporters -->
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Reprocessors and exporters</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">Register as an accredited reprocessor or exporter of packaging waste. Issue packaging waste recovery notes (PRNs) or packaging waste export recovery notes (PERNs).</p>
+
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if data['service-reprocessors-added'] %}
+                <a class="govuk-link" href="#">Reprocessors and exporters</a>
+              {% else %}
+                Reprocessors and exporters
+              {% endif %}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['service-reprocessors-added'] %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if data['service-reprocessors-added'] %}
+                <a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
+              {% else %}
+                <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> reprocessors and exporters</span></a>
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Digital waste tracking -->
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title">Digital waste tracking</h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body">Track waste from the point it leaves your premises until it reaches its final destination. Required for businesses that produce, carry, or receive waste.</p>
+
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">
+              {% if data['service-dwt-added'] %}
+                <a class="govuk-link" href="#">Digital waste tracking</a>
+              {% else %}
+                Digital waste tracking
+              {% endif %}
+            </dt>
+            <dd class="govuk-summary-list__value">
+              {% if data['service-dwt-added'] %}
+                <strong class="govuk-tag govuk-tag--green">Added</strong>
+              {% else %}
+                <strong class="govuk-tag govuk-tag--grey">Not added</strong>
+              {% endif %}
+            </dd>
+            <dd class="govuk-summary-list__actions">
+              {% if data['service-dwt-added'] %}
+                <a class="govuk-link" href="#">Remove<span class="govuk-visually-hidden"> digital waste tracking</span></a>
+              {% else %}
+                <a class="govuk-link" href="#">Add<span class="govuk-visually-hidden"> digital waste tracking</span></a>
+              {% endif %}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

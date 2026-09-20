@@ -1,0 +1,59 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% set svcName = "Manage waste organisation profile" %}
+{% set wceNav = true %}
+{% set wceOrgLink = true %}
+{% set noPhaseBanner = true %}
+{% set heading = "Organisation details" %}
+{# The dashboard and your-account scenarios have somewhere to go back to - a
+   single-service org reaches this page directly from wce/set-up, so it is the
+   account home and gets no back link (as dashboard.html and your-account.html
+   themselves get none). #}
+{% set back = "/manage-account/v2-1-0/wce/dashboard" if backToDashboard else ("/manage-account/v2-1-0/wce/your-account" if backToYourAccount) %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if updated %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<h3 class="govuk-notification-banner__heading">' + updated + ' updated</h3>'
+      }) }}
+    {% endif %}
+
+    <!-- <span class="govuk-caption-l">Waste and Circular Economy account</span> -->
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Organisation ID: <strong>103508</strong></p>
+
+    <p class="govuk-body">These details are held in your Waste and Circular Economy account and shared with every service you use, so you only give them once. They are not specific to any one service.</p>
+
+    {% if onCompaniesHouse %}
+      <p class="govuk-body">Your company details come from Companies House. Everything else is held in your account, and you can change it here.</p>
+    {% else %}
+      <p class="govuk-body">This organisation is not registered with Companies House, so these details were provided during registration. You can change them here.</p>
+    {% endif %}
+
+    {# A read-only section is mastered elsewhere: no Change link, and the guidance
+       that follows says where to go instead. #}
+    {% for s in sections %}
+      {% if s.readOnly %}
+        {{ govukSummaryList({ card: { title: { text: s.title } }, rows: s.rows }) }}
+        {{ govukInsetText({ html: s.guidanceHtml }) }}
+      {% else %}
+        {{ govukSummaryList({
+          card: {
+            title: { text: s.title },
+            actions: { items: [{ href: s.changeHref, text: "Change", visuallyHiddenText: s.title }] }
+          },
+          rows: s.rows
+        }) }}
+      {% endif %}
+    {% endfor %}
+
+    <p class="govuk-body govuk-!-margin-top-6">Job title is not shown here. It is specific to the reprocessor or exporter registration, so it is held by that service, not in your account.</p>
+
+  </div>
+</div>
+{% endblock %}

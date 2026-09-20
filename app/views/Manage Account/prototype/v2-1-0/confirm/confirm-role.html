@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "Confirm you are the approved person" %}
+{% set back = "/manage-account/v2-1-0/confirm/add-service" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">As the approved person for <strong>Direct Producer Ltd</strong> you take legal responsibility for the accuracy of this registration and for the organisation's obligations under it.</p>
+
+    <form method="POST" action="/manage-account/v2-1-0/confirm/confirm-role">
+
+      {{ govukCheckboxes({
+        name: "confirm-approved",
+        fieldset: { legend: { text: "Confirm and accept", classes: "govuk-fieldset__legend--m" } },
+        items: [
+          { value: "confirm", text: "I confirm I am the approved person for this organisation" },
+          { value: "accept", text: "I accept the responsibilities of the approved person" }
+        ]
+      }) }}
+
+      {{ govukWarningText({ text: "You can be fined or prosecuted if you give the wrong information.", iconFallbackText: "Warning" }) }}
+
+      {{ govukButton({ text: "Confirm role" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set wceNav = true %}
+{% set pulled = data['defra-data'] == 'yes' %}
+{% set heading = "Your details" if pulled else "Your contact details" %}
+{% set back = "/manage-account/v2-1-0/apply/approved-person-details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% if pulled %}
+      <p class="govuk-body">These come from your DEFRA ID account. Check they are right, then confirm.</p>
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Name" }, value: { text: (data['user-first-name'] or "Jim") + " " + (data['user-last-name'] or "Wilson") } },
+          { key: { text: "Email" }, value: { text: data['one-login-email'] or "jim.wilson@gmail.com" } },
+          { key: { text: "Telephone" }, value: { text: data['user-telephone'] or "01189 000 000" } }
+        ]
+      }) }}
+      {{ govukInsetText({ text: "These come from DEFRA ID and cannot be changed here. To change them, update them in your DEFRA ID account." }) }}
+
+      <form method="POST" action="/manage-account/v2-1-0/apply/contact-details">
+        {{ govukInput({ label: { text: "Your job title", classes: "govuk-label--s" }, hint: { text: "This is specific to this registration, so we ask for it here." }, id: "job-title", name: "job-title", value: data['job-title'], classes: "govuk-!-width-two-thirds" }) }}
+        {{ govukButton({ text: "Confirm and continue" }) }}
+      </form>
+
+      <p class="govuk-body"><a class="govuk-link" href="/manage-account/v2-1-0/apply/details-wrong">One of these details is wrong</a></p>
+
+    {% else %}
+      <p class="govuk-body">This is the person we contact about this registration.</p>
+      <form method="POST" action="/manage-account/v2-1-0/apply/contact-details">
+        {{ govukInput({ label: { text: "First name", classes: "govuk-label--s" }, id: "contact-first-name", name: "contact-first-name", value: data['contact-first-name'], autocomplete: "given-name" }) }}
+        {{ govukInput({ label: { text: "Last name", classes: "govuk-label--s" }, id: "contact-last-name", name: "contact-last-name", value: data['contact-last-name'], autocomplete: "family-name" }) }}
+        {{ govukInput({ label: { text: "Job title", classes: "govuk-label--s" }, id: "job-title", name: "job-title", value: data['job-title'], classes: "govuk-!-width-two-thirds" }) }}
+        {{ govukInput({ label: { text: "Email address", classes: "govuk-label--s" }, id: "contact-email", name: "contact-email", value: data['contact-email'], type: "email", autocomplete: "email" }) }}
+        {{ govukInput({ label: { text: "Telephone number", classes: "govuk-label--s" }, id: "contact-telephone", name: "contact-telephone", value: data['contact-telephone'], type: "tel", classes: "govuk-!-width-two-thirds", autocomplete: "tel" }) }}
+        {{ govukButton({ text: "Save and continue" }) }}
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

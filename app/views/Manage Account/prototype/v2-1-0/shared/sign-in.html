@@ -1,0 +1,33 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "Sign in with GOV.UK One Login" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">GOV.UK One Login proves who you are. If you do not have one, you can create it now with your email, a password and multi-factor authentication.</p>
+
+    <form method="POST" action="{{ action }}">
+
+      {{ govukInput({
+        label: { text: "Email address", classes: "govuk-label--s" },
+        id: "one-login-email", name: "one-login-email", type: "email",
+        value: data['one-login-email'], autocomplete: "email"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Password", classes: "govuk-label--s" },
+        id: "one-login-password", name: "one-login-password", type: "password",
+        classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ action }}">Create a GOV.UK One Login</a> (prototype: this also continues)</p>
+
+  </div>
+</div>
+{% endblock %}

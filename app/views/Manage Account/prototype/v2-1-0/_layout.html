@@ -1,0 +1,41 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = svcName or "Manage waste organisation profile" %}
+
+{# Account pages set wceNav to get the account navigation (Sign out) instead of
+   just the service name. The wce scenario's own pages also set wceOrgLink, so
+   the nav additionally links back to the organisation - the apply flow
+   doesn't, since that account doesn't exist to link to until it's submitted. #}
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {% if wceNav %}
+    {% set navigation = [{ href: "/manage-account/v2-1-0", text: "Sign out" }] %}
+    {% if wceOrgLink %}
+      {% set navigation = [
+        { href: "/manage-account/v2-1-0/wce/your-account", text: "Direct Producer Ltd" },
+        { href: "/manage-account/v2-1-0/wce/organisation-details", text: "Manage account" },
+        { href: "/manage-account/v2-1-0", text: "Sign out" }
+      ] %}
+    {% endif %}
+    {{ govukServiceNavigation({ serviceName: serviceName, navigation: navigation }) }}
+  {% else %}
+    {{ govukServiceNavigation({ serviceName: serviceName }) }}
+  {% endif %}
+{% endblock %}
+
+{# The dashboard and organisation details are shown as the account itself, so they
+   set noPhaseBanner to drop the prototype banner. Sign out still leads back to
+   the scenarios. #}
+{% block beforeContent %}
+  {% if not noPhaseBanner %}
+    {{ govukPhaseBanner({
+      tag: { text: "Prototype" },
+      html: 'Scenario prototype. <a class="govuk-link" href="/manage-account/v2-1-0">Back to scenarios</a>.'
+    }) }}
+  {% endif %}
+  {% if back %}
+    {{ govukBackLink({ text: "Back", href: back }) }}
+  {% endif %}
+{% endblock %}
+
+{% block pageTitle %}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}

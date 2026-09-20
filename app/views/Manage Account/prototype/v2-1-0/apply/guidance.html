@@ -1,0 +1,36 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "Managing your organisation details in your waste account" %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Prototype" }, html: 'GOV.UK guidance page, the entry point. <a class="govuk-link" href="/manage-account/v2-1-0">Back to scenarios</a>.' }) }}
+  {{ govukBackLink({ text: "Back", href: "/manage-account/v2-1-0/apply/start" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">
+      We'll create a waste account for your organisation as part of submitting your organisation details. This means any waste service you use, such as 
+      applying for reprocessor accreditation, can access your organisation details. 
+    </p>
+
+    <p class="govuk-body">
+      You'll need to sign in to your GOV.UK One Login or create one. You can then add your organisation's details.
+    </p>
+
+    <p class="govuk-body govuk-!-margin-bottom-6">
+      Once complete, you'll only ever need to update your organisation details in your waste account.  
+    </p>
+
+    {{ govukButton({ text: "Continue", href: "/manage-account/v2-1-0/apply/one-login" }) }}
+
+  </div>
+</div>
+{% endblock %}

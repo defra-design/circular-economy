@@ -45,6 +45,12 @@ const VERSIONS = [
     updated: '2026-08-26',
     status: 'DESIGN',
     summary: 'In progress. Organisation details split by who masters the data — Companies House details read-only, everything else editable, with a set-up toggle for organisations not on Companies House. Scenarios 1 and 2 are still carried over from v1-0-0.'
+  },
+  {
+    id: 'v2-1-0',
+    updated: '2026-09-21',
+    status: 'IN PROGRESS',
+    summary: 'New iteration copied from v2-0-0 — revised flow and content changes.'
   }
 ]
 
@@ -82,7 +88,9 @@ function account (mount, afterCreate) {
 
 /* ════════════════ SCENARIO 1 - apply ════════════════ */
 // Front end: GOV.UK guidance → One Login (visual, skippable) → Defra account
-// (visual, skippable) → then the in-scope service (screen 15 on).
+// (visual, skippable) → then the in-scope service (screen 15 on). v2-1-0 skips
+// the guidance page - start's buttons link straight to one-login instead - but
+// the page itself is kept, still reachable by URL (see start.html/one-login.html).
 // GOV.UK One Login is the only sign-in route, so there is no "how do you want
 // to sign in?" chooser.
 // Prototype set-up (entry point): asked as soon as the user picks scenario 1,
@@ -106,8 +114,9 @@ const DEFRA_ACCOUNT_STEPS = VER === 'v1-0-0'
 // questions first (charity, activity, site nations); v2-0-0 does not — those are
 // service questions, not account ones — so it goes straight to the organisation
 // type question, asked (whether via Skip or completing account creation) before
-// the organisation's own details are gathered.
-const AFTER_ACCOUNT = VER === 'v1-0-0' ? '/apply/registered-charity' : '/apply/organisation-type'
+// the organisation's own details are gathered. v2-1-0 moves the approved person
+// question set ahead of organisation type as well, so it hands over there instead.
+const AFTER_ACCOUNT = VER === 'v1-0-0' ? '/apply/registered-charity' : (VER === 'v2-1-0' ? '/apply/approved-person' : '/apply/organisation-type')
 const stepNumber = (name) => DEFRA_ACCOUNT_STEPS.indexOf(name) + 1
 const stepUrl = (n) => '/manage-account/' + VER + '/apply/manage-account/' + n
 // Name → URL, so check-answers can link Change at the step that asked.
@@ -199,8 +208,10 @@ const orgGate = (req, res) => go(res, pulled(req) ? '/apply/organisation-details
 // question (v1-0-0). v2-0-0 asks organisation type (and, for a partnership, the
 // partners) straight after the Defra account steps instead, so by the time the
 // organisation's own details are gathered here that's already answered - go
-// straight on to the approved person questions.
-const afterOrg = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/partnership' : '/apply/approved-person')
+// straight on to the approved person questions. v2-1-0 asks the approved person
+// questions even earlier (before organisation type), so by this point they're
+// already answered too - go straight to check-answers.
+const afterOrg = (req, res) => go(res, VER === 'v1-0-0' ? '/apply/partnership' : (VER === 'v2-1-0' ? '/apply/check-answers' : '/apply/approved-person'))
 // After partnership: on to the approved person questions (v1-0-0). v2-0-0
 // still needs the organisation's own details, so it skips the org gate
 // entirely for both partnership types - neither is asked the pulled/not-pulled
@@ -377,7 +388,11 @@ router.post('/apply/partners-list', (req, res) => {
 
 // 8. Approved person - asked before contact details, so that if the applicant
 //    is the approved person their name/email/telephone can be reused as the
-//    contact for this registration (no need to ask twice).
+//    contact for this registration (no need to ask twice). v1-0-0 and v2-0-0
+//    ask this after organisation type/details (see afterOrg); v2-1-0 asks it
+//    straight after the Defra account steps instead (see AFTER_ACCOUNT), before
+//    organisation type - it then hands on to organisation type rather than
+//    check-answers/contact-details.
 router.get('/apply/approved-person', (req, res) => res.render(V + 'apply/approved-person'))
 router.post('/apply/approved-person', (req, res) => {
   go(res, req.session.data['approved-person-is-you'] === 'yes' ? '/apply/approved-person-confirm' : '/apply/know-approved-person')
@@ -387,7 +402,7 @@ router.post('/apply/approved-person', (req, res) => {
 // email, telephone (or held from DEFRA ID), plus role and job title. The separate
 // contact-details step is skipped, since these details are the contact.
 router.get('/apply/approved-person-confirm', (req, res) => res.render(V + 'apply/approved-person-confirm'))
-router.post('/apply/approved-person-confirm', (req, res) => go(res, '/apply/check-answers'))
+router.post('/apply/approved-person-confirm', (req, res) => go(res, VER === 'v2-1-0' ? '/apply/organisation-type' : '/apply/check-answers'))
 
 router.get('/apply/know-approved-person', (req, res) => res.render(V + 'apply/know-approved-person'))
 router.post('/apply/know-approved-person', (req, res) => {
@@ -401,8 +416,10 @@ router.get('/apply/approved-person-unknown', (req, res) => res.render(V + 'apply
 
 // 9. Contact for this registration. If the applicant is the approved person we
 //    reuse the details they just gave (or the pulled details); otherwise we ask.
+//    v2-1-0 still asks this straight after approved-person-details, but hands on
+//    to organisation type rather than check-answers.
 router.get('/apply/contact-details', (req, res) => res.render(V + 'apply/contact-details'))
-router.post('/apply/contact-details', (req, res) => go(res, '/apply/check-answers'))
+router.post('/apply/contact-details', (req, res) => go(res, VER === 'v2-1-0' ? '/apply/organisation-type' : '/apply/check-answers'))
 
 // Check your answers - build display rows from session data
 function row (key, value, page) {
@@ -438,15 +455,31 @@ router.get('/apply/check-answers', (req, res) => {
   const d = req.session.data
   const isAp = d['approved-person-is-you'] === 'yes'
   const pulled = d['defra-data'] === 'yes'
+  // v2-1-0 splits "Full name" into First name / Last name on approved-person-confirm,
+  // contact-details and approved-person-details (v1-0-0/v2-0-0 keep the single
+  // contact-name/ap-name field - they're released versions, not edited in place).
+  // Combine first+last back into one value here so check-answers still shows a single
+  // "Name" line, the same as the single-field versions.
+  const fullName = (first, last) => (first || last) ? [first, last].filter(Boolean).join(' ') : ''
+  const contactName = VER === 'v2-1-0' ? fullName(d['contact-first-name'], d['contact-last-name']) : d['contact-name']
+  const apName = VER === 'v2-1-0' ? fullName(d['ap-first-name'], d['ap-last-name']) : d['ap-name']
+
   // The applicant's own name/telephone: from DEFRA ID when pulled, otherwise from
   // what they typed (as the approved person, or on the contact details form).
   const you = pulled
     ? [(d['user-first-name'] || 'Jim'), (d['user-last-name'] || 'Wilson')].join(' ')
-    : (d['contact-name'] || 'Jim Wilson')
+    : (contactName || 'Jim Wilson')
 
-  const orgEntryPage = d['companies-house'] === 'no'
-    ? (d['uk-main-address'] === 'no' ? 'non-uk-address' : 'uk-address')
-    : 'organisation-details'
+  // v2-1-0 bypasses the old Companies House yes/no question entirely - organisation-type
+  // decides instead (see that route) - so d['companies-house'] is never set there and
+  // can't be used to tell a Companies House lookup from a manually entered address.
+  // Whether uk-main-address was ever asked is reliable instead: both versions only ask
+  // it when the organisation isn't on Companies House. v1-0-0 and v2-0-0 keep the
+  // original check - they're released versions, not edited in place.
+  const onCHLookup = VER === 'v2-1-0' ? d['uk-main-address'] === undefined : d['companies-house'] === 'yes'
+  const orgEntryPage = VER === 'v2-1-0'
+    ? (d['uk-main-address'] !== undefined ? (d['uk-main-address'] === 'no' ? 'non-uk-address' : 'uk-address') : 'organisation-details')
+    : (d['companies-house'] === 'no' ? (d['uk-main-address'] === 'no' ? 'non-uk-address' : 'uk-address') : 'organisation-details')
   // Address may be a single textarea (Companies House path) or separate fields (UK / non-UK)
   const address = [d['org-address'], d['address-line-1'], d['address-line-2'], d['town'], d['county'], d['country'], d['state'], d['postcode']]
     .filter(Boolean).join('<br>')
@@ -475,7 +508,7 @@ router.get('/apply/check-answers', (req, res) => {
       held('Companies House number', d['org-crn'] || '12345678'),
       held('Registered address', (d['org-address'] || '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA').replace(/\n/g, '<br>'))
     ]
-  } else if (d['companies-house'] === 'yes') {
+  } else if (onCHLookup) {
     // Looked up from Companies House - held, the same as pulled
     organisation = [
       held('Organisation name', d['org-name'] || 'Direct Producer Ltd'),
@@ -492,7 +525,7 @@ router.get('/apply/check-answers', (req, res) => {
   // Trading name is an additional field - always changeable, shown before partnership.
   // It lives on the confirm page (organisation-details) for pulled and CH-lookup, or
   // on the UK / non-UK address form when the org is not on Companies House.
-  organisation.push(row('Trading name', d['trading-name'], (pulled || d['companies-house'] === 'yes') ? 'organisation-details' : orgEntryPage))
+  organisation.push(row('Trading name', d['trading-name'], (pulled || onCHLookup) ? 'organisation-details' : orgEntryPage))
   // Organisation type (moved into Organisation): always the answer given on
   // organisation-type - it's asked regardless of what the Defra ID pages knew.
   organisation.push(row('Organisation type', ORGANISATION_TYPES[d['orgType']], 'organisation-type'))
@@ -509,7 +542,7 @@ router.get('/apply/check-answers', (req, res) => {
     // details captured on approved-person-confirm - Name, Email, Telephone,
     // Role, in that order.
     approvedPerson = [row('Are you an approved person?', 'Yes', 'approved-person')]
-    const nameRow = pulled ? held('Name', you) : row('Name', d['contact-name'], 'approved-person-confirm')
+    const nameRow = pulled ? held('Name', you) : row('Name', contactName, 'approved-person-confirm')
     const emailRow = pulled ? held('Email', d['one-login-email'] || 'jim.wilson@gmail.com') : row('Email', d['contact-email'], 'approved-person-confirm')
     const phoneRow = pulled ? held('Telephone', d['user-telephone'] || '01189 000 000') : row('Telephone', d['contact-telephone'], 'approved-person-confirm')
     // Job title is no longer asked on approved-person-confirm (pulled or not).
@@ -523,7 +556,7 @@ router.get('/apply/check-answers', (req, res) => {
     // Someone else is the approved person: capture them, then the applicant's
     // own contact details (pulled = held + job title; otherwise entered).
     approvedPerson = [
-      row('Name', d['ap-name'], 'approved-person-details'),
+      row('Name', apName, 'approved-person-details'),
       row('Email', d['ap-email'], 'approved-person-details'),
       row('Role', d['ap-role'], 'approved-person-details'),
       { key: { text: 'Status' }, value: { html: 'We will email them to confirm their role' } }
@@ -536,16 +569,25 @@ router.get('/apply/check-answers', (req, res) => {
           row('Job title', d['job-title'], 'contact-details')
         ]
       : [
-          row('Name', d['contact-name'] || you, 'contact-details'),
+          row('Name', contactName || you, 'contact-details'),
           row('Job title', d['job-title'], 'contact-details'),
           row('Email', d['contact-email'], 'contact-details'),
           row('Telephone', d['contact-telephone'], 'contact-details')
         ]
   }
 
+  // v1-0-0/v2-0-0 reach check-answers straight from the approved person
+  // questions, so Back returns to approved-person-confirm or contact-details.
+  // v2-1-0 asks those earlier and reaches check-answers from organisation
+  // details instead, so Back follows the same organisation-details/uk-address/
+  // non-uk-address branch as orgEntryPage above.
+  const checkAnswersBack = VER === 'v2-1-0'
+    ? '/manage-account/' + VER + '/apply/' + orgEntryPage
+    : (isAp ? '/manage-account/' + VER + '/apply/approved-person-confirm' : '/manage-account/' + VER + '/apply/contact-details')
+
   res.render(V + 'apply/check-answers', {
     registration, organisation, contact, approvedPerson, pulled,
-    backLink: isAp ? '/manage-account/' + VER + '/apply/approved-person-confirm' : '/manage-account/' + VER + '/apply/contact-details'
+    backLink: checkAnswersBack
   })
 })
 router.post('/apply/check-answers', (req, res) => {
@@ -656,7 +698,10 @@ const nl2br = (s) => String(s).replace(/\n/g, '<br>')
 // Prototype control for scenarios 3 and 4 (v2-0-0 on): is this organisation on
 // Companies House? It decides whether the company details are read-only here or
 // editable. Not mounted for v1-0-0, which has no such screen and no such split.
-const WCE_NEXT = ['dashboard', 'organisation-details']
+// v2-1-0 adds a fifth destination, your-account - the "Your Defra account" hub
+// exploration (see wce/your-account.html) - kept out of v1-0-0/v2-0-0's array
+// since they have no such page and it's not linked from their index.html.
+const WCE_NEXT = VER === 'v2-1-0' ? ['dashboard', 'organisation-details', 'your-account'] : ['dashboard', 'organisation-details']
 const wceNext = (v) => (WCE_NEXT.indexOf(v) !== -1 ? v : 'dashboard')
 if (VER !== 'v1-0-0') {
   router.get('/wce/set-up', (req, res) => res.render(V + 'wce/set-up', { next: wceNext(req.query.next) }))
@@ -665,6 +710,9 @@ if (VER !== 'v1-0-0') {
     // dashboard (scenario 4, Back should return there) or directly (scenario 3,
     // single-service org - there is no dashboard to go back to).
     req.session.data['wce-has-dashboard'] = wceNext(req.body.next) === 'dashboard'
+    // v2-1-0 only: same idea, but tracking which of the three home pages was
+    // used, so organisation-details can also send Back to your-account.
+    if (VER === 'v2-1-0') req.session.data['wce-home'] = wceNext(req.body.next)
     go(res, '/wce/' + wceNext(req.body.next))
   })
 }
@@ -684,7 +732,14 @@ router.get('/wce/organisation-details', (req, res) => {
   }))
   const updated = d['wce-updated']
   d['wce-updated'] = '' // clear the success banner after showing it once
-  res.render(V + 'wce/organisation-details', { sections, updated, onCompaniesHouse: onCompaniesHouse(req), backToDashboard: !!d['wce-has-dashboard'] })
+  res.render(V + 'wce/organisation-details', {
+    sections,
+    updated,
+    onCompaniesHouse: onCompaniesHouse(req),
+    backToDashboard: !!d['wce-has-dashboard'],
+    // v2-1-0 only: reached via the your-account hub rather than the dashboard.
+    backToYourAccount: VER === 'v2-1-0' && d['wce-home'] === 'your-account'
+  })
 })
 
 // Second level: a check-your-answers for one section, each row Change → edit.

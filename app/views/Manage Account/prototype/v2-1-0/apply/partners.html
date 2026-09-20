@@ -1,0 +1,43 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Partner details" %}
+{# Editing an existing partner, or adding another, both come from the list.
+   Adding the first partner comes straight from organisation-type - the list
+   does not exist yet, so it always redirects back here when empty. #}
+{% set partnersExist = data.partners and data.partners.length > 0 %}
+{% set back = "/manage-account/v2-1-0/apply/partners-list" if (editIndex is defined or partnersExist) else "/manage-account/v2-1-0/apply/organisation-type" %}
+{% set nameVal = editName if editName is defined else data['partner-name'] %}
+{% set typeVal = editType if editType is defined else data['partner-type'] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Partner {{ partnerNumber or 1 }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">Enter the details of one partner in your limited partnership. You can add more partners on the next page.</p>
+
+    <form method="POST" action="/manage-account/v2-1-0/apply/partners">
+      {% if editIndex is defined %}<input type="hidden" name="edit-index" value="{{ editIndex }}">{% endif %}
+
+      {{ govukInput({
+        label: { text: "Partner's full name", classes: "govuk-label--s" },
+        id: "partner-name", name: "partner-name", value: nameVal
+      }) }}
+
+      {{ govukRadios({
+        name: "partner-type",
+        fieldset: { legend: { text: "Type of partner", classes: "govuk-fieldset__legend--s" } },
+        value: typeVal,
+        items: [
+          { value: "company", text: "Company partner" },
+          { value: "individual", text: "Individual partner" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Add partner" if editIndex is not defined else "Save partner" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

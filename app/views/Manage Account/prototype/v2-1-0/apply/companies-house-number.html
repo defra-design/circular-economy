@@ -1,0 +1,28 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "What is your company number?" %}
+{# Reached from the companies-house yes/no question, or - for a UK limited
+   company or overseas company - straight from organisation-type, or - for an
+   LLP - from the partners list once its partners are added. #}
+{% set back = "/manage-account/v2-1-0/apply/partners-list" if data['orgType'] == 'orgTypeLLP' else ("/manage-account/v2-1-0/apply/organisation-type" if (data['orgType'] == 'orgTypeUKLtdCompaniesHouse' or data['orgType'] == 'orgTypeOverseas') else "/manage-account/v2-1-0/apply/companies-house") %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">We'll use it to look up your organisation's name and address registered at Companies House.</p>
+
+    <form method="POST" action="/manage-account/v2-1-0/apply/companies-house-number">
+      {{ govukInput({
+        label: { text: "Company number", classes: "govuk-label--s" },
+        hint: { text: "This is 8 characters, for example 12345678 or SC123456." },
+        id: "org-crn", name: "org-crn", value: data['org-crn'], classes: "govuk-!-width-one-half"
+      }) }}
+      {{ govukButton({ text: "Find my organisation" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

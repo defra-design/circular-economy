@@ -1,0 +1,53 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Are you an approved person for this organisation?" %}
+{# Reached straight after the Defra account steps (Skip, or completing to
+   account-created) - before organisation type and the organisation's own
+   details are gathered. Skip can be clicked from any step, not just the
+   last, so a fixed href would point at the wrong one - browser history goes
+   back to wherever the user actually came from. #}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Approved person requirement</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">The <strong>approved person</strong> is legally responsible for this registration. They can be:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>the company director or secretary at a registered company</li>
+          <li>any partner - or the company secretary or company director of a corporate partner - at a partnership or limited partnership</li>
+          <li>any member of a limited liability partnership (LLP)</li>
+          <li>a sole trader</li>
+          <li>a person with management or control of an unincorporated association</li>
+          <li>a person with management or control of an organisation's UK operations, where the organisation is not based in the UK and does not have a UK registered addresses of main place of business</li>
+        </ul>
+        <p class="govuk-body"><a href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter#approved-person-requirement" class="govuk-link" target="_blank" rel="noopener noreferrer">Find out more about who can be an approved person on GOV.UK</a>.</p>
+      </div>
+    </details>
+
+    <form method="POST" action="/manage-account/v2-1-0/apply/approved-person">
+
+      {{ govukRadios({
+        name: "approved-person-is-you",
+        fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
+        value: data['approved-person-is-you'],
+        items: [
+          { value: "yes", text: "Yes I am" },
+          { value: "no", text: "No, it's someone else" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

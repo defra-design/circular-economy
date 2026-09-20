@@ -1,0 +1,388 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set heading = "Packaging waste: 2026 registration and accreditation process for reprocessors and exporters" %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({ tag: { text: "Prototype" }, html: 'GOV.UK guidance page, the entry point. <a class="govuk-link" href="/manage-account/v2-1-0">Back to scenarios</a>.' }) }}
+  {{ govukBackLink({ text: "Back", href: "/manage-account/v2-1-0/apply/set-up" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Guidance</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body-l">Process to apply for mandatory registration and voluntary accreditation as a reprocessor or exporter under extended producer responsibility (EPR) for packaging for 2026.</p>
+
+    <dl class="govuk-body-s" style="color: #505a5f; margin-bottom: 20px;">
+      <dt style="display: inline; font-weight: 700;">From:</dt>
+      <dd style="display: inline; margin: 0;"> <a class="govuk-link" href="https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs">Department for Environment, Food &amp; Rural Affairs</a></dd>
+    </dl>
+    <p class="govuk-body-s" style="color: #505a5f;">
+      Published: 18 August 2025<br>
+      Last updated: 18 February 2026 — <a class="govuk-link" href="#updates-to-this-page">See all updates</a>
+    </p>
+    <p class="govuk-body-s"><a class="govuk-link" href="#">Get emails about this page</a></p>
+
+  </div>
+</div>
+
+<hr class="govuk-section-break govuk-section-break--visible govuk-section-break--m">
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <nav aria-label="Contents" id="contents">
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">Contents</p>
+      <ol class="govuk-list">
+        <li><a class="govuk-link" href="#how-it-works">How it works</a></li>
+        <li><a class="govuk-link" href="#submit-your-organisation-details">Submit your organisation details</a></li>
+        <li><a class="govuk-link" href="#apply-for-registration-as-a-reprocessor">Apply for registration as a reprocessor</a></li>
+        <li><a class="govuk-link" href="#apply-for-accreditation-as-a-reprocessor">Apply for accreditation as a reprocessor</a></li>
+        <li><a class="govuk-link" href="#apply-for-registration-as-an-exporter">Apply for registration as an exporter</a></li>
+        <li><a class="govuk-link" href="#apply-for-accreditation-as-an-exporter">Apply for accreditation as an exporter</a></li>
+        <li><a class="govuk-link" href="#bes">How to submit evidence of 'broadly equivalent standards' (BES)</a></li>
+        <li><a class="govuk-link" href="#payment">What you'll pay and how to pay</a></li>
+        <li><a class="govuk-link" href="#what-happens-next">What happens next</a></li>
+        <li><a class="govuk-link" href="#contact-your-regulator">Contact your regulator</a></li>
+      </ol>
+    </nav>
+
+    <p class="govuk-body-s"><a class="govuk-link" href="#">Print this page</a></p>
+
+    <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--m">
+
+    <p class="govuk-body">This page lists the information that you'll need to complete an application or applications for 2026 and links to the forms you must submit.</p>
+
+    <p class="govuk-body">This is a new process. There is <a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter">detailed guidance about how to apply for registration and accreditation</a>. Read that guidance and this page before starting the process.</p>
+
+    <p class="govuk-body">Before you start, make sure you have:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>gathered all the information you need before completing each online form</li>
+      <li>decided who <a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter#approved-person-requirement">your approved person</a> will be and understand what their role is</li>
+      <li>prepared a <a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter#sampling-and-inspection-plan-sip">sampling and inspection plan</a> (<abbr title="Sampling and inspection plan">SIP</abbr>)</li>
+      <li>your <a class="govuk-link" href="https://www.gov.uk/government/publications/extended-producer-responsibility-for-packaging-templates-for-sampling-and-inspection-plans#sampling-and-inspection-plan-sip">overseas reprocessing and interim sites log</a> (<abbr title="Overseas reprocessing and interim sites log">ORS</abbr>) if you are an exporter</li>
+    </ul>
+
+    <p class="govuk-body">You can save your progress on the forms and return to finish completing them up to 28 days later.</p>
+
+    {{ govukInsetText({
+      text: "You must be ready to submit a registration and an accreditation form for each material you're reprocessing or exporting, and for each site if you're a reprocessor."
+    }) }}
+
+    <h2 class="govuk-heading-m" id="how-it-works">How it works</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Submit an organisation details form and you will receive an organisation ID and system reference number by email - you need both of these for the other forms.</li>
+      <li>Submit a mandatory registration form for each material you're reprocessing or exporting, and for each site if you're a reprocessor.</li>
+      <li>Submit an accreditation form for each material you're reprocessing or exporting, and for each site if you're a reprocessor.</li>
+      <li>Pay the application charge or charges.</li>
+    </ol>
+
+    {{ govukInsetText({
+      text: "Accreditation is optional, but mandatory if you wish to issue packaging recycling notes (PRNs) or packaging export recycling notes (PERNs)."
+    }) }}
+
+    <p class="govuk-body">Your regulator has 12 weeks to determine your application. They will contact you once your application has been processed.</p>
+
+    <h2 class="govuk-heading-m" id="submit-your-organisation-details">Submit your organisation details</h2>
+    <p class="govuk-body">You must complete this form to receive your organisation ID, which you need to apply for registration or accreditation.</p>
+    <p class="govuk-body">Your organisation ID will be mailed automatically when you submit - you'll be able to begin registration straight away.</p>
+
+    <h3 class="govuk-heading-s">Selecting the correct national regulator</h3>
+    <p class="govuk-body">When you click any of the start buttons on this page, you'll be asked which of the 4 UK nations you are based in. This will direct you to the form for the relevant national regulator.</p>
+    <p class="govuk-body">If you are solely a reprocessor, you must select the nation where your site is based. If you've got sites in different UK nations, select the one that's in the same nation as your head office.</p>
+    <p class="govuk-body">If you are an exporter at all, select the nation where your head office is based.</p>
+
+    <h3 class="govuk-heading-s">Before you start</h3>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation name and trading name, if applicable</li>
+      <li>your Companies House number, if applicable</li>
+      <li>the address of your registered office, head office or principal place of business</li>
+      <li>the nation or nations in which you have sites</li>
+      <li>if you're a partnership, the names of all partners in your organisation</li>
+    </ul>
+
+    <h3 class="govuk-heading-s" id="submit-your-organisation-details-1">Submit your organisation details</h3>
+    {{ govukButton({ text: "Submit your organisation details", classes: "govuk-!-margin-bottom-9", href: "/manage-account/v2-1-0/apply/one-login", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="apply-for-registration-as-a-reprocessor">Apply for registration as a reprocessor</h2>
+    <p class="govuk-body">You must complete one form for each material for each site.</p>
+    <p class="govuk-body">If you have 3 sites reprocessing 3 materials each, you'd complete 9 forms.</p>
+    <p class="govuk-body">When asked where you are based, you must select the nation that matches the site address.</p>
+
+    <h3 class="govuk-heading-s">Before you start</h3>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation ID</li>
+      <li>details of who the regulator can contact about this application, known as the 'registration contact'</li>
+      <li>the site address</li>
+      <li>an address for service of notices and other legal documents</li>
+      <li>all packaging waste categories that the site has a permit or exemption for, even if you do not need to register them</li>
+      <li>permit numbers and authorisations for any permits the site has</li>
+      <li>waste exemption references, if applicable</li>
+      <li>the maximum weight of packaging waste the site could reprocess, per year, month and week</li>
+      <li>your waste carrier, broker or dealer registration number</li>
+      <li>the packaging waste category you're applying to register (one per form)</li>
+      <li>a list of the type of suppliers you receive packaging waste from - for example, supermarkets</li>
+      <li>a list of the key plant and equipment used for reprocessing</li>
+      <li>your sampling and inspection plan part 1 for the packaging waste category you're registering</li>
+      <li>details of the approved person</li>
+    </ul>
+
+    <p class="govuk-body">You'll also need detailed information about your inputs, outputs and products from 2024.</p>
+
+    <p class="govuk-body">For your inputs from 2024, you must declare how many tonnes of each of the following you dealt with:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>UK packaging waste</li>
+      <li>non-UK packaging waste</li>
+      <li>non-packaging waste</li>
+      <li>raw material inputs</li>
+    </ul>
+
+    <p class="govuk-body">For your outputs from 2024, you must declare how many tonnes of each of the following you produced:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>total of the packaging waste category sent to other sites for reprocessing</li>
+      <li>total contaminants from reprocessing the packaging waste category</li>
+      <li>total process loss from reprocessing</li>
+    </ul>
+
+    <p class="govuk-body">For products made in 2024, you must give:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>the product name</li>
+      <li>the tonnage of product</li>
+    </ul>
+
+    <h3 class="govuk-heading-s" id="apply-for-registration-as-a-reprocessor-1">Apply for registration as a reprocessor</h3>
+    {{ govukButton({ text: "Apply for reprocessor registration", classes: "govuk-!-margin-bottom-9", href: "/manage-account/v2-1-0/apply/one-login", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="apply-for-accreditation-as-a-reprocessor">Apply for accreditation as a reprocessor</h2>
+    <p class="govuk-body">You must complete a form for each material and for each site.</p>
+
+    {{ govukInsetText({
+      html: "<p class='govuk-body'><strong>Example</strong><br>You reprocess glass, aluminium and paper at one site. At another site you reprocess glass and paper. You wish to issue PRNs for all the materials at both sites. You need to submit 5 forms.</p>"
+    }) }}
+
+    <p class="govuk-body">When asked where you are based, select the nation that matches the site address.</p>
+
+    <h3 class="govuk-heading-s">Before you start</h3>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation ID</li>
+      <li>contact details for the person completing the form</li>
+      <li>the address and postcode of the site</li>
+      <li>the packaging waste category you want accreditation for</li>
+      <li>the name and email address of your 'PRN signatory' - the person authorised to issue PRNs under this accreditation</li>
+      <li>details of your business plan</li>
+      <li>your sampling and inspection plan part 2 for the packaging waste category you are applying to accredit</li>
+    </ul>
+
+    <p class="govuk-body">You will also have to choose a tonnage band. The bands are:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>up to 500 tonnes</li>
+      <li>up to 5000 tonnes</li>
+      <li>up to 10,000 tonnes</li>
+      <li>more than 10,000 tonnes</li>
+    </ul>
+
+    <h3 class="govuk-heading-s" id="approved-person">Submitting the accreditation form for 2026</h3>
+    <p class="govuk-body">To submit the accreditation form for 2026, you must be the approved person for your organisation.</p>
+    <p class="govuk-body">If the approved person cannot submit the form themselves, another person may do so. The person submitting the application must get email confirmation from the approved person, verifying that the information provided is accurate and complete.</p>
+    <p class="govuk-body">The approved person must email this confirmation to the regulator. The regulators cannot consider your application until they have received this confirmation.</p>
+    <p class="govuk-body">This does not constitute setting up a delegated authority. The process for applying for delegated authority via the digital service is currently being developed. Further guidance will be available soon.</p>
+
+    <h3 class="govuk-heading-s" id="apply-for-accreditation-as-a-reprocessor-1">Apply for accreditation as a reprocessor</h3>
+    {{ govukButton({ text: "Apply for reprocessor accreditation", classes: "govuk-!-margin-bottom-9", href: "/manage-account/v2-1-0/apply/one-login", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="apply-for-registration-as-an-exporter">Apply for registration as an exporter</h2>
+    <p class="govuk-body">Complete one form for each material.</p>
+    <p class="govuk-body">When asked where you are based, select the nation where your head office or registered office is located.</p>
+
+    <h3 class="govuk-heading-s">Before you start</h3>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation ID</li>
+      <li>details of who the regulator can contact about this application</li>
+      <li>an address for service of notices and other legal documents</li>
+      <li>your waste carrier, broker or dealer registration number</li>
+      <li>any applicable permit numbers or waste exemption references</li>
+      <li>the packaging waste category you're applying to register (one per form)</li>
+      <li>a list of the type of suppliers you receive packaging waste from - for example, supermarkets</li>
+      <li>names of the UK ports you use for exporting this packaging waste category</li>
+      <li>your sampling and inspection plan part 1 for the packaging waste category you are registering</li>
+      <li>your overseas reprocessing and interim sites log (ORS)</li>
+      <li>details of the approved person</li>
+    </ul>
+
+    <p class="govuk-body">You do not need to submit broadly equivalent evidence (BES) at this stage, but will for accreditation.</p>
+
+    <h3 class="govuk-heading-s" id="apply-for-registration-as-an-exporter-1">Apply for registration as an exporter</h3>
+    {{ govukButton({ text: "Apply for exporter registration", classes: "govuk-!-margin-bottom-9", href: "/manage-account/v2-1-0/apply/one-login", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="apply-for-accreditation-as-an-exporter">Apply for accreditation as an exporter</h2>
+    <p class="govuk-body">Complete one form for each material.</p>
+    <p class="govuk-body">Select the nation where your head office or registered office is located.</p>
+
+    <h3 class="govuk-heading-s">Before you start</h3>
+    <p class="govuk-body">You'll need:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation ID</li>
+      <li>contact details for the person completing the form</li>
+      <li>the packaging waste category you want accreditation for (one per form)</li>
+      <li>the name and email address of your 'PERN signatory' - the person authorised to issue PERNs under this accreditation</li>
+      <li>details of your business plan</li>
+      <li>your overseas reprocessing and interim sites log (ORS)</li>
+      <li>your sampling and inspection plan part 2 for the packaging waste category you're applying to accredit</li>
+    </ul>
+
+    <p class="govuk-body">You will also have to choose a tonnage band. The bands are:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>up to 500 tonnes</li>
+      <li>up to 5000 tonnes</li>
+      <li>up to 10,000 tonnes</li>
+      <li>more than 10,000 tonnes</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Submitting the accreditation form for 2026</h3>
+    <p class="govuk-body">To submit the accreditation form for 2026, you must be the approved person for your organisation.</p>
+    <p class="govuk-body">If the approved person cannot submit the form themselves, another person may do so. The person submitting the application must get email confirmation from the approved person, verifying that the information provided is accurate and complete.</p>
+    <p class="govuk-body">The approved person must email this confirmation to the regulator. The regulators cannot consider your application until they have received this confirmation.</p>
+    <p class="govuk-body">This does not constitute setting up a delegated authority. The process for applying for delegated authority via the digital service is currently being developed. Further guidance will be available soon.</p>
+
+    <h3 class="govuk-heading-s" id="apply-for-accreditation-as-an-exporter-1">Apply for accreditation as an exporter</h3>
+
+    {{ govukButton({ text: "Apply for exporter accreditation", href: "/manage-account/v2-1-0/apply/one-login", isStartButton: true }) }}
+
+    <h2 class="govuk-heading-m" id="bes">How to submit evidence of 'broadly equivalent standards' (BES)</h2>
+    <p class="govuk-body">Check the <a class="govuk-link" href="https://www.gov.uk/government/publications/receiving-exported-waste-meeting-eu-equivalent-standards/examples-of-equivalent-environmental-standards-for-packaging-batteries-and-weee">broadly equivalent standards for packaging</a> for information on what evidence you will need to provide both in general and for specific countries.</p>
+
+    <h3 class="govuk-heading-s">England</h3>
+    <p class="govuk-body">After submitting your application you will be sent a link to your own folder on Quatrix, a secure file sharing service. Upload your BES evidence there. If you are applying for more than one material you will be sent a link for each.</p>
+    <p class="govuk-body">Please use naming convention: ORS full name, issuing competent authority, original/translated, expiry date.</p>
+
+    <h3 class="govuk-heading-s">Scotland</h3>
+    <p class="govuk-body">Submit your BES evidence by e-mail to <a class="govuk-link" href="mailto:producer.responsibility@sepa.org.uk">producer.responsibility@sepa.org.uk</a>.</p>
+    <p class="govuk-body">If you are applying for more than one material submit BES evidence for each material in separate emails. Indicate in the email which material the BES evidence applies to.</p>
+
+    <h3 class="govuk-heading-s">Northern Ireland</h3>
+    <p class="govuk-body">Submit your BES evidence by email to <a class="govuk-link" href="mailto:repandexp@daera-ni.gov.uk">repandexp@daera-ni.gov.uk</a>.</p>
+    <p class="govuk-body">Make sure:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>attachments to each email do not exceed 30 MB</li>
+      <li>you state the material type in title of the document</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Wales</h3>
+    <p class="govuk-body">Submit BES evidence by e-mail to <a class="govuk-link" href="mailto:packaging@naturalresourceswales.gov.uk">packaging@naturalresourceswales.gov.uk</a>.</p>
+    <p class="govuk-body">If you are applying for more than one material submit BES evidence for each material in separate emails. Indicate in the email which material the BES evidence applies to.</p>
+
+    <h2 class="govuk-heading-m" id="payment">What you'll pay and how to pay</h2>
+    <p class="govuk-body">The main guidance contains <a class="govuk-link" href="https://www.gov.uk/guidance/packaging-waste-apply-for-registration-and-accreditation-as-a-reprocessor-or-exporter#what-youll-have-to-pay">details of all charges</a>.</p>
+
+    <h3 class="govuk-heading-s">England: bank transfer</h3>
+    <p class="govuk-body">Use these details to transfer your payment:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>account name: EA RECEIPTS</li>
+      <li>company name: Environment Agency</li>
+      <li>sort code: 60-70-80</li>
+      <li>account number: 10014411</li>
+      <li>bank: RBS/Natwest, London Corporate Service Centre, CPB Services, 2nd floor, 280 Bishopsgate, London EC2M 4RB</li>
+    </ul>
+    <p class="govuk-body">Reprocessors must use the reference 'PR/PK/REP', followed by your organisation ID. Exporters must use the reference 'PR/PK/EXP', followed by your organisation ID.</p>
+    <p class="govuk-body">Email the reference and your date of payment to <a class="govuk-link" href="mailto:packaging@environment-agency.gov.uk">packaging@environment-agency.gov.uk</a></p>
+
+    <h3 class="govuk-heading-s">Northern Ireland: bank transfer</h3>
+    <p class="govuk-body">Use these details to transfer your payment:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>account name: DAERA</li>
+      <li>sort code: 95-01-21</li>
+      <li>account number: 61253506</li>
+      <li>bank: Danske bank, PO BOX 183 Donegall Square West, Belfast, BT1 6JS</li>
+    </ul>
+    <p class="govuk-body">BACS remittance advice should go to <a class="govuk-link" href="mailto:billtocash@accountni.gov.uk">billtocash@accountni.gov.uk</a></p>
+    <p class="govuk-body">Use the reference 'NI/PR/REEX', followed by your Org ID.</p>
+
+    <h3 class="govuk-heading-s">Scotland: bank transfer or pay online</h3>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>account name: Scottish Environment Protection Agency</li>
+      <li>account number: 00137187</li>
+      <li>sort code: 83 – 34 – 00</li>
+      <li>bank name: Royal Bank of Scotland, 30 Nicholson Street, Edinburgh, EH8 9DL</li>
+      <li>reference: E800 83505</li>
+    </ul>
+    <p class="govuk-body">Use <a class="govuk-link" href="https://beta.sepa.scot/about-sepa/online-payments">SEPA's secure payment portal</a> to pay online.</p>
+
+    <h3 class="govuk-heading-s">Wales: bank transfer</h3>
+    <p class="govuk-body">Use these details to transfer your payment:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>company name: Natural Resources Wales</li>
+      <li>sort code: 60-70-80</li>
+      <li>account number: 10014438</li>
+      <li>bank: RBS, National Westminster bank plc, 2 ½ Devonshire Square, London, EC2M 4BA</li>
+      <li>company address: Income department, PO BOX 663, Cardiff, CF24 0TP</li>
+    </ul>
+    <p class="govuk-body">Use the reference: 'PREX' followed by your organisation ID.</p>
+    <p class="govuk-body">Mail the reference and date of payment to <a class="govuk-link" href="mailto:packaging@naturalresourceswales.gov.uk">packaging@naturalresourceswales.gov.uk</a></p>
+
+    <h3 class="govuk-heading-s">Other ways to pay</h3>
+    <p class="govuk-body">Contact your environmental regulator to discuss paying through other methods - for example paying by credit card over the phone or posting a cheque.</p>
+
+    <h2 class="govuk-heading-m" id="what-happens-next">What happens next</h2>
+    <p class="govuk-body">Once you've completed your application and paid your application charges the regulators have 12 weeks to determine your application. If they need any clarifications they will ask the contact you provided at registration.</p>
+    <p class="govuk-body">If there are no questions they will let the contact know the outcome of your application.</p>
+
+    <h2 class="govuk-heading-m" id="contact-your-regulator">Contact your regulator</h2>
+
+    <h3 class="govuk-heading-s">Environment Agency</h3>
+    <p class="govuk-body">Email: <a class="govuk-link" href="mailto:packaging@environment-agency.gov.uk">packaging@environment-agency.gov.uk</a></p>
+
+    <h3 class="govuk-heading-s">Natural Resources Wales</h3>
+    <p class="govuk-body">Email: <a class="govuk-link" href="mailto:packaging@naturalresourceswales.gov.uk">packaging@naturalresourceswales.gov.uk</a></p>
+
+    <h3 class="govuk-heading-s">Scottish Environment Protection Agency</h3>
+    <p class="govuk-body">Email: <a class="govuk-link" href="mailto:producer.responsibility@sepa.org.uk">producer.responsibility@sepa.org.uk</a></p>
+
+    <h3 class="govuk-heading-s">Northern Ireland Environment Agency</h3>
+    <p class="govuk-body">Email: <a class="govuk-link" href="mailto:repandexp@daera-ni.gov.uk">repandexp@daera-ni.gov.uk</a></p>
+
+    <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--m">
+
+    <h2 class="govuk-heading-m govuk-visually-hidden" id="updates-to-this-page">Updates to this page</h2>
+    <p class="govuk-body-s" style="color: #505a5f;">Published 18 August 2025<br>Last updated 18 February 2026</p>
+
+    <!--
+    <h3 class="govuk-heading-s">18 February 2026</h3>
+    <p class="govuk-body">Updated email address for the Northern Ireland Environment Agency.</p>
+
+    <h3 class="govuk-heading-s">25 September 2025</h3>
+    <p class="govuk-body">You can now save your progress in the forms and return to them later.</p>
+
+    <h3 class="govuk-heading-s">24 September 2025</h3>
+    <p class="govuk-body">Clarified that to submit the accreditation form for 2026, you must be the approved person for your organisation. If the approved person cannot submit the form, they need to email to confirm the information is accurate, but this does not constitute a delegated authority.</p>
+
+    <h3 class="govuk-heading-s">29 August 2025</h3>
+    <p class="govuk-body">All reprocessor and exporter forms are now live. The page has been updated with links to these forms.</p>
+
+    <h3 class="govuk-heading-s">18 August 2025</h3>
+    <p class="govuk-body">First published.</p>
+    -->
+
+    <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--m">
+
+    <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Explore the topic</p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/business-and-industry/business-and-the-environment">Business and the environment</a></p>
+
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+    <h2 class="govuk-heading-m">Related content</h2>
+    <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">Collection</p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging">Extended producer responsibility for packaging</a></p>
+  </div>
+</div>
+{% endblock %}

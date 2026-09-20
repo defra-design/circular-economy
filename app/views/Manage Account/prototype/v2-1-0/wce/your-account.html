@@ -1,0 +1,92 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set svcName = "Your Defra account" %}
+{% set wceNav = true %}
+{% set wceOrgLink = true %}
+{% set noPhaseBanner = true %}
+{% set heading = "Direct Producer Ltd" %}
+
+{# Exploration: "Your Defra account" as the landing hub a user reaches after
+   signing in, in place of a dedicated Waste and Circular Economy dashboard -
+   see the note on the Manage Account index. It's the top of this exploration's
+   hierarchy, so - like dashboard.html and organisation-details.html when
+   they're reached directly - it gets no back link, only Sign out. Team access
+   and intermediary access aren't built out in this prototype, so those cards
+   are illustrative (href="#"); Manage your organisation and the registered
+   services list link to the real organisation-details and dashboard pages. #}
+
+{% block content %}
+<style>
+  .app-account-cards { display: flex; flex-wrap: wrap; gap: 20px; margin: 0 0 30px; padding: 0; list-style: none; }
+  .app-account-card { flex: 1 1 260px; background: #f3f2f1; border-bottom: 4px solid #1d70b8; padding: 20px; }
+  .app-account-card__count { font-size: 48px; line-height: 1.1; font-weight: 700; margin: 0 0 10px; }
+  .app-account-card--service { display: flex; align-items: flex-start; min-height: 1px; }
+  /* Registered services: always three equal columns, whatever the count, rather
+     than flexing to fill the row when there are fewer than three. */
+  .app-account-cards--thirds { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .app-account-cards--thirds .app-account-card { flex: initial; }
+</style>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl govuk-!-margin-bottom-9">{{ heading }}</h1>
+
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+          Change account
+        </span>
+      </summary>
+      <div class="govuk-details__text">
+        Furhter information here as to how to 'Change account'
+      </div>
+    </details>
+
+    <ul class="app-account-cards">
+      <li class="app-account-card">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="#/">Manage team access</a></h2>
+        <p class="app-account-card__count">3</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Add a team member</a></p>
+      </li>
+      <li class="app-account-card">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="#/">Manage intermediary access</a></h2>
+        <p class="app-account-card__count">1</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Add an intermediary</a></p>
+      </li>
+      <li class="app-account-card">
+        <h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/manage-account/v2-1-0/wce/organisation-details">Manage your organisation</a></h2>
+        <p class="app-account-card__count">1</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#">Add related organisation</a></p>
+      </li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-9">Your registered services</h2>
+
+    <ul class="app-account-cards app-account-cards--thirds">
+      <li class="app-account-card app-account-card--service">
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Exporter Service</a></h3>
+      </li>
+      <li class="app-account-card app-account-card--service">
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Certifier Service</a></h3>
+      </li>
+      <li class="app-account-card app-account-card--service">
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Apply for a Phytosanitary Certificate</a></h3>
+      </li>
+      <li class="app-account-card app-account-card--service">
+        <h3 class="govuk-heading-m govuk-!-margin-bottom-0"><a class="govuk-link" href="#/">Manage waste organisation profile</a></h3>
+      </li>
+    </ul>
+
+    {% if not (data['service-packaging-epr-added'] or data['service-batteries-epr-added'] or data['service-tobacco-epr-added'] or data['service-reprocessors-added'] or data['service-dwt-added']) %}
+      {{ govukInsetText({ text: "You have not registered for any services yet." }) }}
+    {% endif %}
+
+    {{ govukButton({
+      text: "Register for more services",
+      href: "/manage-account/v2-1-0/wce/dashboard",
+      classes: "govuk-!-margin-top-4"
+    }) }}
+
+  </div>
+</div>
+{% endblock %}
