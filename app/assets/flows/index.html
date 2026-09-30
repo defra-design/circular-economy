@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>Userflow diagrams — W&amp;CE Manage Account</title>
+  <meta name="description" content="Journeys through the Manage Account prototype, drawn from its own screens.">
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+    .flow-container { max-width: 960px; margin: 0 auto; padding: 0 15px; }
+  </style>
+</head>
+<body class="govuk-template__body">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+<header class="govuk-header" data-module="govuk-header">
+  <div class="govuk-header__container govuk-width-container"></div>
+</header>
+
+<section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+      <span class="govuk-service-navigation__service-name">
+        <a href="/" class="govuk-service-navigation__link">Userflow diagrams</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<div class="flow-container">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag govuk-tag--blue">Userflow</strong>
+      <span class="govuk-phase-banner__text">Captured from the prototype's own screens, so they go stale when it changes.</span>
+    </p>
+  </div>
+
+  <a href="/" class="govuk-back-link">Prototype</a>
+
+  <main id="main-content" role="main" class="govuk-main-wrapper">
+    <span class="govuk-caption-l">W&amp;CE Manage Account</span>
+    <h1 class="govuk-heading-l">Userflow diagrams</h1>
+
+    <p class="govuk-body-l">
+      Journeys through the Manage Account prototype, each scenario drawn as a lane of
+      real screenshots with an arrow from the button that was clicked.
+    </p>
+    <p class="govuk-body">
+      Every screen links to the live prototype page. Each scenario can be downloaded as
+      a PNG, or copied into a Mural board as editable objects.
+    </p>
+
+    <h2 class="govuk-heading-m">Diagrams</h2>
+
+    <ul class="govuk-list">
+      <li class="govuk-!-margin-bottom-6">
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-1">
+          <a class="govuk-link" href="/public/flows/apply-for-a-licence.html">Apply for a licence — reprocessor and exporter registration</a>
+        </h3>
+        <p class="govuk-body govuk-!-margin-bottom-1">
+          Three scenarios: the applicant is the approved person, the approved person is
+          someone else, and nobody knows who the approved person is. Prototype
+          <strong>v2-1-0</strong>, where the approved person is asked before the
+          organisation's details.
+        </p>
+        <p class="govuk-body-s govuk-!-margin-bottom-0" style="color:#505a5f">
+          Captured 30 September 2026 · 19 screens
+        </p>
+      </li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Keeping them current</h2>
+    <p class="govuk-body">
+      The screenshots are captured from the running prototype, so a design change makes
+      them stale. Each diagram carries a fingerprint of the pages it was built from, and
+      the <code class="govuk-body">userflow-diagram</code> skill can re-capture and
+      rebuild only the ones that actually changed.
+    </p>
+  </main>
+</div>
+
+<footer class="govuk-footer">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <a class="govuk-footer__link" href="/">Back to the prototype index</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
