@@ -1,0 +1,121 @@
+{% extends "Manage Account/prototype/v2-1-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Onboarding tasks" %}
+{# Reached straight after the Defra account steps (Skip, or completing to
+   account-created) - before organisation type and the organisation's own
+   details are gathered. Skip can be clicked from any step, not just the
+   last, so a fixed href would point at the wrong one - browser history goes
+   back to wherever the user actually came from. #}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">
+      Content here content here content here content here content here content here content here content here.   
+    </p>
+
+
+    <h2 class="govuk-heading-m">Check before you start [Example heading]</h2>
+    <ul class="govuk-task-list">
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-1-status">
+            Approved person
+          </a>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-1-status">
+          Completed
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-2-status">
+            Delegated person
+          </a>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-2-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Incomplete
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-3-hint company-details-3-status">
+            Organisation details
+          </a>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-3-status">
+          <strong class="govuk-tag govuk-tag--turquoise">
+            In progress
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-4-hint company-details-4-status">
+            Task 4
+          </a>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-4-status">
+          <strong class="govuk-tag govuk-tag--red">
+            There is a problem
+          </strong>
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-5-hint company-details-5-status">
+            Task 5
+          </a>
+        </div>
+        <div class="govuk-task-list__status" id="company-details-5-status">
+          <strong class="govuk-tag govuk-tag--blue">
+            Not yet started
+          </strong>
+        </div>
+      </li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Prepare application [Example heading]</h2>
+
+    <ul class="govuk-task-list">
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-1-status">
+            Task 6
+          </a>
+        </div>
+        <div class="govuk-task-list__status govuk-task-list__status--cannot-start-yet" id="application-details-3-status">
+          Cannot start yet
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-2-status">
+            Task 7
+          </a>
+        </div>
+        <div class="govuk-task-list__status govuk-task-list__status--cannot-start-yet" id="application-details-3-status">
+          Cannot start yet
+        </div>
+      </li>
+      <li class="govuk-task-list__item govuk-task-list__item--with-link">
+        <div class="govuk-task-list__name-and-hint">
+          <a class="govuk-link govuk-task-list__link" href="#" aria-describedby="company-details-3-hint company-details-3-status">
+            Task 8
+          </a>
+        </div>
+        <div class="govuk-task-list__status govuk-task-list__status--cannot-start-yet" id="application-details-3-status">
+          Cannot start yet
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</div>
+{% endblock %}
