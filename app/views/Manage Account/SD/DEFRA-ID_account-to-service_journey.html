@@ -50,12 +50,14 @@ body.j-mainvite    .sh:not([data-j~="mainvite"]),    body.j-mainvite    .cell:no
 body.j-idinvite   .sh:not([data-j~="idinvite"]),   body.j-idinvite   .cell:not([data-j~="idinvite"])   { display:none !important; }
 body.j-additional .sh:not([data-j~="additional"]), body.j-additional .cell:not([data-j~="additional"]) { display:none !important; }
 body.j-approved   .sh:not([data-j~="approved"]),   body.j-approved   .cell:not([data-j~="approved"])   { display:none !important; }
+body.j-delegate   .sh:not([data-j~="delegate"]),   body.j-delegate   .cell:not([data-j~="delegate"])   { display:none !important; }
 
 body.j-walkup    { --cols:7; } /* 1 · walk-up into Defra ID, no invitation */
 body.j-mainvite  { --cols:7; } /* 2 · invited from Manage Account — carries the role */
 body.j-idinvite  { --cols:6; } /* 3 · invited from Defra ID — does not carry the role */
 body.j-additional { --cols:5; } /* E · returning user adds a second service */
 body.j-approved   { --cols:5; } /* G · approved person named for a declaration */
+body.j-delegate   { --cols:6; } /* D · approved delegate — nominated, or volunteering */
 
 /* ─── SCREENSHOT STRIP (Screen lane) ─── */
 .shots { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
@@ -263,6 +265,7 @@ footer a { color:var(--g-blue); }
         <button id="j-idinvite" onclick="setJourney('idinvite')" aria-pressed="false">3 · Invited by Defra ID</button>
         <button id="j-additional" onclick="setJourney('additional')" aria-pressed="false">E · Additional service</button>
         <button id="j-approved" onclick="setJourney('approved')" aria-pressed="false">G · Approved person</button>
+        <button id="j-delegate" onclick="setJourney('delegate')" aria-pressed="false">D · Approved delegate</button>
       </div>
       <a class="back-link" href="/">← W&amp;CE index</a>
     </div>
@@ -307,9 +310,9 @@ footer a { color:var(--g-blue); }
     <div class="sh" data-j="walkup" style="background:#0e7490"><div class="sh-num">STEP 2</div><div class="sh-name">Create or sign in to Defra ID</div><span class="sh-route">via One Login or Government Gateway</span></div>
     <div class="sh" data-j="walkup" style="background:#0f766e"><div class="sh-num">STEP 3</div><div class="sh-name">Choose an organisation</div><span class="sh-route">Defra ID</span></div>
     <div class="sh" data-j="walkup" style="background:#0f766e"><div class="sh-num">STEP 4</div><div class="sh-name">Admin, or request to join</div><span class="sh-route">Defra ID &middot; per service</span></div>
-    <div class="sh" data-j="walkup" style="background:#6d28d9"><div class="sh-num">STEP 5</div><div class="sh-name">Access Manage Account</div><span class="sh-route">W&amp;CE &middot; waste organisation profile</span></div>
+    <div class="sh" data-j="walkup" style="background:#6d28d9"><div class="sh-num">STEP 5</div><div class="sh-name">Create the W&amp;CE account</div><span class="sh-route">Org, personal, approved person, delegate</span></div>
     <div class="sh" data-j="walkup" style="background:#166534"><div class="sh-num">STEP 6</div><div class="sh-name">Moves over to the service</div><span class="sh-route">ReEx</span></div>
-    <div class="sh" data-j="walkup" style="background:#7c3aed"><div class="sh-num">STEP 7</div><div class="sh-name">Approved person &amp; declaration</div><span class="sh-route">W&amp;CE &middot; per service</span></div>
+    <div class="sh" data-j="walkup" style="background:#7c3aed"><div class="sh-num">STEP 7</div><div class="sh-name">Service declaration</div><span class="sh-route">Signed by an already-known person</span></div>
     <!-- Path 2 — invited from Manage Account · carries the role -->
     <div class="sh" data-j="mainvite" style="background:#6d28d9"><div class="sh-num">STEP 1</div><div class="sh-name">Admin invites by email</div><span class="sh-route">Manage Account &middot; for a role</span></div>
     <div class="sh" data-j="mainvite" style="background:#7c3aed"><div class="sh-num">STEP 2</div><div class="sh-name">Shadow user created</div><span class="sh-route">Pending, keyed by email</span></div>
@@ -337,6 +340,13 @@ footer a { color:var(--g-blue); }
     <div class="sh" data-j="approved" style="background:#0f766e"><div class="sh-num">STEP 3</div><div class="sh-name">If not, the admin invites them</div><span class="sh-route">Defra ID &middot; not a W&amp;CE email</span></div>
     <div class="sh" data-j="approved" style="background:#7c3aed"><div class="sh-num">STEP 4</div><div class="sh-name">Confirm role &amp; declaration</div><span class="sh-route">Nothing re-entered</span></div>
     <div class="sh" data-j="approved" style="background:#4338ca"><div class="sh-num">STEP 5</div><div class="sh-name">Confirmed</div><span class="sh-route">The application can proceed</span></div>
+    <!-- Route D — approved delegate · nominated by the approved person, or volunteering -->
+    <div class="sh" data-j="delegate" style="background:#6d28d9"><div class="sh-num">STEP 1</div><div class="sh-name">Asked during the profile</div><span class="sh-route">Not buried in settings</span></div>
+    <div class="sh" data-j="delegate" style="background:#7c3aed"><div class="sh-num">STEP 2</div><div class="sh-name">Nominate, or volunteer</div><span class="sh-route">Two directions, one relationship</span></div>
+    <div class="sh" data-j="delegate" style="background:#4c2c92"><div class="sh-num">STEP 3</div><div class="sh-name">The other party is emailed</div><span class="sh-route">Whoever did not start it</span></div>
+    <div class="sh" data-j="delegate" style="background:#0f766e"><div class="sh-num">STEP 4</div><div class="sh-name">Identity, if they are new</div><span class="sh-route">The shared step</span></div>
+    <div class="sh" data-j="delegate" style="background:#6d28d9"><div class="sh-num">STEP 5</div><div class="sh-name">Delegate role allocated</div><span class="sh-route">Manage Account owns this</span></div>
+    <div class="sh" data-j="delegate" style="background:#166534"><div class="sh-num">STEP 6</div><div class="sh-name">Acts on behalf</div><span class="sh-route">Each service says what that means</span></div>
   </div>
 
   <!-- LANE: User action -->
@@ -344,12 +354,12 @@ footer a { color:var(--g-blue); }
     <div class="lane-lbl"><div class="lane-lbl-t">User action</div><div class="lane-lbl-s">what the person does</div></div>
     <!-- Path 1 -->
     <div class="cell" data-j="walkup"><div class="chip">Search GOV.UK for the service; read the guidance; click <strong>Start now</strong></div><div class="chip new">First, though: <strong>&ldquo;Has someone at your organisation already used this service?&rdquo;</strong> &mdash; with a copyable message to send them. This sits <strong>before identity</strong> and is the cheapest change on the canvas: it is what moves people onto <strong>path 2</strong>, where the role comes with the invitation</div></div>
-    <div class="cell" data-j="walkup"><div class="chip new"><strong>The one shared step.</strong> Create or sign in to Defra ID, proving identity with <strong>GOV.UK One Login <em>or</em> Government Gateway</strong>. Two providers, one step &mdash; the choice sits <em>inside</em> the gate rather than forking the journey</div><div class="chip">This is where all three routes in converge. Walk-ups and invitees differ before it and differ again after it, but every one of them passes through here</div><div class="chip">Create or sign in to a <strong>Defra ID account</strong>. <strong>Defra ID remains the identity gate</strong> &mdash; Manage Account does not replace it, and there is no way into W&amp;CE that goes around it</div></div>
+    <div class="cell" data-j="walkup"><div class="chip new"><strong>The one shared step.</strong> Create or sign in to Defra ID, proving identity with <strong>GOV.UK One Login <em>or</em> Government Gateway</strong>. Account creation, <strong>email verification</strong> and sign-in all sit here, and the choice of provider sits <em>inside</em> the gate rather than forking the journey</div><div class="chip">This is where all three routes in converge. Walk-ups and invitees differ before it and differ again after it, but every one of them passes through here</div><div class="chip">Create or sign in to a <strong>Defra ID account</strong>. <strong>Defra ID remains the identity gate</strong> &mdash; Manage Account does not replace it, and there is no way into W&amp;CE that goes around it</div></div>
     <div class="cell" data-j="walkup"><div class="chip">Choose an organisation. For someone whose employer is already known to Defra this is a selection, not a set-up &mdash; and they should never be asked for a company number</div></div>
     <div class="cell" data-j="walkup"><div class="chip new">The branch that decides how long this takes. <strong>First person to register this organisation for this service</strong> &rarr; captured as <strong>organisation admin</strong>. <strong>An admin already exists</strong> &rarr; they <strong>request permission to join</strong>, and wait for that admin to approve</div><div class="chip warn">Admin is captured <strong>per service</strong>, not per organisation. The same company can have different admins for ReEx and for packaging, and being an admin elsewhere grants nothing here</div></div>
-    <div class="cell" data-j="walkup"><div class="chip">They reach <strong>Waste and Circular Economy Manage Account</strong> and complete the <strong>waste organisation profile</strong> &mdash; the waste details every W&amp;CE service reads. Organisation name, number and address are <strong>shown, not re-asked</strong></div><div class="chip">This is the only screen in the run-up that W&amp;CE designs, so it is the only place W&amp;CE can teach that this data is shared</div></div>
+    <div class="cell" data-j="walkup"><div class="chip new">The <strong>first time an organisation enrols on W&amp;CE</strong>, this is where its account is created: <strong>organisation details, personal details and the approved person</strong>, together, in one step. Once per organisation, not once per service</div><div class="chip">Organisation name, number and registered address are <strong>shown from Defra ID, not re-asked</strong>. What is captured here is the W&amp;CE organisation profile &mdash; the details W&amp;CE itself holds and a delegate can later maintain</div><div class="chip">This is the only screen in the run-up that W&amp;CE designs, so it is the only place W&amp;CE can teach that this data is shared</div><div class="chip new"><strong>Delegation is offered here</strong>, in the profile, rather than in a settings page found months later &mdash; either nominating an approved delegate or volunteering to be one. See <strong>route D</strong></div></div>
     <div class="cell" data-j="walkup"><div class="chip new">On submit they are <strong>moved over to the service they came for</strong>. The dashboard is offered as <strong>a link</strong>, not the page they are dropped on &mdash; a clean finish followed by a dashboard reads as the end of registration</div><div class="chip">They are told <strong>where they are in the process</strong>: profile, then registration, then accreditation</div></div>
-    <div class="cell" data-j="walkup"><div class="chip new"><strong>Are you the approved person?</strong> &mdash; <strong>Yes:</strong> confirm the details held and declare inline. <strong>No:</strong> name them, and <strong>route G</strong> picks them up</div><div class="chip">Asked <strong>during registration</strong>, not sprung at declaration time. Where someone other than the approved person may sign, <strong>delegated authority</strong> is its own recorded assignment</div></div>
+    <div class="cell" data-j="walkup"><div class="chip new">The registration is declared by the <strong>approved person already established at step 5</strong>, or by their <strong>approved delegate</strong>. Nobody is asked who the approved person is here, because W&amp;CE already knows</div><div class="chip">What stays per service is the <strong>declaration itself</strong>. Each registration is a separate regulatory claim and is signed separately, even though the person signing was named once</div></div>
     <!-- Path 2 -->
     <div class="cell" data-j="mainvite"><div class="chip new">An existing <strong>Manage Account admin</strong> invites someone <strong>by email, for a specific role</strong>. The role is chosen now, by the person who knows what it should be</div></div>
     <div class="cell" data-j="mainvite"><div class="chip new">Manage Account creates a <strong>shadow user</strong>: a pending invite keyed by email, carrying the intended role. <strong>It is not a Defra ID identity</strong> &mdash; the person becomes a known user only once they authenticate</div><div class="chip">This is what lets the role be captured <em>before</em> the person exists, so nobody has to remember to grant access afterwards</div></div>
@@ -369,7 +379,7 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="additional"><div class="chip">Search GOV.UK for <strong>EPR Packaging</strong>; read the guidance; click <strong>Start now</strong>. Or start from <strong>W&amp;CE home</strong>, which already lists it as a service they have not added</div></div>
     <div class="cell" data-j="additional"><div class="chip"><strong>Sign straight in to Defra ID</strong> with the account they already have. <strong>No GOV.UK One Login to set up</strong>, no organisation to add, no waste profile to complete</div></div>
     <div class="cell" data-j="additional"><div class="chip new">They land in <strong>W&amp;CE home</strong>. Services are listed with <strong>Added</strong> / <strong>Not added</strong>; they choose <strong>Add</strong> against Packaging EPR</div><div class="chip warn"><strong>Variant:</strong> under <em>per-service</em> enrolment there is an extra trip to Defra ID here to register for the new service. Under a single W&amp;CE enrolment that trip disappears &mdash; and that saved trip is the entire friction benefit the bundled enrolment buys</div></div>
-    <div class="cell" data-j="additional"><div class="chip"><strong>Check your answers</strong> &mdash; the organisation block and the waste profile are <strong>already filled in</strong>, each with a <em>Change</em> link, so they confirm rather than retype &rarr; accept the <strong>declaration</strong> &rarr; their <strong>request to enrol is submitted</strong> for regulator approval</div><div class="chip new">The <strong>approved person is named for this service</strong>, and may not be the person who signs for ReEx. A packaging declaration and a reprocessing accreditation are different claims</div></div>
+    <div class="cell" data-j="additional"><div class="chip"><strong>Check your answers</strong> &mdash; the organisation block and the waste profile are <strong>already filled in</strong>, each with a <em>Change</em> link, so they confirm rather than retype &rarr; accept the <strong>declaration</strong> &rarr; their <strong>request to enrol is submitted</strong> for regulator approval</div><div class="chip new">The approved person is <strong>already established</strong> from the W&amp;CE account, and their delegate with them, so nobody is re-nominated. What is new is the <strong>declaration</strong> for this service</div></div>
     <div class="cell" data-j="additional"><div class="chip">They land in their <strong>Packaging EPR account</strong> &mdash; the home for that regime and its sub-services (<strong>Submit packaging data</strong>, <strong>Manage liabilities</strong>). The producer's <strong>annual registration</strong> reuses the same details every year</div><div class="chip">To change the legal organisation details they go to <strong>Defra ID</strong>; to change the waste profile, to <strong>W&amp;CE</strong>. Two homes, split by who owns what &mdash; which is a harder thing to teach than one</div></div>
     <!-- Route G -->
     <div class="cell" data-j="approved"><div class="chip new">Someone completing a service registration reaches <strong>&ldquo;are you the approved person?&rdquo;</strong>, answers <strong>no</strong>, and names them &mdash; name, email, role. W&amp;CE holds a <strong>pending approved-person assignment</strong> against that email</div></div>
@@ -377,6 +387,13 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="approved"><div class="chip"><strong>Not a member:</strong> the <strong>admin</strong> is prompted to invite them through Defra ID. The named person cannot be brought in by W&amp;CE, and the applicant may not be the person who can invite them either</div><div class="chip warn">The handover is now admin-to-admin, not service-to-stranger. Slower to start, but it cannot create a membership that Defra ID does not know about</div></div>
     <div class="cell" data-j="approved"><div class="chip new">They are asked <strong>only the approved-person questions and the declaration</strong>. No organisation details, no waste profile, no service registration &mdash; they are confirming a role, not authoring a record</div></div>
     <div class="cell" data-j="approved"><div class="chip">Confirmation. The application can proceed</div><div class="chip"><em>Open: what they can see and do afterwards, and whether being an approved person is enough reason to give someone a W&amp;CE home of their own</em></div></div>
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip new">The question is asked <strong>while they set up the waste organisation profile</strong> &mdash; not hidden in a settings page found months later. Research is unambiguous that delegation is how these organisations actually work, and that burying it is a primary source of friction</div></div>
+    <div class="cell" data-j="delegate"><div class="chip new"><strong>&ldquo;Do you want to nominate an approved delegate for your organisation?&rdquo;</strong> &mdash; asked of the approved person. They give the delegate&rsquo;s <strong>name and email</strong>. The page is explicit that <em>as the approved person, you remain legally responsible for the accuracy of the information</em></div><div class="chip new"><strong>&ldquo;Do you want to be an approved delegate for your organisation?&rdquo;</strong> &mdash; the same relationship from the other end, for someone who is not the approved person. Same legal sentence, pointed the other way</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Whoever did not start it is emailed to confirm. <strong>Nominated:</strong> the delegate is emailed. <strong>Volunteered:</strong> the approved person is emailed &mdash; possibly folded into the email that already asks them to confirm they are the approved person, rather than sent as a second one</div><div class="chip warn">A volunteered delegation adds <strong>a second approval cycle onto the person the design is trying to unblock</strong>. Worth watching that the cure does not reproduce the disease</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">If the delegate is not already in the organisation they go through the shared identity step, and the pending delegate role is held against their email until they do &mdash; the same mechanism as an invitation for any other role</div></div>
+    <div class="cell" data-j="delegate"><div class="chip new">The delegate role is allocated in <strong>Manage Account</strong>, alongside every other role, and applies <strong>across the W&amp;CE enrolment</strong>. Adding, removing and reallocating happens in one place rather than per service</div><div class="chip"><span class="db db-role">The roles so far</span> <strong>Director</strong> &middot; <strong>Approved person</strong> &middot; <strong>Delegate</strong> &middot; <strong>Admin</strong> &middot; <strong>Basic user</strong>. They are not a flat list: managing personal details already splits Director and Delegate from Admin and Basic user, so the tiers carry different powers</div></div>
+    <div class="cell" data-j="delegate"><div class="chip new">The delegation is <strong>W&amp;CE-wide</strong>. It sits inside the W&amp;CE enrolment and covers the whole space &mdash; not one service, and not renewed each time a service is added</div><div class="chip">Concretely, they can <strong>update the organisation details W&amp;CE holds</strong> &mdash; the W&amp;CE organisation profile, not Defra ID&rsquo;s legal record. The role grants exactly what W&amp;CE is able to grant</div><div class="chip warn">Inside a service, <strong>what the role permits is still that service&rsquo;s decision</strong>. So the delegation is W&amp;CE-wide but its effect is not uniform &mdash; and a user will reasonably assume it is</div></div>
   </div>
 
   <!-- LANE: Screen / touchpoint -->
@@ -513,6 +530,13 @@ footer a { color:var(--g-blue); }
       <div class="protos"><a class="proto" href="/manage-account/v1-0-0/confirm/confirmation-approved">Confirmation</a></div>
       <div class="chip">Confirmation. <em>Open: whether the applicant is told, and what this person sees if they come back</em></div></div>
     <!-- Journey 4 -->
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip">Prototyped &mdash; two screens under <strong>Manage waste organisation profile</strong>, not yet in <code>screens/</code></div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Two radio pages, one for each direction, both carrying the legal-responsibility sentence in the body copy</div><div class="chip">Wording borrowed from the equivalent batteries small-producer messaging, so the terms are consistent across regimes rather than invented here</div></div>
+    <div class="cell" data-j="delegate"><div class="chip warn">The <strong>emails are not designed</strong>, and there are two of them. Whether the volunteer confirmation rides along with the approved-person confirmation or arrives separately is still open</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">The shared identity screens</div></div>
+    <div class="cell" data-j="delegate"><div class="chip warn">No screen yet for the thing an admin will need most: <strong>seeing who holds which role, and taking one away</strong></div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Inside each service, under whatever that service lets the role do</div></div>
   </div>
 
   <!-- LANE: Data & ownership -->
@@ -525,7 +549,7 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="walkup"><div class="chip new"><span class="own own-id">Defra ID owns</span> <span class="db db-role">Admin, per service</span> Being first to register an organisation <em>for a service</em> captures you as its admin <em>for that service</em>. A service-scoped fact, not an organisation-wide one</div><div class="chip"><span class="db db-role">Join request</span> Everyone after the first raises a request against that admin. <strong>A held state with a reference number and no visibility on either side</strong></div></div>
     <div class="cell" data-j="walkup"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-org">Waste organisation profile</span> What the waste regimes need and Defra ID does not hold. Entered <strong>once per organisation</strong>, read by every W&amp;CE service</div><div class="chip"><span class="db db-inherit">Read, not re-asked</span> A correction to name, number or registered address goes to <strong>Defra ID</strong>; a correction to the waste profile stays here</div></div>
     <div class="cell" data-j="walkup"><div class="chip"><span class="own own-svc">Service owns</span> <span class="db db-svc">Service-specific</span> Only the delta. Captured, stored and surfaced <strong>inside the service</strong></div><div class="chip"><span class="db db-inherit">Handover payload</span> <strong>Authenticated identity + acting organisation + roles</strong></div></div>
-    <div class="cell" data-j="walkup"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Approved person</span> Recorded <strong>per service</strong> &mdash; a packaging declaration and a reprocessing accreditation are different claims and may be signed by different people</div><div class="chip warn"><strong>Unresolved.</strong> This canvas previously held the approved person once for the organisation, not re-nominated per regime. It cannot be both, and route E&rsquo;s pre-fill depends on the answer</div></div>
+    <div class="cell" data-j="walkup"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Approved person</span> Captured <strong>once, at W&amp;CE account creation</strong>, alongside organisation and personal details &mdash; an <strong>organisation-level role inside the W&amp;CE enrolment</strong>, not re-nominated when a service is added</div><div class="chip">The <strong>declaration</strong> stays per service: one named person, a separate signature against each regulatory claim they make</div><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Approved delegate</span> Also <strong>W&amp;CE-wide</strong>. Nominated at account creation, acts across the whole enrolment rather than service by service</div></div>
     <!-- Path 2 -->
     <div class="cell" data-j="mainvite"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Invitation</span> <strong>Manage Account owns this invite.</strong> It chooses the role, sends the email through GOV.UK Notify, and holds the intent until it is claimed</div></div>
     <div class="cell" data-j="mainvite"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Shadow user</span> A pending invite <strong>keyed by email</strong>, carrying the intended role. Not an identity, and not a member of anything &mdash; it becomes a real user only on authentication</div><div class="chip"><span class="db db-role">Status</span> Visible to the admin as a pending row, so the gap between inviting and working is a state someone can see rather than a silence</div></div>
@@ -548,11 +572,22 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="additional"><div class="chip"><span class="db db-inherit">Pre-populate</span> Legal identity from <strong>Defra ID</strong>, waste profile from <strong>W&amp;CE</strong>, both shown <strong>to confirm, not re-asked</strong>. This is the payoff, and it is now assembled from two owners rather than one</div><div class="chip"><span class="own own-svc">Service owns</span> <span class="db db-svc">Delta</span> <strong>Shorter, not empty</strong> &mdash; a second service can still ask for what nothing holds, and it can be org- or people-shaped (brands, a PRN signatory)</div></div>
     <div class="cell" data-j="additional"><div class="chip"><span class="own own-svc">Service owns</span> <span class="db db-svc">Operational data</span> Compliance tasks, <strong>packaging (POM) data</strong>, obligations and invoices. Its <strong>sub-services</strong> (Submit, Manage liabilities) sit here too</div><div class="chip warn"><span class="db db-org">Two homes</span> Legal details change in Defra ID; waste details change in W&amp;CE. One source of truth for each field, but <strong>two places to learn</strong> &mdash; the cost of putting the boundary where the systems actually are</div></div>
     <!-- Route G -->
-    <div class="cell" data-j="approved"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Pending approved person</span> Name, email and role, held against the registration that named them. The same shadow-user mechanism as path 2, doing a different job</div></div>
+    <div class="cell" data-j="approved"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Pending approved person</span> Named during <strong>W&amp;CE account creation</strong>, when the organisation first enrols &mdash; not at a service registration. Held against their email by the same shadow-user mechanism as path 2</div></div>
     <div class="cell" data-j="approved"><div class="chip new"><span class="own own-id">Defra ID owns</span> <span class="db db-role">Membership</span> Whether this person is already in the organisation is <strong>Defra ID's fact to answer</strong>, and it determines everything that follows</div></div>
     <div class="cell" data-j="approved"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> If they are new, a second person record linked to the existing organisation &mdash; created through the admin's invitation, not through anything W&amp;CE sends</div></div>
     <div class="cell" data-j="approved"><div class="chip"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Confirmed role</span> The approved person moves from <strong>pending</strong> to <strong>confirmed</strong>. <strong>Nothing about the organisation is re-captured</strong> &mdash; every record is read, not written</div></div>
     <div class="cell" data-j="approved"><div class="chip warn"><span class="db db-role">Guard</span> If this person is later <strong>removed from the organisation in Defra ID</strong>, the service must flag it. A legally significant role cannot sit assigned to someone who has left</div><div class="chip"><em>Open: whether the applicant can continue while confirmation is outstanding. Nothing gates it, so the answer is probably yes &mdash; worth deciding deliberately rather than by default</em></div></div>
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Delegation</span> Brought forward into <strong>W&amp;CE account creation</strong> deliberately. A <strong>primary user need</strong>, not an edge case &mdash; consultants and compliance managers do the day-to-day work in most of these organisations, and burying it is what made it a pain point</div><div class="chip"><span class="db db-role">Scope</span> <strong>Across the W&amp;CE enrolment</strong>, alongside the approved person it supports. Both are organisation-level roles in the waste space</div></div>
+    <div class="cell" data-j="delegate"><div class="chip"><span class="db db-role">Captured</span> The delegate&rsquo;s <strong>name and email</strong>, and which direction the relationship was started from</div><div class="chip new"><span class="db db-role">Legal position</span> <strong>Accountability does not move.</strong> The approved person remains legally responsible for the accuracy of the information; the delegate acts, they do not assume the liability</div></div>
+    <div class="cell" data-j="delegate"><div class="chip"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">Pending delegate</span> Held against the email until confirmed, exactly as a pending service role is</div><div class="chip warn">Same email fragility as every other pending assignment: nominate a work address, sign up with a personal one, and nothing binds and nothing reports it</div></div>
+    <div class="cell" data-j="delegate"><div class="chip"><span class="own own-id">Defra ID owns</span> <span class="db db-id">Identity</span> <span class="db db-org">Membership</span> A delegate from outside the organisation still has to become a member, which is Defra ID&rsquo;s to grant</div></div>
+    <div class="cell" data-j="delegate">
+      <div class="chip new"><span class="own own-mw">W&amp;CE owns</span> <span class="db db-role">All role allocation</span> <strong>Manage Account manages RBAC across W&amp;CE</strong> &mdash; adding and removing team members and delegated persons, and allocating their roles. One place, for every service</div>
+      <div class="chip new"><span class="own own-svc">Each service owns</span> <span class="db db-svc">What a role permits</span> A service decides what each role can <strong>do and see</strong> inside it. Manage Account names the holder; the service defines the power</div>
+      <div class="chip warn"><strong>Boundary to confirm with Defra ID.</strong> &ldquo;Adding and removing team members&rdquo; reads as membership, and membership is Defra ID&rsquo;s. If Manage Account is the <em>place</em> you do it while Defra ID remains the store, say so; if it is the store, that reverses a position taken twice already</div>
+    </div>
+    <div class="cell" data-j="delegate"><div class="chip"><span class="own own-svc">Service owns</span> <span class="db db-svc">Effective permissions</span> Resolved at the point of use, from the role Manage Account holds</div></div>
   </div>
 
   <!-- LINE OF VISIBILITY -->
@@ -599,6 +634,13 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="approved"><div class="chip">If not, owns the invitation and the membership that follows &mdash; triggered by the admin, not by the service</div><div class="chip warn">Previously this cell read <em>&ldquo;not involved &mdash; the invitation is a Manage Account notification, not a Defra ID one&rdquo;</em>. That is no longer true and was never buildable</div></div>
     <div class="cell" data-j="approved"><div class="chip">Links the person to the <strong>existing organisation</strong>. The approved-person role itself is recorded by W&amp;CE</div></div>
     <div class="cell" data-j="approved"><div class="chip warn">Must surface <strong>removals</strong>. If this person leaves the organisation, W&amp;CE has to hear about it &mdash; otherwise a legally significant role points at nobody</div></div>
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip">Not involved. Delegation is a W&amp;CE concept and Defra ID has no view of it</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Not involved</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Not involved &mdash; both emails are Manage Account&rsquo;s, sent through GOV.UK Notify</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Federates the identity and records the membership, if the delegate is new to the organisation</div></div>
+    <div class="cell" data-j="delegate"><div class="chip warn">Defra ID holds its own account roles. If Manage Account is now the single place roles are managed, <strong>the relationship between the two role sets has to be stated</strong> &mdash; otherwise an admin manages people in two systems and neither is authoritative</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Issues the entitlement; the delegate role itself travels as a Manage Account claim</div></div>
   </div>
 
   <!-- LANE: Handover & access -->
@@ -639,6 +681,13 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="approved"><div class="chip warn">An <strong>emailed link is the entry point</strong> for someone with no prior session and no service context &mdash; still the riskiest hand-off on the canvas, only now it is Defra ID's to get right</div></div>
     <div class="cell" data-j="approved"><div class="chip">No service handover. This person is confirming a role; they may never open a service at all</div></div>
     <div class="cell" data-j="approved"><div class="chip">Ends in the account layer. <em>Open: where an approved person lands afterwards</em></div></div>
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip">No handover &mdash; the question is answered inside the profile the person is already completing</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">No handover yet. A name and an email address are captured and the person carries on</div></div>
+    <div class="cell" data-j="delegate"><div class="chip warn">The email is the handover, and it goes <strong>to someone not in this session</strong> who may act days later. The same risk as every other invitation on the canvas</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Into the shared identity step and back, for a delegate who is new</div></div>
+    <div class="cell" data-j="delegate"><div class="chip new"><strong>View status</strong> is a designed screen, not an afterthought. Both sides can see where a delegation has got to, so the loop closes without either party chasing the other &mdash; which is exactly what research said delegates lack today</div><div class="chip"><strong>Accept invitation</strong> is the delegate&rsquo;s own step, and the same mechanism as accepting any other role</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">Into whichever services the delegation covers</div></div>
   </div>
 
   <!-- LANE: W&CE service (class kept as lane-reex for the colour hook) -->
@@ -679,6 +728,13 @@ footer a { color:var(--g-blue); }
     <div class="cell" data-j="approved"><div class="chip">&mdash;</div></div>
     <div class="cell" data-j="approved"><div class="chip">&mdash;</div></div>
     <div class="cell" data-j="approved"><div class="chip">The declaration is complete and the application can proceed to the regulator</div></div>
+    <!-- Route D -->
+    <div class="cell" data-j="delegate"><div class="chip">Not involved</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">&mdash;</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">&mdash;</div></div>
+    <div class="cell" data-j="delegate"><div class="chip">&mdash;</div></div>
+    <div class="cell" data-j="delegate"><div class="chip new"><strong>Each service defines what the delegate role can do and see</strong> within it. This is the half of the model that is not Manage Account&rsquo;s, and it is the half nobody has written down yet</div></div>
+    <div class="cell" data-j="delegate"><div class="chip warn"><strong>The test of whether this solves anything.</strong> Research says the pain is a submission sitting unapproved while a determination clock runs. If a delegate may update organisation details but not sign a declaration, the flow is designed around the wrong task</div></div>
   </div>
 
 </div>
@@ -710,7 +766,7 @@ footer a { color:var(--g-blue); }
         <p>Two knock-on effects worth tracking. <strong>&ldquo;Assign before you invite&rdquo; survives</strong>, but only on path 2 &mdash; it is structurally impossible on path 3, which is the strongest reason to prefer path 2. And <strong>route G goes back to being a Manage Account invitation</strong>, which is what it was before the onboarding note forced it through an admin.</p>
         <p><strong>What did not change:</strong> the shadow user is keyed by email, so the binding is exactly as fragile as it was. Invited at work, signed up with a personal address, and the role does not attach &mdash; silently.</p>
       </div>
-      <h3>Where the first journey ends</h3>      <h3>Where the first journey ends</h3>
+      <h3>Where the first journey ends</h3>
       <p>It ends <strong>in the service the person came for</strong>. Completing the waste organisation profile forwards them into ReEx; the W&amp;CE dashboard is offered as a link, and reachable from inside any service afterwards. They are not routed through a list of services they did not ask for.</p>
       <p>The reason is a research finding, and it is a slightly awkward one. The set-up journey is comprehensive, ends in a check-your-answers, a submit and a confirmation, and has <em>no approval step</em> — which was the thing we were most pleased with, because it means nothing sends the user away to wait. But a comprehensive form that finishes cleanly is the grammar of <strong>finishing</strong>. Participants read it as the end of registration rather than the end of stage one, and dropping them onto a dashboard — the screen a person sees when their work is done — confirms the mistake rather than correcting it.</p>
       <p>So the absence of a wait turns out to be good for abandonment and bad for comprehension, and the fix is not to add friction back but to <strong>keep the original intent visible</strong>: the service chosen at step 1 is still the destination, the journey resumes, and the user is told which of three stages they have just finished.</p>
@@ -720,6 +776,11 @@ footer a { color:var(--g-blue); }
       </div>
       <p><strong>What has to carry the concept now.</strong> The profile screen, in its own words, and the route back from inside a service. If that is not enough, the symptom will be specific and easy to spot: people will look for their organisation details inside the service they know, which is exactly what the address-change test measures. <strong>The dashboard being a link rather than a stop is the thing most likely to fail that test</strong> — and the thing most likely to be right anyway.</p>
       <p>Route E is the exception that proves the rule. A returning user adding a second service <em>does</em> land on the dashboard, because choosing a service is the one job the list actually does. The difference is that they chose to be there.</p>
+      <h3>Delegation, brought to the front</h3>
+      <p>Delegation used to sit wherever it ended up &mdash; a settings page, found late, if at all. Research is blunt about the consequence: consultants and compliance managers do the day-to-day work in most of these organisations, and a model that hides how they are given authority is a primary source of friction rather than a missing nicety.</p>
+      <p>So it is asked <strong>during W&amp;CE account creation</strong>, from either end. The approved person can nominate an approved delegate; someone else can volunteer to be one, and the approved person is emailed to confirm. Both screens carry the same sentence pointed in opposite directions: <strong>accountability does not move</strong>. The approved person remains legally responsible for the accuracy of the information; the delegate acts, and does not assume the liability.</p>
+      <p><strong>Both roles are W&amp;CE-wide</strong>, which is what makes this coherent. The approved person is captured once when an organisation first enrols; the delegate is nominated alongside them and covers the whole enrolment rather than being re-established service by service.</p>
+      <p>What is <em>not</em> settled is whether a delegate may <strong>sign</strong>. The research pain is a submission sitting unapproved while a determination clock runs, and maintaining organisation details does not touch that. Bringing delegation forward is worth doing on its own terms &mdash; but if a delegate cannot sign, the problem that prompted the work survives the work.</p>
       <h3>The vocabulary this depends on</h3>
       <ul>
         <li><strong>Waste and Circular Economy (W&amp;CE)</strong> — the system. A user enrols with Defra ID for a W&amp;CE enrolment.</li>
@@ -779,7 +840,60 @@ footer a { color:var(--g-blue); }
   </details>
 
   <details class="mm">
-    <summary><span class="mm-tag">Not drawn</span> Two routes described rather than designed — and why</summary>
+    <summary><span class="mm-tag">Contents</span> What the account area actually contains &mdash; creation, then management</summary>
+    <div class="mm-body">
+      <p>The canvas above shows how people <em>arrive</em>. This is what they arrive at: the pages the
+      account area is made of, in two modes. The first happens once per organisation; the second runs
+      for as long as the organisation exists, and is where most of the lifetime use will be.</p>
+      <table>
+        <caption>The account area by mode. Everything in the left column is done once; everything in the right column keeps happening.</caption>
+        <thead><tr><th scope="col">Account creation and enrolment &mdash; once</th><th scope="col">Account management &mdash; ongoing</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Account creation, email verification and sign-in</strong> &mdash; the shared identity step, Defra ID&rsquo;s</td>
+            <td><strong>Add a team member</strong> &mdash; which is the left column again <em>for that person</em>: their own account creation, email verification and sign-in, then their personal details, then a role</td>
+          </tr>
+          <tr>
+            <td><strong>Organisation details</strong></td>
+            <td><strong>Manage organisation details</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Personal details</strong>, including the <strong>approved person</strong></td>
+            <td><strong>Manage personal details</strong> &mdash; Director and Delegate</td>
+          </tr>
+          <tr>
+            <td><strong>Declaration</strong></td>
+            <td><strong>Manage personal details</strong> &mdash; Admin and Basic user</td>
+          </tr>
+          <tr>
+            <td><strong>Delegation</strong> &mdash; delegate to a team member, accept the invitation, view status</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>The right column is the one to design hardest.</strong> Creation happens once and is
+      remembered; management happens for years, by people who were not there when the account was set
+      up. Staff turnover, a new compliance manager, a delegate who has left &mdash; all of it lands here.</p>
+      <h3>Three things this raises</h3>
+      <ul>
+        <li><strong>There appear to be two declarations.</strong> One sits in account creation, and one is
+        signed against each service registration. If they are the same thing, the canvas is wrong to show
+        it twice; if they are different, they need different names, because &ldquo;declaration&rdquo; doing
+        two jobs is how people end up signing something they did not read.</li>
+        <li><strong>Is a delegate a team member first, or a stranger?</strong> The structure says
+        <em>delegate to a team member</em>, which implies they are already in the organisation. The screens
+        capture a name and an email address and send an invitation, which implies they may not be. Both are
+        buildable; they are different journeys, and only one of them needs a shadow user.</li>
+        <li><strong>Managing personal details splits by role tier</strong> &mdash; Director and Delegate on
+        one path, Admin and Basic user on another. That is the first sign of a role <em>hierarchy</em>
+        rather than a flat list, and it needs defining once, centrally, before each service invents its
+        own reading of it.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="mm">
+    <summary><span class="mm-tag">Not drawn</span> What the canvas leaves out — one route absorbed, one blocked</summary>
     <div class="mm-body">
       <p>The canvas draws the three routes in and the two that follow. Two things it does not draw, for different reasons.</p>
       <div class="rt">
@@ -801,6 +915,17 @@ footer a { color:var(--g-blue); }
     <div class="mm-body">
       <h3>Don't conflate the three layers</h3>
       <p><strong>Identity</strong> (GOV.UK One Login <em>or</em> Government Gateway) authenticates the <em>person</em>, and both sit inside a single gate rather than forking the journey. <strong>Defra ID</strong> federates that identity and owns <em>who you are, which organisation you belong to, and that you belong to it</em> — the person record, the organisation record, the Companies House proofing and the membership between them. <strong>W&amp;CE</strong> owns <em>waste</em>: the waste organisation profile, which services the organisation holds, the service roles, and the approved person. A <strong>service</strong> (ReEx, EPR Packaging, DWT) is a standalone app that trusts both layers below it and authors neither.</p>
+      <h3>Who decides what someone can do</h3>
+      <p>Authorisation splits in two, and the split is worth stating precisely because it is the thing services will build against.</p>
+      <ul>
+        <li><strong>Manage Account holds the roles.</strong> Adding and removing team members and delegated persons, and allocating their roles, happens in one place for the whole of Waste and Circular Economy &mdash; not once per service.</li>
+        <li><strong>Each service decides what a role permits.</strong> What an approved delegate can see and do inside Packaging EPR is Packaging EPR&rsquo;s decision, and it need not match Re/Ex.</li>
+      </ul>
+      <p>The benefit is obvious: one place to give someone access, one place to take it away, and an admin who does not have to learn six services to onboard a colleague. The cost is less obvious and worth naming &mdash; <strong>a shared role name with per-service meaning</strong>. &ldquo;Approved delegate&rdquo; will not mean the same thing in two services unless somebody deliberately makes it, and a user will reasonably assume it does.</p>
+      <div class="was">
+        <p><strong>One boundary still to confirm.</strong> &ldquo;Adding and removing team members&rdquo; reads as managing membership, and membership is Defra ID&rsquo;s. Two readings are available: Manage Account is the <em>place</em> an admin does it while Defra ID remains the store, or Manage Account becomes the store. The first is consistent with everything else on this canvas. The second reverses a position that has already moved twice, so it should be a decision rather than a drift.</p>
+        <p>Either way, Defra ID has its own account roles. <strong>The relationship between the two role sets needs stating</strong>, or an admin manages people in two systems and neither is authoritative.</p>
+      </div>
       <p><strong>Defra ID remains the identity gate. Manage Account does not replace it</strong> &mdash; there is no way into W&amp;CE that goes around it, on any path. What Manage Account adds above it is waste data, service roles, the approved person, and the ability to invite someone for a role before they exist as a user.</p>
       <p>The rule that falls out of this is short enough to remember: <strong>anything a user is asked twice across that boundary is a defect.</strong></p>
       <div class="was">
@@ -832,10 +957,12 @@ footer a { color:var(--g-blue); }
       <h3>Decisions someone has to take</h3>
       <ul>
         <li><strong>One W&amp;CE enrolment, or one per service.</strong> This canvas assumes one. The bill is that per-service access control disappears from Defra ID and has to be rebuilt in W&amp;CE, or a batteries user reaches packaging and ReEx too. Decide it once it is known what actually sits behind Defra ID's <em>register for more services</em>.</li>
-        <li><strong>Is the approved person held per organisation, or per service?</strong> This canvas said per organisation, "not re-nominated per regime". The onboarding TO-BE says per service, and route E assumes the approved person for packaging may differ from the one for ReEx. It cannot be both, and the pre-fill on every returning journey depends on the answer.</li>
         <li><strong>Email as the binding key</strong> for pending assignments. It is the only handle available, it fails silently when someone signs up with a different address, and the fallback is the four-session route. Is there a better handle?</li>
         <li><strong>Which W&amp;CE roles are self-subscribe</strong> and which need approval &mdash; and whether the approver is the regulator or the organisation's own admin.</li>
-        <li><strong>Which W&amp;CE roles a person can hold at all</strong>, and whether the list differs by service. A shadow user has to name a role, and nothing yet defines the vocabulary.</li>
+        <li><strong>Which W&amp;CE roles exist</strong>, beyond administrator and approved delegate. Manage Account allocates them, so the vocabulary is its to define, and a pending assignment has to name one.</li>
+        <li><strong>Can a delegate sign a declaration, or only maintain details?</strong> The screens describe acting on the approved person&rsquo;s behalf to update organisation details. Research says the pain is a <em>submission sitting unapproved while a determination clock runs</em>, and maintaining details does not touch that. If a delegate cannot sign, the friction that prompted this work survives it &mdash; so this is the question that decides whether the feature earns its place.</li>
+        <li><strong>Does a delegation survive the approved person changing?</strong> If the approved person leaves, every delegation made under their authority points at nobody &mdash; and offboarding is still unmodelled.</li>
+        <li><strong>Is &ldquo;approved delegate&rdquo; one role, or the first of several?</strong> Manage Account allocates the roles, so the vocabulary is its to define, and every pending assignment has to name one.</li>
         <li><strong>Should the Approved Person really approve people into the organisation?</strong> Path 2 says they do. The approved person is a <em>regulatory signatory</em>; admitting colleagues is administration, and in most organisations research has seen those are different people. Routing membership through a director re-creates the bottleneck this design set out to remove.</li>
         <li><strong>Can a Defra ID invitation carry a service</strong>, or can Defra ID notify Manage Account when an invitee goes live? Either would collapse path 3 into path 2 and remove the second request entirely. Until one of them exists, path 3 has a gate the invitee has to discover.</li>
         <li><strong>Does Government Gateway change anything above the identity gate?</strong> The model says no &mdash; two providers, one step. Worth confirming, because nothing downstream has been designed with it in mind, and no screens of it exist.</li>
@@ -861,6 +988,8 @@ footer a { color:var(--g-blue); }
         <li><strong>Last-admin guard and an organisation recovery route.</strong></li>
       </ul>
       <h3>Settled — who masters what</h3>
+      <p><strong>The approved person and the approved delegate are both W&amp;CE-level roles.</strong> The approved person is captured <strong>once, at W&amp;CE account creation</strong>, when an organisation first enrols &mdash; alongside organisation and personal details, not at a service registration. The delegate is nominated there too and acts <strong>across the whole W&amp;CE enrolment</strong>. What stays per service is the <strong>declaration</strong>: one named person, a separate signature against each regulatory claim. This closes a question this canvas carried for some time.</p>
+      <p>It also settles what a delegate is delegated <em>over</em>. &ldquo;Update your organisation&rsquo;s details&rdquo; means the details <strong>W&amp;CE holds</strong> &mdash; the W&amp;CE organisation profile &mdash; not Defra ID&rsquo;s legal record. W&amp;CE grants what W&amp;CE owns, which keeps the delegate role inside the boundary the rest of this canvas describes.</p>
       <p><strong>Where the first journey ends</strong> is settled: in the service, with the dashboard as a link &mdash; see <em>Position</em> above. Two further questions have closed. <strong>Who masters the organisation record:</strong> Defra ID, not W&amp;CE &mdash; the September change this canvas is built on. <strong>Editable or read-only:</strong> both, conditionally, by splitting on who masters each field.</p>
       <ul>
         <li><strong>Companies House masters the legal identity</strong> — organisation name, registration number, company type, registered address. Read-only in the account, with "to update the information in this section, go to your Companies House account".</li>
@@ -895,7 +1024,7 @@ function setShots(show) {
 }
 
 /* ─── Journey toggle (routes A, B, D, E and G of the onboarding TO-BE) ─── */
-const JOURNEYS = ['walkup', 'mainvite', 'idinvite', 'additional', 'approved'];
+const JOURNEYS = ['walkup', 'mainvite', 'idinvite', 'additional', 'approved', 'delegate'];
 function setJourney(type) {
   JOURNEYS.forEach(j => {
     const on = j === type;
