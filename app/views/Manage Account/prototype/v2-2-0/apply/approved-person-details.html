@@ -1,0 +1,43 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Details of the approved person" %}
+{% set back = "/manage-account/v2-2-0/apply/know-approved-person" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <p class="govuk-body">We will email them a link to confirm they are the approved person. Your application is submitted once you finish, and their confirmation completes it.</p>
+
+    <form method="POST" action="/manage-account/v2-2-0/apply/approved-person-details">
+
+      {{ govukInput({
+        label: { text: "First name", classes: "govuk-label--s" },
+        id: "ap-first-name", name: "ap-first-name", value: data['ap-first-name'], autocomplete: "given-name"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Last name", classes: "govuk-label--s" },
+        id: "ap-last-name", name: "ap-last-name", value: data['ap-last-name'], autocomplete: "family-name"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Email address", classes: "govuk-label--s" },
+        hint: { text: "We will send the confirmation link to this address." },
+        id: "ap-email", name: "ap-email", type: "email", value: data['ap-email'], autocomplete: "email"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Their role in the organisation", classes: "govuk-label--s" },
+        hint: { text: "For example, a director or owner." },
+        id: "ap-role", name: "ap-role", value: data['ap-role'], classes: "govuk-!-width-two-thirds"
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

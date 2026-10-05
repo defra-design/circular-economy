@@ -1,0 +1,46 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Select your organisation type" %}
+{# Reached after the approved person questions (approved-person-confirm, or
+   contact-details when someone else is the approved person), or via Change
+   from check-answers - a fixed href would point at the wrong one of those,
+   so browser history goes back to wherever the user actually came from. #}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/manage-account/v2-2-0/apply/organisation-type">
+
+      {{ govukRadios({
+        name: "orgType",
+        classes: "govuk-radios",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        value: data['orgType'],
+        items: [ 
+          { value: "orgTypeUKLtdCompaniesHouse", text: "UK limited company" },
+          { value: "orgTypeSoleTraderIndividual", text: "Sole trader or individual" },
+          { value: "orgTypePartnership", text: "Partnership" },
+          { value: "orgTypeLLP", text: "Limited liability partnership" },
+          { value: "orgTypeCharity", text: "Charity" },
+          { value: "orgTypeOverseas", text: "Overseas company" },
+          { value: "orgTypeOther", text: "Other" }
+        ]
+      }) }}
+
+      <details class="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">What counts as an overseas company?</span>
+        </summary>
+        <div class="govuk-details__text">
+          An overseas company is incorporated outside the UK and has a physical place of business or branch in the UK.
+        </div>
+      </details>
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

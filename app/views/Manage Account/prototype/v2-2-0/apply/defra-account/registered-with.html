@@ -1,0 +1,33 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% set heading = "Is the business or organisation registered with the following?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukNotificationBanner({
+      type: "success",
+      html: '<h3 class="govuk-notification-banner__heading">Your personal contact details have been saved.</h3><p class="govuk-body">We will now ask about the business or organisation you are using the service for.</p>'
+    }) }}
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ action }}">
+      {{ govukRadios({
+        name: "registered-with",
+        fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
+        items: [
+          { value: "companies-house", text: "Companies House", hint: { text: "For example limited company, limited liability partnership, or royal charters." } },
+          { value: "charity", text: "Charity Commission register, Scottish Charity Regulator (OSCR), or the Charity Commission for Northern Ireland" },
+          { value: "neither", text: "Neither of the above" }
+        ]
+      }) }}
+
+      {% include "Manage Account/prototype/v2-2-0/apply/defra-account/_nav.html" %}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

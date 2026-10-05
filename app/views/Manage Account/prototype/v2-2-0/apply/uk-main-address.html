@@ -1,0 +1,29 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Is your organisation's main address in the UK?" %}
+{# Every organisation-type answer that isn't UK limited company or LLP ends up
+   here, none of them asked the Companies House yes/no question first - an
+   overseas company comes from the companies-house-number question instead
+   (it's on Companies House too, just looked up rather than asked about), a
+   partnership comes from the partners list once its partners are added, and
+   sole trader, charity or other come straight from organisation-type. #}
+{% set back = "/manage-account/v2-2-0/apply/companies-house-number" if data['orgType'] == 'orgTypeOverseas' else ("/manage-account/v2-2-0/apply/partners-list" if data['orgType'] == 'orgTypePartnership' else "/manage-account/v2-2-0/apply/organisation-type") %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="POST" action="/manage-account/v2-2-0/apply/uk-main-address">
+      {{ govukRadios({
+        name: "uk-main-address", classes: "govuk-radios--inline",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "This is your registered office, head office, or principal place of business." },
+        value: data['uk-main-address'],
+        items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

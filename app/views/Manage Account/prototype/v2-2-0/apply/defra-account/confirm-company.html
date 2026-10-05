@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set heading = "Is this the business or organisation you are creating the account on behalf of?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {# What the number the user gave on the previous step resolved to. #}
+    {{ govukInsetText({ html:
+      (data['org-crn'] or "12345678") + '<br><br>' +
+      (data['org-name'] or "Direct Producer Ltd") | upper + '<br>' +
+      (data['org-address'] or "123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA") | replace("\n", ", ") + '<br>United Kingdom'
+    }) }}
+
+    {{ govukDetails({
+      summaryText: "The address is not correct",
+      html: '<p class="govuk-body">We must use the address that is registered with Companies House.</p><p class="govuk-body">If your registered address has changed then you must tell <a class="govuk-link" href="#">Companies House (opens in a new tab)</a>.</p><p class="govuk-body">Once Companies House have updated your details you can return and continue your registration.</p>'
+    }) }}
+
+    <form method="POST" action="{{ action }}">
+      {{ govukRadios({
+        name: "confirm-company",
+        fieldset: { legend: { text: heading, classes: "govuk-visually-hidden" } },
+        items: [
+          { value: "yes", text: "Yes, it is my business" },
+          { value: "no", text: "No, I entered the wrong company registration number" }
+        ]
+      }) }}
+
+      {% include "Manage Account/prototype/v2-2-0/apply/defra-account/_nav.html" %}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

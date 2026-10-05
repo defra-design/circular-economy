@@ -1,0 +1,43 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Check your answers" %}
+{% set back = backLink %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {# v2-0-0 asks no registration questions in the account journey, so the
+       section disappears rather than rendering an empty card. #}
+    {% if registration.length %}
+      <h2 class="govuk-heading-m">Registration</h2>
+      {{ govukSummaryList({ rows: registration }) }}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Approved person</h2>
+    {{ govukSummaryList({ rows: approvedPerson }) }}
+
+    <h2 class="govuk-heading-m">Your details</h2>
+    {{ govukSummaryList({ rows: contact }) }}
+    
+    <h2 class="govuk-heading-m">Delegated person</h2>
+    {# Mock-up only, not wired into routing - duplicates "Your details" until
+       there's a real delegate journey to pull rows from. #}
+    {{ govukSummaryList({ rows: contact }) }}
+
+    <h2 class="govuk-heading-m">Organisation</h2>
+    {{ govukSummaryList({ rows: organisation }) }}
+
+    <h2 class="govuk-heading-m">Declaration</h2>
+    <p class="govuk-body">By submitting this application you confirm that the information you have given is complete and correct, and that you would like the regulator to approve it.</p>
+    {{ govukWarningText({ text: "You can be fined or prosecuted if you give the wrong information.", iconFallbackText: "Warning" }) }}
+
+    <form method="POST" action="/manage-account/v2-2-0/apply/check-answers">
+      {{ govukButton({ text: "Accept and submit application" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

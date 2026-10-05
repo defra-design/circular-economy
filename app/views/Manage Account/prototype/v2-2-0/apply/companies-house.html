@@ -1,0 +1,26 @@
+{% extends "Manage Account/prototype/v2-2-0/_layout.html" %}
+{% set wceNav = true %}
+{% set heading = "Is your organisation registered with Companies House?" %}
+{# Not reached from the organisation type question any more - every answer is
+   now known to be on Companies House or not without asking, so all of them
+   skip straight to companies-house-number or uk-main-address instead (see the
+   organisation-type and afterPartnership routes). This page (and the org gate
+   that led to it) is unreachable in v2-0-0's journey as it stands - left in
+   place rather than removed. #}
+{% set back = "/manage-account/v2-2-0/apply/organisation-type" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/manage-account/v2-2-0/apply/companies-house">
+      {{ govukRadios({
+        name: "companies-house", classes: "govuk-radios--inline",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        value: data['companies-house'],
+        items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
+      }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
