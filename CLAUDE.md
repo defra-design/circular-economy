@@ -173,6 +173,16 @@ hand-maintained — nothing derives them from the files.** Update them when the
 version changes, or the version page quietly lies. A bare string
 (`'v1-0-0'`) still works and just shows no metadata.
 
+What each status means (blue, green and yellow tags respectively; any other
+value renders a grey tag):
+
+- `DESIGN` — a design prototype that is still being iterated and has not yet
+  been through user research. Free to change in place until it is tested.
+- `TESTED` — the version has been used in user research. From here it is a
+  record of what was tested: don't edit it in place, start a new version.
+- `DEV` — the design has been handed to a delivery team to build. The
+  prototype is the reference for what was agreed, not a working draft.
+
 **Adding a prototype**: create `app/routes/<name>.js` calling
 `mountVersionedPrototype`, and require it from `app/routes.js`.
 
