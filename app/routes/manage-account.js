@@ -37,25 +37,25 @@ const VERSIONS = [
   {
     id: 'v1-0-0',
     updated: '2026-08-04',
-    status: 'DESIGN',
+    status: 'TESTED',
     summary: 'Four scenarios: registering for ReEx, the approved-person handoff, updating an organisation record from the account, and the account dashboard for an organisation with more than one service.'
   },
   {
     id: 'v2-0-0',
     updated: '2026-08-26',
-    status: 'DESIGN',
+    status: 'TESTED',
     summary: 'In progress. Organisation details split by who masters the data — Companies House details read-only, everything else editable, with a set-up toggle for organisations not on Companies House. Scenarios 1 and 2 are still carried over from v1-0-0.'
   },
   {
     id: 'v2-1-0',
     updated: '2026-09-21',
-    status: 'IN PROGRESS',
+    status: 'DESIGN',
     summary: 'New iteration copied from v2-0-0 — revised flow and content changes.'
   },
   {
     id: 'v2-2-0',
     updated: '2026-10-05',
-    status: 'IN PROGRESS',
+    status: 'DESIGN',
     summary: 'Copied from v2-1-0. The GOV.UK One Login and Defra account sign-up steps are suppressed in scenarios 1 and 2 (the pages are kept); scenario 1 goes straight from the start page to the approved person questions, and scenario 2 from the email to confirming the role.'
   }
 ]
