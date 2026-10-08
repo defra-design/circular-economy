@@ -51,3 +51,4 @@ require('./routes/clear-data')(router)
 
 // Prototypes
 require('./routes/manage-account')(router)
+require('./routes/outside-journeys')(router)

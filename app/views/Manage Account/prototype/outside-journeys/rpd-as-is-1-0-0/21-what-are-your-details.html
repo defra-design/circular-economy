@@ -1,0 +1,67 @@
+{#
+  As-is screen 21 — What are your details? (existing service, "Report packaging data").
+  Rebuilt from 21-what-are-your-details.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What are your details?" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">What are your details?</h1>
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukInput({ label: { text: "First name" }, id: "first-name", name: "firstName", value: "Sarah", autocomplete: "given-name", spellcheck: false }) }}
+
+      {{ govukInput({ label: { text: "Last name" }, id: "last-name", name: "lastName", value: "Smith", autocomplete: "family-name", spellcheck: false }) }}
+
+      {{ govukInput({ label: { text: "Job title" }, id: "job-title", name: "jobTitle", value: "Director", autocomplete: "organization-title" }) }}
+
+      {{ govukInput({ label: { text: "Telephone number" }, id: "telephone", name: "telephone", type: "tel", value: "02030257949", autocomplete: "tel" }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

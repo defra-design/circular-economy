@@ -1,0 +1,68 @@
+{#
+  As-is screen 20 — Organisation details not yet updated on Companies House (existing service, "Report packaging data").
+  Rebuilt from 20-your-organisation-details-have-not-yet-been-updated-CH.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Your organisation details have not yet been updated on Companies House" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Your organisation details have not yet been updated on Companies House</h1>
+
+    {% set orgHtml %}
+      <p class="govuk-body govuk-!-font-weight-bold">ACORN LIMITED</p>
+      <p class="govuk-body">Companies House number:<br>04398269</p>
+      <p class="govuk-body govuk-!-margin-bottom-0">Address:<br>Crowthorne House<br>Nine Mile Ride<br>Wokingham<br>England<br>RG40 3GZ</p>
+    {% endset %}
+    {{ govukInsetText({ html: orgHtml }) }}
+
+    {% set wrongHtml %}
+      <p class="govuk-body">If these details are wrong, you should:</p>
+      <p class="govuk-body">Check Companies House to see if your organisation's details are correct – If they aren't, you can <a class="govuk-link" href="#" target="_blank" rel="noopener noreferrer">change them on Companies House (opens in new tab)</a>.</p>
+    {% endset %}
+    {{ govukDetails({ summaryText: "These details are wrong", html: wrongHtml, open: true }) }}
+
+    <p class="govuk-body"><a class="govuk-link" href="#">Go back</a></p>
+
+  </div>
+</div>
+{% endblock %}

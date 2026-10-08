@@ -1,0 +1,57 @@
+{#
+  As-is screen 24 — Change of details request sent (existing service, "Report packaging data").
+  Rebuilt from 24-your-change-details-request-has-been-sent.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Your change of details request has been sent to the regulator" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({ titleText: "Your change of details request has been sent to the regulator" }) }}
+
+    <p class="govuk-body">Changed by Adele Smith at 10:24am on 5 February 2025.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">Because of your permissions, this change will need to be reviewed by the regulator. This may take up to 28 days.</p>
+
+    <p class="govuk-body"><a class="govuk-link" href="#">Go to manage account</a></p>
+
+  </div>
+</div>
+{% endblock %}

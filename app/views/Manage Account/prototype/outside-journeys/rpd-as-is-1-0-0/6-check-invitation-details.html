@@ -1,0 +1,63 @@
+{#
+  As-is screen 6 — Check invitation details (existing service, "Report packaging data").
+  Rebuilt from 6-check-invitation-details.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check Invitation Details" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  {{ govukBackLink({ text: "Back", href: "#" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Check Invitation Details</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Email" },
+          value: { text: "tom007@blondmail.com" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "email" }] }
+        },
+        {
+          key: { text: "Account Permissions" },
+          value: { text: "Manage team and upload data" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "account permissions" }] }
+        }
+      ]
+    }) }}
+
+    <form novalidate onsubmit="return false;">
+      {{ govukButton({ text: "Send Invite" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

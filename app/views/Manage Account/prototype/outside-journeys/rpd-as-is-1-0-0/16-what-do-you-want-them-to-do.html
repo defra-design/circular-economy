@@ -1,0 +1,59 @@
+{#
+  As-is screen 16 — Permissions for the team member, with "Upload data only" selected (existing service, "Report packaging data").
+  Rebuilt from 16-what-do-you-want-them-to-do.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What do you want them to do?" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  {{ govukBackLink({ text: "Back", href: "#" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukRadios({
+        name: "permissions",
+        fieldset: {
+          legend: { text: "What do you want them to do?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        items: [
+          { value: "upload", text: "Upload data only", checked: true },
+          { value: "manage", text: "Manage team and upload data" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

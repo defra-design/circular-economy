@@ -1,0 +1,58 @@
+{#
+  As-is screen 23 — Declaration (existing service, "Report packaging data").
+  Rebuilt from 23-declaration.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Declaration" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Declaration</h1>
+
+    <p class="govuk-body">By confirming your details, you agree that the information you’ve provided is complete and correct.</p>
+
+    <form novalidate onsubmit="return false;">
+      {{ govukButton({ text: "Confirm and submit" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

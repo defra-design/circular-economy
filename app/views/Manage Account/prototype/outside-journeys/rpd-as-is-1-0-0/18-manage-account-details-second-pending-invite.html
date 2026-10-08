@@ -1,0 +1,106 @@
+{#
+  As-is screen 18 — Manage account details, new user view with a second pending invitation (existing service, "Report packaging data").
+  Rebuilt from 18-manage-account-details-second-pending-invite.jpeg. Reference only: links go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Manage account details" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back to home", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {{ govukNotificationBanner({
+      type: "success",
+      html: '<h3 class="govuk-notification-banner__heading">You sent an invitation to vanessateam@blondmail.com</h3>'
+    }) }}
+
+    <h1 class="govuk-heading-xl">Manage account details</h1>
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your organisation" }
+      },
+      rows: [
+        { key: { text: "Name:" }, value: { text: "ACORN LIMITED" } },
+        { key: { text: "Address:" }, value: { text: "Crowthorne House, Wokingham, RG40 3GZ" } }
+      ]
+    }) }}
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your details" },
+        actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "your details" }] }
+      },
+      rows: [
+        { key: { text: "Name:" }, value: { text: "Tom Bond" } },
+        { key: { text: "Permissions:" }, value: { text: "Manage team and upload data" } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Your team</h2>
+
+    <p class="govuk-body"><a class="govuk-link" href="#">Add team member</a></p>
+
+    {{ govukTable({
+      head: [
+        { text: "Team members" },
+        { text: "Permissions" },
+        { text: "Access", classes: "govuk-table__header--numeric" }
+      ],
+      firstCellIsHeader: true,
+      rows: [
+        [
+          { text: "vanessateam@blondmail.com" },
+          { html: 'Upload data only<br>' + govukTag({ text: "Pending invitation acceptance", classes: "govuk-tag--yellow" }) },
+          { text: "" }
+        ],
+        [
+          { html: '<strong>Adele Smith</strong><br>adele@blondmail.com' },
+          { text: "Manage team, upload data and submit data" },
+          { text: "" }
+        ]
+      ]
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{#
+  As-is screen 9 — Create an account (existing service, "Report packaging data").
+  Rebuilt from 9-create-an-account.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Create an account" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({ serviceName: "Report packaging data" }) }}
+{% endblock %}
+
+{# The original has the standard footer with no links, so replace the
+   layout's "Clear data" footer. #}
+{% block footer %}
+  {{ govukFooter({}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Create an account</h1>
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false,
+        attributes: { placeholder: "Email address" }
+      }) }}
+
+      {{ govukButton({ text: "Send verification code" }) }}
+
+      {{ govukInput({
+        label: { text: "Enter a password" },
+        id: "password",
+        name: "password",
+        type: "password",
+        autocomplete: "new-password",
+        attributes: { placeholder: "Enter a password" }
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Re-type password" },
+        id: "password-confirm",
+        name: "passwordConfirm",
+        type: "password",
+        autocomplete: "new-password",
+        attributes: { placeholder: "Re-type password" }
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Create" }) }}
+        {{ govukButton({ text: "Cancel", classes: "govuk-button--secondary" }) }}
+      </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

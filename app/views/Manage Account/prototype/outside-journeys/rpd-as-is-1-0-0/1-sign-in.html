@@ -1,0 +1,65 @@
+{#
+  As-is screen 1 — Sign in (existing service, "Report packaging data").
+  Rebuilt from 1-sign-in.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Sign in" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({ serviceName: "Report packaging data" }) }}
+{% endblock %}
+
+{# The original has the standard footer with no links, so replace the
+   layout's "Clear data" footer. #}
+{% block footer %}
+  {{ govukFooter({}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Sign in</h1>
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false,
+        attributes: { placeholder: "Email address" }
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Password" },
+        id: "password",
+        name: "password",
+        type: "password",
+        autocomplete: "current-password",
+        attributes: { placeholder: "Password" }
+      }) }}
+
+      {{ govukButton({ text: "Sign in" }) }}
+
+    </form>
+
+    <p class="govuk-body"><a class="govuk-link" href="#">I've forgotten my password</a></p>
+
+    <h2 class="govuk-heading-m">Create a new account</h2>
+
+    <p class="govuk-body">If you don't already have one, <a class="govuk-link" href="#">create a new account</a></p>
+
+  </div>
+</div>
+{% endblock %}

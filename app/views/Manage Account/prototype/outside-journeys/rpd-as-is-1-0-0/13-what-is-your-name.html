@@ -1,0 +1,66 @@
+{#
+  As-is screen 13 — What is your name? (existing service, "Report packaging data").
+  Rebuilt from 13-what-is-your-name.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What is your name?" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({ serviceName: "Report packaging data" }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+{% endblock %}
+
+{% block footer %}
+  {{ govukFooter({}) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">What is your name?</h1>
+
+    <p class="govuk-body">Enter your name in full, as it appears on official documents.</p>
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukInput({
+        label: { text: "First name" },
+        id: "first-name",
+        name: "firstName",
+        classes: "govuk-input--width-20",
+        autocomplete: "given-name",
+        spellcheck: false
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Last name" },
+        id: "last-name",
+        name: "lastName",
+        classes: "govuk-input--width-20",
+        autocomplete: "family-name",
+        spellcheck: false
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

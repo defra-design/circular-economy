@@ -1,0 +1,72 @@
+{#
+  As-is screen 17 — Check invitation details, upload-only invitee (existing service, "Report packaging data").
+  Rebuilt from 17-check-invitation-details.jpeg. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check Invitation Details" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Check Invitation Details</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Email" },
+          value: { text: "vanessateam@blondmail.com" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "email" }] }
+        },
+        {
+          key: { text: "Account Permissions" },
+          value: { text: "Upload data only" },
+          actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "account permissions" }] }
+        }
+      ]
+    }) }}
+
+    <form novalidate onsubmit="return false;">
+      {{ govukButton({ text: "Send Invite" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

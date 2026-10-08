@@ -1,0 +1,61 @@
+{#
+  Index of the as-is screens, served at
+  /manage-account/outside-journeys/rpd-as-is-1-0-0
+
+  The list is built from the .html files in this folder (see listPages in
+  app/routes/outside-journeys.js), in numeric filename order — number the files
+  (01-start.html) to set the order; the link text is the page's pageName, with the file name hidden in the link. Not part of the main prototype journeys.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "RPD as-is screens" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/manage-account" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">W&amp;CE Manage Account</span>
+    <h1 class="govuk-heading-l">RPD as-is screens</h1>
+
+    <p class="govuk-body">
+      Reference screens rebuilt from the existing service. They sit outside the
+      prototype journeys and do not link to each other.
+    </p>
+  </div>
+
+  <div class="govuk-grid-column-one-half">
+    {% if pages | length %}
+    {# Two half columns, read down then across: the first takes the extra page
+       when the count is odd. The file name is kept in the markup but hidden. #}
+    {% set half = ((pages | length) + 1) // 2 %}
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  {% for column in [{ start: 1, items: pages.slice(0, half) }, { start: half + 1, items: pages.slice(half) }] %}
+    <div class="govuk-grid-column-one-half">
+      <ol class="govuk-list govuk-list--number" start="{{ column.start }}">
+        {% for page in column.items %}
+          <li>
+            <a class="govuk-link" href="/manage-account/outside-journeys/rpd-as-is-1-0-0/{{ page.file }}">{{ page.title }}<span class="govuk-visually-hidden"> ({{ page.file }})</span></a>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% else %}
+      <p class="govuk-body">There are no screens yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

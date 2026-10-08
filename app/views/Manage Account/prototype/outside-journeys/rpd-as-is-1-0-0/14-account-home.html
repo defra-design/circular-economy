@@ -1,0 +1,160 @@
+{#
+  As-is screen 14 — Account home, new organisation (existing service, "Report packaging data").
+  Rebuilt from 14-account-home.jpeg. Reference only: links go nowhere.
+
+  The grey cards with a blue bottom edge are not a GOV.UK Design System
+  component, so they are styled locally in the style block below.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Account home - ZOOMKIND LTD" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+{% from "govuk/components/footer/macro.njk" import govukFooter %}
+
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home", active: true },
+      { href: "#", text: "Manage account" },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Beta" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <p class="govuk-body govuk-!-text-align-right govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+    English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+  </p>
+{% endblock %}
+
+{% block footer %}
+  {{ govukFooter({
+    meta: {
+      visuallyHiddenTitle: "Support links",
+      html: '<h2 class="govuk-heading-m">Get help</h2>
+        <p class="govuk-body-s">Email: <a class="govuk-footer__link" href="#">eprcustomerservice@defra.gov.uk</a></p>
+        <p class="govuk-body-s">Website: <a class="govuk-footer__link" href="#" target="_blank" rel="noopener noreferrer">EPR ServiceNow helpdesk (opens in new tab)</a></p>
+        <p class="govuk-body-s">Telephone: 0300 060 0002<br>Monday to Friday, 8am to 4:30pm</p>',
+      items: [
+        { href: "#", text: "Cookies" },
+        { href: "#", text: "Privacy" },
+        { href: "#", text: "Accessibility statement" }
+      ]
+    }
+  }) }}
+{% endblock %}
+
+{% block content %}
+<style>
+  /* Cards in the same row match the height of the tallest one. */
+  .as-is-cards { display: flex; flex-wrap: wrap; }
+  .as-is-cards > .govuk-grid-column-one-half { display: flex; }
+  .as-is-card {
+    flex: 1;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: #f3f2f1;
+    border-bottom: 5px solid #1d70b8;
+  }
+  .as-is-card > :last-child { margin-bottom: 0; }
+</style>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Account home - ZOOMKIND LTD</h1>
+
+    {% set insetHtml %}
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">Organisation ID: 109 168</p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Your account is set up so you can submit your own data</p>
+      <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#">Add a compliance scheme to your account</a></p>
+    {% endset %}
+    {{ govukInsetText({ html: insetHtml, classes: "govuk-!-margin-top-0" }) }}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row as-is-cards">
+
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">2027 Registration</a></h2>
+      <p class="govuk-body">Large producers must register by 11:59pm on 1 October 2026.</p>
+      <p class="govuk-body">Small producers can register from 1 January 2027. The deadline is 11:59pm on 1 April 2027.</p>
+      <p class="govuk-body">You can register after these deadlines, but may incur a late fee.</p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">2026 Registration</a></h2>
+      <p class="govuk-body">The deadline for small producer registration was 11:59pm on 1 April 2026.</p>
+      <p class="govuk-body">The deadline for large producer registration was 11:59pm on 1 October 2025.</p>
+      <p class="govuk-body">You can register after these deadlines, but may incur a late fee.</p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">2025 Registration</a></h2>
+      <p class="govuk-body">The deadline for 2025 registration has passed.</p>
+      <p class="govuk-body">You can still register, but may incur a late fee.</p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">Report your organisation details</a></h2>
+      <p class="govuk-body">You can:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>resubmit your organisation details</li>
+        <li>report changes to your organisation details</li>
+        <li>view your history</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">Report packaging data</a></h2>
+      <p class="govuk-body">You must report packaging data for 2026. Report this data by 1 October, 2026.</p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">Manage your 2026 recycling obligations</a></h2>
+      <p class="govuk-body">Review your recycling obligations and accept PRNs or PERNs to meet them. You can also:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>see how your recycling obligations were calculated</li>
+        <li>check your recycling obligations progress</li>
+      </ul>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#" target="_blank" rel="noopener noreferrer">View and pay waste disposal fees for packaging (opens in a new tab)</a></h2>
+      <p class="govuk-body">Go to PackUK (the scheme administrator for the Extended Producer Responsibility for packaging programme) to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>pay the fees your organisation needs to pay</li>
+        <li>view previous payments</li>
+      </ul>
+      <p class="govuk-body"><a class="govuk-link" href="#" target="_blank" rel="noopener noreferrer">Learn more about PackUK (opens in a new tab).</a></p>
+    </div>
+  </div>
+  <div class="govuk-grid-column-one-half">
+    <div class="as-is-card">
+      <h2 class="govuk-heading-m"><a class="govuk-link" href="#">Subsidiaries</a></h2>
+      <p class="govuk-body">Add and manage your subsidiary companies.</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

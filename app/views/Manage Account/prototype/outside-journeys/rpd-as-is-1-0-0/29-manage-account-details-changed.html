@@ -1,0 +1,74 @@
+{#
+  As-is screen 29 — Manage account details, after the change (existing service, "Report packaging data").
+  Rebuilt from 29-manage-account-details-changed.png. Reference only: links go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Manage account details" %}
+
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({
+    serviceName: "Report packaging data",
+    navigation: [
+      { href: "#", text: "Home" },
+      { href: "#", text: "Manage account", active: true },
+      { href: "#", text: "Sign out" }
+    ]
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Beta" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-one-half">
+      {{ govukBackLink({ text: "Back to home", href: "#" }) }}
+    </div>
+    <div class="govuk-grid-column-one-half govuk-!-text-align-right">
+      <p class="govuk-body govuk-!-margin-top-3 govuk-!-margin-bottom-0">
+        English <span aria-hidden="true">|</span> <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Manage account details</h1>
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your organisation" }
+      },
+      rows: [
+        { key: { text: "Name:" }, value: { text: "ACORN LIMITED" } },
+        { key: { text: "Address:" }, value: { text: "Crowthorne House, Wokingham, RG40 3GZ" } }
+      ]
+    }) }}
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your details" },
+        actions: { items: [{ href: "#", text: "Change", visuallyHiddenText: "your details" }] }
+      },
+      rows: [
+        { key: { text: "Name:" }, value: { text: "Steve Campbell" } },
+        { key: { text: "Permissions:" }, value: { text: "Upload data only" } }
+      ]
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

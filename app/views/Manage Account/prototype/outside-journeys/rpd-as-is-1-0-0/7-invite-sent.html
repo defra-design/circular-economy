@@ -1,0 +1,49 @@
+{#
+  As-is screen 7 — Invitation email sent to the team member (existing service,
+  "Report packaging data"). Rebuilt from 7-invite-sent.jpeg. Reference only.
+
+  This is an email, not a service page, so the body is styled locally to look
+  like one (plain sans-serif, no service header or footer). The invitation link
+  is a made-up address, not a real one.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Join ACORN LIMITED team" %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block content %}
+<style>
+  .as-is-email { font-family: Arial, Helvetica, sans-serif; }
+  .as-is-email__from {
+    margin: 0 0 40px;
+    padding-left: 10px;
+    border-left: 5px solid #00703c;
+    font-size: 1.5rem;
+    color: #505a5f;
+  }
+  .as-is-email h1 { margin: 0 0 30px; font-size: 2rem; }
+  .as-is-email p { margin: 0 0 30px; font-size: 1.5rem; line-height: 1.5; overflow-wrap: anywhere; }
+</style>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds as-is-email">
+
+    <p class="as-is-email__from">Department for Environment, Food &amp; Rural Affairs</p>
+
+    <h1>Join ACORN LIMITED team</h1>
+
+    <p>Adele Smith has invited you to join ACORN LIMITED on the ‘report packaging data’ service.</p>
+
+    <p>After you join, you can manage the team and upload data.</p>
+
+    <p>Use this link to create your account and join the team: <a href="#">https://example.service.gov.uk/create-account/invitation/oQ37GQ-9GzSLtTKjbwwPWNh3JDVjF66DXJAuIDkXyruuoXk5M6zL</a></p>
+
+  </div>
+</div>
+{% endblock %}
