@@ -1,0 +1,67 @@
+{#
+  As-is screen 32 — What is your business address? (address dropdown) (existing service, "Report packaging data").
+  Rebuilt from 32-what-is-your-business-address-dropdown.png. Reference only: links and the form go nowhere.
+#}
+
+{% extends "layouts/main.html" %}
+
+{% set pageName = "What is your business address?" %}
+
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {{ govukServiceNavigation({ serviceName: "Report packaging data" }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Alpha" },
+    html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+  }) }}
+
+  {{ govukBackLink({ text: "Back", href: "#" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">What is your business address?</h1>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <p class="govuk-body govuk-!-margin-bottom-1">Postcode</p>
+    <p class="govuk-body">
+      <strong>RG40 3GZ</strong>
+      <a class="govuk-link govuk-!-margin-left-3" href="#">Change<span class="govuk-visually-hidden"> postcode</span></a>
+    </p>
+
+    <form novalidate onsubmit="return false;">
+
+      {{ govukSelect({
+        label: { text: "Select an address", classes: "govuk-label--s" },
+        id: "address",
+        name: "address",
+        classes: "govuk-!-width-full",
+        items: [
+          { value: "1", text: "1 addresses found", selected: true }
+        ]
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="#">I can’t find my address in the list</a></p>
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
