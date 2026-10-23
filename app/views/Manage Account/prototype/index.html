@@ -25,53 +25,61 @@
     <h1 class="govuk-heading-l">Manage Account prototype</h1>
 
     <p class="govuk-body">
-      A clickable prototype of how someone creates a Defra account, sets up
-      their organisation, and is handed over to a service.
+      <a class="govuk-link" href="/manage-account/create-account-1-0-0/start">Create account 1.0.0</a>
     </p>
 
-    <p class="govuk-body">
-      Each version is kept in full so earlier rounds of research stay
-      reachable. Open the version you want to walk through.
-    </p>
+    {% call govukDetails({ summaryText: "Archived prototypes" }) %}
+      <p class="govuk-body">
+        A clickable prototype of how someone creates a Defra account, sets up
+        their organisation, and is handed over to a service.
+      </p>
 
-    {% for version in prototype.versions %}
+      <p class="govuk-body">
+        Each version is kept in full so earlier rounds of research stay
+        reachable. Open the version you want to walk through.
+      </p>
 
-      {% set statusColour = {
-        "DESIGN": "govuk-tag--blue",
-        "TESTED": "govuk-tag--green",
-        "DEV":    "govuk-tag--yellow"
-      }[version.status] or "govuk-tag--grey" %}
+      {% for version in prototype.versions %}
 
-      {% set rows = [
-        {
-          key: { text: "Date edited" },
-          value: { text: version.updated | govukDate or "Not recorded" }
-        },
-        {
-          key: { text: "Status" },
-          value: { html: govukTag({ text: version.status or "UNKNOWN", classes: statusColour }) }
-        },
-        {
-          key: { text: "Prototype" },
-          value: { html: '<a class="govuk-link" href="/' + prototype.urlPrefix + '/' + version.id + '">Open ' + version.id + '</a>' }
-        }
-      ] %}
+        {% set statusColour = {
+          "DESIGN": "govuk-tag--blue",
+          "TESTED": "govuk-tag--green",
+          "DEV":    "govuk-tag--yellow"
+        }[version.status] or "govuk-tag--grey" %}
 
-      {% if version.summary %}
-        {% set rows = (rows.push({
-          key: { text: "What's in it" },
-          value: { text: version.summary }
-        }), rows) %}
-      {% endif %}
+        {% set rows = [
+          {
+            key: { text: "Date edited" },
+            value: { text: version.updated | govukDate or "Not recorded" }
+          },
+          {
+            key: { text: "Status" },
+            value: { html: govukTag({ text: version.status or "UNKNOWN", classes: statusColour }) }
+          },
+          {
+            key: { text: "Prototype" },
+            value: { html: '<a class="govuk-link" href="/' + prototype.urlPrefix + '/' + version.id + '">Open ' + version.id + '</a>' }
+          }
+        ] %}
 
-      {# The link lives in a row rather than a card action, so there is one
-         way in rather than two identical ones. #}
-      {{ govukSummaryList({
-        card: { title: { text: version.id } },
-        rows: rows
-      }) }}
+        {% if version.summary %}
+          {% set rows = (rows.push({
+            key: { text: "What's in it" },
+            value: { text: version.summary }
+          }), rows) %}
+        {% endif %}
 
-    {% endfor %}
+        {# The link lives in a row rather than a card action, so there is one
+           way in rather than two identical ones. #}
+        {{ govukSummaryList({
+          card: { title: { text: version.id } },
+          rows: rows
+        }) }}
+
+      {% endfor %}
+    {% endcall %}
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
       <h2 class="govuk-heading-m">Outside the prototype journeys</h2>
       <p class="govuk-body">

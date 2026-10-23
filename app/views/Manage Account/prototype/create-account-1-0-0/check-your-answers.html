@@ -1,0 +1,161 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Check your answers" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{% set base = "/manage-account/create-account-1-0-0/" %}
+
+{# Organisation answers come from the earlier pages, with examples where nothing
+   was entered. approvedPeopleList, delegateList and complianceScheme are
+   supplied by app/routes/create-account.js: there is no delegate section when no
+   delegates were captured, and no compliance scheme section when none was
+   nominated. #}
+{% set orgTypes = {
+  orgTypeUKLtdCompaniesHouse: "UK limited company",
+  orgTypeSoleTraderIndividual: "Sole trader or individual",
+  orgTypePartnership: "Partnership",
+  orgTypeLLP: "Limited liability partnership",
+  orgTypeCharity: "Charity",
+  orgTypeOverseas: "Overseas company",
+  orgTypeOther: "Other"
+} %}
+{% set nationNames = {
+  england: "England",
+  scotland: "Scotland",
+  wales: "Wales",
+  "northern-ireland": "Northern Ireland"
+} %}
+{% set nations = data['nations'] or ["england"] %}
+{% if nations is string %}{% set nations = [nations] %}{% endif %}
+{% set nationText = [] %}
+{% for n in nations %}
+  {% set nationText = (nationText.push(nationNames[n]), nationText) %}
+{% endfor %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Organisation type" },
+          value: { text: orgTypes[data['orgType']] or "UK limited company" },
+          actions: { items: [{ href: base + "select-your-organisation-type", text: "Change", visuallyHiddenText: "organisation type" }] }
+        },
+        {
+          key: { text: "Are you an approved person?" },
+          value: { text: (data['isPartner'] | capitalize) if data['isPartner'] else "Yes" },
+          actions: { items: [{ href: base + "are-you-a-partner-in-your-organisation", text: "Change", visuallyHiddenText: "whether you are an approved person" }] }
+        },
+        {
+          key: { text: "Companies House number" },
+          value: { text: data['companyNumber'] or "12345678" }
+        },
+        {
+          key: { text: "Organisation name" },
+          value: { text: "Direct Producer Ltd" }
+        },
+        {
+          key: { text: "Registered address" },
+          value: { html: "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" }
+        },
+        {
+          key: { text: "Trading name" },
+          value: { text: data['tradingName'] or "Not provided" },
+          actions: { items: [{ href: base + "what-is-your-trading-name", text: "Change", visuallyHiddenText: "trading name" }] }
+        },
+        {
+          key: { text: "UK nation" },
+          value: { text: nationText | join(", ") },
+          actions: { items: [{ href: base + "where-in-the-uk-is-your-organisation-based", text: "Change", visuallyHiddenText: "UK nation" }] }
+        }
+      ]
+    }) }}
+
+    {% for person in approvedPeopleList %}
+      <h2 class="govuk-heading-m">Approved person{{ " " + loop.index if approvedPeopleList | length > 1 }} details</h2>
+
+      {# Name and role are held by Companies House, so they have no Change link. #}
+      {{ govukSummaryList({
+        rows: [
+          { key: { text: "Name" }, value: { text: person.firstName + " " + person.lastName } },
+          {
+            key: { text: "Email" },
+            value: { text: person.email },
+            actions: { items: [{ href: base + "enter-your-email-address", text: "Change", visuallyHiddenText: "email" }] }
+          },
+          {
+            key: { text: "Telephone" },
+            value: { text: person.telephone },
+            actions: { items: [{ href: base + "your-details-and-role-reg-ch", text: "Change", visuallyHiddenText: "telephone" }] }
+          },
+          { key: { text: "Role" }, value: { text: person.role } }
+        ]
+      }) }}
+    {% endfor %}
+
+    {% for delegate in delegateList %}
+      <h2 class="govuk-heading-m">Delegate{{ " " + loop.index if delegateList | length > 1 }} details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Name" },
+            value: { text: delegate.firstName + " " + delegate.lastName },
+            actions: { items: [{ href: base + "delegate-details-and-role", text: "Change", visuallyHiddenText: "delegate name" }] }
+          },
+          {
+            key: { text: "Email" },
+            value: { text: delegate.email },
+            actions: { items: [{ href: base + "delegate-details-and-role", text: "Change", visuallyHiddenText: "delegate email" }] }
+          },
+          {
+            key: { text: "Telephone" },
+            value: { text: delegate.telephone },
+            actions: { items: [{ href: base + "delegate-details-and-role", text: "Change", visuallyHiddenText: "delegate telephone" }] }
+          },
+          {
+            key: { text: "Role" },
+            value: { text: delegate.role },
+            actions: { items: [{ href: base + "delegate-details-and-role", text: "Change", visuallyHiddenText: "delegate role" }] }
+          }
+        ]
+      }) }}
+    {% endfor %}
+
+    {% if complianceScheme %}
+      <h2 class="govuk-heading-m">Compliance scheme</h2>
+
+      {{ govukSummaryList({
+        rows: [
+          {
+            key: { text: "Compliance scheme" },
+            value: { text: complianceScheme.name },
+            actions: { items: [{ href: base + "compliance-scheme-add", text: "Change", visuallyHiddenText: "compliance scheme" }] }
+          },
+          {
+            key: { text: "Main contact" },
+            value: { text: complianceScheme.mainContact },
+            actions: { items: [{ href: base + "compliance-scheme-main-contact", text: "Change", visuallyHiddenText: "main contact" }] }
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Declaration</h2>
+
+    <p class="govuk-body">By submitting these details you confirm that the information you’ve given is complete and correct.</p>
+
+    {{ govukWarningText({
+      text: "You can be fined or prosecuted if you give the wrong information.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <form method="POST" action="/manage-account/create-account-1-0-0/check-your-answers" novalidate>
+      {{ govukButton({ text: "Accept and submit" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

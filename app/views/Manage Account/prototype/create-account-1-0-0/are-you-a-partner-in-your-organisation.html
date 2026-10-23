@@ -1,0 +1,30 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Are you a partner in your organisation?" %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/manage-account/create-account-1-0-0/are-you-a-partner-in-your-organisation" novalidate>
+
+      {{ govukRadios({
+        name: "isPartner",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        value: data['isPartner'],
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+
+      {{ govukInsetText({
+        html: "<p class=\"govuk-body\">Only a partner can be an ‘approved person’. It’s an approved person’s legal responsibility to make sure that the details and packaging data your organisation submits are as accurate as reasonably possible.</p><p class=\"govuk-body\">You can continue if you are not an approved person, as we’ll ask you for a partner’s details later.</p>"
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

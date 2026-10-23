@@ -21,11 +21,11 @@
   margin-bottom: govuk-spacing(6);
   text-decoration: none;
   color: $govuk-text-colour;
-  background-color: govuk-colour("light-grey");
+  background-color: govuk-colour("black", $variant: "tint-95");
   border-left: 8px solid $govuk-brand-colour;
 
   &:hover {
-    background-color: govuk-shade(govuk-colour("light-grey"), 8);
+    background-color: govuk-shade(govuk-colour("black", $variant: "tint-95"), 8);
   }
 
   // Keep the standard GOV.UK focus state — a yellow block with a black
@@ -75,22 +75,4 @@
 
   display: block;
   margin-top: govuk-spacing(3);
-}
-
-// ── Panel — interruption variant ────────────────────────────────────────────
-//
-// The govukPanel macro always includes govuk-panel--confirmation itself, so
-// passing this as an extra class only appends it - it doesn't replace the
-// green. This rule wins on specificity (two classes vs one) so a panel with
-// both classes renders blue, for a panel that pauses the journey (waiting on
-// something) rather than confirming it's finished.
-.govuk-panel.govuk-panel--interruption {
-  color: govuk-colour("white");
-  background: govuk-colour("blue");
-
-  @include govuk-media-query($media-type: print) {
-    border-color: currentcolor;
-    color: $govuk-print-text-colour;
-    background: none;
-  }
 }

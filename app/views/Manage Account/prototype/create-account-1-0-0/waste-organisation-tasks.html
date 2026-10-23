@@ -1,0 +1,46 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Waste organisation tasks" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{# Static for now: statuses are hard-coded and the task links go nowhere yet. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Tasks your organisation must complete to set up your waste organisation profile.</p>
+
+    {{ govukTaskList({
+      idPrefix: "waste-organisation-tasks",
+      items: [
+        {
+          title: { text: "Organisation details" },
+          href: "#",
+          status: { tag: { text: "In progress", classes: "govuk-tag--green" } }
+        },
+        {
+          title: { text: "Approved person details" },
+          href: "#",
+          status: { text: "Completed" }
+        },
+        {
+          title: { text: "Delegate details" },
+          href: "#",
+          status: { tag: { text: "Not yet started", classes: "govuk-tag--blue" } }
+        },
+        {
+          title: { text: "Confirm approved person (via link in email)" },
+          href: "#",
+          status: { tag: { text: "Not yet started", classes: "govuk-tag--blue" } }
+        },
+        {
+          title: { text: "Confirm delegate (via link in email)" },
+          href: "#",
+          status: { text: "Cannot start yet", classes: "govuk-task-list__status--cannot-start-yet" }
+        }
+      ]
+    }) }}
+  </div>
+</div>
+{% endblock %}

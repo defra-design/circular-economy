@@ -1,0 +1,40 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "What’s the name of the compliance scheme you’re using?" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{# Reached from the nominate page on "Yes – compliance scheme", or on "Yes – both"
+   once the delegates have been added. #}
+{# `schemes` comes from app/routes/create-account.js, shared with the confirm page. #}
+{% set schemeItems = [] %}
+{% for scheme in schemes %}
+  {% set schemeItems = (schemeItems.push({ value: scheme.value, text: scheme.text }), schemeItems) %}
+{% endfor %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/manage-account/create-account-1-0-0/compliance-scheme-add" novalidate>
+
+      {{ govukRadios({
+        name: "complianceScheme",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        formGroup: {
+          beforeInputs: { html: '<p class="govuk-body">You should already be working with them or have contacted them to say you intend to work with them. We will not contact them to register interest on your behalf.</p>' }
+        },
+        value: data['complianceScheme'],
+        items: schemeItems
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "My compliance scheme is not listed",
+        html: '<p class="govuk-body">If your compliance scheme is not listed it may be because it’s not on the public register. You must work with a compliance scheme that’s on the public register. <a class="govuk-link" href="https://www.gov.uk/government/publications/extended-producer-responsibility-for-packaging-register-of-packaging-compliance-schemes" target="_blank" rel="noreferrer noopener">See registered schemes (opens in new tab).</a></p>'
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

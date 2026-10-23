@@ -1,0 +1,19 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "You do not need to create an account" %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">This is because your organisation is a charity. Charities are not affected by extended producer responsibility (EPR) for packaging.</p>
+
+    {{ govukButton({ text: "Finish", href: "/manage-account" }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/manage-account/create-account-1-0-0/select-your-organisation-type">Continue if your organisation is not a charity</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

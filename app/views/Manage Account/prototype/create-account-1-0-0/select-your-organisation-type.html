@@ -1,0 +1,48 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Select your organisation type" %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select your organisation type", href: "#orgType" }]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/manage-account/create-account-1-0-0/select-your-organisation-type">
+
+      {{ govukRadios({
+        name: "orgType",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        value: data['orgType'],
+        errorMessage: { text: "Select your organisation type" } if error,
+        items: [
+          { value: "orgTypeUKLtdCompaniesHouse", text: "UK limited company" },
+          { value: "orgTypeSoleTraderIndividual", text: "Sole trader or individual" },
+          { value: "orgTypePartnership", text: "Partnership" },
+          { value: "orgTypeLLP", text: "Limited liability partnership" },
+          { value: "orgTypeCharity", text: "Charity" },
+          { value: "orgTypeOverseas", text: "Overseas company" },
+          { value: "orgTypeOther", text: "Other" }
+        ]
+      }) }}
+
+      <details class="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">What counts as an overseas company?</span>
+        </summary>
+        <div class="govuk-details__text">
+          An overseas company is incorporated outside the UK and the registered office, head office or principal place of business is in the UK. This includes if the organisation is run out of domestic premises in the UK.
+        </div>
+      </details>
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

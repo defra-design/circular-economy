@@ -1,0 +1,372 @@
+/**
+ * Manage Account - create account prototype (signed-out screens).
+ *
+ * Screens a user sees while creating an account, before they are signed in.
+ *
+ * Views: app/views/Manage Account/prototype/create-account-1-0-0/
+ * URLs:  /manage-account/create-account-1-0-0/<page>
+ *
+ * Any view in the folder is served without a route. Forms post back to their
+ * own page unless branched below, as there are no further screens yet.
+ */
+const fs = require('fs')
+const path = require('path')
+
+const ID = 'create-account-1-0-0'
+const base = '/manage-account/' + ID + '/'
+const VIEW_ROOT = 'Manage Account/prototype/' + ID
+const VIEWS_DIR = path.join(__dirname, '..', 'views', VIEW_ROOT)
+
+// The pages built so far, for the built-pages list: every .html file except the
+// list itself and _-prefixed partials. The title comes from the page's heading,
+// so nothing needs maintaining by hand when a page is added.
+//
+// The list is numbered and those numbers are used to talk about the journey, so
+// they have to stay put. File creation time is not reliable for that (editing a
+// file with some tools replaces it), so the pages built so far are pinned here
+// in the order they were built. A page not listed yet goes after them, oldest
+// first - add it here once it has a number you want to keep.
+const PAGE_ORDER = [
+  'select-your-organisation-type',
+  'you-do-not-need-to-create-an-account',
+  'sign-in',
+  'enter-your-email-address',
+  'enter-verification-code',
+  'create-account-password',
+  'waste-organisation-tasks',
+  'what-is-your-company-number',
+  'confirm-your-organisation-details',
+  'what-is-your-trading-name',
+  'what-is-your-business-address',
+  'select-your-business-address',
+  'where-in-the-uk-is-your-organisation-based',
+  'are-you-a-partner-in-your-organisation',
+  'their-details-and-role',
+  'what-is-your-role-in-the-organisation-as-shown-on-companies-house',
+  'your-details-and-role-reg-ch',
+  'your-details-and-role',
+  'approved-person-added',
+  'approved-person-added-loop',
+  'do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation',
+  'delegate-details-and-role',
+  'delegate-person-added',
+  'compliance-scheme-add',
+  'compliance-scheme-confirm',
+  'compliance-scheme-main-contact',
+  'check-your-answers',
+  'confirmation-success',
+  'confirmation-success-delegate',
+  'confirmation-success-approved-person',
+  'confirmation-success-approved-person-delegate',
+  'confirmation-success-non-approved-person',
+  'confirmation-success-non-approved-person-delegate',
+  'start'
+]
+
+function listPages () {
+  const rank = (name) => { const i = PAGE_ORDER.indexOf(name); return i === -1 ? PAGE_ORDER.length : i }
+  return fs.readdirSync(VIEWS_DIR)
+    .filter((f) => f.endsWith('.html') && f !== 'built-pages.html' && !f.startsWith('_'))
+    .map((f) => ({ f, name: f.replace(/\.html$/, ''), born: fs.statSync(path.join(VIEWS_DIR, f)).birthtimeMs }))
+    .sort((a, b) => rank(a.name) - rank(b.name) || a.born - b.born)
+    .map(({ f, name }) => {
+      const src = fs.readFileSync(path.join(VIEWS_DIR, f), 'utf8')
+      const match = src.match(/set heading\s*=\s*"([^"]*)"/) || src.match(/<title[^>]*>([^<]*)<\/title>/i)
+      return { file: name, title: match ? match[1].trim() : name }
+    })
+}
+
+// People on the Companies House record who can be an approved person. Shared by
+// the page where the user picks themselves and the loop for adding others.
+const PEOPLE = [
+  'Bob Mould – director',
+  'Priya Nair – director',
+  'Callum Reid – director',
+  'Helen Okafor – company secretary',
+  'Margaret Whitlock – director and company secretary',
+  'Tomasz Kowalski – director'
+]
+// Compliance schemes on the public register, in the order they are listed.
+const SCHEME_NAMES = [
+  'Avask',
+  'Beyondly',
+  'Biffpack',
+  'Comply With Clarity',
+  'Ecosurety (EA)',
+  'ERP UK',
+  'Kite Environmental Solutions',
+  'Packcare',
+  'Paperpak',
+  'Recycling Lives Compliance Services Ltd',
+  'REPIC',
+  'Smart Comply (EA)',
+  'Valpak Limited',
+  'Veolia - EA',
+  'Wastepack Northern Ireland (NIEA)',
+  'Valpak Scotland',
+  'Scotpak',
+  'Wastepack'
+]
+const SCHEMES = SCHEME_NAMES.map((text) => ({ value: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), text }))
+// Biffpack is the example choice on the confirm page until one has been picked.
+const DEFAULT_SCHEME = 'Biffpack'
+
+// The summary page shows Bob as approved person 1 until the user has picked
+// someone themselves.
+const DEFAULT_APPROVED_PERSON = PEOPLE[0]
+
+// Everyone already added as an approved person: the user's own pick plus any
+// added through the loop.
+const addedPeople = (data) => [data.nameAndRole || DEFAULT_APPROVED_PERSON].concat(data.approvedPeopleAdded || [])
+
+// "Bill Mill – company secretary" -> { firstName, lastName, role } as the
+// approved person summary shows them.
+function parsePerson (nameAndRole) {
+  const [name, role] = nameAndRole.split(' – ')
+  const [firstName, ...rest] = name.split(' ')
+  return { firstName, lastName: rest.join(' '), role: role.charAt(0).toUpperCase() + role.slice(1) }
+}
+
+// Everyone shown on the summary page: the user's own pick (or the default
+// until they have made one), then each person added through the loop, with
+// example contact details wherever none were entered.
+function approvedPeople (data) {
+  const first = parsePerson(data.nameAndRole || DEFAULT_APPROVED_PERSON)
+  return [Object.assign(first, {
+    email: data.email || first.firstName + '@example.com',
+    telephone: data.telephone || '02222777777'
+  })].concat(data.approvedPeopleRecords || [])
+}
+
+// Delegates entered so far, or an example so pages that list them are never empty.
+const delegatesOrExample = (data) => (data.delegates || []).length ? data.delegates : [{
+  firstName: 'Zoe', lastName: 'Zed', email: 'zoe@example.com', telephone: '06666777555', role: 'Waste reporting manager'
+}]
+
+// Approved people nominated by the user (those added through the loop), or an
+// example so pages that list them are never empty.
+const nominatedApprovedPeople = (data) => (data.approvedPeopleRecords || []).length ? data.approvedPeopleRecords : [{
+  firstName: 'Bill', lastName: 'Mill', email: 'bill@example.com'
+}]
+
+// Which of the six confirmation pages to show, from what the user entered: an
+// approved person (the default until they answer otherwise) or not, whether
+// they nominated other approved people (the loop) and whether they nominated
+// delegates. Someone who is not an approved person always names one, on
+// their-details-and-role.
+function confirmationPage (data) {
+  const hasDelegate = (data.delegates || []).length > 0
+  if (data.isPartner === 'no') return hasDelegate ? 'confirmation-success-non-approved-person-delegate' : 'confirmation-success-non-approved-person'
+  const hasApprovedPerson = (data.approvedPeopleRecords || []).length > 0
+  if (hasApprovedPerson && hasDelegate) return 'confirmation-success-approved-person-delegate'
+  if (hasApprovedPerson) return 'confirmation-success-approved-person'
+  return hasDelegate ? 'confirmation-success-delegate' : 'confirmation-success'
+}
+
+// Locals for the loop page: only people not yet added, and the next person's number.
+const loopLocals = (data) => {
+  const added = addedPeople(data)
+  return { people: PEOPLE.filter((p) => added.indexOf(p) === -1), personNumber: added.length + 1 }
+}
+
+// The UK limited company journey is mostly linear: each of these pages goes
+// straight on to the next. The pages that branch are routed individually below.
+const NEXT = {
+  'enter-your-email-address': 'enter-verification-code',
+  'enter-verification-code': 'create-account-password',
+  'create-account-password': 'what-is-your-company-number',
+  'what-is-your-company-number': 'confirm-your-organisation-details',
+  'confirm-your-organisation-details': 'what-is-your-role-in-the-organisation-as-shown-on-companies-house',
+  'what-is-your-role-in-the-organisation-as-shown-on-companies-house': 'your-details-and-role-reg-ch',
+  'compliance-scheme-confirm': 'compliance-scheme-main-contact',
+  'compliance-scheme-main-contact': 'check-your-answers'
+}
+
+module.exports = function (router) {
+  Object.keys(NEXT).forEach((page) => {
+    router.post('/manage-account/' + ID + '/' + page, (req, res) => {
+      // Asking for a new code stays on the page.
+      if (req.body.sendNewCode) return res.redirect(req.originalUrl)
+      res.redirect(base + NEXT[page])
+    })
+  })
+
+  // Charities are not affected by packaging EPR, so they are told they do not need an account.
+  router.post('/manage-account/' + ID + '/select-your-organisation-type', (req, res) => {
+    // Nothing is selected on first entry, so continuing without a choice is an error.
+    if (!req.body.orgType) return res.render(VIEW_ROOT + '/select-your-organisation-type', { error: true })
+    if (req.body.orgType === 'orgTypeCharity') return res.redirect(base + 'you-do-not-need-to-create-an-account')
+    // The UK limited company journey: on to sign in. The other types have no journey yet.
+    if (req.body.orgType === 'orgTypeUKLtdCompaniesHouse') return res.redirect(base + 'sign-in')
+    res.redirect(req.originalUrl)
+  })
+
+  // The address select opens on a prompt rather than a real address, so an
+  // untouched form has to be rejected with an error.
+  router.post('/manage-account/' + ID + '/select-your-business-address', (req, res) => {
+    if (!req.body.address) return res.render(VIEW_ROOT + '/select-your-business-address', { error: true })
+    res.redirect(req.originalUrl)
+  })
+
+  // The name and role select opens on a prompt, so an untouched form is an error.
+  router.post('/manage-account/' + ID + '/your-details-and-role-reg-ch', (req, res) => {
+    if (!req.body.nameAndRole) return res.render(VIEW_ROOT + '/your-details-and-role-reg-ch', { error: true, people: PEOPLE })
+    res.redirect(base + 'approved-person-added')
+  })
+
+  router.get('/manage-account/' + ID + '/approved-person-added', (req, res) => {
+    res.render(VIEW_ROOT + '/approved-person-added', { approvedPeople: approvedPeople(req.session.data) })
+  })
+
+  // Nominating a delegate and/or compliance scheme. Both does the delegate
+  // first (see delegate-person-added) and the compliance scheme after.
+  router.post('/manage-account/' + ID + '/do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation', (req, res) => {
+    const choice = req.body.nominateDelegate
+    if (choice === 'delegate' || choice === 'both') return res.redirect(base + 'delegate-details-and-role')
+    if (choice === 'compliance-scheme') return res.redirect(base + 'compliance-scheme-add')
+    if (choice === 'no') return res.redirect(base + 'check-your-answers')
+    res.redirect(req.originalUrl)
+  })
+
+  // Delegates: each submission of the details page adds one and goes to the
+  // summary, where Yes comes back to a blank details page for the next.
+  // Blank fields fall back to example details so the summary is never empty.
+  router.post('/manage-account/' + ID + '/delegate-details-and-role', (req, res) => {
+    const d = req.session.data
+    const b = req.body
+    d.delegates = (d.delegates || []).concat({
+      firstName: b.delegateFirstName || 'Mo',
+      lastName: b.delegateLastName || 'Waters',
+      email: b.delegateEmail || 'mo@example.com',
+      telephone: b.delegateTelephone || '09999555777',
+      role: b.delegateRole || 'Waste operations manager'
+    })
+    res.redirect(base + 'delegate-person-added')
+  })
+
+  // The second delegate onwards is captioned with their number.
+  router.get('/manage-account/' + ID + '/delegate-details-and-role', (req, res) => {
+    res.render(VIEW_ROOT + '/delegate-details-and-role', { delegateNumber: (req.session.data.delegates || []).length + 1 })
+  })
+
+  router.get('/manage-account/' + ID + '/delegate-person-added', (req, res) => {
+    res.render(VIEW_ROOT + '/delegate-person-added', { delegates: req.session.data.delegates || [] })
+  })
+  router.post('/manage-account/' + ID + '/delegate-person-added', (req, res) => {
+    if (req.body.addAnotherDelegate === 'yes') return res.redirect(base + 'delegate-details-and-role')
+    if (req.body.addAnotherDelegate === 'no') {
+      // Both goes on to the compliance scheme; a delegate alone is done.
+      return res.redirect(base + (req.session.data.nominateDelegate === 'both' ? 'compliance-scheme-add' : 'check-your-answers'))
+    }
+    res.redirect(req.originalUrl)
+  })
+
+  router.post('/manage-account/' + ID + '/compliance-scheme-add', (req, res) => res.redirect(base + 'compliance-scheme-confirm'))
+
+  router.get('/manage-account/' + ID + '/compliance-scheme-confirm', (req, res) => {
+    const chosen = SCHEMES.find((x) => x.value === req.session.data.complianceScheme)
+    res.render(VIEW_ROOT + '/compliance-scheme-confirm', { schemeName: chosen ? chosen.text : DEFAULT_SCHEME })
+  })
+
+  // The approved people entered so far can be the compliance scheme's main
+  // contact, plus the delegates when both were nominated.
+  router.get('/manage-account/' + ID + '/compliance-scheme-main-contact', (req, res) => {
+    const d = req.session.data
+    const delegates = d.nominateDelegate === 'both' ? (d.delegates || []) : []
+    const names = approvedPeople(d).concat(delegates).map((x) => x.firstName + ' ' + x.lastName)
+    res.render(VIEW_ROOT + '/compliance-scheme-main-contact', { contacts: names.filter((n, i) => names.indexOf(n) === i) })
+  })
+
+  router.post('/manage-account/' + ID + '/check-your-answers', (req, res) => res.redirect(base + confirmationPage(req.session.data)))
+
+  // Everything entered through the journey, for the final check. Delegates fall
+  // back to an example so the section is never empty.
+  router.get('/manage-account/' + ID + '/check-your-answers', (req, res) => {
+    const d = req.session.data
+    // A compliance scheme section only when one was nominated; no delegate section
+    // when none were captured.
+    const nominatedScheme = d.nominateDelegate === 'compliance-scheme' || d.nominateDelegate === 'both'
+    const chosen = SCHEMES.find((x) => x.value === d.complianceScheme)
+    res.render(VIEW_ROOT + '/check-your-answers', {
+      approvedPeopleList: approvedPeople(d),
+      delegateList: d.delegates || [],
+      complianceScheme: nominatedScheme ? {
+        name: chosen ? chosen.text : DEFAULT_SCHEME,
+        mainContact: !d.mainContact ? 'Not provided' : d.mainContact === 'no-preference' ? 'No preference' : d.mainContact
+      } : null
+    })
+  })
+
+  // Confirmation for an approved person who nominated another approved person.
+  // Those are the people added through the loop, or an example if none were.
+  router.get('/manage-account/' + ID + '/confirmation-success-approved-person', (req, res) => {
+    res.render(VIEW_ROOT + '/confirmation-success-approved-person', { nominatedList: nominatedApprovedPeople(req.session.data) })
+  })
+
+  // Confirmations for someone who is not an approved person, who gave an approved
+  // person's details on their-details-and-role (or an example if they did not).
+  // The delegate variation also names the delegates they nominated.
+  const nonApprovedLocals = (d) => ({
+    approvedPerson: d.theirFirstName || d.theirLastName
+      ? { firstName: d.theirFirstName, lastName: d.theirLastName, email: d.theirEmail || 'approved@example.com' }
+      : { firstName: 'Bill', lastName: 'Mill', email: 'bill@example.com' },
+    delegateList: delegatesOrExample(d)
+  })
+  router.get('/manage-account/' + ID + '/confirmation-success-non-approved-person', (req, res) => {
+    res.render(VIEW_ROOT + '/confirmation-success-non-approved-person', nonApprovedLocals(req.session.data))
+  })
+  router.get('/manage-account/' + ID + '/confirmation-success-non-approved-person-delegate', (req, res) => {
+    res.render(VIEW_ROOT + '/confirmation-success-non-approved-person-delegate', nonApprovedLocals(req.session.data))
+  })
+
+  // Confirmation for an approved person who nominated both.
+  router.get('/manage-account/' + ID + '/confirmation-success-approved-person-delegate', (req, res) => {
+    const d = req.session.data
+    res.render(VIEW_ROOT + '/confirmation-success-approved-person-delegate', {
+      nominatedList: nominatedApprovedPeople(d),
+      delegateList: delegatesOrExample(d)
+    })
+  })
+
+  // Confirmation for an approved person who nominated a delegate.
+  router.get('/manage-account/' + ID + '/confirmation-success-delegate', (req, res) => {
+    res.render(VIEW_ROOT + '/confirmation-success-delegate', { delegateList: delegatesOrExample(req.session.data) })
+  })
+
+  // Yes on the summary page loops round to add another approved person.
+  router.post('/manage-account/' + ID + '/approved-person-added', (req, res) => {
+    if (req.body.addAnotherApprovedPerson === 'yes') return res.redirect(base + 'approved-person-added-loop')
+    if (req.body.addAnotherApprovedPerson === 'no') return res.redirect(base + 'do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation')
+    res.redirect(req.originalUrl)
+  })
+
+  // Each pass through the loop offers only the people not yet added, and
+  // records the one chosen. The select opens on a prompt, so an untouched form
+  // is an error.
+  router.get('/manage-account/' + ID + '/approved-person-added-loop', (req, res) => {
+    res.render(VIEW_ROOT + '/approved-person-added-loop', loopLocals(req.session.data))
+  })
+  router.post('/manage-account/' + ID + '/approved-person-added-loop', (req, res) => {
+    const d = req.session.data
+    if (!req.body.loopNameAndRole) return res.render(VIEW_ROOT + '/approved-person-added-loop', Object.assign(loopLocals(d), { error: true }))
+    const person = parsePerson(req.body.loopNameAndRole)
+    d.approvedPeopleAdded = (d.approvedPeopleAdded || []).concat(req.body.loopNameAndRole)
+    d.approvedPeopleRecords = (d.approvedPeopleRecords || []).concat(Object.assign(person, {
+      email: req.body.loopEmail || person.firstName + '@example.com',
+      telephone: req.body.loopTelephone || '06666777555'
+    }))
+    res.redirect(base + 'approved-person-added')
+  })
+
+  router.post('/manage-account/' + ID + '/:page', (req, res) => res.redirect(req.originalUrl))
+
+  router.get('/manage-account/' + ID + '{/:page}', (req, res, next) => {
+    // The bare URL shows the list of built pages.
+    if (!req.params.page) return res.redirect(base + 'built-pages')
+    const page = req.params.page.replace(/\.html$/, '')
+    res.render(VIEW_ROOT + '/' + page, { pages: listPages(), people: PEOPLE, schemes: SCHEMES }, (err, html) => {
+      if (err) return next()
+      res.send(html)
+    })
+  })
+}

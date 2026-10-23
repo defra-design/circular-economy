@@ -1,0 +1,60 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Your details and role" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{# Companies House organisations pick their name and role from those on the
+   record. your-details-and-role is the version where they type them. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select your name and role", href: "#nameAndRole" }]
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="/manage-account/create-account-1-0-0/your-details-and-role-reg-ch" novalidate>
+
+      {# Opens on a prompt, not a real person, so a choice has to be made. #}
+      {% set personItems = [{ value: "", text: "Choose your name and role", selected: true }] %}
+      {% for person in people %}
+        {% set personItems = (personItems.push({ value: person, text: person, selected: data['nameAndRole'] == person }), personItems) %}
+      {% endfor %}
+
+      {{ govukSelect({
+        label: { text: "Your name and role", classes: "govuk-visually-hidden" },
+        hint: { text: "Select your name and role from those in your organisation that can be an approved person." },
+        id: "nameAndRole",
+        name: "nameAndRole",
+        classes: "govuk-!-width-two-thirds",
+        items: personItems,
+        errorMessage: { text: "Select your name and role" } if error
+      }) }}
+
+      {{ govukInsetText({
+        html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number" },
+        id: "telephone",
+        name: "telephone",
+        type: "tel",
+        autocomplete: "tel",
+        classes: "govuk-input--width-20",
+        value: data['telephone']
+      }) }}
+
+      {{ govukInsetText({
+        text: "We may also contact you by email. We’ll use the email you’ve already provided and verified."
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -35,15 +35,17 @@ error monitoring, build pipelines, test suites — unless asked.
 
 ## Stack
 
-- GOV.UK Prototype Kit 13.x
-- GOV.UK Frontend **5.x** — pinned to 5.11.0
+- GOV.UK Prototype Kit 14.x (Express 5)
+- GOV.UK Frontend **6.x** — pinned to 6.5.1
 - Nunjucks templates with a **`.html`** extension, not `.njk`
 - Express routes in `app/routes/`
 
-`@govuk-prototype-kit/common-templates` is held at 2.0.1 because 3.x requires
-GOV.UK Frontend 6. Don't let `npm update` drag either past those pins without a
-deliberate decision to move to Frontend 6 — 6.x renames classes and is a
-breaking change for every existing page.
+The repo moved from Frontend 5.11.0 (kit 13.20.2, common-templates 2.0.1) to
+Frontend 6 to get the interruption panel, which first shipped in 6.4.0.
+`@govuk-prototype-kit/common-templates` is held at 3.0.1, which needs Frontend
+6. Don't let `npm update` move any of these without a deliberate decision.
+Express 5 route paths need the `{/:page}` form for an optional parameter, not
+`/:page?`.
 
 ## Folder structure
 
@@ -255,9 +257,9 @@ Rules:
 Follow the [GOV.UK Design System](https://design-system.service.gov.uk) and the
 [GOV.UK Service Standard](https://www.gov.uk/service-manual/service-standard).
 
-- **Frontend 5.x macros only.** Import macros
+- **Frontend 6.x macros only.** Import macros
   (`{% from "govuk/components/button/macro.njk" import govukButton %}`) rather
-  than hand-writing component markup. Don't copy markup from Frontend 6 docs —
+  than hand-writing component markup. Don't copy markup from Frontend 5 docs —
   the class names differ.
 - Use published components and patterns as they are. If something genuinely
   isn't covered, say what was tried and why it didn't fit rather than inventing

@@ -102,6 +102,6 @@ default and published one file at a time by allowlisting it in
 ## Standards
 
 Built with the [GOV.UK Prototype Kit](https://prototype-kit.service.gov.uk)
-13.x and [GOV.UK Frontend](https://frontend.design-system.service.gov.uk) 5.x,
+14.x and [GOV.UK Frontend](https://frontend.design-system.service.gov.uk) 6.x,
 following the [GOV.UK Design System](https://design-system.service.gov.uk) and
 the [GOV.UK Service Standard](https://www.gov.uk/service-manual/service-standard).

@@ -1,0 +1,27 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Manage your waste organisation profile" %}
+
+{# Placeholder start page: content is dummy text. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">{{ heading }}</h1>
+
+    <p class="govuk-body">Use this service to create an account and set up your organisation’s waste profile.</p>
+
+    <p class="govuk-body">You’ll be asked about:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation</li>
+      <li>the approved person for your organisation</li>
+      <li>anyone you want to nominate to act on your behalf</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/manage-account/create-account-1-0-0/select-your-organisation-type",
+      isStartButton: true
+    }) }}
+  </div>
+</div>
+{% endblock %}

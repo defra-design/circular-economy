@@ -1,0 +1,56 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Confirm your organisation details" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Check these details from Companies House are correct.</p>
+
+    {% set keyClasses = "govuk-!-font-weight-regular" %}
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Organisation name", classes: keyClasses },
+          value: { text: "Direct Producer Ltd" }
+        },
+        {
+          key: { text: "Company number", classes: keyClasses },
+          value: { text: data['companyNumber'] or "12345678" }
+        },
+        {
+          key: { text: "Registered address", classes: keyClasses },
+          value: { html: "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" }
+        },
+        {
+          key: { text: "Organisation type", classes: keyClasses },
+          value: { text: "UK limited company" }
+        }
+      ]
+    }) }}
+
+    {{ govukInsetText({
+      html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
+    }) }}
+
+    <form method="POST" action="/manage-account/create-account-1-0-0/confirm-your-organisation-details" novalidate>
+
+      {{ govukInput({
+        label: { text: "Trading name (if different)" },
+        id: "tradingName",
+        name: "tradingName",
+        value: data['tradingName']
+      }) }}
+
+      <p class="govuk-body">
+        <a class="govuk-link" href="/manage-account/create-account-1-0-0/what-is-your-company-number">Change your company number if you entered it incorrectly</a>
+      </p>
+
+      {{ govukButton({ text: "Confirm and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
