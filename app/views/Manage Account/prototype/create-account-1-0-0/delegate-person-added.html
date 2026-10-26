@@ -17,7 +17,7 @@
     {% for delegate in delegates %}
       {% set n = loop.index %}
 
-      {# Telephone number before email. Remove and Change are card actions as every
+      {# Remove and Change are card actions as every
          field is on the one page, so the rows have no links of their own. #}
       {{ govukSummaryList({
         card: {
@@ -28,10 +28,9 @@
           ] }
         },
         rows: [
-          { key: { text: "First name", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.firstName } },
-          { key: { text: "Last name", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.lastName } },
-          { key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.telephone } },
+          { key: { text: "Name", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.firstName + " " + delegate.lastName } },
           { key: { text: "Email", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.email } },
+          { key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.telephone } },
           { key: { text: "Role", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.role } }
         ]
       }) }}

@@ -32,10 +32,9 @@
           actions: { items: cardActions }
         },
         rows: [
-          { key: { text: "First name", classes: "govuk-!-font-weight-regular" }, value: { text: person.firstName } },
-          { key: { text: "Last name", classes: "govuk-!-font-weight-regular" }, value: { text: person.lastName } },
-          { key: { text: "Email", classes: "govuk-!-font-weight-regular" }, value: { text: person.email } },
+          { key: { text: "Name", classes: "govuk-!-font-weight-regular" }, value: { text: person.firstName + " " + person.lastName } },
           { key: { text: "Role", classes: "govuk-!-font-weight-regular" }, value: { text: person.role } },
+          { key: { text: "Email", classes: "govuk-!-font-weight-regular" }, value: { text: person.email } },
           { key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" }, value: { text: person.telephone } }
         ]
       }) }}

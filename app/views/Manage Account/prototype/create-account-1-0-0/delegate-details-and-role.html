@@ -33,21 +33,21 @@
       }) }}
 
       {{ govukInput({
-        label: { text: "Telephone number" },
-        id: "delegateTelephone",
-        name: "delegateTelephone",
-        value: editing.telephone if editing,
-        type: "tel",
-        classes: "govuk-input--width-20"
-      }) }}
-
-      {{ govukInput({
         label: { text: "Email" },
         id: "delegateEmail",
         name: "delegateEmail",
         value: editing.email if editing,
         type: "email",
         spellcheck: false,
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number" },
+        id: "delegateTelephone",
+        name: "delegateTelephone",
+        value: editing.telephone if editing,
+        type: "tel",
         classes: "govuk-input--width-20"
       }) }}
 
