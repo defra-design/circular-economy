@@ -13,13 +13,13 @@
       navigation: [
         { href: "/manage-account/create-account-1-0-0/waste-organisation-tasks", text: "Home" },
         { href: "#", text: "Manage account", active: true },
-        { href: "/manage-account/create-account-1-0-0/sign-in", text: "Sign out" }
+        { href: "/manage-account/create-account-1-0-0/one-login", text: "Sign out" }
       ]
     }) }}
   {% elif signedIn %}
     {{ govukServiceNavigation({
       serviceName: serviceName,
-      navigation: [{ href: "/manage-account/create-account-1-0-0/sign-in", text: "Sign out" }]
+      navigation: [{ href: "/manage-account/create-account-1-0-0/one-login", text: "Sign out" }]
     }) }}
   {% else %}
     {{ govukServiceNavigation({ serviceName: serviceName }) }}

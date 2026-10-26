@@ -15,42 +15,28 @@
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
     {% for person in approvedPeople %}
-      {# Person 1 is edited on the pages that collected their details; anyone
-         added later is edited by going round the loop again. #}
+      {# Person 1 is the user's own pick, edited on the page that collected it, and
+         can't be removed. Anyone added later is changed by going round the loop
+         again and can be removed. Every field is on those pages, so the rows have
+         no links of their own. #}
       {% set n = loop.index %}
-      {% set detailsHref = base + ("your-details-and-role-reg-ch" if n == 1 else "approved-person-added-loop") %}
-      {% set emailHref = base + ("enter-your-email-address" if n == 1 else "approved-person-added-loop") %}
-      {% set roleHref = base + ("what-is-your-role-in-the-organisation-as-shown-on-companies-house" if n == 1 else "approved-person-added-loop") %}
-
-      <h2 class="govuk-heading-m">Approved person {{ n }}</h2>
+      {% set changeHref = base + ("your-details-and-role-reg-ch" if n == 1 else "approved-person-added-loop") %}
+      {% set cardActions = [{ href: changeHref, text: "Change" }] if n == 1 else [
+        { href: base + "remove-approved-person/" + n, text: "Remove" },
+        { href: changeHref, text: "Change" }
+      ] %}
 
       {{ govukSummaryList({
+        card: {
+          title: { text: "Approved person " + n },
+          actions: { items: cardActions }
+        },
         rows: [
-          {
-            key: { text: "First name", classes: "govuk-!-font-weight-regular" },
-            value: { text: person.firstName },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "first name of approved person " + n }] }
-          },
-          {
-            key: { text: "Last name", classes: "govuk-!-font-weight-regular" },
-            value: { text: person.lastName },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "last name of approved person " + n }] }
-          },
-          {
-            key: { text: "Email", classes: "govuk-!-font-weight-regular" },
-            value: { text: person.email },
-            actions: { items: [{ href: emailHref, text: "Change", visuallyHiddenText: "email of approved person " + n }] }
-          },
-          {
-            key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" },
-            value: { text: person.telephone },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "telephone number of approved person " + n }] }
-          },
-          {
-            key: { text: "Role", classes: "govuk-!-font-weight-regular" },
-            value: { text: person.role },
-            actions: { items: [{ href: roleHref, text: "Change", visuallyHiddenText: "role of approved person " + n }] }
-          }
+          { key: { text: "First name", classes: "govuk-!-font-weight-regular" }, value: { text: person.firstName } },
+          { key: { text: "Last name", classes: "govuk-!-font-weight-regular" }, value: { text: person.lastName } },
+          { key: { text: "Email", classes: "govuk-!-font-weight-regular" }, value: { text: person.email } },
+          { key: { text: "Role", classes: "govuk-!-font-weight-regular" }, value: { text: person.role } },
+          { key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" }, value: { text: person.telephone } }
         ]
       }) }}
     {% endfor %}

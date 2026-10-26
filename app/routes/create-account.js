@@ -29,7 +29,7 @@ const VIEWS_DIR = path.join(__dirname, '..', 'views', VIEW_ROOT)
 const PAGE_ORDER = [
   'select-your-organisation-type',
   'you-do-not-need-to-create-an-account',
-  'sign-in',
+  'one-login',
   'enter-your-email-address',
   'enter-verification-code',
   'create-account-password',
@@ -202,8 +202,8 @@ module.exports = function (router) {
     // Nothing is selected on first entry, so continuing without a choice is an error.
     if (!req.body.orgType) return res.render(VIEW_ROOT + '/select-your-organisation-type', { error: true })
     if (req.body.orgType === 'orgTypeCharity') return res.redirect(base + 'you-do-not-need-to-create-an-account')
-    // The UK limited company journey: on to sign in. The other types have no journey yet.
-    if (req.body.orgType === 'orgTypeUKLtdCompaniesHouse') return res.redirect(base + 'sign-in')
+    // The UK limited company journey: on to GOV.UK One Login. The other types have no journey yet.
+    if (req.body.orgType === 'orgTypeUKLtdCompaniesHouse') return res.redirect(base + 'one-login')
     res.redirect(req.originalUrl)
   })
 
@@ -281,9 +281,9 @@ module.exports = function (router) {
   router.get('/manage-account/' + ID + '/delegate-person-added', (req, res) => {
     res.render(VIEW_ROOT + '/delegate-person-added', { delegates: req.session.data.delegates || [] })
   })
-  // The card's Delete action. Delegates after the one removed move up a number.
+  // The card's Remove action. Delegates after the one removed move up a number.
   // With none left there is nothing to summarise, so go back to add one.
-  router.get('/manage-account/' + ID + '/delete-delegate/:number', (req, res) => {
+  router.get('/manage-account/' + ID + '/remove-delegate/:number', (req, res) => {
     const d = req.session.data
     const index = parseInt(req.params.number, 10) - 1
     d.delegates = (d.delegates || []).filter((x, i) => i !== index)
@@ -369,6 +369,18 @@ module.exports = function (router) {
   // Confirmation for an approved person who nominated a delegate.
   router.get('/manage-account/' + ID + '/confirmation-success-delegate', (req, res) => {
     res.render(VIEW_ROOT + '/confirmation-success-delegate', { delegateList: delegatesOrExample(req.session.data) })
+  })
+
+  // The card's Remove action. Approved person 1 is the user's own pick, so only
+  // the people added through the loop (number 2 onwards) can be removed.
+  router.get('/manage-account/' + ID + '/remove-approved-person/:number', (req, res) => {
+    const d = req.session.data
+    const index = parseInt(req.params.number, 10) - 2
+    if (index >= 0) {
+      d.approvedPeopleAdded = (d.approvedPeopleAdded || []).filter((x, i) => i !== index)
+      d.approvedPeopleRecords = (d.approvedPeopleRecords || []).filter((x, i) => i !== index)
+    }
+    res.redirect(base + 'approved-person-added')
   })
 
   // Yes on the summary page loops round to add another approved person.
