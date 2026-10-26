@@ -24,9 +24,28 @@
     <span class="govuk-caption-l">W&amp;CE Manage Account</span>
     <h1 class="govuk-heading-l">Manage Account prototype</h1>
 
-    <p class="govuk-body">
-      <a class="govuk-link" href="/manage-account/create-account-1-0-0/start">Create account 1.0.0</a>
-    </p>
+    {# Hand-maintained like the version cards: the date and status are not derived. #}
+    {{ govukSummaryList({
+      card: { title: { text: "Create account v1-0-0" } },
+      rows: [
+        {
+          key: { text: "Date edited" },
+          value: { text: "23 October 2026" }
+        },
+        {
+          key: { text: "Status" },
+          value: { html: govukTag({ text: "DESIGN", classes: "govuk-tag--blue" }) }
+        },
+        {
+          key: { text: "Prototype" },
+          value: { html: '<a class="govuk-link" href="/manage-account/create-account-1-0-0/start">Open v1-0-0</a>' }
+        },
+        {
+          key: { text: "What's in it" },
+          value: { text: "Create organisation account." }
+        }
+      ]
+    }) }}
 
     {% call govukDetails({ summaryText: "Archived prototypes" }) %}
       <p class="govuk-body">

@@ -5,7 +5,8 @@
 
 {% set base = "/manage-account/create-account-1-0-0/" %}
 
-{# approvedPeople is built in app/routes/create-account.js: approved person 1 is
+{# canAddAnother is false once everyone has been added, which hides the question.
+   approvedPeople is built in app/routes/create-account.js: approved person 1 is
    the user's own pick, each person added through approved-person-added-loop
    follows. Contact details fall back to examples until entered. #}
 {% block content %}
@@ -56,16 +57,19 @@
 
     <form method="POST" action="/manage-account/create-account-1-0-0/approved-person-added" novalidate>
 
-      {{ govukRadios({
-        name: "addAnotherApprovedPerson",
-        fieldset: {
-          legend: { text: "Do you want to add another approved person?", classes: "govuk-fieldset__legend--m" }
-        },
-        items: [
-          { value: "yes", text: "Yes" },
-          { value: "no", text: "No" }
-        ]
-      }) }}
+      {% if canAddAnother %}
+        {{ govukRadios({
+          name: "addAnotherApprovedPerson",
+          fieldset: {
+            legend: { text: "Do you want to add another approved person?", classes: "govuk-fieldset__legend--m" }
+          },
+          items: [
+            { value: "yes", text: "Yes" },
+            { value: "no", text: "No" }
+          ]
+        }) }}
+
+      {% endif %}
 
       {{ govukButton({ text: "Save and continue" }) }}
     </form>

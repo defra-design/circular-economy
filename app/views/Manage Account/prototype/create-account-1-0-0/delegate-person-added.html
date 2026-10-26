@@ -7,7 +7,8 @@
 {% set detailsHref = base + "delegate-details-and-role" %}
 
 {# Loop: delegate-details-and-role adds a delegate and lands here, and Yes goes
-   back to it for the next. `delegates` is supplied by app/routes/create-account.js. #}
+   back to it for the next. `delegates` is supplied by app/routes/create-account.js.
+   Each delegate is a summary card with Change and Delete as card actions. #}
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -16,35 +17,22 @@
     {% for delegate in delegates %}
       {% set n = loop.index %}
 
-      <h2 class="govuk-heading-m">Delegate {{ n }}</h2>
-
+      {# Telephone number before email. Change and Delete are card actions as every
+         field is on the one page, so the rows have no links of their own. #}
       {{ govukSummaryList({
+        card: {
+          title: { text: "Delegate " + n },
+          actions: { items: [
+            { href: detailsHref + "?edit=" + n, text: "Change" },
+            { href: base + "delete-delegate/" + n, text: "Delete" }
+          ] }
+        },
         rows: [
-          {
-            key: { text: "First name", classes: "govuk-!-font-weight-regular" },
-            value: { text: delegate.firstName },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "first name of delegate " + n }] }
-          },
-          {
-            key: { text: "Last name", classes: "govuk-!-font-weight-regular" },
-            value: { text: delegate.lastName },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "last name of delegate " + n }] }
-          },
-          {
-            key: { text: "Email", classes: "govuk-!-font-weight-regular" },
-            value: { text: delegate.email },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "email of delegate " + n }] }
-          },
-          {
-            key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" },
-            value: { text: delegate.telephone },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "telephone number of delegate " + n }] }
-          },
-          {
-            key: { text: "Role", classes: "govuk-!-font-weight-regular" },
-            value: { text: delegate.role },
-            actions: { items: [{ href: detailsHref, text: "Change", visuallyHiddenText: "role of delegate " + n }] }
-          }
+          { key: { text: "First name", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.firstName } },
+          { key: { text: "Last name", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.lastName } },
+          { key: { text: "Telephone number", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.telephone } },
+          { key: { text: "Email", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.email } },
+          { key: { text: "Role", classes: "govuk-!-font-weight-regular" }, value: { text: delegate.role } }
         ]
       }) }}
     {% endfor %}

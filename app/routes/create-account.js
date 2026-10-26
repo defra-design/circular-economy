@@ -60,7 +60,8 @@ const PAGE_ORDER = [
   'confirmation-success-approved-person-delegate',
   'confirmation-success-non-approved-person',
   'confirmation-success-non-approved-person-delegate',
-  'start'
+  'start',
+  'verification-email'
 ]
 
 function listPages () {
@@ -79,12 +80,12 @@ function listPages () {
 // People on the Companies House record who can be an approved person. Shared by
 // the page where the user picks themselves and the loop for adding others.
 const PEOPLE = [
-  'Bob Mould – director',
-  'Priya Nair – director',
-  'Callum Reid – director',
-  'Helen Okafor – company secretary',
-  'Margaret Whitlock – director and company secretary',
-  'Tomasz Kowalski – director'
+  'Bob Mould – Director',
+  'Priya Nair – Director',
+  'Callum Reid – Director',
+  'Helen Okafor – Company Secretary',
+  'Margaret Whitlock – Director and Company Secretary',
+  'Tomasz Kowalski – Director'
 ]
 // Compliance schemes on the public register, in the order they are listed.
 const SCHEME_NAMES = [
@@ -119,13 +120,18 @@ const DEFAULT_APPROVED_PERSON = PEOPLE[0]
 // added through the loop.
 const addedPeople = (data) => [data.nameAndRole || DEFAULT_APPROVED_PERSON].concat(data.approvedPeopleAdded || [])
 
-// "Bill Mill – company secretary" -> { firstName, lastName, role } as the
-// approved person summary shows them.
+// "Helen Okafor – Company Secretary" -> { firstName, lastName, role } as the
+// approved person summary shows them. The role is kept as written, as Companies
+// House capitalises it.
 function parsePerson (nameAndRole) {
   const [name, role] = nameAndRole.split(' – ')
   const [firstName, ...rest] = name.split(' ')
-  return { firstName, lastName: rest.join(' '), role: role.charAt(0).toUpperCase() + role.slice(1) }
+  return { firstName, lastName: rest.join(' '), role }
 }
+
+// The example address for a person with none entered, in the same pattern as the
+// default one: "Helen Okafor" -> helen-okafor@direct-producer.com.
+const emailFor = (person) => (person.firstName + ' ' + person.lastName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') + '@direct-producer.com'
 
 // Everyone shown on the summary page: the user's own pick (or the default
 // until they have made one), then each person added through the loop, with
@@ -133,7 +139,7 @@ function parsePerson (nameAndRole) {
 function approvedPeople (data) {
   const first = parsePerson(data.nameAndRole || DEFAULT_APPROVED_PERSON)
   return [Object.assign(first, {
-    email: data.email || first.firstName + '@example.com',
+    email: data.email || 'bob-mould@direct-producer.com',
     telephone: data.telephone || '02222777777'
   })].concat(data.approvedPeopleRecords || [])
 }
@@ -172,7 +178,7 @@ const loopLocals = (data) => {
 // The UK limited company journey is mostly linear: each of these pages goes
 // straight on to the next. The pages that branch are routed individually below.
 const NEXT = {
-  'enter-your-email-address': 'enter-verification-code',
+  'enter-your-email-address': 'verification-email',
   'enter-verification-code': 'create-account-password',
   'create-account-password': 'what-is-your-company-number',
   'what-is-your-company-number': 'confirm-your-organisation-details',
@@ -215,7 +221,12 @@ module.exports = function (router) {
   })
 
   router.get('/manage-account/' + ID + '/approved-person-added', (req, res) => {
-    res.render(VIEW_ROOT + '/approved-person-added', { approvedPeople: approvedPeople(req.session.data) })
+    // Once everyone on the Companies House record has been added there is no one
+    // left to choose, so the page stops asking about another.
+    res.render(VIEW_ROOT + '/approved-person-added', {
+      approvedPeople: approvedPeople(req.session.data),
+      canAddAnother: loopLocals(req.session.data).people.length > 0
+    })
   })
 
   // Nominating a delegate and/or compliance scheme. Both does the delegate
@@ -234,24 +245,51 @@ module.exports = function (router) {
   router.post('/manage-account/' + ID + '/delegate-details-and-role', (req, res) => {
     const d = req.session.data
     const b = req.body
-    d.delegates = (d.delegates || []).concat({
-      firstName: b.delegateFirstName || 'Mo',
-      lastName: b.delegateLastName || 'Waters',
-      email: b.delegateEmail || 'mo@example.com',
-      telephone: b.delegateTelephone || '09999555777',
-      role: b.delegateRole || 'Waste operations manager'
-    })
+    const index = parseInt(b.edit, 10) - 1
+    const existing = (d.delegates || [])[index]
+    // Changing a delegate keeps whatever was left blank; a new one falls back to examples.
+    const pick = (value, current, fallback) => value || (existing ? current : fallback)
+    const delegate = {
+      firstName: pick(b.delegateFirstName, existing && existing.firstName, 'Mo'),
+      lastName: pick(b.delegateLastName, existing && existing.lastName, 'Waters'),
+      email: pick(b.delegateEmail, existing && existing.email, 'mo@example.com'),
+      telephone: pick(b.delegateTelephone, existing && existing.telephone, '09999555777'),
+      role: pick(b.delegateRole, existing && existing.role, 'Waste operations manager')
+    }
+    if (existing) {
+      d.delegates[index] = delegate
+    } else {
+      d.delegates = (d.delegates || []).concat(delegate)
+    }
     res.redirect(base + 'delegate-person-added')
   })
 
   // The second delegate onwards is captioned with their number.
+  // The second delegate onwards is captioned with their number. Change on a
+  // delegate's card comes here with ?edit=<number> and shows their details.
   router.get('/manage-account/' + ID + '/delegate-details-and-role', (req, res) => {
-    res.render(VIEW_ROOT + '/delegate-details-and-role', { delegateNumber: (req.session.data.delegates || []).length + 1 })
+    const delegates = req.session.data.delegates || []
+    const editNumber = parseInt(req.query.edit, 10)
+    const editing = delegates[editNumber - 1]
+    res.render(VIEW_ROOT + '/delegate-details-and-role', {
+      delegateNumber: delegates.length + 1,
+      editNumber: editing ? editNumber : null,
+      editing
+    })
   })
 
   router.get('/manage-account/' + ID + '/delegate-person-added', (req, res) => {
     res.render(VIEW_ROOT + '/delegate-person-added', { delegates: req.session.data.delegates || [] })
   })
+  // The card's Delete action. Delegates after the one removed move up a number.
+  // With none left there is nothing to summarise, so go back to add one.
+  router.get('/manage-account/' + ID + '/delete-delegate/:number', (req, res) => {
+    const d = req.session.data
+    const index = parseInt(req.params.number, 10) - 1
+    d.delegates = (d.delegates || []).filter((x, i) => i !== index)
+    res.redirect(base + (d.delegates.length ? 'delegate-person-added' : 'delegate-details-and-role'))
+  })
+
   router.post('/manage-account/' + ID + '/delegate-person-added', (req, res) => {
     if (req.body.addAnotherDelegate === 'yes') return res.redirect(base + 'delegate-details-and-role')
     if (req.body.addAnotherDelegate === 'no') {
@@ -335,8 +373,11 @@ module.exports = function (router) {
 
   // Yes on the summary page loops round to add another approved person.
   router.post('/manage-account/' + ID + '/approved-person-added', (req, res) => {
+    const nominate = base + 'do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation'
+    // No question is asked once everyone has been added, so continuing goes on.
+    if (loopLocals(req.session.data).people.length === 0) return res.redirect(nominate)
     if (req.body.addAnotherApprovedPerson === 'yes') return res.redirect(base + 'approved-person-added-loop')
-    if (req.body.addAnotherApprovedPerson === 'no') return res.redirect(base + 'do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation')
+    if (req.body.addAnotherApprovedPerson === 'no') return res.redirect(nominate)
     res.redirect(req.originalUrl)
   })
 
@@ -348,15 +389,19 @@ module.exports = function (router) {
   })
   router.post('/manage-account/' + ID + '/approved-person-added-loop', (req, res) => {
     const d = req.session.data
-    if (!req.body.loopNameAndRole) return res.render(VIEW_ROOT + '/approved-person-added-loop', Object.assign(loopLocals(d), { error: true }))
-    const person = parsePerson(req.body.loopNameAndRole)
-    d.approvedPeopleAdded = (d.approvedPeopleAdded || []).concat(req.body.loopNameAndRole)
+    // With no name chosen, take the next person in the dropdown. If everyone
+    // has been added there is no one left to add.
+    const chosen = req.body.loopNameAndRole || loopLocals(d).people[0]
+    if (!chosen) return res.redirect(base + 'approved-person-added')
+    const person = parsePerson(chosen)
+    d.approvedPeopleAdded = (d.approvedPeopleAdded || []).concat(chosen)
     d.approvedPeopleRecords = (d.approvedPeopleRecords || []).concat(Object.assign(person, {
-      email: req.body.loopEmail || person.firstName + '@example.com',
+      email: req.body.loopEmail || emailFor(person),
       telephone: req.body.loopTelephone || '06666777555'
     }))
     res.redirect(base + 'approved-person-added')
   })
+
 
   router.post('/manage-account/' + ID + '/:page', (req, res) => res.redirect(req.originalUrl))
 
