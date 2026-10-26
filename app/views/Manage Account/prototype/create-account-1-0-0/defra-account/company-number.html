@@ -1,0 +1,37 @@
+{#
+  Added in v2-0-0. Without this the journey went from "is the organisation
+  registered with the following?" straight to an already-populated confirmation,
+  with no point at which the user gave the number it was supposedly looked up from.
+#}
+
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "What is the company registration number?" %}
+{% set primaryLabel = "Find the business or organisation" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">We will use this to look up the business or organisation's name and registered address from Companies House.</p>
+
+    <form method="POST" action="{{ action }}">
+      {{ govukInput({
+        label: { text: "Company registration number", classes: "govuk-label--s" },
+        hint: { text: "This is 8 characters, for example 12345678 or SC123456." },
+        id: "org-crn", name: "org-crn", value: data['org-crn'] or "12345678", classes: "govuk-!-width-one-half"
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "I do not know the company registration number",
+        html: '<p class="govuk-body">You can search for it on the <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">Companies House register (opens in a new tab)</a>.</p>'
+      }) }}
+
+      {% include "Manage Account/prototype/create-account-1-0-0/defra-account/_nav.html" %}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -21,7 +21,7 @@
     <form method="POST" action="/manage-account/create-account-1-0-0/approved-person-added-loop" novalidate>
 
       {# Opens on a prompt, not a real person, so a choice has to be made. #}
-      {% set personItems = [{ value: "", text: "Choose their name and role", selected: true }] %}
+      {% set personItems = [{ value: "", text: "Select their name and role", selected: true }] %}
       {% for person in people %}
         {% set personItems = (personItems.push({ value: person, text: person }), personItems) %}
       {% endfor %}

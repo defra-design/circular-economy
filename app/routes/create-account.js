@@ -188,6 +188,11 @@ const NEXT = {
   'compliance-scheme-main-contact': 'check-your-answers'
 }
 
+// The Defra ID account steps after One Login, in order. The pages are in
+// defra-account/ and are handed over to what-is-your-company-number at the end.
+const DEFRA_ACCOUNT_STEPS = ['account-type', 'what-we-need', 'your-name', 'your-postcode', 'registered-with', 'company-number', 'confirm-company', 'check-answers', 'account-created']
+const AFTER_DEFRA_ACCOUNT = base + 'what-is-your-company-number'
+
 module.exports = function (router) {
   Object.keys(NEXT).forEach((page) => {
     router.post('/manage-account/' + ID + '/' + page, (req, res) => {
@@ -195,6 +200,55 @@ module.exports = function (router) {
       if (req.body.sendNewCode) return res.redirect(req.originalUrl)
       res.redirect(base + NEXT[page])
     })
+  })
+
+  // Defra ID account creation, stepped through one page at a time after One Login.
+  // The page names are the files in defra-account/. Each step POSTs so what the
+  // user types is kept for the later pages. Skip and the last step hand over to
+  // the organisation questions.
+  const stepUrl = (n) => base + 'defra-account/' + n
+  const stepUrls = {}
+  DEFRA_ACCOUNT_STEPS.forEach((n, i) => { stepUrls[n] = stepUrl(i + 1) })
+  // Only a Companies House organisation has a number to enter and a company to
+  // confirm. Anyone answering charity or neither skips both.
+  const skipsCompanySteps = (req) => req.session.data['registered-with'] !== undefined &&
+    req.session.data['registered-with'] !== 'companies-house'
+
+  router.get('/manage-account/' + ID + '/defra-account/:step', (req, res) => {
+    const total = DEFRA_ACCOUNT_STEPS.length
+    let step = parseInt(req.params.step, 10)
+    if (isNaN(step) || step < 1) step = 1
+    if (step > total) return res.redirect(AFTER_DEFRA_ACCOUNT)
+    const isLast = step === total
+    const name = DEFRA_ACCOUNT_STEPS[step - 1]
+    // Back follows the branch the user came forward through.
+    let back = step === 1 ? base + 'one-login' : stepUrl(step - 1)
+    if (name === 'check-answers' && skipsCompanySteps(req)) back = stepUrls['registered-with']
+    res.render(VIEW_ROOT + '/defra-account/' + name, {
+      step,
+      total,
+      isLast,
+      action: stepUrl(step),
+      stepUrls,
+      back,
+      nextHref: isLast ? AFTER_DEFRA_ACCOUNT : stepUrl(step + 1),
+      skipHref: AFTER_DEFRA_ACCOUNT
+    })
+  })
+
+  router.post('/manage-account/' + ID + '/defra-account/:step', (req, res) => {
+    const d = req.session.data
+    let step = parseInt(req.params.step, 10)
+    if (isNaN(step) || step < 1) step = 1
+    const name = DEFRA_ACCOUNT_STEPS[step - 1]
+    // Simulate the Companies House lookup: the number given resolves to a name and address.
+    if (name === 'company-number') {
+      d['org-name'] = 'Direct Producer Ltd'
+      d['org-address'] = '123 Business Park\nUnit 4A\nReading\nBerkshire\nRG1 1AA'
+    }
+    if (name === 'registered-with' && skipsCompanySteps(req)) return res.redirect(stepUrls['check-answers'])
+    if (step >= DEFRA_ACCOUNT_STEPS.length) return res.redirect(AFTER_DEFRA_ACCOUNT)
+    res.redirect(stepUrl(step + 1))
   })
 
   // Charities are not affected by packaging EPR, so they are told they do not need an account.

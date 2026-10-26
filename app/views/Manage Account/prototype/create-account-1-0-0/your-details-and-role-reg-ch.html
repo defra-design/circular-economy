@@ -20,7 +20,7 @@
     <form method="POST" action="/manage-account/create-account-1-0-0/your-details-and-role-reg-ch" novalidate>
 
       {# Opens on a prompt, not a real person, so a choice has to be made. #}
-      {% set personItems = [{ value: "", text: "Choose your name and role", selected: true }] %}
+      {% set personItems = [{ value: "", text: "Select your name and role", selected: true }] %}
       {% for person in people %}
         {% set personItems = (personItems.push({ value: person, text: person, selected: data['nameAndRole'] == person }), personItems) %}
       {% endfor %}
