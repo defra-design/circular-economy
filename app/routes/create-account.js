@@ -35,6 +35,8 @@ const PAGE_ORDER = [
   'create-account-password',
   'waste-organisation-tasks',
   'what-is-your-company-number',
+  'companies-house-unavailable',
+  'enter-your-organisation-details',
   'confirm-your-organisation-details',
   'what-is-your-trading-name',
   'what-is-your-business-address',
@@ -194,6 +196,19 @@ const DEFRA_ACCOUNT_STEPS = ['account-type', 'what-we-need', 'your-name', 'your-
 const AFTER_DEFRA_ACCOUNT = base + 'what-is-your-company-number'
 
 module.exports = function (router) {
+  // Companies House is down: simulated by entering 99999999, so the lookup
+  // cannot run and the user is offered manual entry. Registered before NEXT
+  // so it wins over the normal hand-on to confirm-your-organisation-details.
+  router.post('/manage-account/' + ID + '/what-is-your-company-number', (req, res, next) => {
+    if ((req.body.companyNumber || '').trim() !== '99999999') return next()
+    res.redirect(base + 'companies-house-unavailable')
+  })
+
+  // Manual entry carries on to the same page the lookup would have.
+  router.post('/manage-account/' + ID + '/enter-your-organisation-details', (req, res) => {
+    res.redirect(base + NEXT['confirm-your-organisation-details'])
+  })
+
   Object.keys(NEXT).forEach((page) => {
     router.post('/manage-account/' + ID + '/' + page, (req, res) => {
       // Asking for a new code stays on the page.
@@ -267,6 +282,9 @@ module.exports = function (router) {
     if (!req.body.address) return res.render(VIEW_ROOT + '/select-your-business-address', { error: true })
     res.redirect(req.originalUrl)
   })
+
+  // Manual address entry has no next screen yet, so it stays on the page.
+  router.post('/manage-account/' + ID + '/address-entry', (req, res) => res.redirect(req.originalUrl))
 
   // The name and role select opens on a prompt, so an untouched form is an error.
   router.post('/manage-account/' + ID + '/your-details-and-role-reg-ch', (req, res) => {

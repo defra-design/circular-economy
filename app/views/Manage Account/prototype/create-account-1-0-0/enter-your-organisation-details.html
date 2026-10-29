@@ -1,0 +1,86 @@
+{% extends "Manage Account/prototype/create-account-1-0-0/_layout.html" %}
+{% set heading = "Enter your organisation details" %}
+{% set signedIn = true %}
+{% set back = "/manage-account/create-account-1-0-0/companies-house-unavailable" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Enter your organisation's name and registered address as they appear at Companies House.</p>
+
+    <form method="POST" action="/manage-account/create-account-1-0-0/enter-your-organisation-details" novalidate>
+
+      {{ govukInput({
+        label: { text: "Organisation name" },
+        id: "orgName",
+        name: "orgName",
+        autocomplete: "organization",
+        value: data['orgName']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Company number" },
+        hint: { text: "For example 12345678 or SC123456." },
+        id: "companyNumber",
+        name: "companyNumber",
+        classes: "govuk-input--width-20",
+        spellcheck: false,
+        value: data['companyNumber']
+      }) }}
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">Registered address</h2>
+        </legend>
+
+        {{ govukInput({
+          label: { text: "Address line 1" },
+          id: "addressLine1",
+          name: "addressLine1",
+          autocomplete: "address-line1",
+          value: data['addressLine1']
+        }) }}
+
+        {{ govukInput({
+          label: { text: "Address line 2 (optional)" },
+          id: "addressLine2",
+          name: "addressLine2",
+          autocomplete: "address-line2",
+          value: data['addressLine2']
+        }) }}
+
+        {{ govukInput({
+          label: { text: "Town or city" },
+          id: "addressTown",
+          name: "addressTown",
+          classes: "govuk-!-width-two-thirds",
+          autocomplete: "address-level2",
+          value: data['addressTown']
+        }) }}
+
+        {{ govukInput({
+          label: { text: "County (optional)" },
+          id: "addressCounty",
+          name: "addressCounty",
+          classes: "govuk-!-width-two-thirds",
+          value: data['addressCounty']
+        }) }}
+
+        {{ govukInput({
+          label: { text: "Postcode" },
+          id: "addressPostcode",
+          name: "addressPostcode",
+          classes: "govuk-input--width-10",
+          autocomplete: "postal-code",
+          spellcheck: false,
+          value: data['addressPostcode']
+        }) }}
+      </fieldset>
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
