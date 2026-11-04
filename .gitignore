@@ -6,6 +6,10 @@ node_modules/
 .env
 migrate.log
 
+# Local reference images - a scratch folder to drop images into while working.
+# Never committed or published; stays on your machine only.
+/reference/
+
 # General ignores
 .DS_Store
 .idea

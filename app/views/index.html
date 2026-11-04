@@ -20,85 +20,58 @@
     <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
 
     <p class="govuk-body-l">
-      The cross-cutting design work for Waste and Circular Economy — what sits
-      outside any one W&amp;CE service.
+      The cross-cutting design work for Waste and Circular Economy (W&amp;CE) —
+      the layer that sits outside any one service.
     </p>
 
     <p class="govuk-body">
-      The services themselves — Packaging EPR, Batteries, WEEE, reprocessors and
-      exporters (ReEx), Digital Waste Tracking, permitting and waste carriers —
-      are prototyped in their own repos. What lands here is the layer they all
-      share: the account and identity a user brings to every service, the
-      organisation record they read from, and the capabilities the regulator
-      needs across the whole estate.
-    </p>
-
-    <p class="govuk-body">
-      This is a design and discovery workspace, not a production service.
-      Everything below is either a clickable prototype to test with users, or a
-      self-contained interactive artefact — a journey map, blueprint, capability
-      matrix or strategy write-up.
+      Each service — Packaging EPR, Batteries, WEEE, reprocessors and exporters
+      (ReEx), Digital Waste Tracking, permitting and waste carriers — is
+      prototyped in its own repo. What lands here is what they share: the account
+      a user brings to every service, the organisation record they read from, and
+      the capabilities the regulator needs across the estate. It's a design and
+      discovery workspace, not a production service.
     </p>
 
     <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
-    <h2 class="govuk-heading-l">Published artefacts</h2>
 
     {#
       One entry per allowlisted artefact. Add here in the same change as the
       `!` line in .gitignore — a link to something unpublished is a 404.
     #}
 
-    <h3 class="govuk-heading-m govuk-!-margin-bottom-1">W&amp;CE Manage Account</h3>
+    <h2 class="govuk-heading-l">W&amp;CE Manage Account</h2>
     <p class="govuk-body">
       How a user authenticates, sets up a Defra account and organisation record,
       and is handed over to a service. One account and one organisation record
       behind every W&amp;CE service, rather than each service asking again.
-      <a class="govuk-link" href="/Manage%20Account/index.html">Open the Manage Account index</a>,
-      which links everything below.
     </p>
 
     <a class="app-prototype-tile" href="/manage-account">
       <span class="app-prototype-tile__label">Interactive prototype</span>
       <span class="app-prototype-tile__title">Manage Account prototype</span>
       <p class="app-prototype-tile__description">
-        A clickable, testable journey rather than a diagram — registering for
-        ReEx, the approved-person handoff, and updating an organisation record
-        from the account. Versioned, so earlier rounds of research stay
-        reachable.
+        A clickable, testable journey rather than a diagram — setting up an
+        account and organisation record, the approved-person handoff, and
+        updating that record from the account. Versioned, so earlier rounds of
+        research stay reachable.
       </p>
       <span class="app-prototype-tile__cta">Open the prototype →</span>
     </a>
 
-    <h4 class="govuk-heading-s govuk-!-margin-bottom-1">Artefacts behind it</h4>
-    <p class="govuk-body">
-      The thinking the prototype is built from — the journeys, data and strategy
-      that shaped it. Each opens on its own.
-    </p>
+    <a class="app-prototype-tile" href="/Manage%20Account/index.html">
+      <span class="app-prototype-tile__label">Service design</span>
+      <span class="app-prototype-tile__title">Manage Account service design</span>
+      <p class="app-prototype-tile__description">
+        The journeys, data model, strategy and userflow diagrams behind the
+        prototype — the thinking it was built from.
+      </p>
+      <span class="app-prototype-tile__cta">Open the service design index →</span>
+    </a>
 
-    <ul class="govuk-list govuk-list--bullet">
-      <li>
-        <a class="govuk-link" href="/Manage%20Account/SD/DEFRA-ID_account-to-service_journey.html">Account-to-service journey</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/Manage%20Account/SD/DEFRA-ID_data-model.html">Data model</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/Manage%20Account/SD/DEFRA-ID_manage-account-strategy.html">Manage Account strategy</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/Manage%20Account/SD/ReEx_onboarding_data-reuse.html">ReEx onboarding data reuse</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/Manage%20Account/SD/ReEx-manage-account-flow.html">ReEx manage account flow</a>
-      </li>
-      <li>
-        <a class="govuk-link" href="/public/flows/index.html">Userflow diagrams</a> —
-        journeys through the prototype, drawn from its own screens
-      </li>
-    </ul>
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
 
-    <h3 class="govuk-heading-m govuk-!-margin-bottom-1 govuk-!-margin-top-6">Shared capabilities</h3>
+    <h2 class="govuk-heading-l">Shared capabilities</h2>
     <p class="govuk-body">
       What the regulator needs across the whole W&amp;CE estate, and where the
       services overlap — the case for building something once rather than once
