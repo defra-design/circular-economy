@@ -75,10 +75,12 @@ app/views/**
 # DEFRA ID — area landing page and service-design artefacts
 !app/views/Manage Account/index.html
 !app/views/Manage Account/SD/DEFRA-ID_account-to-service_journey.html
+!app/views/Manage Account/SD/DEFRA-ID_account-to-service_supporting.html
 !app/views/Manage Account/SD/DEFRA-ID_data-model.html
 !app/views/Manage Account/SD/DEFRA-ID_handover-sequence.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account-strategy.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account-flow.html
+!app/views/Manage Account/SD/DEFRA-ID_manage-account_phase-blueprint.html
 !app/views/Manage Account/SD/ReEx_onboarding_data-reuse.html
 
 # jira-tickets.html is deliberately NOT published — delivery tracking, not a

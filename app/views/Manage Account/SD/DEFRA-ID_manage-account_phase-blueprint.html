@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Account blueprint by phase</title>
+<style>
+/* Phase-led service blueprint for Manage Account. Columns are the TA proposal's
+   five phases; rows are the five lanes from insights/reflection.md. A user toggle
+   (ReEx / RPD / both) filters the chips: each chip lists the views it belongs to
+   in data-u, and a chip with no data-u shows in every view.
+
+   Styled to match the Manage Account landing page: GOV.UK Frontend 6 with the
+   rebrand on (blue header, light-blue service navigation, #f4f8fb template).
+   The values are copied from the kit's compiled stylesheet rather than linked,
+   so the page stays self-contained and can be opened or archived on its own.
+   Light only, by request — it sits beside GOV.UK pages that have no dark mode. */
+*,*::before,*::after { box-sizing:border-box; }
+:root {
+  --text:#0b0c0c; --secondary:#484949; --border:#cecece; --white:#fff;
+  --brand:#1d70b8; --link:#1a65a6; --link-hover:#0f385c; --link-visited:#54319f;
+  --focus:#ffdd00; --focus-text:#0b0c0c;
+  --surface:#f4f8fb; --surface-border:#8eb8dc;
+  --green:#0f7a52; --red:#ca3535; --purple:#54319f; --orange:#f47738;
+  --font:"GDS Transport", arial, sans-serif;
+}
+html { background:var(--surface); }
+body { margin:0; background:var(--white); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.25; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+@media (min-width:40.0625em) { body { font-size:19px; line-height:1.3157894737; } }
+p, ul { margin-top:0; }
+[hidden] { display:none !important; }
+
+/* Links and focus — GOV.UK states */
+a { color:var(--link); text-decoration:underline; text-decoration-thickness:max(1px, .0625rem); text-underline-offset:.1578em; }
+a:visited { color:var(--link-visited); }
+a:hover { color:var(--link-hover); text-decoration-thickness:max(3px, .1875rem); }
+a:focus { outline:3px solid transparent; color:var(--focus-text); background-color:var(--focus); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); text-decoration:none; }
+
+/* Skip link, header, service navigation, phase banner */
+.skip { position:absolute; left:-9999px; top:0; padding:10px 15px; background:var(--focus); color:var(--focus-text); }
+.skip:focus { left:0; z-index:10; }
+.gov-header { background:var(--brand); border-bottom:1px solid transparent; min-height:10px; }
+/* Full width, as on the journey blueprint: the page uses the whole window and
+   the grid scrolls sideways. Running text keeps a readable measure. */
+.width { margin:0 15px; }
+@media (min-width:40.0625em) { .width { margin:0 20px; } }
+.lead, .view-note, .below p, .below ul, .legend { max-width:960px; }
+.service-nav { background:var(--surface); border-bottom:1px solid var(--surface-border); }
+.service-nav p { margin:0; padding:10px 0; font-weight:700; font-size:16px; }
+@media (min-width:40.0625em) { .service-nav p { font-size:19px; } }
+.service-nav a, .service-nav a:visited { color:var(--text); }
+.phase-banner { padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; }
+@media (min-width:40.0625em) { .phase-banner { font-size:16px; } }
+.phase-banner p { margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.back { display:inline-block; position:relative; margin:15px 0; padding-left:.875em; font-size:14px; color:var(--text); }
+.back:visited { color:var(--text); }
+.back::before { content:""; position:absolute; left:.1em; top:50%; width:.4375em; height:.4375em; margin:auto; border:solid; border-width:1px 1px 0 0; transform:translateY(-50%) rotate(225deg); }
+@media (min-width:40.0625em) { .back { font-size:16px; } }
+
+/* Intro */
+.intro { padding:10px 0 20px; }
+.caption-xl { display:block; margin-bottom:5px; color:var(--secondary); font-size:18px; }
+@media (min-width:40.0625em) { .caption-xl { font-size:27px; } }
+h1 { font-size:32px; line-height:1.09; font-weight:700; margin:0 0 20px; }
+@media (min-width:40.0625em) { h1 { font-size:48px; margin-bottom:30px; } }
+.lead { font-size:18px; line-height:1.3; margin-bottom:20px; }
+@media (min-width:40.0625em) { .lead { font-size:24px; } }
+.links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-bottom:25px; font-size:16px; }
+
+/* "Show it for" — square GOV.UK-style buttons; the pressed one is filled */
+.controls { margin-bottom:15px; }
+.controls-label { display:block; font-weight:700; margin:15px 0 10px; }
+.controls-label:first-child { margin-top:0; }
+.toggle { display:flex; flex-wrap:wrap; gap:10px; }
+.toggle button { font-family:var(--font); font-size:16px; line-height:1.1875; padding:8px 12px 7px; border:2px solid var(--brand); border-radius:0; background:var(--white); color:var(--brand); cursor:pointer; box-shadow:0 2px 0 var(--link-hover); }
+@media (min-width:40.0625em) { .toggle button { font-size:19px; } }
+.toggle button:hover { background:var(--surface); }
+.toggle button[aria-pressed="true"] { background:var(--brand); color:var(--white); font-weight:700; }
+.toggle button:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); border-color:var(--focus); box-shadow:inset 0 0 0 1px var(--focus), 0 2px 0 var(--focus-text); }
+.view-note { margin:20px 0 0; padding:15px; border-left:5px solid var(--border); font-size:16px; }
+@media (min-width:40.0625em) { .view-note { font-size:19px; } }
+
+/* ─── Blueprint grid ─── */
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 30px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+/* 180px lane column + five phases at 290px minimum — wider than most screens, so it scrolls */
+table.bp { border-collapse:separate; border-spacing:0; min-width:1630px; width:100%; table-layout:fixed; font-size:16px; line-height:1.25; }
+.bp caption { text-align:left; font-size:16px; color:var(--secondary); padding:12px 20px; background:var(--white); }
+.bp th, .bp td { vertical-align:top; text-align:left; border-bottom:1px solid var(--border); }
+.bp col.lane-col { width:180px; }
+.bp thead th { background:var(--brand); color:var(--white); padding:12px 15px; border-right:1px solid rgba(255,255,255,0.3); }
+.bp thead th:last-child { border-right:0; }
+.bp thead th:first-child { position:sticky; left:0; z-index:3; }
+.ph-num { display:block; font-size:14px; }
+.ph-name { display:block; font-size:19px; font-weight:700; line-height:1.25; margin-top:3px; }
+.ph-sub { display:block; font-size:14px; margin-top:5px; line-height:1.3; }
+
+.bp tbody th { position:sticky; left:0; z-index:2; background:var(--surface); padding:12px 12px 12px 15px; border-right:1px solid var(--border); border-left:5px solid var(--border); }
+.lane-t { display:block; font-size:16px; font-weight:700; }
+.lane-s { display:block; font-size:14px; color:var(--secondary); margin-top:3px; line-height:1.3; font-weight:400; }
+.bp td { padding:10px; border-right:1px solid var(--border); background:var(--white); }
+.bp td:last-child { border-right:0; }
+.bp tbody tr:last-child th, .bp tbody tr:last-child td { border-bottom:0; }
+
+/* Lane accents in GOV.UK colours, on the label and on each chip */
+tr.notice th { border-left-color:var(--text); }
+tr.notice td { background:var(--surface); }
+tr.user th  { border-left-color:var(--brand); }
+tr.front th { border-left-color:var(--green); }
+tr.ident th { border-left-color:var(--red); }
+tr.ident th, tr.ident td { border-top:3px solid var(--red); border-bottom:3px solid var(--red); }
+tr.backstage th  { border-left-color:var(--purple); }
+tr.sup th   { border-left-color:var(--secondary); }
+
+/* What the user notices — a word, not just a colour */
+.level { display:inline-block; font-size:14px; padding:2px 8px 3px; margin-bottom:6px; }
+.lv-none  { background:#e5e6e7; color:#282d30; }
+.lv-some  { background:#d2e2f1; color:#0f385c; }
+.lv-major { background:var(--brand); color:var(--white); font-weight:700; }
+.notice-t { font-size:16px; line-height:1.3; margin:0; }
+
+/* Chips */
+.c { font-size:16px; line-height:1.3; background:var(--white); border:1px solid var(--border); border-left-width:4px; padding:8px 10px; margin-bottom:8px; }
+.c:last-child { margin-bottom:0; }
+tr.user .c  { border-left-color:var(--brand); }
+tr.front .c { border-left-color:var(--green); }
+tr.ident .c { border-left-color:var(--red); }
+tr.backstage .c  { border-left-color:var(--purple); }
+tr.sup .c   { border-left-color:var(--secondary); }
+.c.empty { border:0; padding:4px 0; color:var(--secondary); }
+.who { display:inline-block; font-size:14px; font-weight:700; color:var(--secondary); margin-right:5px; }
+
+/* Marks — GOV.UK tag colours, sentence case, each with a word */
+.tag { display:inline-block; font-size:14px; line-height:1.25; padding:1px 6px 2px; margin-right:6px; }
+.tag-reading   { background:#fff7bf; color:#594d00; }
+.tag-gap       { background:#f4cdc6; color:#2a0b06; }
+.tag-watch     { background:#fcd6c3; color:#6e3619; }
+.tag-check     { background:#d2e2f1; color:#0f385c; }
+.tag-confirmed { background:#cce2d8; color:#005a30; }
+.tag-new       { background:#dbd5e9; color:#3d2375; }
+.c.gap { border:2px dashed var(--red); }
+.c.watch { border-left-color:var(--orange) !important; }
+
+/* ─── Layers: screens and storyboard, each can be switched off ─── */
+body.no-screens tr.layer-screens, body.no-story tr.layer-story { display:none; }
+tr.layer-screens th { border-left-color:var(--green); }
+tr.layer-story th { border-left-color:var(--brand); }
+tr.layer-story td { background:var(--surface); }
+
+.shots { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.shot { flex:0 0 auto; width:96px; border:1px solid var(--border); background:var(--white); text-decoration:none; display:block; color:var(--text); }
+.shot:visited { color:var(--text); }
+.shot img { display:block; width:100%; height:72px; object-fit:cover; object-position:top center; background:var(--surface); }
+.shot span { display:block; font-size:12px; line-height:1.25; padding:3px 5px 4px; border-top:1px solid var(--border); }
+.shot:hover { border-color:var(--brand); }
+.shot:focus { box-shadow:0 0 0 3px var(--focus), 0 0 0 5px var(--focus-text); background:var(--white); }
+.shots-note { font-size:14px; color:var(--secondary); margin:0 0 6px; }
+.todo { border:2px dashed var(--border); padding:10px; font-size:14px; font-weight:700; color:var(--secondary); text-align:center; margin-bottom:8px; }
+.todo span { display:block; font-weight:400; margin-top:3px; }
+
+.frame { margin:0; }
+.frame-img { aspect-ratio:16 / 9; background:var(--white); border:1px solid var(--border); margin-bottom:8px; overflow:hidden; }
+.frame-img img { display:block; width:100%; height:100%; object-fit:cover; }
+.frame-empty { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border:2px dashed var(--border); color:var(--secondary); font-size:14px; text-align:center; padding:10px; }
+.frame-empty code { font-size:12px; }
+.frame figcaption { font-size:16px; line-height:1.3; }
+
+/* Persona filter */
+body.u-reex [data-u]:not([data-u~="reex"]),
+body.u-rpd  [data-u]:not([data-u~="rpd"]),
+body.u-both [data-u]:not([data-u~="both"]) { display:none !important; }
+
+/* ─── Below the blueprint ─── */
+.below { padding-bottom:30px; }
+.below section { margin-bottom:30px; }
+.below h2 { font-size:18px; font-weight:700; margin:0 0 15px; }
+@media (min-width:40.0625em) { .below h2 { font-size:24px; } }
+.below p { margin-bottom:15px; }
+.below ul { padding-left:20px; margin-bottom:15px; }
+.below li { margin-bottom:5px; }
+.legend { display:flex; flex-direction:column; gap:10px; }
+code { font-family:monospace; font-size:.9em; background:var(--surface); padding:0 3px; }
+
+footer { border-top:10px solid var(--brand); background:var(--surface); padding:25px 0 15px; font-size:16px; color:var(--text); }
+
+@media print {
+  html, body { background:#fff; }
+  .controls, .skip { display:none; }
+  .canvas { overflow:visible; border:0; }
+}
+</style>
+</head>
+<body class="u-both">
+
+<a href="#main-content" class="skip">Skip to main content</a>
+
+<header class="gov-header"><div class="width"></div></header>
+
+<section class="service-nav" aria-label="Service information">
+  <div class="width"><p><a href="/">Waste and Circular Economy</a></p></div>
+</section>
+
+<div class="width">
+  <div class="phase-banner">
+    <p><strong class="level lv-some">Discovery</strong><span>An exploratory artefact for the Manage Account layer, not a final design.</span></p>
+  </div>
+
+  <a href="../index.html" class="back">Manage Account</a>
+</div>
+
+<main id="main-content">
+<div class="width">
+  <div class="intro">
+    <span class="caption-xl">Manage Account</span>
+    <h1>Manage Account blueprint by phase</h1>
+    <p class="lead">What an organisation user notices as Manage Account is built, phase by phase. Most of the change happens behind the screen until Phase 3.</p>
+    <p class="links"><a href="#about">About this blueprint</a><a href="#parked">Not on this blueprint</a><a href="DEFRA-ID_account-to-service_journey.html">Previous journey blueprint</a></p>
+
+    <div class="controls">
+      <span class="controls-label" id="u-label">Show it for</span>
+      <div class="toggle" role="group" aria-labelledby="u-label">
+        <button type="button" id="u-reex" aria-pressed="false" onclick="setUser('reex')">ReEx user</button>
+        <button type="button" id="u-rpd" aria-pressed="false" onclick="setUser('rpd')">RPD user</button>
+        <button type="button" id="u-both" aria-pressed="true" onclick="setUser('both')">Uses both</button>
+      </div>
+      <span class="controls-label" id="l-label">Layers</span>
+      <div class="toggle" role="group" aria-labelledby="l-label">
+        <button type="button" id="l-screens" aria-pressed="true" onclick="toggleLayer('screens')">Screens</button>
+        <button type="button" id="l-story" aria-pressed="true" onclick="toggleLayer('story')">Storyboard</button>
+      </div>
+      <p class="view-note" role="status" aria-live="polite" id="viewNote"></p>
+    </div>
+  </div>
+</div>
+
+<div class="canvas">
+<table class="bp">
+  <caption>Columns are the five delivery phases in the Tech Architect&rsquo;s proposal. Rows are the blueprint lanes. Use &ldquo;Show it for&rdquo; to switch between a reprocessor or exporter (ReEx), a packaging producer (RPD, the packaging extended producer responsibility service), and an organisation that uses both.</caption>
+  <colgroup><col class="lane-col"><col><col><col><col><col></colgroup>
+  <thead>
+    <tr>
+      <th scope="col"><span class="ph-num">Lane</span></th>
+      <th scope="col"><span class="ph-num">Phase 1</span><span class="ph-name">Organisations API, seeded by migration</span><span class="ph-sub">Backstage only</span></th>
+      <th scope="col"><span class="ph-num">Phase 2</span><span class="ph-name">Roles centralised</span><span class="ph-sub">Backstage only</span></th>
+      <th scope="col"><span class="ph-num">Phase 3 &middot; March target</span><span class="ph-name">Manage Account interface appears</span><span class="ph-sub">First new screen &mdash; RPD only</span></th>
+      <th scope="col"><span class="ph-num">Phase 4</span><span class="ph-name">One authorisation layer for ReEx</span><span class="ph-sub">Manage Account takes over the ReEx Defra ID client</span></th>
+      <th scope="col"><span class="ph-num">Phase 5 &middot; target</span><span class="ph-name">One front door for authorisation</span><span class="ph-sub">Every waste service, plus compliance schemes</span></th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- ══ WHAT THE USER NOTICES ══ -->
+    <tr class="notice">
+      <th scope="row"><span class="lane-t">What they notice</span><span class="lane-s">the story in one line</span></th>
+      <td>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">ReEx works as it does today</p></div>
+        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">RPD works as it does today</p></div>
+        <div data-u="both"><span class="level lv-none">Nothing</span><p class="notice-t">Two services, two sign-ins, as today</p></div>
+      </td>
+      <td>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">No change</p></div>
+        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">Team roles look the same, but are stored centrally</p></div>
+        <div data-u="both"><span class="level lv-none">Nothing</span><p class="notice-t">No change on either side</p></div>
+      </td>
+      <td>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">ReEx is unchanged</p></div>
+        <div data-u="rpd"><span class="level lv-major">First new screen</span><p class="notice-t">A Manage Account screen for enrolment and roles</p></div>
+        <div data-u="both"><span class="level lv-some">One side changes</span><p class="notice-t">Packaging moves to Manage Account; ReEx does not</p></div>
+      </td>
+      <td>
+        <div data-u="reex"><span class="level lv-major">Big change</span><p class="notice-t">A waste account, and roles known on arrival</p></div>
+        <div data-u="rpd"><span class="level lv-some">Little change</span><p class="notice-t">Still signs in separately through Azure B2C</p></div>
+        <div data-u="both"><span class="level lv-some">Split shows</span><p class="notice-t">One account, two different sign-in experiences</p></div>
+      </td>
+      <td>
+        <div data-u="reex"><span class="level lv-some">More services</span><p class="notice-t">DWT, EPR for batteries and FSS join the same account</p></div>
+        <div data-u="rpd"><span class="level lv-some">Some change</span><p class="notice-t">Compliance scheme interface; access checked centrally</p></div>
+        <div data-u="both"><span class="level lv-some">Consistent access</span><p class="notice-t">One authorisation layer; two ways to sign in until RPD moves to Defra ID</p></div>
+      </td>
+    </tr>
+
+    <!-- ══ STORYBOARD (layer) — one frame per phase. Drop an image at
+         screens/storyboard/p<phase>-<reex|rpd|both>.png, or p<phase>.png for all
+         three views, and it replaces the placeholder. ══ -->
+    <tr class="layer layer-story">
+      <th scope="row"><span class="lane-t">Storyboard</span><span class="lane-s">the moment, as the user lives it</span></th>
+      <td><figure class="frame" data-p="1"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">A reprocessor&rsquo;s compliance manager signs in to ReEx with Defra ID and works as they always have.</figcaption><figcaption data-u="rpd">A packaging producer signs in to report packaging data, as they always have.</figcaption><figcaption data-u="both">Someone who handles packaging and reprocessing for the same company signs in to two services, two ways &mdash; as today.</figcaption></figure></td>
+      <td><figure class="frame" data-p="2"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The ReEx admin wants to add a colleague. Nothing has changed &mdash; and it is not clear whether they can.</figcaption><figcaption data-u="rpd">An RPD admin adds a colleague to their team. The screen is the same; the role is now kept centrally.</figcaption><figcaption data-u="both">Team roles for packaging are now kept centrally; for ReEx, nothing has moved.</figcaption></figure></td>
+      <td><figure class="frame" data-p="3"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The reprocessor notices nothing. ReEx still asks for their organisation details.</figcaption><figcaption data-u="rpd">A new packaging producer enrols on a new screen: finds their company on Companies House, confirms the address, adds their team.</figcaption><figcaption data-u="both">The packaging side moves to a new screen. The ReEx side still asks the same questions.</figcaption></figure></td>
+      <td><figure class="frame" data-p="4"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The reprocessor signs in and lands with their roles already known. Their organisation details live in one place.</figcaption><figcaption data-u="rpd">The packaging producer manages their organisation in Manage Account, but still signs in through a different door.</figcaption><figcaption data-u="both">One account for the organisation &mdash; and two different ways to sign in to it.</figcaption></figure></td>
+      <td><figure class="frame" data-p="5"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">A reprocessor adds digital waste tracking to the account they already have.</figcaption><figcaption data-u="rpd">A compliance scheme operator registers their members in their own screen.</figcaption><figcaption data-u="both">Access works the same in every service. They still sign in two ways until packaging moves to Defra ID.</figcaption></figure></td>
+    </tr>
+
+    <!-- ══ USER ACTIONS ══ -->
+    <tr class="user">
+      <th scope="row"><span class="lane-t">User actions</span><span class="lane-s">what the person does</span></th>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>Signs in and uses ReEx as today</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Signs in and uses RPD as today</div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>Might notice <strong>migrated organisation data looking wrong</strong> &mdash; an old address, a missing scheme member</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>No change</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Manages team roles <strong>inside RPD</strong>, as before</div>
+        <div class="c gap" data-u="reex both"><span class="tag tag-gap">Gap</span>Can a ReEx admin manage their team in this phase? The diagram shows only RPD assigning roles</div>
+      </td>
+      <td>
+        <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span><span class="who" data-u="both">RPD</span>Enters organisation details <strong>in one place</strong>, with Companies House and postcode look-ups, and assigns team roles</div>
+        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>How do they get there?</strong> From GOV.UK, from inside RPD, or from sign-in &mdash; the diagram has no line from the user to the screen</div>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>No change</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex rpd both">Manages their <strong>waste account</strong> in Manage Account &mdash; organisation details and team roles</div>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>Signs in through Defra ID and <strong>arrives with roles already known</strong></div>
+        <div class="c reading" data-u="reex both"><span class="tag tag-reading">Reading</span><span class="who" data-u="both">ReEx</span>Signing out and session time-outs behave the same everywhere in ReEx</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Still signs in separately, through Azure B2C</div>
+      </td>
+      <td>
+        <div class="c" data-u="rpd both">Compliance scheme operators <strong>register schemes and their members</strong> in their own screen</div>
+        <div class="c" data-u="reex both">Uses DWT, EPR for batteries or FSS under the <strong>same account</strong></div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>Access feels consistent from one service to the next</div>
+      </td>
+    </tr>
+
+    <!-- ══ FRONTSTAGE ══ -->
+    <tr class="front">
+      <th scope="row"><span class="lane-t">Frontstage</span><span class="lane-s">service screens and the Manage Account interface</span></th>
+      <td>
+        <div class="c empty">No Manage Account interface</div>
+        <div class="c reading" data-u="reex both"><span class="tag tag-reading">Reading</span><span class="who" data-u="both">ReEx</span>ReEx screens unchanged, but could pre-fill organisation details from the Organisations API</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD screens unchanged</div>
+      </td>
+      <td>
+        <div class="c empty">No Manage Account interface</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD&rsquo;s own team-management screens, unchanged</div>
+      </td>
+      <td>
+        <div class="c" data-u="rpd both"><strong>Manage Account interface, first version</strong> &mdash; an enrolment journey for RPD, on the Core Delivery Platform (CDP)</div>
+        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span>Entry point unresolved</div>
+        <div class="c empty" data-u="reex">No Manage Account interface for ReEx</div>
+      </td>
+      <td>
+        <div class="c"><strong>Manage Account interface</strong> &mdash; organisation details and role management</div>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>ReEx reads organisation data from Manage Account</div>
+      </td>
+      <td>
+        <div class="c">Manage Account interface</div>
+        <div class="c" data-u="rpd both">+ <strong>Compliance scheme interface</strong></div>
+        <div class="c" data-u="reex both">DWT, EPR for batteries and FSS read the same organisation data</div>
+      </td>
+    </tr>
+
+    <!-- ══ SCREENS (layer) — screenshots from screens/, opened full size on click ══ -->
+    <tr class="layer layer-screens">
+      <th scope="row"><span class="lane-t">Screens</span><span class="lane-s">what exists today, or an indicative design &middot; select to enlarge</span></th>
+      <td>
+        <div class="shots"><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><img loading="lazy" alt="How do you want to sign in? — Defra ID, with GOV.UK One Login or Government Gateway" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><span>Defra ID sign-in</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><img loading="lazy" alt="ReEx today — which UK regulator?" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(3).png"><span>Regulator</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><img loading="lazy" alt="ReEx today — Companies House details, asked again" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><span>Companies House ⚠</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><img loading="lazy" alt="ReEx today — your contact details, asked again" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(19).png"><span>Contact ⚠</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/00%20-%20Gov%20EPR.png"><img loading="lazy" alt="GOV.UK — report packaging data guidance" src="../screens/04%20-%20EPR%20Packaging/00%20-%20Gov%20EPR.png"><span>GOV.UK guidance</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/01%20-%20create.png"><img loading="lazy" alt="Packaging EPR today — create an account, check your answers" src="../screens/04%20-%20EPR%20Packaging/01%20-%20create.png"><span>Create account</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><img loading="lazy" alt="Packaging EPR account — your compliance tasks" src="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><span>EPR account</span></a></div>
+        <p class="shots-note">Today&rsquo;s screens &mdash; nothing changes for the user</p>
+      </td>
+      <td>
+        <div class="shots"><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><img loading="lazy" alt="How do you want to sign in? — Defra ID" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><span>Defra ID sign-in</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><img loading="lazy" alt="ReEx today — Companies House details, asked again" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><span>Companies House ⚠</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><img loading="lazy" alt="Packaging EPR account — where team roles are managed today" src="../screens/04%20-%20EPR%20Packaging/04-%20EPR%20Account.png"><span>EPR account</span></a></div>
+        <p class="shots-note">As Phase 1. RPD&rsquo;s team-management screen is not captured</p>
+      </td>
+      <td>
+        <div class="shots"><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/01-dashboard.png"><img loading="lazy" alt="Waste and Circular Economy — indicative dashboard" src="../screens/05%20-%20WCE/01-dashboard.png"><span>Dashboard</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/02%20-%20org-details.png"><img loading="lazy" alt="Waste and Circular Economy — indicative organisation details" src="../screens/05%20-%20WCE/02%20-%20org-details.png"><span>Organisation details</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><img loading="lazy" alt="ReEx today — Companies House details, still asked again" src="../screens/03%20-%20Re:Ex%20-%20Organisation%20details%20(AS%20IS)/image%20(15).png"><span>Companies House ⚠</span></a></div>
+        <p class="shots-note" data-u="rpd both"><strong>Indicative.</strong> The Manage Account screens are from the prototype, not the Phase 3 design</p>
+        <p class="shots-note" data-u="reex">ReEx is unchanged</p>
+      </td>
+      <td>
+        <div class="shots"><a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/01-dashboard.png"><img loading="lazy" alt="Waste and Circular Economy — indicative dashboard" src="../screens/05%20-%20WCE/01-dashboard.png"><span>Dashboard</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/02%20-%20org-details.png"><img loading="lazy" alt="Waste and Circular Economy — indicative organisation details" src="../screens/05%20-%20WCE/02%20-%20org-details.png"><span>Organisation details</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><img loading="lazy" alt="How do you want to sign in? — Defra ID, now through Manage Account" src="../screens/02%20-%20Defra%20ID%20-%20Register%20new%20org:indiv/amended/02%20-%20Sign%20in.png"><span>Defra ID sign-in</span></a></div>
+        <p class="shots-note"><strong>Indicative.</strong> Manage Account screens from the prototype</p>
+      </td>
+      <td>
+        <div class="shots"><a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/01-dashboard.png"><img loading="lazy" alt="Waste and Circular Economy — indicative dashboard" src="../screens/05%20-%20WCE/01-dashboard.png"><span>Dashboard</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/05%20-%20WCE/02%20-%20org-details.png"><img loading="lazy" alt="Waste and Circular Economy — indicative organisation details" src="../screens/05%20-%20WCE/02%20-%20org-details.png"><span>Organisation details</span></a></div>
+        <div class="todo" data-u="rpd both">No screen yet<span>Compliance scheme interface</span></div>
+        <p class="shots-note"><strong>Indicative.</strong> Manage Account screens from the prototype</p>
+      </td>
+    </tr>
+
+    <!-- ══ LINE OF IDENTITY ══
+         Each phase shows the full sign-in picture, not just what changed. -->
+    <tr class="ident">
+      <th scope="row"><span class="lane-t">Line of identity</span><span class="lane-s">Defra ID and Azure B2C</span></th>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s own client</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; RPD&rsquo;s own sign-in</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s own client, as Phase 1</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; RPD&rsquo;s own sign-in, as Phase 1</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s own client, as Phase 1</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; for RPD and for the new Manage Account screen</div>
+        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>New organisation enrolment for RPD signs in with <strong>Azure B2C</strong>, not Defra ID</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex both"><span class="tag tag-new">New</span><span class="who" data-u="both">ReEx</span><strong>Defra ID &rarr; Manage Account</strong>. The Authorisation Service takes over the ReEx client and issues an enhanced token; the Session API checks the session is still active</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C &rarr; RPD</strong> directly. Not through Manage Account yet</div>
+        <div class="c watch" data-u="both"><span class="tag tag-watch">Watch</span><strong>The split.</strong> A packaging producer who is also a reprocessor has two different sign-in experiences</div>
+      </td>
+      <td>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID &rarr; Manage Account</strong> Authorisation Service, as Phase 4</div>
+        <div class="c" data-u="rpd both"><span class="tag tag-new">New</span><span class="who" data-u="both">RPD</span><strong>Azure B2C &rarr; Manage Account</strong> Authorisation Service. Still signs in with B2C</div>
+        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span><strong>RPD then moves across to Defra ID</strong>, after RREPW (ReEx). The phase is not stated &mdash; the Phase 5 diagram still shows B2C</div>
+        <div class="c watch" data-u="both"><span class="tag tag-watch">Watch</span><strong>Two identity providers, for now.</strong> One authorisation layer, but packaging users keep signing in with B2C until RPD moves to Defra ID</div>
+      </td>
+    </tr>
+
+    <!-- ══ BACKSTAGE ══
+         Cumulative: each phase lists what is running, and tags what it adds. -->
+    <tr class="backstage">
+      <th scope="row"><span class="lane-t">Backstage</span><span class="lane-s">Manage Account APIs and stores</span></th>
+      <td>
+        <div class="c"><span class="tag tag-new">New</span><strong>Organisation Store</strong> (point-in-time) and <strong>Organisations API</strong>, service-to-service for ReEx and RPD</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Outbox</strong> &mdash; sends Manage Account events on to Regulator Tooling and the Data Platform</div>
+        <div class="c">Seeded by migration: loaded from <strong>Azure Synapse</strong>, with public organisation IDs and compliance scheme membership from the <strong>Azure account service</strong></div>
+      </td>
+      <td>
+        <div class="c"><strong>Organisation Store</strong> and <strong>Organisations API</strong></div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Roles API</strong> and <strong>Roles Store</strong>. RPD assigns roles through them; the Organisations API reads roles for an organisation</div>
+        <div class="c"><strong>Outbox</strong> &mdash; now carries role events too</div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>Migration feeds retired &mdash; they are no longer in the diagram</div>
+      </td>
+      <td>
+        <div class="c"><strong>Organisation Store</strong> and <strong>Organisations API</strong></div>
+        <div class="c"><strong>Roles API</strong> and <strong>Roles Store</strong> &mdash; roles are now assigned from the Manage Account screen, not from RPD</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Companies House</strong> and <strong>postcode</strong> look-ups, used by the Manage Account screen</div>
+        <div class="c check"><span class="tag tag-check">Check</span>The proposal says the look-ups come through Boomi; the diagram shows them direct</div>
+      </td>
+      <td>
+        <div class="c"><strong>Organisation Store</strong>, <strong>Roles Store</strong> and their APIs</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Authorisation Service</strong> &mdash; issues the enhanced token for ReEx</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Session API</strong> and <strong>Session Store</strong> &mdash; services check a session is still active</div>
+        <div class="c check"><span class="tag tag-check">Check</span>Role changes stop being sent as events in this diagram &mdash; intentional?</div>
+      </td>
+      <td>
+        <div class="c"><strong>Organisation Store</strong>, <strong>Roles Store</strong> and their APIs</div>
+        <div class="c"><strong>Authorisation Service</strong> and <strong>Session API</strong> &mdash; now used by <strong>every waste service</strong>, and by B2C sign-ins</div>
+        <div class="c"><span class="tag tag-new">New</span>The compliance scheme screen reads and writes schemes and organisations</div>
+      </td>
+    </tr>
+
+    <!-- ══ SUPPORT ══
+         Cumulative, as backstage: Regulator Tooling and the Data Platform run in every phase. -->
+    <tr class="sup">
+      <th scope="row"><span class="lane-t">Support</span><span class="lane-s">Regulator Tooling and the Data Platform</span></th>
+      <td>
+        <div class="c"><span class="tag tag-new">New</span><strong>Regulator Tooling</strong> reads, edits and approves organisations and schemes, from the same records</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>A&amp;I Data Platform</strong> receives Manage Account events and feeds Synapse</div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>Support needs a route for &ldquo;my details are wrong&rdquo; after the migration</div>
+      </td>
+      <td>
+        <div class="c"><strong>Regulator Tooling</strong> &mdash; organisations and schemes, and now roles</div>
+        <div class="c"><strong>A&amp;I Data Platform</strong> &mdash; receives role events alongside organisation events</div>
+        <div class="c check"><span class="tag tag-check">Check</span>The roles arrow is labelled &ldquo;organisations and schemes&rdquo; &mdash; what can regulators do with roles?</div>
+      </td>
+      <td>
+        <div class="c"><strong>Regulator Tooling</strong> &mdash; organisations, schemes and roles, as Phase 2</div>
+        <div class="c"><strong>A&amp;I Data Platform</strong> &mdash; organisation and role events</div>
+        <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Support has to cover the first Manage Account screen &mdash; help with enrolment, and who to contact</div>
+      </td>
+      <td>
+        <div class="c"><strong>Regulator Tooling</strong> &mdash; organisations and schemes</div>
+        <div class="c"><strong>A&amp;I Data Platform</strong> &mdash; organisation events</div>
+        <div class="c check"><span class="tag tag-check">Check</span>Regulator Tooling has no roles arrow in this diagram &mdash; do regulators lose access to roles?</div>
+      </td>
+      <td>
+        <div class="c"><strong>Regulator Tooling</strong> &mdash; organisations and schemes, including compliance scheme registrations</div>
+        <div class="c"><strong>A&amp;I Data Platform</strong> &mdash; organisation events</div>
+        <div class="c check"><span class="tag tag-check">Check</span>The proposal says a new data platform replaces Synapse; Synapse is still in the Phase 5 diagram</div>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<div class="width below">
+
+  <section aria-labelledby="key-h">
+    <h2 id="key-h">Key</h2>
+    <div class="legend">
+      <span><strong>Screens</strong> and <strong>Storyboard</strong> are layers &mdash; switch them off under &ldquo;Layers&rdquo; to see the blueprint on its own. Screens marked indicative come from the prototype, not the phase design</span>
+      <span><span class="tag tag-new">New</span> added in this phase &mdash; the backstage and support lanes show everything running, not just the change</span>
+      <span><span class="tag tag-reading">Reading</span> an interpretation of the architecture &mdash; test before relying on it</span>
+      <span><span class="tag tag-gap">Gap</span> a step the architecture does not resolve</span>
+      <span><span class="tag tag-watch">Watch</span> a risk the user could feel</span>
+      <span><span class="tag tag-check">Check</span> the proposal and its diagrams disagree</span>
+      <span><span class="tag tag-confirmed">Confirmed</span> answered by the Tech Architect since the proposal</span>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About this blueprint</h2>
+    <p>It replaces the <a href="DEFRA-ID_account-to-service_journey.html">journey-led account-to-service blueprint</a>, which drew six journeys step by step. That version is kept as a record. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> The answer is very little until Phase 3. The change sits on the line of identity and backstage.</p>
+    <p>It is built from the Tech Architect&rsquo;s proposal and phase diagrams (<code>insights/TA-proposal.md</code>, <code>insights/TA-diagrams.md</code>) and the service-design reading of them (<code>insights/reflection.md</code>). The diagrams show systems, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
+    <p>Two places differ from that reading. <strong>DWT, EPR for batteries and FSS</strong> are shown joining in Phase 5, not Phase 4: they appear in the Phase 4 diagram, but only ReEx gets the enhanced token and session checks there, and the proposal opens the client to other services in Phase 5. And the Phase 3 entry point is drawn as a gap rather than a note.</p>
+    <p><strong>Since the proposal (November 2026):</strong> the Tech Architect confirmed that new organisation enrolment for RPD starts on Azure B2C, not Defra ID, and that the plan is to move to Defra ID with RREPW first and RPD after. Those points are tagged <strong>Confirmed</strong>.</p>
+  </section>
+
+  <section id="parked" aria-labelledby="parked-h">
+    <h2 id="parked-h">Not on this blueprint</h2>
+    <p>These are service-design proposals that no phase of the architecture includes yet. They are kept in the <a href="DEFRA-ID_account-to-service_journey.html">journey blueprint</a> and its <a href="DEFRA-ID_account-to-service_supporting.html">supporting content</a>, and the branching detail is in the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a>.</p>
+    <ul>
+      <li><strong>Inviting someone from Manage Account for a role</strong> (shadow users, ADR-002) &mdash; on hold. Placed by: does the September routes-in model still stand, and where is ADR-002 recorded?</li>
+      <li><strong>The approved person</strong>, named once for the organisation. Placed by: is it a role in the Roles Store, and from which phase?</li>
+      <li><strong>The approved delegate</strong>. Placed by: the same question, plus whether a delegate can sign a declaration.</li>
+      <li><strong>The eight landing states</strong> &mdash; what Manage Account shows on arrival. Placed by: the Phase 3 entry point and sign-in.</li>
+      <li><strong>The waste organisation profile</strong> as a separate record. Placed by: whether Manage Account or Defra ID is the master for the organisation record.</li>
+      <li><strong>Intermediaries</strong> beyond compliance schemes &mdash; agents and consultants. Placed by: whether the Phase 5 compliance scheme interface covers them.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="open-h">
+    <h2 id="open-h">Questions that would change this blueprint</h2>
+    <ul>
+      <li>How does someone reach the Phase 3 Manage Account screen &mdash; from GOV.UK, from inside RPD, or from sign-in? (Sign-in itself is answered: Azure B2C.)</li>
+      <li>Can ReEx admins manage their team in Phase 2, or do ReEx roles stay in Defra ID until Phase 4?</li>
+      <li>When does RPD move from Azure B2C to Defra ID &mdash; within Phase 5, or after it? Until then an organisation using both services signs in two ways.</li>
+      <li>Which store is the master for the organisation record &mdash; Manage Account&rsquo;s or Defra ID&rsquo;s?</li>
+      <li>Do roles and people move into Manage Account, and if so in which phase?</li>
+    </ul>
+    <p>The full list is in <code>insights/TA-questions.md</code>.</p>
+  </section>
+
+</div>
+
+</main>
+
+<footer><div class="width">
+  <strong>W&amp;CE &middot; Manage Account blueprint by phase &middot; discovery artefact, November 2026.</strong>
+  Not a system specification. Phases and systems come from the Tech Architect&rsquo;s proposal; what users notice is a service-design reading of it, to be tested.
+</div></footer>
+
+<script>
+/* ─── "Show it for" toggle: ReEx user, RPD user, or an organisation using both ─── */
+const USERS = {
+  reex: 'Showing a <strong>reprocessor or exporter (ReEx)</strong>. Nothing changes for them until Phase 4, when Manage Account takes over their Defra ID sign-in.',
+  rpd:  'Showing a <strong>packaging producer (RPD)</strong>. The first new screen arrives in Phase 3, still signed in through Azure B2C. RPD moves to Defra ID later, after ReEx.',
+  both: 'Showing an <strong>organisation that uses both</strong>. The story is the split: by Phase 4 they share one account but sign in two different ways, until RPD follows ReEx onto Defra ID.'
+};
+function setUser(u) {
+  Object.keys(USERS).forEach(k => {
+    document.body.classList.toggle('u-' + k, k === u);
+    document.getElementById('u-' + k).setAttribute('aria-pressed', String(k === u));
+  });
+  document.getElementById('viewNote').innerHTML = USERS[u];
+  loadFrames(u);
+  try { localStorage.setItem('ma-phase-bp-user', u); } catch (e) { /* storage unavailable */ }
+}
+/* ─── Layers: Screens and Storyboard rows can each be switched off ─── */
+function toggleLayer(name, force) {
+  const btn = document.getElementById('l-' + name);
+  const on = typeof force === 'boolean' ? force : btn.getAttribute('aria-pressed') !== 'true';
+  btn.setAttribute('aria-pressed', String(on));
+  document.body.classList.toggle('no-' + name, !on);
+  try { localStorage.setItem('ma-phase-bp-layer-' + name, on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+}
+
+/* ─── Storyboard frames ───
+   Each frame looks for screens/storyboard/p<phase>-<view>.png (or .jpg), then
+   p<phase>.png (or .jpg). Prompts for each frame: insights/storyboard-prompts.md.
+   If neither exists the placeholder stays, naming the file to add. */
+function loadFrames(u) {
+  document.querySelectorAll('.frame').forEach(f => {
+    const p = f.dataset.p;
+    const img = f.querySelector('img');
+    const empty = f.querySelector('.frame-empty');
+    const base = '../screens/storyboard/p' + p;
+    const tries = [base + '-' + u + '.png', base + '-' + u + '.jpg', base + '.png', base + '.jpg'];
+    empty.querySelector('code').textContent = 'screens/storyboard/p' + p + '-' + u + '.png';
+    const cap = f.querySelector('figcaption[data-u~="' + u + '"]');
+    img.alt = cap ? 'Storyboard: ' + cap.textContent : '';
+    let i = 0;
+    img.hidden = true; empty.hidden = false;
+    img.onload = () => { img.hidden = false; empty.hidden = true; };
+    img.onerror = () => { i += 1; if (i < tries.length) img.src = tries[i]; };
+    img.src = tries[0];
+  });
+}
+
+(function () {
+  ['screens', 'story'].forEach(n => {
+    let on = true;
+    try { on = localStorage.getItem('ma-phase-bp-layer-' + n) !== '0'; } catch (e) { /* storage unavailable */ }
+    toggleLayer(n, on);
+  });
+  let u = 'both';
+  try { const saved = localStorage.getItem('ma-phase-bp-user'); if (USERS[saved]) u = saved; } catch (e) { /* storage unavailable */ }
+  setUser(u);
+})();
+</script>
+</body>
+</html>
