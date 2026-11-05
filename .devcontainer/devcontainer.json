@@ -12,9 +12,9 @@
     }
   },
   "mounts": [
-    "source=${localEnv:HOME}/.claude-docker-config,target=/root/.claude,type=bind"
+    "source=${localEnv:HOME}/.claude-docker-config,target=/home/node/.claude,type=bind"
   ],
   "remoteEnv": {
-    "CLAUDE_CONFIG_DIR": "/root/.claude"
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
   }
-}ss
+}
