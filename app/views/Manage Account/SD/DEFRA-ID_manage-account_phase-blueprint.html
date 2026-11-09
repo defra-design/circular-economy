@@ -215,7 +215,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
     <span class="caption-xl">Manage Account</span>
     <h1>Manage Account blueprint by phase</h1>
     <p class="lead">What an organisation user notices as Manage Account is built, phase by phase. Most of the change happens behind the screen until Phase 3.</p>
-    <p class="links"><a href="#about">About this blueprint</a><a href="#parked">Not on this blueprint</a><a href="DEFRA-ID_account-to-service_journey.html">Previous journey blueprint</a></p>
+    <p class="links"><a href="#about">About this blueprint</a><a href="#parked">Not on this blueprint</a><a href="DEFRA-ID_account-to-service_journey.html">Journeys, step by step</a></p>
 
     <div class="controls">
       <span class="controls-label" id="u-label">Show it for</span>
@@ -497,7 +497,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
 
   <section id="about" aria-labelledby="about-h">
     <h2 id="about-h">About this blueprint</h2>
-    <p>It replaces the <a href="DEFRA-ID_account-to-service_journey.html">journey-led account-to-service blueprint</a>, which drew six journeys step by step. That version is kept as a record. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> The answer is very little until Phase 3. The change sits on the line of identity and backstage.</p>
+    <p>Its companion, <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, shows the order of steps, the waits and the hand-overs for each way in. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> The answer is very little until Phase 3. The change sits on the line of identity and backstage.</p>
     <p>It is built from the Tech Architect&rsquo;s proposal and phase diagrams (<code>insights/TA-proposal.md</code>, <code>insights/TA-diagrams.md</code>) and the service-design reading of them (<code>insights/reflection.md</code>). The diagrams show systems, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
     <p>Two places differ from that reading. <strong>DWT, EPR for batteries and FSS</strong> are shown joining in Phase 5, not Phase 4: they appear in the Phase 4 diagram, but only ReEx gets the enhanced token and session checks there, and the proposal opens the client to other services in Phase 5. And the Phase 3 entry point is drawn as a gap rather than a note.</p>
     <p><strong>Since the proposal (November 2026):</strong> the Tech Architect confirmed that new organisation enrolment for RPD starts on Azure B2C, not Defra ID, and that the plan is to move to Defra ID with RREPW first and RPD after. Those points are tagged <strong>Confirmed</strong>.</p>
@@ -505,9 +505,9 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
 
   <section id="parked" aria-labelledby="parked-h">
     <h2 id="parked-h">Not on this blueprint</h2>
-    <p>These are service-design proposals that no phase of the architecture includes yet. They are kept in the <a href="DEFRA-ID_account-to-service_journey.html">journey blueprint</a> and its <a href="DEFRA-ID_account-to-service_supporting.html">supporting content</a>, and the branching detail is in the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a>.</p>
+    <p>These are service-design proposals that no phase of the architecture includes yet. The step-by-step versions are in <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, and the earlier reasoning in its <a href="DEFRA-ID_account-to-service_supporting.html">supporting content</a>, and the branching detail is in the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a>.</p>
     <ul>
-      <li><strong>Inviting someone from Manage Account for a role</strong> (shadow users, ADR-002) &mdash; on hold. Placed by: does the September routes-in model still stand, and where is ADR-002 recorded?</li>
+      <li><strong>Inviting someone from Manage Account for a role</strong> (shadow users) &mdash; on hold. Placed by: does the September routes-in model still stand, and is there a decision record for it? (ADR-002 is Defra ID as the identity gate, not shadow users.)</li>
       <li><strong>The approved person</strong>, named once for the organisation. Placed by: is it a role in the Roles Store, and from which phase?</li>
       <li><strong>The approved delegate</strong>. Placed by: the same question, plus whether a delegate can sign a declaration.</li>
       <li><strong>The eight landing states</strong> &mdash; what Manage Account shows on arrival. Placed by: the Phase 3 entry point and sign-in.</li>
