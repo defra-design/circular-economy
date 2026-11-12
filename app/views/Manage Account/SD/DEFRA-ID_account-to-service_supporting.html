@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account-to-service journey — supporting content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+:root {
+  --g-black:#0b0c0c; --g-white:#fff; --g-blue:#1d70b8; --g-green:#00703c;
+  --g-red:#d4351c; --g-grey-1:#f3f2f1; --g-grey-2:#b1b4b6; --g-grey-3:#505a5f;
+  --stage:#0e7490; --stage-dark:#0a4d5c; --stage-tint:#ecfeff;
+  --col-min:252px; --label-w:178px; --cols:7;
+  --font:'DM Sans','Helvetica Neue',sans-serif;
+}
+
+body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+/* ─── SHELL ─── */
+.shell { position:sticky; top:0; z-index:900; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #dbe1e7; box-shadow:0 4px 20px rgba(15,23,42,0.05); }
+.shell-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:13px 20px 11px; flex-wrap:wrap; }
+.shell-title { display:flex; align-items:center; gap:14px; }
+.stage-badge { display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:38px; padding:0 12px; border-radius:8px; background:var(--stage); color:#fff; font-size:12px; font-weight:700; letter-spacing:0.02em; text-align:center; line-height:1.05; }
+.shell-title h1 { font-size:17px; letter-spacing:-0.01em; color:#0f172a; font-weight:700; line-height:1.2; }
+.shell-title p { font-size:12px; color:#64748b; margin-top:1px; }
+.back-link { display:inline-flex; align-items:center; gap:6px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:7px 14px; font-size:12px; font-weight:700; text-decoration:none; white-space:nowrap; transition:all 0.12s; }
+.back-link:hover { border-color:#94a3b8; background:#f1f5f9; color:#0f172a; }
+
+code { font-family:'DM Sans',monospace; background:#e0f2fe; color:#0c4a6e; padding:1px 4px; border-radius:2px; font-size:11.5px; }
+
+/* ─── MENTAL MODEL ─── */
+.mm-wrap { background:#fff; border-top:1px solid #e5e7eb; padding:16px 20px 20px; }
+.mm { max-width:1080px; margin-bottom:10px; }
+.mm > summary { display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none; font-size:13px; font-weight:700; color:var(--g-blue); padding:3px 0; }
+.mm > summary::-webkit-details-marker { display:none; }
+.mm > summary::before { content:"▸"; font-size:11px; line-height:1; transition:transform 0.15s; color:var(--g-blue); }
+.mm[open] > summary::before { transform:rotate(90deg); }
+.mm > summary:hover { text-decoration:underline; }
+.mm-tag { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--stage-dark); background:var(--stage-tint); border:1px solid #a5f3fc; padding:1px 6px; border-radius:3px; }
+.mm-body { background:var(--stage-tint); border:1px solid #a5f3fc; border-left:4px solid var(--stage); border-radius:6px; padding:13px 16px; margin-top:8px; max-width:1080px; }
+.mm-body h3 { font-size:12px; font-weight:700; color:var(--stage-dark); text-transform:uppercase; letter-spacing:0.04em; margin:10px 0 5px; }
+.mm-body h3:first-child { margin-top:0; }
+.mm-body p, .mm-body li { font-size:13px; color:#0c4a5c; line-height:1.6; }
+.mm-body ul { margin:4px 0 4px 18px; }
+.mm-body p { margin-bottom:4px; }
+.mm-body a { color:var(--g-blue); }
+.mm-body .was { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #94a3b8; border-radius:6px; padding:10px 13px; margin:8px 0; }
+.mm-body .was p { color:#475569; }
+.mm-body .was strong { color:#334155; }
+/* State table. Rows are conditions, not steps, so this is deliberately not a swimlane —
+   the canvas answers "what happens next", this answers "what do I show right now". */
+.mm-body table { width:100%; border-collapse:collapse; margin:8px 0 6px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; }
+.mm-body caption { caption-side:top; text-align:left; font-size:11.5px; color:#475569; padding:0 0 7px; line-height:1.5; }
+.mm-body th, .mm-body td { font-size:12.5px; line-height:1.5; text-align:left; padding:8px 11px; border-bottom:1px solid #e2e8f0; vertical-align:top; color:#0c4a5c; }
+.mm-body thead th { background:#f1f5f9; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:#334155; border-bottom:1px solid #cbd5e1; }
+.mm-body tbody tr:last-child th, .mm-body tbody tr:last-child td { border-bottom:0; }
+.mm-body tbody th { font-weight:400; width:42%; background:#fff; }
+.mm-body tbody th strong { color:#0f172a; }
+/* Routes that are described rather than drawn. The border style is the tell: dashed
+   means "we have not designed this", and that should be visible at a glance. */
+.rt { background:#fff; border:1px dashed #94a3b8; border-left:4px solid #94a3b8; border-radius:6px; padding:11px 14px; margin:9px 0; }
+.rt h4 { font-size:12.5px; margin:0 0 5px; color:#0f172a; }
+.rt h4 span { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:#e2e8f0; color:#475569; border-radius:3px; padding:1px 6px; margin-right:6px; vertical-align:1px; }
+.rt p, .rt li { font-size:12.5px; color:#475569; line-height:1.55; margin-bottom:4px; }
+.rt ol { margin:4px 0 4px 18px; }
+.rt .rt-why { color:#0f172a; }
+.rt--blocked { border-color:#f0a6a0; border-left-color:#d4351c; }
+.rt--blocked h4 span { background:#fee2e2; color:#991b1b; }
+
+footer { padding:20px; font-size:12px; color:var(--g-grey-3); background:#fff; border-top:1px solid #e5e7eb; line-height:1.65; }
+footer strong { color:var(--g-black); }
+footer a { color:var(--g-blue); }
+
+
+.mm-wrap { padding-top:20px; }
+.mm-body { max-width:1080px; }
+.lede { max-width:1080px; font-size:13.5px; line-height:1.6; color:#0f172a; margin:0 0 14px; }
+.lede a { color:var(--g-blue); }
+.jump { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; margin:0 0 16px; }
+.jump a { color:var(--g-blue); font-weight:700; }
+/* TA note — where the blueprint and the Tech Architect's proposal differ */
+.ta-note { background:#f5f3ff; border:1px solid #c4b5fd; border-left:4px solid #5b21b6; border-radius:6px; padding:10px 13px; margin:8px 0; }
+.ta-note p { color:#2e1065 !important; font-size:13px; line-height:1.6; margin:0; }
+.ta-lbl { display:inline-block; font-size:8.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#fff; background:#5b21b6; border-radius:3px; padding:1px 6px; margin-right:5px; vertical-align:1px; }
+.mm > summary:focus-visible, .back-link:focus-visible, a:focus-visible { outline:3px solid #ffdd00; outline-offset:2px; }
+@media (max-width:640px) { .shell-row, .mm-wrap, footer { padding-left:16px; padding-right:16px; } .shell-title h1 { font-size:15px; } }
+@media print { .shell { position:static; } details.mm > .mm-body { display:block; } }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="shell-row">
+    <div class="shell-title">
+      <span class="stage-badge">W&amp;CE</span>
+      <div>
+        <h1>Account-to-service journey — supporting content</h1>
+        <p>The reasoning behind the blueprint: positions taken, landing states, what the account area contains, routes not drawn, the model, and open questions</p>
+      </div>
+    </div>
+    <a class="back-link" href="DEFRA-ID_account-to-service_journey.html">&larr; Back to the blueprint</a>
+  </div>
+</div>
+
+<div class="mm-wrap">
+  <p class="lede">This page holds the reasoning behind earlier versions of the account-to-service blueprint, now <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>. Some of it is superseded; it is kept as a record. The blueprint shows the journeys; this explains them. Where the Tech Architect&rsquo;s November 2026 proposal differs from what is written here, a <span class="ta-lbl">TA proposal</span> note says so. Those notes record the difference &mdash; they do not resolve it.</p>
+  <nav class="jump" aria-label="Sections on this page">
+    <a href="#position">Position</a><a href="#states">Landing states</a><a href="#contents">Account contents</a><a href="#not-drawn">Not drawn</a><a href="#model">Model</a><a href="#principle">Ask once</a><a href="#open">Open questions</a>
+  </nav>
+
+  <details class="mm" open id="position">
+    <summary><span class="mm-tag">Position</span> Where the boundary falls now — and what it costs</summary>
+    <div class="mm-body">
+      <h3>The problem with the invisible layer</h3>
+      <p>The earlier model optimised the way in. A ReEx user came to do one thing, so the W&amp;CE organisation record was created <strong>silently</strong> as a by-product of their registration, and the dashboard was withheld until the organisation held a <strong>second</strong> service. A single-service user never saw the layer and, the argument went, lost nothing.</p>
+      <p>They lose something the first time they need to <strong>change their organisation details</strong>. If the concept was never introduced, there is nothing to go to — the user looks for their details inside the service they know, and the fact that a change affects <em>every</em> service they hold has to be explained at the worst possible moment. Friction removed on the way in is friction repaid, with interest, later.</p>
+      <div class="was">
+        <p><strong>What this replaces.</strong> The previous version of this canvas showed the W&amp;CE record created at ReEx registration (step 6, backstage) and a dashboard surfaced only at the second service — the "surfacing rule". That rule is <strong>retired</strong>. It is kept here rather than deleted because it was a deliberate position, and the argument for it — don't put the account layer in front of the user's actual goal — is still the strongest argument against this pivot.</p>
+      </div>
+      <h3>What the September revision does</h3>
+      <p>It keeps the idea that a person knowingly sets up shared details before reaching a service, and <strong>moves the ownership line to where the systems actually are</strong>. Defra ID owns identity, organisations and membership, so the organisation record is created in Defra ID's screens. What stays on this side is the <strong>waste organisation profile</strong> — the waste-specific details every W&amp;CE service reads — plus service roles and the approved person.</p>
+      <p>That is a smaller job than the one this canvas used to describe, and a harder one to explain. The old design could teach the shared-data idea across three of its own screens. The revision has <strong>one</strong> screen in the run-up that W&amp;CE designs, and it has to carry the whole concept.</p>
+      <div class="was">
+        <p><strong>What this replaces — the second reversal.</strong> Until September this canvas said the W&amp;CE organisation record was created by the user in W&amp;CE's own step, and the data lane called that "the whole pivot in one cell". The July architecture draft supported it. The working Defra ID screens and the standup of 11 September do not: Defra ID already owns organisations and membership, and a second organisation store in W&amp;CE would be the thing the "one place only" rule exists to prevent.</p>
+        <p>The user-facing claim survives the move. The implementation does not. It is kept here because the previous position was deliberate, and because if Defra ID's ownership turns out to be narrower than the standup suggested, this is the argument to come back to.</p>
+      </div>
+      <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> <strong>November 2026 &mdash; and the argument has come back.</strong> Phase 1 of the Tech Architect&rsquo;s proposal builds a <strong>Manage Account Organisation Store</strong> (point-in-time, loaded from Azure Synapse, with public organisation IDs and compliance scheme membership moved across from the Azure account service) and makes it &ldquo;the single point of truth&rdquo;. Regulator Tooling reads, edits and approves organisations through its API. Defra ID / CIDM still appears in every phase diagram, and the proposal does not say which of the two is the master. Until it does, the blueprint keeps the September position and marks each cell that depends on it.</p></div>
+      <h3>Three ways in, and only one of them carries the role</h3>
+      <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> <strong>Path 2 is on hold.</strong> Shadow users are not in the proposal or in any phase diagram. They come from the September routes-in model; no decision record for them has been shared. (Earlier versions cited ADR-002 here &mdash; that record is Defra ID as the identity gate.) Role management in a Manage Account interface first appears in Phase 3 (for RPD) and Phase 4 (for ReEx), and neither shows an invitation. The argument below stands only if shadow users are confirmed.</p></div>
+      <p>The canvas used to draw three journeys because the prototype had three scenarios, which is a bad reason for a blueprint to have the coverage it has. It now draws the architecture&rsquo;s <strong>three routes in</strong> &mdash; walk-up, invited by Manage Account, invited by Defra ID &mdash; plus the two routes that happen after someone has arrived.</p>
+      <p>The difference between paths 2 and 3 is the whole argument. <strong>A Manage Account invitation carries the service role with it</strong>: the admin picks the role at the moment of inviting, Manage Account holds it as a shadow user, and it applies the moment the person authenticates. <strong>A Defra ID invitation carries only the organisation role</strong>, so the invitee arrives, finds they cannot act, has to work out what to request, and waits again. Invited once, blocked twice.</p>
+      <p>So where an admin has the choice, path 2 is the one to send them down, and the design job on path 3 is to make the second gate visible on arrival rather than something the person discovers.</p>
+      <div class="was">
+        <p><strong>What this replaces &mdash; and it is a reversal.</strong> The onboarding note held that <em>there is one invite and it is Defra ID&rsquo;s</em>, on the grounds that W&amp;CE cannot create a membership. The architecture update supersedes that: Manage Account invites using a <strong>shadow user</strong> &mdash; a pending invite keyed by email carrying the intended role, which is not a Defra ID identity and becomes a known user only once the person authenticates (from the September routes-in model; not ADR-002, which is Defra ID as the identity gate). The membership still comes from the identity layer; the <em>invitation</em> does not have to.</p>
+        <p>Two knock-on effects worth tracking. <strong>&ldquo;Assign before you invite&rdquo; survives</strong>, but only on path 2 &mdash; it is structurally impossible on path 3, which is the strongest reason to prefer path 2. And <strong>route G goes back to being a Manage Account invitation</strong>, which is what it was before the onboarding note forced it through an admin.</p>
+        <p><strong>What did not change:</strong> the shadow user is keyed by email, so the binding is exactly as fragile as it was. Invited at work, signed up with a personal address, and the role does not attach &mdash; silently.</p>
+      </div>
+      <h3>Where the first journey ends</h3>
+      <p>It ends <strong>in the service the person came for</strong>. Completing the waste organisation profile forwards them into ReEx; the W&amp;CE dashboard is offered as a link, and reachable from inside any service afterwards. They are not routed through a list of services they did not ask for.</p>
+      <p>The reason is a research finding, and it is a slightly awkward one. The set-up journey is comprehensive, ends in a check-your-answers, a submit and a confirmation, and has <em>no approval step</em> — which was the thing we were most pleased with, because it means nothing sends the user away to wait. But a comprehensive form that finishes cleanly is the grammar of <strong>finishing</strong>. Participants read it as the end of registration rather than the end of stage one, and dropping them onto a dashboard — the screen a person sees when their work is done — confirms the mistake rather than correcting it.</p>
+      <p>So the absence of a wait turns out to be good for abandonment and bad for comprehension, and the fix is not to add friction back but to <strong>keep the original intent visible</strong>: the service chosen at step 1 is still the destination, the journey resumes, and the user is told which of three stages they have just finished.</p>
+      <div class="was">
+        <p><strong>What this replaces.</strong> This canvas said the user goes "straight on into their W&amp;CE account, which lists the services available to them", and the handover row called the dashboard "a real waypoint&hellip; not an optional view reached from a breadcrumb". That was a deliberate position: pass people through the layer so they learn it exists. It is now a link instead.</p>
+        <p><strong>And it is worth noticing the trajectory.</strong> The dashboard has been withheld until the second service, then promoted to a compulsory waypoint, and now demoted to a link. Each move was argued from something real, but three positions in three revisions is a sign the question is not settled &mdash; it is being traded back and forth against the same unresolved tension between <em>teaching the model</em> and <em>not standing in the way</em>.</p>
+      </div>
+      <p><strong>What has to carry the concept now.</strong> The profile screen, in its own words, and the route back from inside a service. If that is not enough, the symptom will be specific and easy to spot: people will look for their organisation details inside the service they know, which is exactly what the address-change test measures. <strong>The dashboard being a link rather than a stop is the thing most likely to fail that test</strong> — and the thing most likely to be right anyway.</p>
+      <p>Route E is the exception that proves the rule. A returning user adding a second service <em>does</em> land on the dashboard, because choosing a service is the one job the list actually does. The difference is that they chose to be there.</p>
+      <h3>Delegation, brought to the front</h3>
+      <p>Delegation used to sit wherever it ended up &mdash; a settings page, found late, if at all. Research is blunt about the consequence: consultants and compliance managers do the day-to-day work in most of these organisations, and a model that hides how they are given authority is a primary source of friction rather than a missing nicety.</p>
+      <p>So it is asked <strong>during W&amp;CE account creation</strong>, from either end. The approved person can nominate an approved delegate; someone else can volunteer to be one, and the approved person is emailed to confirm. Both screens carry the same sentence pointed in opposite directions: <strong>accountability does not move</strong>. The approved person remains legally responsible for the accuracy of the information; the delegate acts, and does not assume the liability.</p>
+      <p><strong>Both roles are W&amp;CE-wide</strong>, which is what makes this coherent. The approved person is captured once when an organisation first enrols; the delegate is nominated alongside them and covers the whole enrolment rather than being re-established service by service.</p>
+      <p>What is <em>not</em> settled is whether a delegate may <strong>sign</strong>. The research pain is a submission sitting unapproved while a determination clock runs, and maintaining organisation details does not touch that. Bringing delegation forward is worth doing on its own terms &mdash; but if a delegate cannot sign, the problem that prompted the work survives the work.</p>
+      <h3>The vocabulary this depends on</h3>
+      <ul>
+        <li><strong>Waste and Circular Economy (W&amp;CE)</strong> — the system. A user enrols with Defra ID for a W&amp;CE enrolment.</li>
+        <li><strong>A W&amp;CE service</strong> — EPR Packaging, EPR Batteries, ReEx, DWT. What the dashboard lists.</li>
+        <li><strong>A sub-service</strong> — inside a service. EPR Packaging has Submit and Manage liabilities. These are <em>not</em> W&amp;CE-level and do not belong on the dashboard.</li>
+        <li><strong>The waste organisation profile</strong> — the waste-specific details W&amp;CE holds and Defra ID does not. Entered once per organisation, read by every W&amp;CE service.</li>
+        <li><strong>The organisation record</strong> — name, company number, registered address, membership. <strong>Defra ID's</strong>, not ours. W&amp;CE displays it and never stores a second copy.</li>
+      </ul>
+      <p>The three-level naming has to survive contact with users. If "service" and "sub-service" blur, the list becomes things at inconsistent altitude and the model collapses.</p>
+      <div class="was">
+        <p><strong>"W&amp;CE account" is retired as a user-facing term.</strong> Research tested it directly: participants could not distinguish it from a Defra account, and several could not say what it meant at all — <em>"I don't know what a waste account is"</em>. The labels that did land were task-shaped: <strong>manage organisation profile</strong> and <strong>manage account</strong>. The term stays useful in architecture conversations and should not appear on a screen.</p>
+        <p>This matters more after the boundary move, not less. The concept now has one screen to land in, so the words on that screen are doing the work the old three-step journey was meant to do.</p>
+      </div>
+      <h3>What it costs — say it plainly</h3>
+      <ul>
+        <li><strong>Boundary crossings, not steps.</strong> The honest measure is how many times a person moves between W&amp;CE and Defra ID and whether they land back where they were. Path 1 crosses out at step 2 and back at step 5, and stalls entirely at step 4 for anyone who has to request to join. Path 2 keeps the admin in one place and crosses only for the invitee. Path 3 crosses once and then makes the invitee cross back for a role nobody told them they needed. Every crossing is a place to lose someone, and the return URL is the only thing holding them.</li>
+        <li><strong>Two homes to learn.</strong> A user who wants to correct their registered address goes to Defra ID; the waste profile is in W&amp;CE. One source of truth per field, but two places, and the boundary between them is invisible to the person crossing it.</li>
+        <li><strong>The run-up is mostly not ours.</strong> Steps 2 to 4 of path 1 are Defra ID's screens. W&amp;CE cannot fix a confusing journey through them, only signpost it.</li>
+        <li><strong>A false ending.</strong> Research found the clean, wait-free finish reads as the end of registration. The absence of an approval step is good for abandonment and bad for comprehension, and the canvas now has to show the user which stage of three they are on.</li>
+      </ul>
+      <div class="was">
+        <p><strong>Two cost claims this replaces.</strong> "Seven steps against six" counted the wrong thing — it counted screens rather than system boundaries, and by that measure a journey entirely inside Defra ID would look expensive and a journey split across three products would look cheap. And "not an interruption — nothing sends the user away and brings them back" is now simply false: the revision sends them away and brings them back by design.</p>
+      </div>
+      <p><strong>The single-service organisation is still the case to watch.</strong> They pay the full cost and collect none of the cross-service payoff. If most ReEx users are only ever ReEx users, the trade is a bad one — a data question someone probably already has the answer to.</p>
+      <p><strong>And the reuse argument needs stating carefully.</strong> Spine stages 1 to 3 are once <em>per person</em>, not per organisation: every new starter pays them in full. The onboarding cost scales with <strong>headcount</strong>, not with the number of services held — so "you only do it once" describes a returning individual, not a growing company, and should not be used to argue the hurdle is amortised.</p>
+      <h3>What to test</h3>
+      <ul>
+        <li><strong>The test this design has still not had.</strong> Set someone up, come back a week later, and ask them to change their registered address. If they go to the right place, the up-front step earned its keep. If they hunt inside the service, it did not. Research so far has tested comprehension <em>at</em> set-up, which is a different question — and the answer is now harder, because there are two right places depending on the field.</li>
+        <li>Does the <strong>waste organisation profile</strong> land where "W&amp;CE account" did not? It is the only screen left to carry the idea.</li>
+        <li>Does the <strong>"has a colleague already done this?"</strong> question actually divert people, and how many take it? This is cheap to build and it is the lever that moves people off the request-to-join branch and onto path 2.</li>
+        <li>Do admins understand <strong>why</strong> they are sent to Defra ID to finish something they started in W&amp;CE — and do they come back?</li>
+        <li>Where does <strong>drop-off</strong> land across the crossings, measured rather than guessed. "We lose 30% at this hand-off" moves another team's roadmap; "it is confusing" does not.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="mm" id="states">
+    <summary><span class="mm-tag">States</span> Every arrival resolves to something — the eight landing states</summary>
+    <div class="mm-body">
+      <p>The blueprint draws journeys. This does not, because the problem it solves is not a journey: it is what W&amp;CE renders the moment somebody turns up with a valid Defra ID token and some arbitrary combination of organisation, enrolment, role and profile. <strong>Every arrival resolves to exactly one of these. No other outcome is permitted</strong> — including the person who arrives with a perfectly good token and nothing else.</p>
+      <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> Manage Account only receives a Defra ID token from <strong>Phase 4</strong>, when it takes over the ReEx Defra ID client. The first Manage Account interface, in Phase 3, is an RPD enrolment journey whose users sign in with <strong>Azure B2C</strong>. The table needs to hold for a B2C token too, or say it applies from Phase 4.</p></div>
+      <table>
+        <caption>What W&amp;CE shows, by what the arriving token carries. Three of these used to be open questions on this canvas; they are states now, not gaps.</caption>
+        <thead><tr><th scope="col">Condition</th><th scope="col">What the user sees</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Token carries <strong>no organisation</strong></th><td>"You need to be linked to an organisation", and how to join one or create one</td></tr>
+          <tr><th scope="row">Organisation <strong>not registered for W&amp;CE</strong>, user is an <strong>admin</strong></th><td>"Register your organisation" &rarr; link out to Defra ID &rarr; return. <em>Path 1, step 4, for someone whose organisation is already known to Defra</em></td></tr>
+          <tr><th scope="row">Organisation not registered, user is <strong>standard</strong></th><td>"Your organisation is not registered" &mdash; plus <strong>who can do it</strong> and <strong>what to send them</strong>. Never a dead end dressed as an error</td></tr>
+          <tr><th scope="row">No W&amp;CE role, <strong>pending assignment matches their email</strong></th><td>Applied silently; straight on to the service. <em>Path 2, step 6 &mdash; the shadow user resolving, and the state that makes a Manage Account invitation feel like nothing happened</em></td></tr>
+          <tr><th scope="row">No W&amp;CE role, <strong>no pending assignment</strong></th><td><strong>Request access.</strong> Self-subscribe roles are granted immediately; roles that need approval raise a request to the regulator or an authorised admin. <em>Where both a failed email match and every path 3 arrival land &mdash; the busiest state on the list</em></td></tr>
+          <tr><th scope="row">Has a role, <strong>waste profile incomplete</strong>, permitted to complete it</th><td>Prompt to complete the waste organisation profile</td></tr>
+          <tr><th scope="row">Has a role, waste profile incomplete, <strong>not permitted</strong></th><td>"Someone at your organisation needs to finish setting this up" &mdash; and who that is</td></tr>
+          <tr><th scope="row">Has a role, <strong>profile complete</strong></th><td>Service home. The only one of the eight that is the happy path</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Why this belongs on the blueprint.</strong> A journey map records what happens when things go as intended, and this canvas previously carried its exceptions as open questions — "I don't know who the approved person is" was a dead end, and so was an invitation link opened by the wrong person. Seven of the eight rows above are people who did not arrive the way a journey assumed. Designing them as states rather than as branches is what keeps the routes legible.</p>
+    </div>
+  </details>
+
+  <details class="mm" id="contents">
+    <summary><span class="mm-tag">Contents</span> What the account area actually contains &mdash; creation, then management</summary>
+    <div class="mm-body">
+      <p>The blueprint shows how people <em>arrive</em>. This is what they arrive at: the pages the
+      account area is made of, in two modes. The first happens once per organisation; the second runs
+      for as long as the organisation exists, and is where most of the lifetime use will be.</p>
+      <table>
+        <caption>The account area by mode. Everything in the left column is done once; everything in the right column keeps happening.</caption>
+        <thead><tr><th scope="col">Account creation and enrolment &mdash; once</th><th scope="col">Account management &mdash; ongoing</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Account creation, email verification and sign-in</strong> &mdash; the shared identity step, Defra ID&rsquo;s</td>
+            <td><strong>Add a team member</strong> &mdash; which is the left column again <em>for that person</em>: their own account creation, email verification and sign-in, then their personal details, then a role</td>
+          </tr>
+          <tr>
+            <td><strong>Organisation details</strong></td>
+            <td><strong>Manage organisation details</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Personal details</strong>, including the <strong>approved person</strong></td>
+            <td><strong>Manage personal details</strong> &mdash; Director and Delegate</td>
+          </tr>
+          <tr>
+            <td><strong>Declaration</strong></td>
+            <td><strong>Manage personal details</strong> &mdash; Admin and Basic user</td>
+          </tr>
+          <tr>
+            <td><strong>Delegation</strong> &mdash; delegate to a team member, accept the invitation, view status</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>The right column is the one to design hardest.</strong> Creation happens once and is
+      remembered; management happens for years, by people who were not there when the account was set
+      up. Staff turnover, a new compliance manager, a delegate who has left &mdash; all of it lands here.</p>
+      <h3>Three things this raises</h3>
+      <ul>
+        <li><strong>There appear to be two declarations.</strong> One sits in account creation, and one is
+        signed against each service registration. If they are the same thing, the canvas is wrong to show
+        it twice; if they are different, they need different names, because &ldquo;declaration&rdquo; doing
+        two jobs is how people end up signing something they did not read.</li>
+        <li><strong>Is a delegate a team member first, or a stranger?</strong> The structure says
+        <em>delegate to a team member</em>, which implies they are already in the organisation. The screens
+        capture a name and an email address and send an invitation, which implies they may not be. Both are
+        buildable; they are different journeys, and only one of them needs a shadow user.</li>
+        <li><strong>Managing personal details splits by role tier</strong> &mdash; Director and Delegate on
+        one path, Admin and Basic user on another. That is the first sign of a role <em>hierarchy</em>
+        rather than a flat list, and it needs defining once, centrally, before each service invents its
+        own reading of it.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="mm" id="not-drawn">
+    <summary><span class="mm-tag">Not drawn</span> What the blueprint leaves out — one route absorbed, one blocked</summary>
+    <div class="mm-body">
+      <p>The blueprint draws the three routes in and the three that follow. Two things it does not draw, for different reasons.</p>
+      <div class="rt">
+        <h4><span>Absorbed</span> The uninvited colleague, and the existing Defra user</h4>
+        <p>Earlier versions drew these as separate journeys. They are not: both are <strong>path 1 with a different branch taken</strong>. Someone whose organisation already has an admin for the service <em>requests permission to join</em> and waits; someone whose organisation is already known to Defra skips straight past the company-number questions. Same flow, different turnings.</p>
+        <p class="rt-why"><strong>What the collapse must not hide is the cost.</strong> Requesting to join is four sessions and an approval cycle to reach where a Manage Account invitation puts someone in one sitting, and both waits are invisible &mdash; the person has a reference number, the admin may not be expecting an email. The branching version is drawn in the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a>, where the length is the argument. <strong>The work is reducing how many people take that turning</strong>, and it happens in one place: the &ldquo;has someone at your organisation already used this service?&rdquo; question on the start page. <em>Measure it:</em> join requests raised against invitations sent.</p>
+      </div>
+      <div class="rt rt--blocked">
+        <h4><span>Route F &middot; blocked</span> Intermediaries &mdash; agents, consultants, compliance schemes</h4>
+        <p>The client's admin records which services an intermediary should act on and with what permissions, held pending; then links out to Defra ID to add the intermediary by email. The invitation expires after 30 days. The intermediary registers, is linked to the client organisation as an <strong>intermediary rather than a member</strong>, and the pending permissions apply.</p>
+        <p class="rt-why"><strong>Why it is not drawn:</strong> the model does not survive its own primary user. Intermediaries are invited as <strong>individual email addresses</strong>, and a compliance scheme with twenty staff and several hundred producer clients cannot be onboarded one staff email per client. Drawing the happy path would imply the shape works at the scale it has to work at.</p>
+        <p><strong>This needs an organisation-to-organisation answer from Defra ID, or a confirmed decision that person-level is the model, before packaging EPR depends on it.</strong> It is the largest unmodelled actor in the estate: research has consultants doing the day-to-day compliance work in many organisations, and the capability map still has <em>process delegation of authority</em> sitting at manual across every regime.</p>
+        <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> Phase 1 brings <strong>compliance scheme membership</strong> into the Organisation Store, and Phase 5 adds a <strong>Compliance Scheme interface</strong> (&ldquo;registers schemes and membership&rdquo;). That is the first organisation-to-organisation shape on the table, and the one to draw route F against once Phase 5 has detail.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="mm" id="model">
+    <summary><span class="mm-tag">Model</span> Three layers — identity, account, service</summary>
+    <div class="mm-body">
+      <h3>Don't conflate the three layers</h3>
+      <p><strong>Identity</strong> (GOV.UK One Login <em>or</em> Government Gateway) authenticates the <em>person</em>, and both sit inside a single gate rather than forking the journey. <strong>Defra ID</strong> federates that identity and owns <em>who you are, which organisation you belong to, and that you belong to it</em> — the person record, the organisation record, the Companies House proofing and the membership between them. <strong>W&amp;CE</strong> owns <em>waste</em>: the waste organisation profile, which services the organisation holds, the service roles, and the approved person. A <strong>service</strong> (ReEx, EPR Packaging, DWT) is a standalone app that trusts both layers below it and authors neither.</p>
+      <h3>Who decides what someone can do</h3>
+      <p>Authorisation splits in two, and the split is worth stating precisely because it is the thing services will build against.</p>
+      <ul>
+        <li><strong>Manage Account holds the roles.</strong> Adding and removing team members and delegated persons, and allocating their roles, happens in one place for the whole of Waste and Circular Economy &mdash; not once per service.</li>
+        <li><strong>Each service decides what a role permits.</strong> What an approved delegate can see and do inside Packaging EPR is Packaging EPR&rsquo;s decision, and it need not match Re/Ex.</li>
+      </ul>
+      <p>The benefit is obvious: one place to give someone access, one place to take it away, and an admin who does not have to learn six services to onboard a colleague. The cost is less obvious and worth naming &mdash; <strong>a shared role name with per-service meaning</strong>. &ldquo;Approved delegate&rdquo; will not mean the same thing in two services unless somebody deliberately makes it, and a user will reasonably assume it does.</p>
+      <div class="was">
+        <p><strong>One boundary still to confirm.</strong> &ldquo;Adding and removing team members&rdquo; reads as managing membership, and membership is Defra ID&rsquo;s. Two readings are available: Manage Account is the <em>place</em> an admin does it while Defra ID remains the store, or Manage Account becomes the store. The first is consistent with everything else on this canvas. The second reverses a position that has already moved twice, so it should be a decision rather than a drift.</p>
+        <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> The proposal reads as the second option: &ldquo;later phases are when <strong>roles and people move into Manage Account</strong> (those records will likely need migration too)&rdquo;. If people move, Manage Account becomes the store, not just the place. That is the decision this paragraph asked for &mdash; worth confirming it is one.</p></div>
+        <p>Either way, Defra ID has its own account roles. <strong>The relationship between the two role sets needs stating</strong>, or an admin manages people in two systems and neither is authoritative.</p>
+      </div>
+      <p><strong>Defra ID remains the identity gate. Manage Account does not replace it</strong> &mdash; there is no way into W&amp;CE that goes around it, on any path. What Manage Account adds above it is waste data, service roles, the approved person, and the ability to invite someone for a role before they exist as a user.</p>
+      <p>The rule that falls out of this is short enough to remember: <strong>anything a user is asked twice across that boundary is a defect.</strong></p>
+      <div class="was">
+        <p><strong>This layer description changed in September.</strong> It previously read "the W&amp;CE account (Manage Account) holds the organisation record", on the strength of the July architecture draft, which gave Manage Account an organisation store. The working screens show Defra ID already holding one. Two stores for the same thing is exactly what the "one place only" rule exists to prevent, so the layer boundary moved rather than the rule.</p>
+        <p>The consequence for phasing is real and unwelcome: the draft's <strong>P2</strong> — "Manage Account owns the organisation store, service registrations and roles" — is the half of the proposal this contradicts. Service registrations and roles still land here. The organisation store does not.</p>
+      </div>
+      <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> <strong>Current proposal (November 2026), replacing the July draft.</strong> Five phases (ADR-001), led by organisation data rather than identity. <strong>Phase 1</strong> &mdash; Organisation Store and Organisations API, service-to-service for ReEx and RPD; Manage Account takes over sending organisation updates to Synapse; no interface. <strong>Phase 2</strong> &mdash; Roles API and Roles Store; no interface. <strong>Phase 3</strong>, the March target &mdash; an early Manage Account enrolment journey for RPD on CDP, with RPD still on Azure B2C. <strong>Phase 4</strong> &mdash; Manage Account takes over the ReEx Defra ID client, adds an Authorisation Service and Session API, and the interface moves into Manage Account. <strong>Phase 5</strong> &mdash; Compliance Scheme interface, and the Defra ID client opens to the other waste services. Sources: <code>insights/TA-proposal.md</code>, <code>insights/TA-diagrams.md</code>.</p></div>
+      <p><strong>Phases are back, as an overlay.</strong> The old Tactical / Strategic toggle was removed because 29 of 36 cells were identical and every difference was backstage wording. The TA phases are different in kind: they decide whether a step <em>exists</em>. So the canvas now has a Phase control that dims the steps a phase cannot support and says what happens instead, rather than redrawing each journey per phase.</p>
+    </div>
+  </details>
+
+  <details class="mm" id="principle">
+    <summary><span class="mm-tag">Principle</span> Ask once — don't collect data we already hold (screen-validated)</summary>
+    <div class="mm-body">
+      <p>Walking the real screens — <strong>One Login</strong> (auth), <strong>Defra ID</strong> (account) and <strong>ReEx</strong> (service) — confirms the layers and exposes the gap. One Login holds only <strong>email + password + MFA</strong>; Defra ID captures <strong>identity once</strong> and validates the company against Companies House.</p>
+      <p><strong>AS-IS:</strong> the ReEx "submit your organisation details" form <em>re-collects</em> what the account already holds — registered-charity status, Companies House registration &amp; CRN, organisation name, trading name, registered address, and the person's name, email and telephone. Roughly <strong>7 of ~13 questions are re-asks</strong> of already-validated data.</p>
+      <p><strong>TO-BE:</strong> those questions move <em>out</em> of the service and into the W&amp;CE account, where they are asked once and read by everything after. The service reads the record via <strong>CustomerSync</strong>, <strong>pre-fills it to confirm</strong>, and asks only the genuinely service-specific fields. <em>Assumption to validate: CustomerSync exposes org name, CRN and registered address, not just identity.</em></p>
+      <div class="ta-note"><p><span class="ta-lbl">TA proposal</span> Services read organisation data through the Manage Account <strong>Organisations API</strong> (service-to-service) from <strong>Phase 1</strong>, so pre-fill no longer waits on CustomerSync. Worth checking: Synapse is RPD&rsquo;s datastore, so does it hold reprocessors and exporters that are not packaging producers?</p></div>
+      <p><strong>The pivot sharpens this, it doesn't change it.</strong> Ask-once was always the principle; what the pivot adds is that the user can <em>see</em> where the once-asked data lives, so they know where to go to change it.</p>
+      <p>Two smaller findings from the screens: Defra ID's <strong>memorable word</strong> is likely redundant once One Login provides MFA + account recovery; and the One Login <strong>mobile is an MFA number, not a contact number</strong> — don't reuse it as one.</p>
+      <p>Field-by-field detail: the <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse matrix</a> (AS-IS ↔ TO-BE) and <code>insights/reex-onboarding-journey.md</code>.</p>
+    </div>
+  </details>
+
+  <details class="mm" id="open">
+    <summary><span class="mm-tag">Open</span> What this journey does not yet answer</summary>
+    <div class="mm-body">
+      <p>Gaps, not decisions. Four things this canvas used to list here have since been answered &mdash; they are now <strong>landing states</strong> above, not questions.</p>
+      <h3>Decisions someone has to take</h3>
+      <ul>
+        <li><strong>One W&amp;CE enrolment, or one per service.</strong> This canvas assumes one. The bill is that per-service access control disappears from Defra ID and has to be rebuilt in W&amp;CE, or a batteries user reaches packaging and ReEx too. Decide it once it is known what actually sits behind Defra ID's <em>register for more services</em>.</li>
+        <li><strong>Email as the binding key</strong> for pending assignments. It is the only handle available, it fails silently when someone signs up with a different address, and the fallback is the four-session route. Is there a better handle?</li>
+        <li><strong>Which W&amp;CE roles are self-subscribe</strong> and which need approval &mdash; and whether the approver is the regulator or the organisation's own admin.</li>
+        <li><strong>Which W&amp;CE roles exist</strong>, beyond administrator and approved delegate. Manage Account allocates them, so the vocabulary is its to define, and a pending assignment has to name one.</li>
+        <li><strong>Can a delegate sign a declaration, or only maintain details?</strong> The screens describe acting on the approved person&rsquo;s behalf to update organisation details. Research says the pain is a <em>submission sitting unapproved while a determination clock runs</em>, and maintaining details does not touch that. If a delegate cannot sign, the friction that prompted this work survives it &mdash; so this is the question that decides whether the feature earns its place.</li>
+        <li><strong>Does a delegation survive the approved person changing?</strong> If the approved person leaves, every delegation made under their authority points at nobody &mdash; and offboarding is still unmodelled.</li>
+        <li><strong>Is &ldquo;approved delegate&rdquo; one role, or the first of several?</strong> Manage Account allocates the roles, so the vocabulary is its to define, and every pending assignment has to name one.</li>
+        <li><strong>Should the Approved Person really approve people into the organisation?</strong> Path 2 says they do. The approved person is a <em>regulatory signatory</em>; admitting colleagues is administration, and in most organisations research has seen those are different people. Routing membership through a director re-creates the bottleneck this design set out to remove.</li>
+        <li><strong>Can a Defra ID invitation carry a service</strong>, or can Defra ID notify Manage Account when an invitee goes live? Either would collapse path 3 into path 2 and remove the second request entirely. Until one of them exists, path 3 has a gate the invitee has to discover.</li>
+        <li><strong>Does Government Gateway change anything above the identity gate?</strong> The model says no &mdash; two providers, one step. Worth confirming, because nothing downstream has been designed with it in mind, and no screens of it exist.</li>
+      </ul>
+      <h3>Still open from before</h3>
+      <ul>
+        <li><strong>Where the approval boundary falls.</strong> The profile needs no approval, but the service registrations reading it do. Which questions sit before the boundary and which after? Put an assessable question in the profile and the whole step acquires a wait it was designed not to have.</li>
+        <li><strong>What a regulator sees when a record changes underneath them.</strong> Both records are editable at any time; a registration that quoted them may be mid-assessment. Does the regulator see what they were given, or what is current? The move to Defra ID makes this worse, not better &mdash; the organisation record can now change without W&amp;CE being involved at all.</li>
+        <li><strong>What the approved person can do afterwards.</strong> One-and-done, or a view of their own?</li>
+        <li><strong>Whether an organisation can be absent from Companies House at all.</strong> The design assumes most are registered. If the exception is common, the read-only path is the minority case rather than the default.</li>
+        <li><strong>Whether "service" and "sub-service" hold.</strong> Untested with users.</li>
+        <li><strong>Offboarding.</strong> What happens when the person who created the One Login leaves &mdash; raised unprompted in research, and still not modelled anywhere. If the organisation's only admin goes, nothing currently recovers it.</li>
+      </ul>
+      <h3>Not ours to build &mdash; raise with Defra ID</h3>
+      <p>Every one of these is someone else's roadmap, and each should be raised with drop-off data rather than an opinion.</p>
+      <ul>
+        <li>Ask <strong>"which services?"</strong> inside the invite flow, or notify the admin when an invitee goes live. Either closes the gap where a registered colleague has no access and nobody knows.</li>
+        <li><strong>Resend and cancel</strong> on invited rows. Email is the only field captured, so a typo is currently unrecoverable.</li>
+        <li><strong>Duplicate organisation check before the record is assembled</strong>, plus a "this is not my organisation" option on the match screen.</li>
+        <li><strong>Organisation-level intermediaries</strong>, or a confirmed answer that person-level is the model.</li>
+        <li><strong>Service context in the invitation email</strong> &mdash; "access on behalf of [ORG]" has no object; it should name the service.</li>
+        <li><strong>Invite behaviour when the One Login email differs</strong> from the invited email.</li>
+        <li><strong>Last-admin guard and an organisation recovery route.</strong></li>
+      </ul>
+      <h3>Settled — who masters what</h3>
+      <p><strong>The approved person and the approved delegate are both W&amp;CE-level roles.</strong> The approved person is captured <strong>once, at W&amp;CE account creation</strong>, when an organisation first enrols &mdash; alongside organisation and personal details, not at a service registration. The delegate is nominated there too and acts <strong>across the whole W&amp;CE enrolment</strong>. What stays per service is the <strong>declaration</strong>: one named person, a separate signature against each regulatory claim. This closes a question this canvas carried for some time.</p>
+      <p>It also settles what a delegate is delegated <em>over</em>. &ldquo;Update your organisation&rsquo;s details&rdquo; means the details <strong>W&amp;CE holds</strong> &mdash; the W&amp;CE organisation profile &mdash; not Defra ID&rsquo;s legal record. W&amp;CE grants what W&amp;CE owns, which keeps the delegate role inside the boundary the rest of this canvas describes.</p>
+      <p><strong>Where the first journey ends</strong> is settled: in the service, with the dashboard as a link &mdash; see <a href="#position">Position</a>. Two further questions have closed. <strong>Who masters the organisation record:</strong> Defra ID, not W&amp;CE &mdash; the September change this canvas is built on. <strong>Editable or read-only:</strong> both, conditionally, by splitting on who masters each field.</p>
+      <ul>
+        <li><strong>Companies House masters the legal identity</strong> — organisation name, registration number, company type, registered address. Read-only in the account, with "to update the information in this section, go to your Companies House account".</li>
+        <li><strong>Defra ID owns what Companies House does not hold</strong> — trading name and home nation. Their own section, editable, and still outside W&amp;CE.</li>
+        <li><strong>No Companies House registration, no master</strong> — the same fields become editable in the service, and there is no registration number to show.</li>
+      </ul>
+      <p>What this does <em>not</em> settle: write-back. The account never writes to Companies House, so a user who changes their registered address has to do it in two places and wait for the pull. The <em>Refresh details</em> button from the original sketch is not in the prototype, and nothing yet says how or when the record re-pulls.</p>
+      <p><strong>Fact:</strong> Defra ID's landing page, "Your services", admin-driven role assignment and the return URL all exist today. <strong>Tested and failed:</strong> that "Waste and Circular Economy account" means anything to a reprocessor. <strong>Hypothesis, still untested:</strong> that a named waste organisation profile gives people a durable model of shared data, and that they come back to the right place &mdash; now two places &mdash; when something changes.</p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <strong>W&amp;CE · account-to-service journey · exploration.</strong>
+  Maps every route from having no account to using a Waste and Circular Economy service. <strong>Revised September 2026</strong>, and re-cut to the <strong>technical architecture update</strong> on how people reach Manage Account: three routes in &mdash; walk-up, invited by Manage Account, invited by Defra ID &mdash; converging at the identity gate and again at Manage Account. Also built on <code>insights/onboarding.md</code> and <code>insights/manage-account-ur.md</code> (six participants, Re/Ex prototype).
+  <strong>Where the sources disagree, the architecture update wins and the disagreement is recorded rather than deleted.</strong> The onboarding note held that only Defra ID could invite; shadow users supersede that. Superseded positions are kept in the <em>Position</em> and <em>Model</em> sections. <strong>Marked against the Tech Architect&rsquo;s proposal in November 2026</strong> (<code>insights/TA-proposal.md</code>, <code>insights/TA-diagrams.md</code>) &mdash; where it differs, the blueprint and this page say so rather than resolving it. Earlier sources: <code>insights/manage-account-pivot.md</code>, <code>insights/initialflow.md</code>, <code>insights/data.md</code>.
+  <strong>The prototype is well behind this canvas.</strong> The ▶ links in the Screen row still open the page that <em>was</em> built for each step, across <a href="/manage-account/v1-0-0">v1-0-0</a> and <a href="/manage-account/v2-0-0">v2-0-0</a>, but <strong>neither invite path is prototyped at all</strong>, Government Gateway has never been looked at, and the request-to-join wait has no screens on either side. Read the Screen row as a record of what exists, not as the proposal.
+  Identity is <strong>GOV.UK One Login or Government Gateway</strong> — Defra ID abstracts the provider, so nothing above the gate is affected by which one a person used. Companion artefact: the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a> draws the same routes as branching logic, with the decisions and the waits.
+  This is a discovery artefact, not a system spec; the TO-BE service blueprints are intentionally <em>not</em> updated here. Where it says people want or expect something, treat it as an assumption unless it is marked as tested.
+</footer>
+
+</body>
+</html>

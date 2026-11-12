@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReEx Manage account — journey flow</title>
+<title>Manage account — journey flow</title>
 <style>
   body{font-family:"GDS Transport",Arial,Helvetica,sans-serif;margin:0;background:#f3f2f1;color:#0b0c0c;line-height:1.5;}
   .band{background:#0b0c0c;height:8px;}
@@ -45,8 +45,8 @@
 <body>
 <div class="band"></div>
 <header>
-  <h1>ReEx &ldquo;Manage account&rdquo; &mdash; journey flow</h1>
-  <p>Every route a person takes to reach a ReEx registration, as branching logic rather than as a happy path. <strong>Redrawn September 2026</strong> to the technical architecture&rsquo;s three routes in &mdash; walk-up, invited by Manage Account, invited by Defra ID &mdash; plus the two routes that happen after arrival. Organisation details are created in <strong>Defra ID</strong>, which remains the identity gate; completing the waste organisation profile <strong>forwards the user into the service</strong> rather than parking them on a dashboard.</p>
+  <h1>&ldquo;Manage account&rdquo; &mdash; journey flow</h1>
+  <p>Every route a person takes to reach a Waste and Circular Economy service &mdash; whichever one they came for &mdash; as branching logic rather than as a happy path. <strong>Redrawn September 2026</strong> to the technical architecture&rsquo;s three routes in &mdash; walk-up, invited by Manage Account, invited by Defra ID &mdash; plus the two routes that happen after arrival. Organisation details are created in <strong>Defra ID</strong>, which remains the identity gate; completing the waste organisation profile <strong>forwards the user into the service</strong> rather than parking them on a dashboard.</p>
   <a class="back" href="DEFRA-ID_account-to-service_journey.html">&larr; Account-to-service journey (the same routes as a service blueprint)</a>
 </header>
 <main>
@@ -96,7 +96,7 @@ flowchart LR
   P5 --> P9[Access Waste and Circular Economy<br/>Manage Account]:::wce
   P8 --> P9
   P9 --> P10[Waste organisation profile]:::wce
-  P10 --> P11([Moves over to the ReEx service<br/>dashboard offered as a link]):::start
+  P10 --> P11([Moves over to the service<br/>dashboard offered as a link]):::start
 
   classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
   classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
@@ -111,13 +111,13 @@ flowchart LR
       </pre>
     </div>
     <div class="note">
-      <strong>Admin is captured per service, not per organisation.</strong> The first person to register a given organisation <em>for that service</em> becomes its admin there. So the same organisation can have different admins for ReEx and for packaging, and being an admin somewhere does not make you one here.
+      <strong>Admin is captured per service, not per organisation.</strong> The first person to register a given organisation <em>for that service</em> becomes its admin there. So the same organisation can have different admins in two different services, and being an admin somewhere does not make you one here.
     </div>
     <div class="note note--red">
       <strong>The approval cycle in the middle is the cost to attack.</strong> Anyone who is not first through the door waits on a colleague who may not be expecting an email, with a reference number and no visibility. A &ldquo;has someone at your organisation already used this service?&rdquo; question on the start page &mdash; with a message they can copy and send &mdash; is what moves people onto path 2 instead, and it is the cheapest change available.
     </div>
     <div class="note note--grey">
-      <strong>Where this flow stops.</strong> It covers reaching the service. ReEx&rsquo;s own questions &mdash; eligibility, accreditation, sites, materials, evidence &mdash; are prototyped in the ReEx repo, so drawing them here would put the same logic in two places. The approved person is the exception: it is W&amp;CE&rsquo;s, and it triggers route G.
+      <strong>Where this flow stops.</strong> It covers reaching the service. Each service&rsquo;s own questions &mdash; eligibility, accreditation, sites, materials, evidence &mdash; are prototyped in that service&rsquo;s own repo, so drawing them here would put the same logic in two places. The approved person is the exception: it is W&amp;CE&rsquo;s, and it triggers route G.
     </div>
   </section>
 
@@ -128,7 +128,7 @@ flowchart LR
     <div class="card">
       <pre class="mermaid">
 flowchart LR
-  Q0[Admin in Manage Account<br/>invites by email, for a role]:::wce --> Q1[(Shadow user created &mdash; pending<br/>invite keyed by email, carrying<br/>the intended role · ADR-002)]:::held
+  Q0[Admin in Manage Account<br/>invites by email, for a role]:::wce --> Q1[(Shadow user created &mdash; pending<br/>invite keyed by email, carrying<br/>the intended role)]:::held
   Q1 --> Q2[GOV.UK Notify sends<br/>the invitation email]:::email
   Q2 --> Q4[Link opens the shared step &mdash;<br/>create or sign in to Defra ID<br/>with that email]:::idp
   Q4 --> W2[(Waits for the Approved Person<br/>to approve them into<br/>the organisation)]:::held
@@ -137,7 +137,7 @@ flowchart LR
   Q5 -- Yes --> Q6[In the organisation]:::idp
   Q6 --> Q7[Access Waste and Circular Economy<br/>Manage Account]:::wce
   Q7 --> Q8[Invited roles are picked up<br/>automatically &mdash; nothing to request]:::wce
-  Q8 --> Q9([Moves over to the ReEx service]):::start
+  Q8 --> Q9([Moves over to the service]):::start
 
   classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
   classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
@@ -174,7 +174,7 @@ flowchart LR
   R5 --> W3[(Waits for the roles<br/>to be granted)]:::held
   W3 --> R6{Granted?}:::decision
   R6 -- Not yet --> W3
-  R6 -- Yes --> R7([Moves over to the ReEx service]):::start
+  R6 -- Yes --> R7([Moves over to the service]):::start
 
   classDef start fill:#00703c,stroke:#0b0c0c,color:#fff,font-weight:bold;
   classDef idp fill:#0e7490,stroke:#0b0c0c,color:#fff;
@@ -280,9 +280,8 @@ flowchart LR
 
   <footer>
     <strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong>
-    Redrawn September 2026 against the <strong>technical architecture update</strong> on how people reach Manage Account, which supersedes parts of <code>insights/onboarding.md</code> &mdash; see the note below. Also built on <code>insights/manage-account-ur.md</code>. The five scenarios are the same routes as the
-    <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, drawn as branching logic rather than as swimlanes: use this one for the decisions and the dead ends, and that one for who owns what at each step.
-    <strong>What the architecture update changed.</strong> The onboarding note held that there is <em>one invite and it is Defra ID&rsquo;s</em>, because W&amp;CE could not create a membership. That is superseded: <strong>Manage Account can invite</strong>, using a shadow user &mdash; a pending invite keyed by email carrying the intended role, which becomes a real user only on authentication (ADR-002). Two consequences. Path 2 is now the route to design for, because it carries the role through and the Defra ID invite does not. And route G goes back to being a Manage Account invitation, which is what it was before the onboarding note forced it through an admin.
+    Redrawn September 2026 against the <strong>technical architecture update</strong> on how people reach Manage Account, which supersedes parts of <code>insights/onboarding.md</code> &mdash; see the note below. Also built on <code>insights/manage-account-ur.md</code>. The scenarios are the same routes as <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, drawn as branching logic rather than as swimlanes: use this one for the decisions and the dead ends, and that one for who owns what at each step.
+    <strong>What the architecture update changed.</strong> The onboarding note held that there is <em>one invite and it is Defra ID&rsquo;s</em>, because W&amp;CE could not create a membership. That is superseded: <strong>Manage Account can invite</strong>, using a shadow user &mdash; a pending invite keyed by email carrying the intended role, which becomes a real user only on authentication (from the September routes-in model; ADR-002 is Defra ID as the identity gate, not shadow users). <strong>Now on hold:</strong> the TA proposal does not include it. Two consequences. Path 2 is now the route to design for, because it carries the role through and the Defra ID invite does not. And route G goes back to being a Manage Account invitation, which is what it was before the onboarding note forced it through an admin.
     <strong>What did not survive contact:</strong> &ldquo;assign before you invite&rdquo; holds on path 2 and is impossible on path 3; the email-as-key fragility is unchanged, because a shadow user is keyed by email too.
     <strong>Route F (intermediaries) is still drawn nowhere</strong> &mdash; the person-level invitation model does not survive a compliance scheme with twenty staff and several hundred producer clients, and that needs an organisation-to-organisation answer before it is worth drawing. The walk-up path now absorbs what were previously separate routes for an uninvited colleague and an existing Defra user, since both are the same flow with different branches taken.
     Not a system specification. The prototype is behind this flow in several places.

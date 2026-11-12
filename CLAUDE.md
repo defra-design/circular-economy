@@ -71,7 +71,7 @@ app/
     │   │   ├── DEFRA-ID_data-model.html
     │   │   ├── DEFRA-ID_handover-sequence.html
     │   │   ├── DEFRA-ID_manage-account-strategy.html
-    │   │   ├── ReEx-manage-account-flow.html
+    │   │   ├── DEFRA-ID_manage-account-flow.html
     │   │   └── ReEx_onboarding_data-reuse.html
     │   ├── prototype/v1-0-0/              # versioned clickable prototype
     │   │   ├── _layout.html               # prototype layout
