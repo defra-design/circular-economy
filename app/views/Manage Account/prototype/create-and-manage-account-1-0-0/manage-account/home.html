@@ -1,0 +1,73 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Overview" %}
+
+{% block content %}
+{# Notification banners go at the top of the main content, above the heading. #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    {% if showStatusBanner and acct.waitingForApprovedPerson %}
+      {{ govukNotificationBanner({
+        titleText: "Important",
+        html: '<h2 class="govuk-notification-banner__heading">Waiting for your approved person to confirm</h2>' +
+          '<p class="govuk-body">The regulator cannot start checking your registration until they do.</p>' +
+          '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + base + 'requests">View requests</a></p>'
+      }) }}
+    {% elif showStatusBanner and acct.waitingForRegulator %}
+      {{ govukNotificationBanner({
+        titleText: "Important",
+        html: '<h2 class="govuk-notification-banner__heading">Waiting for the regulator</h2>' +
+          '<p class="govuk-body">The ' + acct.org.regulator + ' will reply by ' + acct.decisionBy + '.</p>' +
+          '<p class="govuk-body"><a class="govuk-notification-banner__link" href="' + base + 'requests">View requests</a></p>'
+      }) }}
+    {% elif showStatusBanner and acct.approved %}
+      {{ govukNotificationBanner({
+        type: "success",
+        titleText: "Success",
+        html: '<h2 class="govuk-notification-banner__heading">Your registration was approved on ' + acct.approvedOn + '</h2>' +
+          '<p class="govuk-body">You can now report packaging data.</p>'
+      }) }}
+    {% endif %}
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <span class="govuk-caption-l">{{ acct.org.name }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {# Pending: what is happening. Approved: what you can do. #}
+    {% if acct.registrationSteps %}
+      {% include "Manage Account/prototype/create-and-manage-account-1-0-0/manage-account/_registration-steps.html" %}
+    {% else %}
+      <h2 class="govuk-heading-m">Report packaging data</h2>
+      <p class="govuk-body">You can now report packaging data for {{ acct.org.name }}.</p>
+      {{ govukButton({ text: "Go to reporting", href: "#" }) }}
+    {% endif %}
+
+    {# One card for the areas of the account, each with its own link. #}
+    {% set n = acct.approvedPeople.length %}{% set d = acct.delegates.length %}{% set t = acct.teamMembers.length %}
+    {{ govukSummaryList({
+      card: { title: { text: "Your account" } },
+      rows: [
+        {
+          key: { text: "People" },
+          value: { html: n + (" approved person" if n == 1 else " approved persons") + "<br>" + d + (" delegated person" if d == 1 else " delegated persons") + "<br>" + t + (" team member" if t == 1 else " team members") },
+          actions: { items: [{ href: base + "people", text: "Manage", visuallyHiddenText: "people" }] }
+        },
+        {
+          key: { text: "Organisation" },
+          value: { html: (acct.org.name | escape) + "<br>Company number " + (acct.org.companyNumber | escape) },
+          actions: { items: [{ href: base + "organisation", text: "View", visuallyHiddenText: "organisation" }] }
+        },
+        {
+          key: { text: "Compliance scheme" },
+          value: { html: (acct.scheme.name | escape) + "<br>Reporting year " + (acct.scheme.year | escape) },
+          actions: { items: [{ href: base + "compliance-scheme", text: "Manage", visuallyHiddenText: "compliance scheme" }] }
+        }
+      ]
+    }) }}
+  </div>
+</div>
+{% endblock %}

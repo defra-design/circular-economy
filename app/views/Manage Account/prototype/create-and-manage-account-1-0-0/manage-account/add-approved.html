@@ -1,0 +1,29 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Who is the approved person?" %}
+{% set back = base + "add-role" %}
+
+{# Approved persons are chosen from the officers listed at Companies House. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select the approved person", href: "#officer" }] }) }}{% endif %}
+    <form method="POST" action="{{ base }}add-approved" novalidate>
+      {% set items = [] %}
+      {% for o in officers %}
+        {% set items = (items.push({ value: o.id, text: o.name, hint: { text: o.role } }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ divider: "or" }), items) %}
+      {% set items = (items.push({ value: "other", text: "Someone else", hint: { text: "They are not listed at Companies House" } }), items) %}
+      {{ govukRadios({
+        name: "officer",
+        idPrefix: "officer",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "These are the officers of " + acct.org.name + " listed at Companies House." },
+        errorMessage: { text: "Select the approved person" } if error,
+        items: items
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

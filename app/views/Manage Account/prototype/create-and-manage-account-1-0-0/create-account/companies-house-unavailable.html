@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "We cannot get your details from Companies House" %}
+{% set signedIn = true %}
+{% set back = "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-company-number" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">There is a problem with the Companies House service, so we could not look up company number <strong>{{ data['companyNumber'] or "12345678" }}</strong>.</p>
+
+    <p class="govuk-body">You can:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>enter your organisation's details yourself now</li>
+      <li>try again later, your answers so far are saved</li>
+    </ul>
+
+    {{ govukInsetText({
+      text: "If you enter your details yourself, use your organisation's name and registered address exactly as they appear at Companies House."
+    }) }}
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Enter details yourself",
+        href: "/manage-account/create-and-manage-account-1-0-0/create-account/enter-your-organisation-details"
+      }) }}
+      <a class="govuk-link" href="/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-company-number">Try again</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

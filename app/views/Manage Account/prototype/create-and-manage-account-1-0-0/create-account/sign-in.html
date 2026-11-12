@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Sign in" %}
+{% set noPhaseBanner = true %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/create-account/sign-in" novalidate>
+
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Password" },
+        id: "password",
+        name: "password",
+        type: "password",
+        autocomplete: "current-password"
+      }) }}
+
+      {{ govukButton({ text: "Sign in" }) }}
+    </form>
+
+    <p class="govuk-body"><a class="govuk-link" href="#">I've forgotten my password</a></p>
+
+    <h2 class="govuk-heading-m">Create a new account</h2>
+    <p class="govuk-body">If you don't already have one, <a class="govuk-link" href="/manage-account/create-and-manage-account-1-0-0/create-account/enter-your-email-address">create a new account</a></p>
+  </div>
+</div>
+{% endblock %}

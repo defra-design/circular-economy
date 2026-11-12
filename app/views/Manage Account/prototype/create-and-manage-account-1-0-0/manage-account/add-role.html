@@ -1,0 +1,25 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "What will they do on the account?" %}
+{% set back = base + "people" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select what they will do", href: "#role" }] }) }}{% endif %}
+    <form method="POST" action="{{ base }}add-role" novalidate>
+      {{ govukRadios({
+        name: "role",
+        idPrefix: "role",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: "Select what they will do" } if error,
+        items: [
+          { value: "approved", text: acct.roles.approved.label, hint: { text: acct.roles.approved.hint | replace(r/\.$/, "") } },
+          { value: "delegate", text: acct.roles.delegate.label, hint: { text: acct.roles.delegate.hint | replace(r/\.$/, "") } },
+          { value: "team", text: acct.roles.team.label, hint: { text: acct.roles.team.hint | replace(r/\.$/, "") } }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

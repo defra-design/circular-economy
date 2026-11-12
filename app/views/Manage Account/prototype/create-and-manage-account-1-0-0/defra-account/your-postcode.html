@@ -1,0 +1,25 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "What is your postcode?" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ action }}">
+      {# user-postcode, not postcode: the organisation address later in the journey
+         uses `postcode`, and the two would overwrite each other. #}
+      {{ govukInput({ label: { text: "Postcode" }, id: "user-postcode", name: "user-postcode", value: data['user-postcode'] or "LA1 3DL", classes: "govuk-input--width-10", autocomplete: "postal-code" }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Find address" }) }}
+        <a class="govuk-link" href="{{ nextHref }}">Enter the address manually</a>
+        {{ govukButton({ text: "Skip Defra account setup", href: skipHref, classes: "govuk-button--secondary" }) }}
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

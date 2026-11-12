@@ -1,0 +1,64 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Their details and role" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{# Reached by answering yes on approved-person-added. `people` is filtered in
+   app/routes/create-account.js so anyone already added is not offered again. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select their name and role", href: "#loopNameAndRole" }]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">Approved person {{ personNumber }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/create-account/approved-person-added-loop" novalidate>
+
+      {# Opens on a prompt, not a real person, so a choice has to be made. #}
+      {% set personItems = [{ value: "", text: "Select their name and role", selected: true }] %}
+      {% for person in people %}
+        {% set personItems = (personItems.push({ value: person, text: person }), personItems) %}
+      {% endfor %}
+
+      {{ govukSelect({
+        label: { text: "Their name and role", classes: "govuk-visually-hidden" },
+        hint: { text: "Select their name and role from those in your organisation that can be an approved person. We’ll email them to confirm." },
+        id: "loopNameAndRole",
+        name: "loopNameAndRole",
+        classes: "govuk-!-width-two-thirds",
+        items: personItems,
+        errorMessage: { text: "Select their name and role" } if error
+      }) }}
+
+      {{ govukInsetText({
+        html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Email" },
+        id: "loopEmail",
+        name: "loopEmail",
+        type: "email",
+        spellcheck: false,
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number" },
+        id: "loopTelephone",
+        name: "loopTelephone",
+        type: "tel",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

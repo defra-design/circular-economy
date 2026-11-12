@@ -1,0 +1,21 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Are you sure you want to cancel the invitation to " + ((p.name + " at " + p.email) if p.name else p.email) + "?" %}
+{% set back = base + "requests" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">The link we emailed to {{ p.email }} will stop working. They will not be added to the account for {{ acct.org.name }}.</p>
+    <p class="govuk-body">You can invite them again later.</p>
+
+    <form method="POST" action="{{ base }}person/{{ p.id }}/cancel-invitation" novalidate>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Cancel invitation", classes: "govuk-button--warning" }) }}
+        <a class="govuk-link" href="{{ base }}requests">Keep invitation</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

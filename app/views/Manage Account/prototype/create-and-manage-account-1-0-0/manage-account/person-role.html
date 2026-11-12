@@ -1,0 +1,24 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "What should " + (p.name or p.email) + " do?" %}
+{% set back = base + "person/" + p.id %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a role", href: "#role" }] }) }}{% endif %}
+    <form method="POST" action="{{ base }}person/{{ p.id }}/role" novalidate>
+      {{ govukRadios({
+        name: "role",
+        idPrefix: "role",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        errorMessage: { text: "Select a role" } if error,
+        items: [
+          { value: "delegate", text: acct.roles.delegate.label, hint: { text: acct.roles.delegate.hint }, checked: p.role == "delegate" },
+          { value: "team", text: acct.roles.team.label, hint: { text: acct.roles.team.hint }, checked: p.role == "team" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Save" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

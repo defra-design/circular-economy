@@ -1,0 +1,17 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "You have signed out" %}
+
+{# Shown after Sign out. The user is signed out, so there is no account navigation. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">You have signed out of your waste organisation profile.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/manage-account/create-and-manage-account-1-0-0/start">Sign in again</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

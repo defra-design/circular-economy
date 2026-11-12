@@ -11,7 +11,7 @@
       "steps": [
         {
           "id": "start",
-          "url": "/manage-account/create-account-1-0-0/start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
           "label": "Start",
           "next": [
             {
@@ -23,7 +23,7 @@
         },
         {
           "id": "org-type",
-          "url": "/manage-account/create-account-1-0-0/select-your-organisation-type",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/select-your-organisation-type",
           "label": "Select your organisation type",
           "setup": [
             { "check": "input[name=orgType][value=orgTypeUKLtdCompaniesHouse]" }
@@ -38,7 +38,7 @@
         },
         {
           "id": "one-login",
-          "url": "/manage-account/create-account-1-0-0/one-login",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/one-login",
           "label": "GOV.UK One Login",
           "note": "The prototype skips the real One Login sign-in.",
           "next": [
@@ -52,7 +52,7 @@
         },
         {
           "id": "account-type",
-          "url": "/manage-account/create-account-1-0-0/defra-account/1",
+          "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/1",
           "label": "We need more information from you",
           "note": "First Defra account step. Skipping jumps straight to the organisation questions.",
           "next": [
@@ -65,7 +65,7 @@
         },
         {
           "id": "crn",
-          "url": "/manage-account/create-account-1-0-0/what-is-your-company-number",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-company-number",
           "label": "What is your company number?",
           "setup": [
             { "fill": ["input[name=companyNumber]", "12345678"] }
@@ -80,7 +80,7 @@
         },
         {
           "id": "confirm-org",
-          "url": "/manage-account/create-account-1-0-0/confirm-your-organisation-details",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/confirm-your-organisation-details",
           "label": "Confirm your organisation details",
           "note": "Pulled from Companies House to confirm, not retyped.",
           "next": [
@@ -93,7 +93,7 @@
         },
         {
           "id": "role",
-          "url": "/manage-account/create-account-1-0-0/what-is-your-role-in-the-organisation-as-shown-on-companies-house",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-role-in-the-organisation-as-shown-on-companies-house",
           "label": "What is your role in the organisation, as shown on Companies House?",
           "setup": [
             { "check": "input[name=companiesHouseRole][value=director]" }
@@ -108,7 +108,7 @@
         },
         {
           "id": "your-details",
-          "url": "/manage-account/create-account-1-0-0/your-details-and-role-reg-ch",
+          "url": "/manage-account/create-and-manage-account-1-0-0/create-account/your-details-and-role-reg-ch",
           "label": "Your details and role"
         }
       ]

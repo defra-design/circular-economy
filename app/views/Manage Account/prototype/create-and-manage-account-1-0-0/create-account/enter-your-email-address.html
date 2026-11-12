@@ -1,0 +1,28 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Enter your email address" %}
+{% set noPhaseBanner = true %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">We’ll email you a code to verify your email address.</p>
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/create-account/enter-your-email-address" novalidate>
+
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false,
+        value: data['email']
+      }) }}
+
+      {{ govukButton({ text: "Send verification code" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Create and Manage account v1.0.0" %}
+
+{# Placeholder start page: content is dummy text. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {#<p class="govuk-body">Use this service to create an account and set up your organisation’s waste profile.</p>
+
+    <p class="govuk-body">You’ll be asked about:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation</li>
+      <li>the approved person for your organisation</li>
+      <li>anyone you want to nominate to act on your behalf</li>
+    </ul>#}
+
+    {# The three account states, as on the Manage account guide page. #}
+    {% set manageStates = [
+      { value: "awaiting-approved-person", text: "Waiting for the approved person", hint: { text: "Enrolment is submitted by someone who is not the approved person. The approved person has not confirmed." } },
+      { value: "awaiting-regulator", text: "Waiting for the regulator", hint: { text: "The approved person has confirmed. The regulator is checking the registration." } },
+      { value: "approved", text: "Approved", hint: { text: "The regulator has approved the registration. Two approved persons, a delegate and a team." } }
+    ] %}
+    {% set stateItems = [] %}
+    {% for s in manageStates %}
+      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value) or (loop.index == 2 and not data['manageState']) }), stateItems) %}
+    {% endfor %}
+
+    {% set manageStateHtml %}
+      {{ govukRadios({
+        name: "manageState",
+        fieldset: { legend: { text: "Choose a state", classes: "govuk-fieldset__legend--s" } },
+        items: stateItems
+      }) }}
+    {% endset %}
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/start">
+      {{ govukRadios({
+        name: "journey",
+        fieldset: {
+          legend: { text: "Choose journey:", classes: "govuk-fieldset__legend--m" }
+        },
+        value: data['journey'],
+        errorMessage: { text: "Select what you want to do" } if error,
+        items: [
+          { value: "enrolment", text: "Enrolment" },
+          { value: "manage-account", text: "Manage account", conditional: { html: manageStateHtml } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
