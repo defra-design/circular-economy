@@ -69,7 +69,6 @@ const PAGE_ORDER = [
   'confirmation-success-approved-person-delegate',
   'confirmation-success-non-approved-person',
   'confirmation-success-non-approved-person-delegate',
-  'start',
   'verification-email'
 ]
 
@@ -286,7 +285,8 @@ module.exports = function (router) {
     if (!req.body.journey) return res.render(VIEW_ROOT + '/start', { error: true })
     // Manage account: the chosen state skips the guide page and lands on the overview.
     if (req.body.journey === 'manage-account') {
-      const state = req.body.manageState || 'awaiting-regulator'
+      const state = req.body.manageState
+      if (!state) return res.render(VIEW_ROOT + '/start', { stateError: true })
       const home = base + 'manage-account/home'
       return res.redirect(base + 'manage-account/state/' + encodeURIComponent(state) + '?return=' + home)
     }

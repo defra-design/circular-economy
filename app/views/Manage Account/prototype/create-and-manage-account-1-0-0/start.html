@@ -5,6 +5,13 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    {% if error or stateError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select an account state", href: "#manageState" } if stateError else { text: "Select what you want to do", href: "#journey" }]
+      }) }}
+    {% endif %}
+
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
     {#<p class="govuk-body">Use this service to create an account and set up your organisation’s waste profile.</p>
@@ -25,13 +32,14 @@
     ] %}
     {% set stateItems = [] %}
     {% for s in manageStates %}
-      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value) or (loop.index == 2 and not data['manageState']) }), stateItems) %}
+      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value) }), stateItems) %}
     {% endfor %}
 
     {% set manageStateHtml %}
       {{ govukRadios({
         name: "manageState",
         fieldset: { legend: { text: "Choose a state", classes: "govuk-fieldset__legend--s" } },
+        errorMessage: { text: "Select an account state" } if stateError,
         items: stateItems
       }) }}
     {% endset %}
@@ -42,7 +50,7 @@
         fieldset: {
           legend: { text: "Choose journey:", classes: "govuk-fieldset__legend--m" }
         },
-        value: data['journey'],
+        value: 'manage-account' if stateError else data['journey'],
         errorMessage: { text: "Select what you want to do" } if error,
         items: [
           { value: "enrolment", text: "Enrolment" },

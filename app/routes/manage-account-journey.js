@@ -537,7 +537,9 @@ module.exports = function (router) {
   // --- Pages with no route of their own -----------------------------------
 
   router.get(root + '{/:page}', (req, res, next) => {
-    const page = (req.params.page || 'index').replace(/\.html$/, '')
+    // The bare URL (the confirmation pages' "Go to your account" buttons) lands on the overview.
+    if (!req.params.page) return res.redirect(base + 'home')
+    const page = req.params.page.replace(/\.html$/, '')
     if (page.split('/').includes('..') || page.startsWith('_')) return next()
     res.render(VIEW_ROOT + '/' + page, { states: STATES }, (err, html) => {
       if (err) return next()
