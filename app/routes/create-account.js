@@ -286,6 +286,9 @@ module.exports = function (router) {
     // Manage account: the chosen state skips the guide page and lands on the overview.
     if (req.body.journey === 'manage-account') {
       const state = req.body.manageState
+      // The kit adds a hidden "_unchecked" field to checkboxes, so the value can arrive as an
+      // array. The choice is saved every time, as an unticked box sends nothing.
+      req.session.data.manageHideControls = [].concat(req.body.hideControls || []).includes('yes')
       if (!state) return res.render(VIEW_ROOT + '/start', { stateError: true })
       const home = base + 'manage-account/home'
       return res.redirect(base + 'manage-account/state/' + encodeURIComponent(state) + '?return=' + home)

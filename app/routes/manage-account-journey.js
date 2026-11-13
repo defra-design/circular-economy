@@ -222,7 +222,8 @@ module.exports = function (router) {
       { href: base + 'your-details', text: 'Your details', active: is('your-details', 'manage-details') },
       { href: base + 'signed-out', text: 'Sign out' }
     ]
-    res.locals.prototypeControls = VIEW_ROOT + '/_state-switcher.html'
+    // The start page can hide the controls, so a session can be shown without them.
+    res.locals.prototypeControls = d.manageHideControls ? undefined : VIEW_ROOT + '/_state-switcher.html'
     next()
   })
 

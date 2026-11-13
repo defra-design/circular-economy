@@ -43,6 +43,11 @@
         errorMessage: { text: "Select an account state" } if stateError,
         items: stateItems
       }) }}
+      {{ govukCheckboxes({
+        name: "hideControls",
+        classes: "govuk-checkboxes--small",
+        items: [{ value: "yes", text: "Hide the prototype controls", checked: data['manageHideControls'] }]
+      }) }}
     {% endset %}
 
     <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/start">
