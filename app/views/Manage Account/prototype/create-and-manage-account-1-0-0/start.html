@@ -26,6 +26,7 @@
 
     {# The three account states, as on the Manage account guide page. #}
     {% set manageStates = [
+      { value: "approved-person-enrolled", text: "Approved person completed enrolment", hint: { text: "The approved person completed enrolment themselves. There is nobody to wait for. The regulator is checking the registration." } },
       { value: "awaiting-approved-person", text: "Waiting for the approved person", hint: { text: "Enrolment is submitted by someone who is not the approved person. The approved person has not confirmed." } },
       { value: "awaiting-regulator", text: "Waiting for the regulator", hint: { text: "The approved person has confirmed. The regulator is checking the registration." } },
       { value: "approved", text: "Approved", hint: { text: "The regulator has approved the registration. Two approved persons, a delegate and a team." } }

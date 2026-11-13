@@ -14,6 +14,7 @@
  * Your details.
  *
  * States (session data manageState), switched from the prototype controls:
+ *   approved-person-enrolled  the approved person completed enrolment themselves; the regulator is checking
  *   awaiting-approved-person  submitted; the approved person has not confirmed
  *   awaiting-regulator        the approved person confirmed; the regulator is checking
  *   approved                  the regulator approved the registration
@@ -30,9 +31,10 @@ const VIEW_ROOT = 'Manage Account/prototype/' + PROTOTYPE + '/manage-account'
 
 // Bump this whenever the example data changes, so a browser session holding the
 // old data reseeds itself rather than showing stale people and details.
-const SEED_VERSION = 5
+const SEED_VERSION = 7
 
 const STATES = [
+  { id: 'approved-person-enrolled', label: 'Approved person completed enrolment', description: 'The approved person completed enrolment themselves, so there is nobody to wait for. The regulator is checking the registration.' },
   { id: 'awaiting-approved-person', label: 'Waiting for the approved person', description: 'Enrolment is submitted by someone who is not the approved person. The approved person has not confirmed.' },
   { id: 'awaiting-regulator', label: 'Waiting for the regulator', description: 'The approved person has confirmed. The regulator is checking the registration.' },
   { id: 'approved', label: 'Approved', description: 'The regulator has approved the registration. Two approved persons, a delegate and a team.' }
@@ -76,6 +78,10 @@ const ME = { name: 'Adele Smith', jobTitle: 'Packaging compliance manager', tele
 function seedPeople (state) {
   const me = { id: 'me', name: ME.name, email: ME.email, role: 'delegate', status: 'active', you: true, actingFor: 'bob' }
   const bob = { id: 'bob', name: 'Bob Mould', email: 'bob.mould@direct-producer.com', role: 'approved', status: 'active', companiesHouseRole: 'Director', telephone: '02222777777' }
+  if (state === 'approved-person-enrolled') {
+    // The signed-in user is the approved person, so there is no delegate yet.
+    return [Object.assign({}, bob, { name: ME.name, email: ME.email, telephone: ME.telephone, you: true, status: 'awaiting-regulator' })]
+  }
   if (state === 'awaiting-approved-person') {
     return [me, Object.assign({}, bob, { status: 'invited', invitedOn: formatDate(daysAgo(2)) })]
   }
@@ -96,7 +102,8 @@ function resetTo (d, state) {
   d.manageSeed = SEED_VERSION
   // A change of state is news, so the Overview shows its status banner once and then drops it.
   d.manageStatusBanner = true
-  d.manageMe = Object.assign({}, ME)
+  // The approved person is a director of the company; the other states sign in as a delegated person.
+  d.manageMe = Object.assign({}, ME, state === 'approved-person-enrolled' ? { jobTitle: 'Director' } : {})
   d.managePeople = seedPeople(state)
   d.manageOrg = { tradingName: 'Not provided', office: OFFICE, syncedOn: formatDate(daysAgo(7)), refreshes: 0 }
   d.manageScheme = { name: 'Biffpack', year: '2027' }
@@ -124,6 +131,8 @@ function buildAcct (d) {
   const current = STATES.find((s) => s.id === state)
   const people = d.managePeople
   const byRole = (r) => people.filter((p) => p.role === r)
+  // Both states where the approved person has confirmed and the regulator is checking.
+  const withRegulator = state === 'awaiting-regulator' || state === 'approved-person-enrolled'
   const requests = []
   const roleName = (p) => ROLES[p.role].label.toLowerCase()
   people.filter((p) => p.status === 'invited').forEach((p) => requests.push({
@@ -132,11 +141,11 @@ function buildAcct (d) {
   }))
   // While the registration is with the regulator, the approved person's approval is the
   // registration itself, so it is not listed as a separate request.
-  people.filter((p) => p.status === 'awaiting-regulator' && !(state === 'awaiting-regulator' && p.role === 'approved')).forEach((p) => requests.push({
+  people.filter((p) => p.status === 'awaiting-regulator' && !(withRegulator && p.role === 'approved')).forEach((p) => requests.push({
     kind: 'Regulator check', who: label(p), detail: 'Waiting for the regulator to approve them as ' + roleName(p),
     text: label(p) + ' is waiting for the regulator to approve them as ' + roleName(p) + '.', status: 'With the regulator', colour: 'blue', waitingOn: 'regulator', personId: p.id
   }))
-  if (state === 'awaiting-regulator') {
+  if (withRegulator) {
     requests.unshift({ kind: 'Registration', text: 'Your registration was submitted on ' + SUBMITTED_ON + '. The regulator will reply by ' + DECISION_BY + '.', status: 'With the regulator', colour: 'blue', waitingOn: 'regulator' })
   }
   if (d.manageSchemeRequest) {
@@ -149,7 +158,7 @@ function buildAcct (d) {
   const confirmed = state !== 'awaiting-approved-person'
   const registrationSteps = state === 'approved' ? null : [
     { title: 'Registration submitted', hint: SUBMITTED_ON, status: 'Completed' },
-    { title: 'Approved person confirms', hint: confirmed ? 'Confirmed on ' + CONFIRMED_ON : 'Waiting for the approved person', status: confirmed ? 'Completed' : 'In progress' },
+    { title: 'Approved person confirms', hint: state === 'approved-person-enrolled' ? 'Confirmed by you on ' + SUBMITTED_ON : confirmed ? 'Confirmed on ' + CONFIRMED_ON : 'Waiting for the approved person', status: confirmed ? 'Completed' : 'In progress' },
     { title: 'Regulator checks the registration', hint: confirmed ? 'The regulator will reply within ' + DECISION_DAYS + ' days, by ' + DECISION_BY : undefined, status: confirmed ? 'In progress' : 'Not started' },
     { title: 'Registration approved', status: 'Not started' }
   ]
@@ -159,7 +168,8 @@ function buildAcct (d) {
     states: STATES,
     approved: state === 'approved',
     waitingForApprovedPerson: state === 'awaiting-approved-person',
-    waitingForRegulator: state === 'awaiting-regulator',
+    waitingForRegulator: withRegulator,
+    myRole: (people.find((p) => p.you) || {}).role,
     org: Object.assign({}, ORG, d.manageOrg),
     me: d.manageMe,
     people: people.slice().sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role]),
