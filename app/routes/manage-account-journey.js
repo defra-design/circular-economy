@@ -15,6 +15,7 @@
  *
  * States (session data manageState), switched from the prototype controls:
  *   approved-person-enrolled  the approved person completed enrolment themselves; the regulator is checking
+ *   approved-person-approved  as above, and the regulator approved the registration
  *   awaiting-approved-person  submitted; the approved person has not confirmed
  *   awaiting-regulator        the approved person confirmed; the regulator is checking
  *   approved                  the regulator approved the registration
@@ -31,10 +32,11 @@ const VIEW_ROOT = 'Manage Account/prototype/' + PROTOTYPE + '/manage-account'
 
 // Bump this whenever the example data changes, so a browser session holding the
 // old data reseeds itself rather than showing stale people and details.
-const SEED_VERSION = 7
+const SEED_VERSION = 8
 
 const STATES = [
   { id: 'approved-person-enrolled', label: 'Approved person completed enrolment', description: 'The approved person completed enrolment themselves, so there is nobody to wait for. The regulator is checking the registration.' },
+  { id: 'approved-person-approved', label: 'Approved person completed enrolment, regulator approved', description: 'The approved person completed enrolment themselves and the regulator has approved the registration. They are the only person on the account.' },
   { id: 'awaiting-approved-person', label: 'Waiting for the approved person', description: 'Enrolment is submitted by someone who is not the approved person. The approved person has not confirmed.' },
   { id: 'awaiting-regulator', label: 'Waiting for the regulator', description: 'The approved person has confirmed. The regulator is checking the registration.' },
   { id: 'approved', label: 'Approved', description: 'The regulator has approved the registration. Two approved persons, a delegate and a team.' }
@@ -78,6 +80,9 @@ const ME = { name: 'Adele Smith', jobTitle: 'Packaging compliance manager', tele
 function seedPeople (state) {
   const me = { id: 'me', name: ME.name, email: ME.email, role: 'delegate', status: 'active', you: true, actingFor: 'bob' }
   const bob = { id: 'bob', name: 'Bob Mould', email: 'bob.mould@direct-producer.com', role: 'approved', status: 'active', companiesHouseRole: 'Director', telephone: '02222777777' }
+  if (state === 'approved-person-approved') {
+    return [Object.assign({}, bob, { name: ME.name, email: ME.email, telephone: ME.telephone, you: true })]
+  }
   if (state === 'approved-person-enrolled') {
     // The signed-in user is the approved person, so there is no delegate yet.
     return [Object.assign({}, bob, { name: ME.name, email: ME.email, telephone: ME.telephone, you: true, status: 'awaiting-regulator' })]
@@ -103,7 +108,7 @@ function resetTo (d, state) {
   // A change of state is news, so the Overview shows its status banner once and then drops it.
   d.manageStatusBanner = true
   // The approved person is a director of the company; the other states sign in as a delegated person.
-  d.manageMe = Object.assign({}, ME, state === 'approved-person-enrolled' ? { jobTitle: 'Director' } : {})
+  d.manageMe = Object.assign({}, ME, state.indexOf('approved-person-') === 0 ? { jobTitle: 'Director' } : {})
   d.managePeople = seedPeople(state)
   d.manageOrg = { tradingName: 'Not provided', office: OFFICE, syncedOn: formatDate(daysAgo(7)), refreshes: 0 }
   d.manageScheme = { name: 'Biffpack', year: '2027' }
@@ -133,6 +138,7 @@ function buildAcct (d) {
   const byRole = (r) => people.filter((p) => p.role === r)
   // Both states where the approved person has confirmed and the regulator is checking.
   const withRegulator = state === 'awaiting-regulator' || state === 'approved-person-enrolled'
+  const isApproved = state === 'approved' || state === 'approved-person-approved'
   const requests = []
   const roleName = (p) => ROLES[p.role].label.toLowerCase()
   people.filter((p) => p.status === 'invited').forEach((p) => requests.push({
@@ -156,7 +162,7 @@ function buildAcct (d) {
   }
   // The registration is a process, so it is shown as steps rather than as a request.
   const confirmed = state !== 'awaiting-approved-person'
-  const registrationSteps = state === 'approved' ? null : [
+  const registrationSteps = isApproved ? null : [
     { title: 'Registration submitted', hint: SUBMITTED_ON, status: 'Completed' },
     { title: 'Approved person confirms', hint: state === 'approved-person-enrolled' ? 'Confirmed by you on ' + SUBMITTED_ON : confirmed ? 'Confirmed on ' + CONFIRMED_ON : 'Waiting for the approved person', status: confirmed ? 'Completed' : 'In progress' },
     { title: 'Regulator checks the registration', hint: confirmed ? 'The regulator will reply within ' + DECISION_DAYS + ' days, by ' + DECISION_BY : undefined, status: confirmed ? 'In progress' : 'Not started' },
@@ -166,7 +172,7 @@ function buildAcct (d) {
     state,
     stateLabel: current.label,
     states: STATES,
-    approved: state === 'approved',
+    approved: isApproved,
     waitingForApprovedPerson: state === 'awaiting-approved-person',
     waitingForRegulator: withRegulator,
     myRole: (people.find((p) => p.you) || {}).role,
