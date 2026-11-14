@@ -77,3 +77,61 @@
   margin-top: govuk-spacing(3);
 }
 
+
+
+// ── Tag that stays on one line ──────────────────────────────────────────────
+//
+// A tag in a narrow task list status column wraps its text onto two lines on
+// a phone. Keeping it on one line lets the task title wrap instead.
+
+.app-tag--nowrap {
+  white-space: nowrap;
+}
+
+
+// ── Keep row actions on one line ────────────────────────────────────────────
+//
+// A pair of actions such as Resend | Cancel should not break across lines, so
+// they take priority over the other columns, which wrap instead. This holds
+// from tablet width up. On a phone the rows stack, so there is room anyway.
+
+@include govuk-media-query($from: tablet) {
+  .app-summary-list--nowrap-actions .govuk-summary-list__actions-list {
+    white-space: nowrap;
+  }
+
+  // The key column is a fixed 30% by default. Let the columns size to their
+  // content, so the actions keep the width they need.
+  .app-summary-list--nowrap-actions .govuk-summary-list__key,
+  .app-summary-list--nowrap-actions .govuk-summary-list__value,
+  .app-summary-list--nowrap-actions .govuk-summary-list__actions {
+    width: auto;
+  }
+
+  // Only break an email at its hyphen, not part way through a word.
+  .app-summary-list--nowrap-actions .govuk-summary-list__key {
+    overflow-wrap: normal;
+    word-wrap: normal;
+  }
+}
+
+
+// ── Task list inside a card ─────────────────────────────────────────────────
+//
+// The card is the summary card's markup around a task list. The list sits flush
+// with the card's padding, so drop the list's own bottom margin and the border
+// above the first item, which would otherwise double up with the card header.
+
+.app-card--task-list {
+  .govuk-task-list {
+    margin-bottom: 0;
+  }
+
+  .govuk-task-list__item:first-child {
+    border-top: 0;
+  }
+
+  .govuk-task-list__item:last-child {
+    border-bottom: 0;
+  }
+}

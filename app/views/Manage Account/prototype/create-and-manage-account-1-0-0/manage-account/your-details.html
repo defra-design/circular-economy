@@ -1,0 +1,26 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Your details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your details" },
+        actions: { items: [{ href: base + "manage-details", text: "Manage" }] }
+      },
+      rows: [
+        { key: { text: "Name" }, value: { text: acct.me.name } },
+        { key: { text: "Role" }, value: { text: acct.me.jobTitle } },
+        { key: { text: "Telephone number" }, value: { text: acct.me.telephone } },
+        { key: { text: "Email" }, value: { text: acct.me.email } },
+        { key: { text: "Account role" }, value: { text: acct.roles[acct.myRole].label } }
+      ]
+    }) }}
+  </div>
+</div>
+{% endblock %}

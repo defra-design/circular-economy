@@ -1,0 +1,72 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Create and Manage account v1.0.0" %}
+
+{# Placeholder start page: content is dummy text. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error or stateError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select an account state", href: "#manageState" } if stateError else { text: "Select what you want to do", href: "#journey" }]
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {#<p class="govuk-body">Use this service to create an account and set up your organisation’s waste profile.</p>
+
+    <p class="govuk-body">You’ll be asked about:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your organisation</li>
+      <li>the approved person for your organisation</li>
+      <li>anyone you want to nominate to act on your behalf</li>
+    </ul>#}
+
+    {# The three account states, as on the Manage account guide page. #}
+    {% set manageStates = [
+      { value: "approved-person-enrolled", text: "Approved person completed enrolment", hint: { text: "The approved person completed enrolment themselves. There is nobody to wait for. The regulator is checking the registration." } },
+      { value: "approved-person-approved", text: "Approved person completed enrolment, regulator approved", hint: { text: "As above, and the regulator has approved the registration. The approved person is the only person on the account." } },
+      { value: "awaiting-approved-person", text: "Waiting for the approved person", hint: { text: "Enrolment is submitted by someone who is not the approved person. The approved person has not confirmed." } },
+      { value: "awaiting-regulator", text: "Waiting for the regulator", hint: { text: "The approved person has confirmed. The regulator is checking the registration." } },
+      { value: "approved", text: "Approved", hint: { text: "The regulator has approved the registration. Two approved persons, a delegate and a team." } }
+    ] %}
+    {% set stateItems = [] %}
+    {% for s in manageStates %}
+      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value) }), stateItems) %}
+    {% endfor %}
+
+    {% set manageStateHtml %}
+      {{ govukRadios({
+        name: "manageState",
+        fieldset: { legend: { text: "Choose a state", classes: "govuk-fieldset__legend--s" } },
+        errorMessage: { text: "Select an account state" } if stateError,
+        items: stateItems
+      }) }}
+      {{ govukCheckboxes({
+        name: "hideControls",
+        classes: "govuk-checkboxes--small",
+        items: [{ value: "yes", text: "Hide the prototype controls", checked: data['manageHideControls'] }]
+      }) }}
+    {% endset %}
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/start">
+      {{ govukRadios({
+        name: "journey",
+        fieldset: {
+          legend: { text: "Choose journey:", classes: "govuk-fieldset__legend--m" }
+        },
+        value: 'manage-account' if stateError else data['journey'],
+        errorMessage: { text: "Select what you want to do" } if error,
+        items: [
+          { value: "enrolment", text: "Enrolment" },
+          { value: "manage-account", text: "Manage account", conditional: { html: manageStateHtml } }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

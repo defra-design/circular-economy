@@ -1,0 +1,55 @@
+{% extends "layouts/main.html" %}
+
+{% set serviceName = svcName or "Manage waste organisation profile" %}
+
+{# Signed out by default: the account is still being created, so the service
+   navigation carries the service name only. A page sets signedIn to add Sign out,
+   or accountNav for the full account navigation (Home, Manage account, Sign out).
+   A route can instead set navigation, which replaces all of these. #}
+{% block header %}
+  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+  {% if navigation %}
+    {# A route can supply its own navigation (items with href, text and active). #}
+    {{ govukServiceNavigation({ serviceName: serviceName, navigation: navigation }) }}
+  {% elif accountNav %}
+    {{ govukServiceNavigation({
+      serviceName: serviceName,
+      navigation: [
+        { href: "/manage-account/create-and-manage-account-1-0-0/create-account/waste-organisation-tasks", text: "Home" },
+        { href: "#", text: "Manage account", active: true },
+        { href: "/manage-account/create-and-manage-account-1-0-0/create-account/one-login", text: "Sign out" }
+      ]
+    }) }}
+  {% elif signedIn %}
+    {{ govukServiceNavigation({
+      serviceName: serviceName,
+      navigation: [{ href: "/manage-account/create-and-manage-account-1-0-0/create-account/one-login", text: "Sign out" }]
+    }) }}
+  {% else %}
+    {{ govukServiceNavigation({ serviceName: serviceName }) }}
+  {% endif %}
+{% endblock %}
+
+{# A page can set noPhaseBanner to drop the banner, as the real sign-in page has none,
+   or phaseBanner = "alpha" to show the alpha banner in place of the prototype one. #}
+{% block beforeContent %}
+  {% if phaseBanner == "alpha" %}
+    {{ govukPhaseBanner({
+      tag: { text: "Alpha" },
+      html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
+    }) }}
+  {% elif not noPhaseBanner %}
+    {{ govukPhaseBanner({
+      tag: { text: phaseTag or "Prototype" },
+      html: 'Scenario prototype. <a class="govuk-link" href="/manage-account">Back to scenarios</a>.'
+    }) }}
+  {% endif %}
+  {# A route can set phaseTag to relabel the prototype tag. #}
+  {# A route can set prototypeControls to the path of a partial shown under the banner. #}
+  {% if prototypeControls %}{% include prototypeControls %}{% endif %}
+  {% if back %}
+    {{ govukBackLink({ text: "Back", href: back }) }}
+  {% endif %}
+{% endblock %}
+
+{% block pageTitle %}{{ "Error: " if error }}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}

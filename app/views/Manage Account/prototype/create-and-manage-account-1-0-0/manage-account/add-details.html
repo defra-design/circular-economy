@@ -1,0 +1,103 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Their details and role" %}
+{% set back = base + ("add-approved" if member.role == "approved" else "add-role") %}
+
+{# Field order, labels and widths follow the enrolment delegate details page. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errors %}
+      {% set errorList = [] %}
+      {% if errors.firstName %}{% set errorList = (errorList.push({ text: errors.firstName, href: "#firstName" }), errorList) %}{% endif %}
+      {% if errors.lastName %}{% set errorList = (errorList.push({ text: errors.lastName, href: "#lastName" }), errorList) %}{% endif %}
+      {% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#email" }), errorList) %}{% endif %}
+      {% if errors.telephone %}{% set errorList = (errorList.push({ text: errors.telephone, href: "#telephone" }), errorList) %}{% endif %}
+      {% if errors.jobTitle %}{% set errorList = (errorList.push({ text: errors.jobTitle, href: "#jobTitle" }), errorList) %}{% endif %}
+      {% if errors.actingFor %}{% set errorList = (errorList.push({ text: errors.actingFor, href: "#actingFor" }), errorList) %}{% endif %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ acct.roles[member.role].label }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ base }}add-details" novalidate>
+      {% if member.role == "approved" %}
+        <p class="govuk-body"><strong>{{ member.name }}</strong>, {{ member.companiesHouseRole | lower }} at Companies House</p>
+      {% else %}
+        {{ govukInput({
+          label: { text: "First name" },
+          id: "firstName",
+          name: "firstName",
+          autocomplete: "off",
+          value: values.firstName,
+          errorMessage: { text: errors.firstName } if errors.firstName
+        }) }}
+
+        {{ govukInput({
+          label: { text: "Last name" },
+          id: "lastName",
+          name: "lastName",
+          autocomplete: "off",
+          value: values.lastName,
+          errorMessage: { text: errors.lastName } if errors.lastName
+        }) }}
+      {% endif %}
+
+      {{ govukInput({
+        label: { text: "Email" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "off",
+        spellcheck: false,
+        classes: "govuk-input--width-20",
+        value: values.email,
+        errorMessage: { text: errors.email } if errors.email
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number" },
+        id: "telephone",
+        name: "telephone",
+        type: "tel",
+        autocomplete: "off",
+        classes: "govuk-input--width-20",
+        value: values.telephone,
+        errorMessage: { text: errors.telephone } if errors.telephone
+      }) }}
+
+      {% if member.role != "approved" %}
+        {{ govukInput({
+          label: { text: "Their role" },
+          id: "jobTitle",
+          name: "jobTitle",
+          classes: "govuk-input--width-20",
+          value: values.jobTitle,
+          errorMessage: { text: errors.jobTitle } if errors.jobTitle
+        }) }}
+      {% endif %}
+
+      {% if member.role == "delegate" and acct.approvedPeople.length > 1 %}
+        {% set items = [] %}
+        {% for a in acct.approvedPeople %}
+          {% set items = (items.push({ value: a.id, text: a.name or a.email, checked: values.actingFor == a.id }), items) %}
+        {% endfor %}
+        {{ govukRadios({
+          name: "actingFor",
+          idPrefix: "actingFor",
+          fieldset: { legend: { text: "Which approved person will they act on behalf of?", classes: "govuk-fieldset__legend--s" } },
+          errorMessage: { text: errors.actingFor } if errors.actingFor,
+          items: items
+        }) }}
+      {% endif %}
+
+      {{ govukInsetText({ html: "We will email them a link to join <strong>" + (acct.org.name | escape) + "</strong>." }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Save and continue" }) }}
+        <a class="govuk-link" href="{{ base }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

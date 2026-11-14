@@ -1,0 +1,27 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Check your answers" %}
+{% set back = base + "scheme-year" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Current scheme" }, value: { text: acct.scheme.name } },
+        { key: { text: "New scheme" }, value: { text: scheme.name }, actions: { items: [{ href: base + "scheme-change", text: "Change", visuallyHiddenText: "new scheme" }] } },
+        { key: { text: "Starts for" }, value: { text: scheme.year + " data" }, actions: { items: [{ href: base + "scheme-year", text: "Change", visuallyHiddenText: "reporting year" }] } }
+      ]
+    }) }}
+
+    {% if acct.approved %}
+      {{ govukInsetText({ text: "The regulator will review this change. Your current scheme stays in place until they have." }) }}
+    {% endif %}
+
+    <form method="POST" action="{{ base }}scheme-check" novalidate>
+      {{ govukButton({ text: "Submit change" if acct.approved else "Save change" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "Who is the main contact for the compliance scheme?" %}
+{% set svcName = "Manage waste account" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{# Reached when both a delegate and compliance scheme were nominated. `contacts`
+   is supplied by app/routes/create-account.js: the approved people and
+   delegates entered earlier. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/create-account/compliance-scheme-main-contact" novalidate>
+
+      {% set contactItems = [] %}
+      {% for name in contacts %}
+        {% set contactItems = (contactItems.push({ value: name, text: name }), contactItems) %}
+      {% endfor %}
+      {% set contactItems = (contactItems.push({ value: "no-preference", text: "No preference" }), contactItems) %}
+
+      {{ govukRadios({
+        name: "mainContact",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        formGroup: {
+          beforeInputs: { html: '<p class="govuk-body">It can be helpful for a compliance scheme to know who is the preferred point of contact.</p>' }
+        },
+        value: data['mainContact'],
+        items: contactItems
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

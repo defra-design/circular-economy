@@ -1,0 +1,26 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{# Name and telephone together: the previous step promises to ask for "your name,
+   contact number", and the later pages read both. #}
+{% set heading = "What are your contact details?" %}
+{% set primaryLabel = "Save and continue" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Create a Defra account</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ action }}">
+      {# Named user-* because the rest of the journey reads these keys — see the
+         pulled branch of /apply/check-answers. #}
+      {{ govukInput({ label: { text: "First name" }, id: "user-first-name", name: "user-first-name", value: data['user-first-name'], autocomplete: "given-name" }) }}
+      {{ govukInput({ label: { text: "Last name" }, id: "user-last-name", name: "user-last-name", value: data['user-last-name'], autocomplete: "family-name" }) }}
+      {{ govukInput({ label: { text: "Telephone number" }, hint: { text: "We use this if we need to contact you about your account." }, id: "user-telephone", name: "user-telephone", type: "tel", value: data['user-telephone'], autocomplete: "tel", classes: "govuk-!-width-two-thirds" }) }}
+
+      {% include "Manage Account/prototype/create-and-manage-account-1-0-0/defra-account/_nav.html" %}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

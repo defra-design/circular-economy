@@ -1,0 +1,23 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% set heading = "What is your trading name? (optional)" %}
+{% set back = base + "organisation" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="POST" action="{{ base }}trading-name" novalidate>
+      {{ govukInput({
+        id: "tradingName", name: "tradingName",
+        label: { text: heading, isPageHeading: true, classes: "govuk-label--l" },
+        hint: { text: "Only enter a trading name if it is different from your registered name." },
+        classes: "govuk-input--width-20",
+        value: current if current != "Not provided" else ""
+      }) }}
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Save and continue" }) }}
+        <a class="govuk-link" href="{{ base }}organisation">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
