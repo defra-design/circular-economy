@@ -53,7 +53,7 @@ Then open <http://localhost:3000>, which indexes everything published.
 |---|---|
 | `/manage-account` | Manage Account prototype — pick a version |
 | `/Manage Account/index.html` | Manage Account hub: the prototype and its artefacts |
-| `/shared/SD/capabilities.html` | Regulator capabilities map |
+| `/shared/SD/capabilities.html` | Regulator capabilities across waste services |
 | `/shared/SD/service-patterns.html` | Cross-service reuse map |
 | `/shared/SD/TO-BE_cross-epr-blueprint.html` | TO-BE cross-EPR blueprint |
 

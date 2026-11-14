@@ -3,197 +3,267 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Capabilities — regulator activity across Batteries, Packaging, ReEx, DWT</title>
+<title>Regulator capabilities across waste services</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1a252f;font-size:14px;}
-
-.hdr{background:#1a2332;color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:200;border-bottom:3px solid #2e86c1;}
-.hdr-title{font-size:17px;font-weight:700;}
-.hdr-sub{font-size:11.5px;color:#94a3b8;margin-top:3px;}
-
-.stats{display:flex;gap:0;background:#fff;border-bottom:1px solid #cbd5e1;}
-.stat{flex:1;padding:10px 14px;border-right:1px solid #cbd5e1;min-width:0;}
-.stat:last-child{border-right:none;}
-.stat-n{font-size:24px;font-weight:700;color:#1a252f;line-height:1;}
-.stat-n span{font-size:15px;font-weight:400;color:#94a3b8;}
-.stat-l{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
-
-.filters{padding:8px 18px;background:#fff;border-bottom:1px solid #cbd5e1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:199;}
-.fl{font-size:11.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;min-width:48px;}
-.fb{font-size:11.5px;padding:3px 10px;border-radius:16px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:600;transition:all .12s;white-space:nowrap;color:#475569;}
-.fb:hover{border-color:#94a3b8;color:#1a252f;}
-.fb.on{color:#fff;border-color:transparent;}
-.fb[data-f="all"].on{background:#1a2332;}
-.fb[data-f="bat"].on{background:#1a5276;}
-.fb[data-f="pkg"].on{background:#1e5631;}
-.fb[data-f="reex"].on{background:#92400e;}
-.fb[data-f="dwt"].on{background:#374151;}
-.fb[data-f="gap"].on{background:#641e16;}
-.fb[data-f="expand"].on{background:#1a2332;}
-.fsep{width:1px;height:18px;background:#cbd5e1;margin:0 2px;flex-shrink:0;}
-
-.ctx{background:#1a2332;color:#94a3b8;font-size:12px;line-height:1.65;padding:8px 18px;display:flex;gap:8px;align-items:flex-start;}
-.ctx-icon{color:#2e86c1;font-size:14px;flex-shrink:0;margin-top:1px;}
-.ctx strong{color:#7dd3fc;}
-
-table{border-collapse:collapse;width:100%;min-width:900px;margin-top:14px;}
-thead th{background:#1a2332;color:#fff;font-size:11.5px;font-weight:700;padding:8px 10px;text-align:left;border:1px solid rgba(255,255,255,.1);white-space:nowrap;position:sticky;top:0;z-index:100;}
-thead th.tc{text-align:center;}
-thead th:first-child{width:34px;text-align:center;}
-thead th.th-bat{background:#1a5276;}
-thead th.th-pkg{background:#1e5631;}
-thead th.th-reex{background:#78350f;}
-thead th.th-dwt{background:#374151;}
-
-.wrap{padding:0 18px 48px;}
-
-tbody tr.task-group-hdr td{
-  background:#f1f5f9;
-  font-size:11.5px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.07em;
-  color:#475569;
-  padding:8px 10px;
-  border:0.5px solid #cbd5e1;
-  border-left:3px solid #cbd5e1;
+/* Regulator capability matrix: 39 regulator tasks against four systems (batteries
+   NPWD, packaging EPR, ReEx, DWT), plus the shared layer — what Manage Account and
+   Regulator Tooling provide, by delivery phase. GOV.UK styling to match the Manage
+   Account pages, copied rather than linked so the page stays self-contained.
+   Task data is unchanged from the May 2026 matrix; data/capabilities.json is
+   regenerated from this page (buildExport) and must stay in step with it. */
+*,*::before,*::after { box-sizing:border-box; }
+:root {
+  --text:#0b0c0c; --secondary:#484949; --border:#cecece; --white:#fff;
+  --brand:#1d70b8; --link:#1a65a6; --link-hover:#0f385c; --link-visited:#54319f;
+  --focus:#ffdd00; --focus-text:#0b0c0c;
+  --surface:#f4f8fb; --surface-border:#8eb8dc;
+  --green:#0f7a52; --red:#ca3535; --purple:#54319f; --orange:#f47738;
+  --font:"GDS Transport", arial, sans-serif;
 }
+html { background:var(--surface); }
+body { margin:0; background:var(--white); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.25; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+@media (min-width:40.0625em) { body { font-size:19px; line-height:1.3157894737; } }
+p, ul { margin-top:0; }
+[hidden] { display:none !important; }
 
-tbody tr.task-row{cursor:pointer;transition:background .1s;}
-tbody tr.task-row:hover td{background:#eef5fd !important;}
-tbody tr.task-row.open td{background:#e8f3fc !important;}
-tbody tr.task-row td{border:0.5px solid #cbd5e1;padding:8px 10px;vertical-align:middle;}
-tbody tr.task-row td:first-child{text-align:center;font-weight:700;font-size:12px;color:#94a3b8;border-left:3px solid transparent;}
-tbody tr.task-row:nth-child(odd) td{background:#fff;}
-tbody tr.task-row:nth-child(even) td{background:#f8fafc;}
+/* Links and focus — GOV.UK states */
+a { color:var(--link); text-decoration:underline; text-decoration-thickness:max(1px, .0625rem); text-underline-offset:.1578em; }
+a:visited { color:var(--link-visited); }
+a:hover { color:var(--link-hover); text-decoration-thickness:max(3px, .1875rem); }
+a:focus { outline:3px solid transparent; color:var(--focus-text); background-color:var(--focus); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); text-decoration:none; }
 
-.task-title{font-size:13px;font-weight:600;color:#1a252f;line-height:1.35;}
-.task-sub{font-size:11px;color:#64748b;margin-top:2px;}
-.chev{display:inline-block;margin-left:6px;font-size:10px;color:#94a3b8;transition:transform .18s;vertical-align:middle;}
-.open .chev{transform:rotate(90deg);}
+/* Skip link, header, service navigation, phase banner */
+.skip { position:absolute; left:-9999px; top:0; padding:10px 15px; background:var(--focus); color:var(--focus-text); }
+.skip:focus { left:0; z-index:10; }
+.gov-header { background:var(--brand); border-bottom:1px solid transparent; min-height:10px; }
+/* Full width, as on the journey blueprint: the page uses the whole window and
+   the grid scrolls sideways. Running text keeps a readable measure. */
+.width { margin:0 15px; }
+@media (min-width:40.0625em) { .width { margin:0 20px; } }
+.lead, .view-note, .below p, .below ul, .legend { max-width:960px; }
+.service-nav { background:var(--surface); border-bottom:1px solid var(--surface-border); }
+.service-nav p { margin:0; padding:10px 0; font-weight:700; font-size:16px; }
+@media (min-width:40.0625em) { .service-nav p { font-size:19px; } }
+.service-nav a, .service-nav a:visited { color:var(--text); }
+.phase-banner { padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; }
+@media (min-width:40.0625em) { .phase-banner { font-size:16px; } }
+.phase-banner p { margin:0; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.back { display:inline-block; position:relative; margin:15px 0; padding-left:.875em; font-size:14px; color:var(--text); }
+.back:visited { color:var(--text); }
+.back::before { content:""; position:absolute; left:.1em; top:50%; width:.4375em; height:.4375em; margin:auto; border:solid; border-width:1px 1px 0 0; transform:translateY(-50%) rotate(225deg); }
+@media (min-width:40.0625em) { .back { font-size:16px; } }
 
-/* Cell status markers */
-.cell-r{text-align:center;font-size:12px;line-height:1.3;}
-.m-full{display:inline-block;font-size:17px;color:#1e5631;line-height:1;}
-.m-partial{display:inline-block;font-size:17px;color:#d97706;line-height:1;}
-.m-manual{display:inline-block;font-size:11px;font-weight:700;color:#92400e;text-transform:uppercase;letter-spacing:.03em;background:#fef3c7;padding:2px 5px;border-radius:3px;}
-.m-netnew{display:inline-block;font-size:11px;font-weight:700;color:#641e16;text-transform:uppercase;letter-spacing:.03em;background:#fecaca;padding:2px 5px;border-radius:3px;}
-.m-none{display:inline-block;font-size:15px;color:#cbd5e1;line-height:1;}
-.cell-qual{display:block;font-size:10.5px;color:#64748b;margin-top:2px;font-style:italic;}
+/* Intro */
+.intro { padding:10px 0 20px; }
+.caption-xl { display:block; margin-bottom:5px; color:var(--secondary); font-size:18px; }
+@media (min-width:40.0625em) { .caption-xl { font-size:27px; } }
+h1 { font-size:32px; line-height:1.09; font-weight:700; margin:0 0 20px; }
+@media (min-width:40.0625em) { h1 { font-size:48px; margin-bottom:30px; } }
+.lead { font-size:18px; line-height:1.3; margin-bottom:20px; }
+@media (min-width:40.0625em) { .lead { font-size:24px; } }
+.links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-bottom:25px; font-size:16px; }
 
-/* Inferred vs validated evidence marker */
-.inf-badge{display:inline-block;font-size:9px;font-weight:700;color:#92400e;background:#fef3c7;border:1px dashed #d97706;padding:0 4px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.4;}
-.val-badge{display:inline-block;font-size:9px;font-weight:700;color:#065f46;background:#d1fae5;border:1px solid #10b981;padding:0 4px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.4;}
-.fb[data-f="inf"].on{background:#92400e;}
-.fb[data-f="val"].on{background:#065f46;}
+/* "Show it for" — square GOV.UK-style buttons; the pressed one is filled */
+.controls { margin-bottom:15px; }
+.controls-label { display:block; font-weight:700; margin:15px 0 10px; }
+.controls-label:first-child { margin-top:0; }
+.toggle { display:flex; flex-wrap:wrap; gap:10px; }
+.toggle button { font-family:var(--font); font-size:16px; line-height:1.1875; padding:8px 12px 7px; border:2px solid var(--brand); border-radius:0; background:var(--white); color:var(--brand); cursor:pointer; box-shadow:0 2px 0 var(--link-hover); }
+@media (min-width:40.0625em) { .toggle button { font-size:19px; } }
+.toggle button:hover { background:var(--surface); }
+.toggle button[aria-pressed="true"] { background:var(--brand); color:var(--white); font-weight:700; }
+.toggle button:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); border-color:var(--focus); box-shadow:inset 0 0 0 1px var(--focus), 0 2px 0 var(--focus-text); }
+.view-note { margin:20px 0 0; padding:15px; border-left:5px solid var(--border); font-size:16px; }
+@media (min-width:40.0625em) { .view-note { font-size:19px; } }
 
-/* Detail row */
-tr.task-detail{display:none;}
-tr.task-detail.show{display:table-row;}
-tr.task-detail td{padding:10px 14px 14px 50px;border:0.5px solid #cbd5e1;border-top:none;background:#e8f3fc !important;}
-.detail-inner{font-size:12.5px;line-height:1.65;color:#334155;max-width:880px;}
-.detail-inner strong{color:#1a252f;font-weight:600;}
-.gap-flag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:6px;}
-.gf-bat{background:#d6eaf8;color:#1a5276;}
-.gf-pkg{background:#d5f5e3;color:#1e5631;}
-.gf-reex{background:#fef3c7;color:#92400e;}
-.gf-dwt{background:#e2e8f0;color:#374151;}
 
-.legend{background:#fff;border-top:1px solid #cbd5e1;padding:14px 18px;display:flex;gap:32px;flex-wrap:wrap;}
-.leg-grp{display:flex;flex-direction:column;gap:5px;}
-.leg-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#64748b;margin-bottom:1px;}
-.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#334155;}
+/* ─── Capabilities matrix ─── */
+.stats { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin:0 0 20px; max-width:none; }
+.stat { background:var(--surface); border-top:4px solid var(--brand); padding:10px 12px 12px; }
+.stat-n { font-size:32px; font-weight:700; line-height:1.1; }
+.stat-n small { font-size:16px; font-weight:400; color:var(--secondary); }
+.stat-l { font-size:14px; color:var(--secondary); margin-top:3px; line-height:1.3; }
+.stat.shared { border-top-color:var(--purple); }
 
-.foot{padding:14px 18px 36px;font-size:12px;color:#64748b;line-height:1.6;background:#fff;border-top:1px solid #cbd5e1;}
-.foot strong{color:#1a252f;}
+.filters { display:flex; flex-wrap:wrap; gap:15px 30px; margin:0 0 15px; }
+.fgroup { display:flex; flex-direction:column; gap:8px; }
+.ftitle { font-weight:700; font-size:16px; }
+.toggle button { font-size:16px; }
+.tools { display:flex; flex-wrap:wrap; gap:10px; }
+.linkbtn { font-family:var(--font); font-size:16px; background:none; border:0; padding:0; color:var(--link); text-decoration:underline; text-underline-offset:.15em; cursor:pointer; }
+.linkbtn:hover { color:var(--link-hover); text-decoration-thickness:3px; }
+.linkbtn:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); text-decoration:none; }
 
-tr.task-row.filtered-out{display:none;}
-tr.task-detail.filtered-out{display:none !important;}
-tr.task-group-hdr.filtered-out{display:none;}
+.canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 30px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+table.cap { border-collapse:separate; border-spacing:0; width:100%; min-width:1280px; font-size:16px; line-height:1.3; }
+.cap caption { text-align:left; padding:12px 20px; color:var(--secondary); font-size:16px; }
+.cap th, .cap td { text-align:left; vertical-align:top; border-bottom:1px solid var(--border); padding:10px 12px; background:var(--white); }
+.cap thead th { position:sticky; top:0; z-index:3; background:var(--text); color:var(--white); font-size:16px; border-right:1px solid rgba(255,255,255,.25); }
+.cap thead th small { display:block; font-weight:400; font-size:14px; opacity:.85; margin-top:2px; }
+.cap thead th.sys { width:150px; border-top:5px solid; }
+.cap thead th.bat  { border-top-color:#1d70b8; }
+.cap thead th.pkg  { border-top-color:#0f7a52; }
+.cap thead th.reex { border-top-color:#f47738; }
+.cap thead th.dwt  { border-top-color:#8eb8dc; }
+.cap thead th.shared { width:300px; border-top-color:#54319f; background:#3d2375; }
+.cap .num { width:48px; color:var(--secondary); font-weight:700; }
+.cap .task { width:300px; }
+.cap td.shared { background:#f6f4fa; border-left:3px solid #54319f; }
+tr.grp th { background:var(--surface); font-size:19px; font-weight:700; padding:14px 12px 10px; border-bottom:2px solid var(--text); }
+
+.task-btn { font-family:var(--font); font-size:16px; font-weight:700; text-align:left; background:none; border:0; padding:0; color:var(--link); cursor:pointer; text-decoration:underline; text-underline-offset:.15em; }
+.task-btn::after { content:" \25B8"; text-decoration:none; display:inline-block; margin-left:2px; transition:transform .15s; }
+.task-btn[aria-expanded="true"]::after { transform:rotate(90deg); }
+.task-btn:hover { color:var(--link-hover); }
+.task-btn:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); text-decoration:none; }
+.task-sub { font-size:14px; color:var(--secondary); margin-top:4px; }
+
+/* Status: a shape and a word, never colour alone */
+.st { display:inline-flex; align-items:center; gap:5px; font-size:14px; font-weight:700; padding:2px 7px; }
+.st-full    { background:#cce2d8; color:#005a30; }
+.st-partial { background:#fff7bf; color:#594d00; }
+.st-manual  { background:#fcd6c3; color:#6e3619; }
+.st-netnew  { background:#f4cdc6; color:#2a0b06; }
+.st-none    { color:var(--secondary); font-weight:400; padding-left:0; }
+.q { display:block; font-size:14px; color:var(--secondary); margin-top:5px; }
+.ev { display:inline-block; font-size:12px; margin-top:6px; padding:0 5px; border:1px solid; }
+.ev-val { color:#005a30; border-color:#0f7a52; }
+.ev-inf { color:#594d00; border-color:#b38a00; border-style:dashed; }
+
+.sh-planned { background:#dbd5e9; color:#3d2375; }
+.sh-part    { background:#fff7bf; color:#594d00; }
+.sh-open    { background:#f4cdc6; color:#2a0b06; }
+.sh-entry + .sh-entry { margin-top:10px; padding-top:10px; border-top:1px dashed #bfb4d8; }
+.shared-detail.rt { border-left-color:#1d70b8; }
+.comp { display:block; font-size:13px; font-weight:700; color:#3d2375; margin-bottom:4px; }
+.src { display:inline-block; font-size:12px; margin-top:6px; padding:0 5px; background:var(--surface); color:var(--secondary); }
+
+tr.detail td { background:#f4f8fb; padding:14px 20px 18px 60px; }
+tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
+.gf { display:inline-block; font-size:13px; font-weight:700; padding:1px 6px; margin-right:4px; }
+.gf-bat { background:#d2e2f1; color:#0f385c; }
+.gf-pkg { background:#cce2d8; color:#005a30; }
+.gf-reex { background:#fcd6c3; color:#6e3619; }
+.gf-dwt { background:#e5e6e7; color:#282d30; }
+.shared-detail { margin-top:12px; padding:10px 14px; border-left:4px solid #54319f; background:var(--white); }
+
+.hide { display:none !important; }
+.legend { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px; }
+.legend h3 { font-size:16px; margin:0 0 8px; }
+.legend ul { list-style:none; padding:0; margin:0; }
+.legend li { margin-bottom:8px; font-size:16px; }
+.below p, .below li { max-width:960px; }
 </style>
 </head>
 <body>
-
-<div class="hdr">
-  <div class="hdr-title">Capabilities — regulator activity across Batteries, Packaging, ReEx &amp; DWT</div>
-  <div class="hdr-sub">37 regulator capabilities across 4 systems &nbsp;·&nbsp; Filters by regime and gap status &nbsp;·&nbsp; Click any row for detail &nbsp;·&nbsp; DEFRA Discovery Phase &nbsp;·&nbsp; May 2026</div>
+<a href="#main-content" class="skip">Skip to main content</a>
+<header class="gov-header"><div class="width"></div></header>
+<section class="service-nav" aria-label="Service information">
+  <div class="width"><p><a href="/">Waste and Circular Economy</a></p></div>
+</section>
+<div class="width">
+  <div class="phase-banner"><p><strong class="level lv-some">Discovery</strong><span>An exploratory artefact, not a final design.</span></p></div>
+  <a href="/" class="back">W&amp;CE index</a>
 </div>
 
-<div class="stats">
-  <div class="stat"><div class="stat-n" id="shown-count">37<span>/37</span></div><div class="stat-l">Tasks shown</div></div>
-  <div class="stat"><div class="stat-n">24</div><div class="stat-l">Live in Batteries (NPWD)</div></div>
-  <div class="stat"><div class="stat-n">22</div><div class="stat-l">Live in Packaging</div></div>
-  <div class="stat"><div class="stat-n">14</div><div class="stat-l">Manual workaround today</div></div>
-  <div class="stat"><div class="stat-n">8</div><div class="stat-l">Net-new requirement</div></div>
-  <div class="stat"><div class="stat-n" id="inf-count">0</div><div class="stat-l">Inferred cells (not directly evidenced)</div></div>
+<main id="main-content">
+<div class="width">
+  <div class="intro">
+    <span class="caption-xl">Shared capabilities</span>
+    <h1>Regulator capabilities across waste services</h1>
+    <p class="lead">39 tasks a regulator performs, and how each is handled today in batteries, packaging, ReEx and digital waste tracking &mdash; plus what the shared layer, Manage Account and Case Management, will take on, and when.</p>
+
+    <div class="stats" id="stats" aria-live="polite"></div>
+
+    <div class="filters">
+      <div class="fgroup">
+        <span class="ftitle" id="f-sys">System</span>
+        <div class="toggle" role="group" aria-labelledby="f-sys">
+          <button type="button" data-sys="all" aria-pressed="true">All</button>
+          <button type="button" data-sys="bat" aria-pressed="false">Batteries</button>
+          <button type="button" data-sys="pkg" aria-pressed="false">Packaging</button>
+          <button type="button" data-sys="reex" aria-pressed="false">ReEx</button>
+          <button type="button" data-sys="dwt" aria-pressed="false">DWT</button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <span class="ftitle" id="f-show">Show only</span>
+        <div class="toggle" role="group" aria-labelledby="f-show">
+          <button type="button" data-only="gap" aria-pressed="false">Has a gap</button>
+          <button type="button" data-only="shared" aria-pressed="false">Shared layer helps</button>
+          <button type="button" data-only="inf" aria-pressed="false">Inferred</button>
+          <button type="button" data-only="val" aria-pressed="false">Validated</button>
+        </div>
+      </div>
+      <div class="fgroup">
+        <span class="ftitle">Rows</span>
+        <div class="tools">
+          <button type="button" class="linkbtn" onclick="expandAll(true)">Open all</button>
+          <button type="button" class="linkbtn" onclick="expandAll(false)">Close all</button>
+          <button type="button" class="linkbtn" onclick="downloadJson()">Download as JSON</button>
+        </div>
+      </div>
+    </div>
+    <p class="view-note" role="status" aria-live="polite" id="viewNote"></p>
+  </div>
 </div>
 
-<div class="filters">
-  <span class="fl">Regime</span>
-  <button class="fb on" data-f="all"   onclick="setRegime('all',this)">All</button>
-  <button class="fb"    data-f="bat"   onclick="setRegime('bat',this)">Batteries</button>
-  <button class="fb"    data-f="pkg"   onclick="setRegime('pkg',this)">Packaging</button>
-  <button class="fb"    data-f="reex"  onclick="setRegime('reex',this)">ReEx</button>
-  <button class="fb"    data-f="dwt"   onclick="setRegime('dwt',this)">DWT</button>
-  <span class="fsep"></span>
-  <button class="fb"    data-f="gap"   onclick="toggleGaps(this)">Has gap / manual</button>
-  <button class="fb"    data-f="inf"   onclick="toggleEvidence('inf',this)">Inferred only</button>
-  <button class="fb"    data-f="val"   onclick="toggleEvidence('val',this)">Validated only</button>
-  <span class="fsep"></span>
-  <button class="fb" data-f="expand" onclick="expandAll(true)">Expand all</button>
-  <button class="fb" onclick="expandAll(false)">Collapse</button>
-  <span class="fsep"></span>
-  <button class="fb" onclick="exportJson()" title="Download the capabilities matrix as JSON">Export JSON</button>
-</div>
-
-<div class="ctx">
-  <span class="ctx-icon">ⓘ</span>
-  <span>Each row is a distinct regulator task. <strong>Batteries</strong> = NPWD (current system). <strong>Packaging</strong> = packaging EPR producer/scheme compliance. <strong>ReEx</strong> = accredited reprocessors and exporters who issue evidence notes (PRNs/BENs). <strong>DWT</strong> = downstream waste tracking for collection, transfer and treatment notifications. <strong>●</strong> = handled in-system. <strong>▲</strong> = partial — manual workaround or offline process. <strong>New</strong> = not currently in scope. Cells carry an <span class="val-badge">validated</span> or <span class="inf-badge">inferred</span> tag — validated = backed by direct discovery evidence (EA interviews, NPWD/EPR observation, ReEx Registration &amp; Accreditation UR Dec 2024–May 2026); inferred = extrapolated from policy text, analogy to other regimes, or describing emerging / future requirements.</span>
-</div>
-
-<div class="wrap">
-<table id="main-table">
-  <thead>
-    <tr>
-      <th class="tc">#</th>
-      <th style="min-width:240px">Regulator task</th>
-      <th class="tc th-bat" style="min-width:90px">Batteries<br><span style="font-weight:400;opacity:.7">NPWD</span></th>
-      <th class="tc th-pkg" style="min-width:90px">Packaging<br><span style="font-weight:400;opacity:.7">EPR</span></th>
-      <th class="tc th-reex" style="min-width:90px">ReEx<br><span style="font-weight:400;opacity:.7">Accreditation</span></th>
-      <th class="tc th-dwt" style="min-width:90px">DWT<br><span style="font-weight:400;opacity:.7">Waste tracking</span></th>
-    </tr>
-  </thead>
+<div class="canvas">
+<table class="cap" id="cap">
+  <caption>Rows are regulator tasks, grouped by area. Select a task to see the detail for each system.</caption>
+  <thead><tr>
+    <th scope="col" class="num">#</th>
+    <th scope="col" class="task">Regulator task</th>
+    <th scope="col" class="sys bat">Batteries<small>NPWD</small></th>
+    <th scope="col" class="sys pkg">Packaging<small>Extended producer responsibility (EPR)</small></th>
+    <th scope="col" class="sys reex">ReEx<small>Reprocessor and exporter accreditation</small></th>
+    <th scope="col" class="sys dwt">DWT<small>Digital waste tracking</small></th>
+    <th scope="col" class="sys shared">Shared layer<small>Manage Account and Case Management, by phase or release</small></th>
+  </tr></thead>
   <tbody id="tbody"></tbody>
 </table>
 </div>
 
-<div class="legend">
-  <div class="leg-grp">
-    <div class="leg-lbl">Cell status</div>
-    <div class="leg-item"><span class="m-full">●</span>Handled in-system today</div>
-    <div class="leg-item"><span class="m-partial">◐</span>Partial — extension or schema change needed</div>
-    <div class="leg-item"><span class="m-manual">manual</span>Handled offline / email / spreadsheet workaround</div>
-    <div class="leg-item"><span class="m-netnew">new</span>Not in scope — net-new requirement</div>
-    <div class="leg-item"><span class="m-none">—</span>Not applicable to this regime</div>
-  </div>
-  <div class="leg-grp">
-    <div class="leg-lbl">Systems</div>
-    <div class="leg-item"><span class="gap-flag gf-bat">BAT</span>Batteries — NPWD</div>
-    <div class="leg-item"><span class="gap-flag gf-pkg">PKG</span>Packaging — EPR producer register</div>
-    <div class="leg-item"><span class="gap-flag gf-reex">ReEx</span>Reprocessors / Exporters accreditation</div>
-    <div class="leg-item"><span class="gap-flag gf-dwt">DWT</span>Downstream waste tracking</div>
-  </div>
-  <div class="leg-grp">
-    <div class="leg-lbl">Evidence basis</div>
-    <div class="leg-item"><span class="val-badge">validated</span>Direct discovery evidence — EA UR, NPWD / EPR observation</div>
-    <div class="leg-item"><span class="inf-badge">inferred</span>Extrapolated from policy text, analogy, or future requirement</div>
-  </div>
-</div>
+<div class="width below">
+  <section aria-labelledby="key-h">
+    <h2 id="key-h">Key</h2>
+    <div class="legend">
+      <div><h3>Each system today</h3><ul>
+        <li><span class="st st-full">&#9679; In system</span> handled in the system today</li>
+        <li><span class="st st-partial">&#9680; Partial</span> needs an extension or schema change</li>
+        <li><span class="st st-manual">&#9998; Manual</span> offline, email or spreadsheet workaround</li>
+        <li><span class="st st-netnew">+ New</span> not in scope today &mdash; a net-new requirement</li>
+        <li><span class="st st-none">&mdash;</span> does not apply to this system</li>
+      </ul></div>
+      <div><h3>Shared layer</h3><ul>
+        <li><span class="st sh-planned">Phase 1</span> <span class="st sh-planned">Target</span> a shared component delivers it, from that Manage Account phase or Case Management release</li>
+        <li><span class="st sh-part">Partly &middot; Phase 1</span> the shared layer covers part of the task</li>
+        <li><span class="st sh-open">Not planned</span> a shared need with no home in any phase yet</li>
+        <li><span class="st st-none">&mdash;</span> stays with each service</li>
+      </ul></div>
+      <div><h3>Evidence</h3><ul>
+        <li><span class="ev ev-val">validated</span> backed by direct discovery evidence: Environment Agency research, NPWD and EPR observation, ReEx research December 2024 to May 2026</li>
+        <li><span class="ev ev-inf">inferred</span> extrapolated from policy text, by analogy with other regimes, or a future requirement</li>
+        <li><span class="src">TA proposal</span> <span class="src">UCD insights</span> <span class="src">Case Management overview</span> the source for a shared-layer entry</li>
+        <li>Open a task for <strong>Regulator Tooling, packaging</strong> notes: statutory clocks, checks, workarounds and open questions from the packaging regulators&rsquo; input</li>
+      </ul></div>
+    </div>
+  </section>
 
-<div class="foot">
-  <strong>How to read this matrix.</strong> Each row is a task the EA (or devolved regulator) must perform. Cells show whether that task is supported in-system, handled by workaround, or not yet in scope. Rows with manual or net-new cells in multiple systems identify the highest-value consolidation or build-once opportunities. Rows with gaps across all four systems are the most urgent policy and design decisions.
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How to read this</h2>
+    <p>Each row is a task the Environment Agency, or a devolved regulator, has to perform. The four system columns show whether that task is supported in the system today, handled by a workaround, or not yet in scope. Tasks with manual or new cells in several systems are the strongest build-once opportunities; tasks with gaps in all four are the most urgent policy and design decisions.</p>
+    <p><strong>New in November 2026: the shared layer.</strong> Two shared components now give regulators capabilities that span services. <strong>Manage Account</strong> brings one organisation record with point-in-time history, Regulator Tooling that reads, edits and approves organisations and schemes, central roles, and events sent to the data platform &mdash; by delivery phase (see <a href="/Manage%20Account/SD/DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>). <strong>Case Management</strong>, Regulator Tooling&rsquo;s platform, brings one case per submission, shared queues for every agency, allocation, recorded decisions and a court-defensible audit trail &mdash; starting with the Compliance Statement of Compliance. The Shared layer column shows which regulator tasks each touches, and when. Sources: the Manage Account TA proposal and UCD insights, and the Case Management high-level solution overview (a draft, not yet agreed by W&amp;CE architects).</p>
+    <p><strong>Revised cells and two new tasks.</strong> Packaging registration (03, 04), data validation (09) and approving returns (11) move from in-system to partial: the decision is in the service, but the work around it &mdash; checks, rejection letters, allocation &mdash; is offline. Task 25 now says packaging signs in through Azure B2C. Two regulator tasks missing from the May matrix are added: <strong>38 Allocate and manage casework</strong> and <strong>39 Handle rejections and appeals</strong>. Each revised cell names its source.</p>
+    <p><strong>Also new: how packaging regulators work today.</strong> Fourteen tasks now carry a Regulator Tooling note in their detail &mdash; the 28-day and 12-week statutory clocks, the 60 or so data checks, hardcoded service levels, manual rejection letters, and what is still open, such as which regulator a case goes to and how to show what a regulator saw when deciding. Basic case management is due in September 2027. Source: packaging EPR&rsquo;s input to the cross-W&amp;CE regulator document.</p>
+  </section>
 </div>
+</main>
+
+<footer><div class="width">
+  <strong>W&amp;CE &middot; Regulator capabilities across waste services &middot; discovery artefact.</strong>
+  Task matrix May 2026, revised November 2026: shared layer added (Manage Account and Case Management), four packaging cells revised from Regulator Tooling&rsquo;s input, and tasks 38 and 39 added. Not a requirements specification.
+</div></footer>
 
 <script>
 /* ── Status helpers ── */
@@ -232,7 +302,7 @@ const TASKS = [
   {n:'03', title:'Register and maintain producers',
    sub:'Accept registrations, update records, deregister lapsed producers',
    bat:F('full','BCS registers members via MDS Excel; small producers direct via NPWD'),
-   pkg:F('full','Direct registration on packaging EPR service'),
+   pkg:F('partial','Registration is in the service, but rejection letters &mdash; which must carry appeal rights &mdash; are sent by hand outside it (Regulator Tooling, packaging, Nov 2026)'),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD handles this for all three UK 2009 Regs categories. Large portable producers register via BCS membership submissions (MDS template). Small producers register directly. Known gap: no shared producer ID across batteries, packaging and WEEE. Superuser access model creates single point of failure. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has a producer registration service. Known gap: no linking between packaging and battery producer records for the same legal entity.'},
@@ -240,7 +310,7 @@ const TASKS = [
   {n:'04', title:'Register compliance schemes / collective PRPs',
    sub:'Onboard new schemes, maintain contact details, link to member producers',
    bat:F('full','Schemes registered in NPWD; membership maintained via annual MDS submission'),
-   pkg:F('full','Compliance schemes registered in packaging EPR service'),
+   pkg:F('partial','Schemes register in the service, but rejection letters are sent by hand outside it (Regulator Tooling, packaging, Nov 2026)'),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> Battery compliance schemes are registered in NPWD. Scheme membership is updated annually via the BCS member data submission (MDS template with Members, Joiners, Leavers tabs). A scheme with 176 members submits a single Excel file for all. Known gap: no real-time visibility of membership changes during the year. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR schemes follow a similar pattern. Known gap: scheme membership reconciliation between packaging and batteries is entirely manual.'},
@@ -285,7 +355,7 @@ const TASKS = [
   {n:'09', title:'Accept and validate POM data submissions',
    sub:'Quarterly / annual tonnage data from producers or their schemes',
    bat:F('full','BCS submits quarterly Excel (chemistry × member × quarter); small producers submit annual POM via NPWD form'),
-   pkg:F('full','Producers submit packaging data via EPR service'),
+   pkg:F('partial','Producers submit in the service, but the 60 or so regulator checks run on offline checklists (Regulator Tooling, packaging, Nov 2026)'),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD accepts POM data via Excel upload (Quarterly Market Data tab). Validation is run on upload; errors must be corrected offline and resubmitted. Q2/Q3/Q4 are locked until Q1 is accepted by the regulator — a known source of friction for BCS. Large portable producers do not submit POM data directly; their BCS submits on their behalf, creating a data lag. <span class="gap-flag gf-pkg">PKG</span> Packaging producers submit material-level POM data through the EPR packaging service.'},
@@ -302,7 +372,7 @@ const TASKS = [
   {n:'11', title:'Approve or reject quarterly / periodic returns',
    sub:'Regulator decision on each submitted return; trigger resubmission where needed',
    bat:F('full','EA approves or rejects each ABTO/ABE quarterly return and BCS POM quarterly return within NPWD'),
-   pkg:F('full','Regulator approves/rejects returns in packaging EPR service'),
+   pkg:F('partial','The decision is recorded in the service; the work around it is not &mdash; one action per log-in, no case layer, hardcoded service levels, shared-mailbox alerts, the master script (Regulator Tooling, packaging, Nov 2026)'),
    reex:F('full','Application processing within 12-week SLA; UR confirms regulators need stage tracking, risk-based prioritisation, query management, peer review on denials, and determination notice generation'),
    dwt:F('partial','Automated validation only — no regulator approval step',true),
    regimes:['bat','pkg','reex','dwt'],
@@ -433,7 +503,7 @@ const TASKS = [
   {n:'25', title:'Administer user accounts and system access',
    sub:'Create, update, deactivate user accounts; password resets; access tier management',
    bat:F('manual','EA superuser model — account admin handled by EA staff responding to email requests; no self-service'),
-   pkg:F('partial','GOV.UK One Login integration provides some self-service; EA still manages tier changes manually'),
+   pkg:F('partial','Signs in through Azure B2C (moving to Defra ID after ReEx); some self-service, but EA still manages tier changes manually'),
    reex:F('manual','UR strongly confirms gaps: Approved Person role unclear, invitation flows confusing, no granular permissions, consultants cannot easily act for multiple clients, 28-day permission waits frustrate operators; strong Companies House verification wanted'),
    dwt:F('partial','DWT has self-service account creation; access tier changes still manual',true),
    regimes:['bat','pkg','reex','dwt'],
@@ -539,272 +609,289 @@ const TASKS = [
    dwt:F('partial','DWT records movement history; audit trail of regulator decisions less developed',true),
    regimes:['bat','pkg','reex','dwt'],
    detail:'<span class="gap-flag gf-bat">BAT</span> NPWD captures some event-level logging (registrations, approvals, submissions) but the compliance history of any given producer or operator — past warnings, enforcement actions, evidence rejections, scheme transfers — is not directly queryable. Known gap: officers reconstruct compliance history manually when assessing risk or building enforcement cases. <span class="gap-flag gf-pkg">PKG</span> Same partial state in packaging EPR. <span class="gap-flag gf-reex">ReEx</span> Accreditation decision history (approvals, queries, conditions, suspensions) is held in EA case files, not the ReEx system. <span class="gap-flag gf-dwt">DWT</span> DWT records movement history well but the regulator-decision audit trail is less mature. <strong>Cross-cutting consolidation:</strong> a shared compliance-history capability would feed both routine risk profiling (#23) and enforcement-evidence assembly (#24), and would reduce the EA legal-resource burden flagged in discovery.'},
+  {n:'38', title:'Allocate and manage casework',
+   sub:'Queues, assignment, workload, service-level clocks and queries back to the submitter',
+   bat:F('manual','No case queue or allocation in NPWD; work is picked up from system lists and email',true),
+   pkg:F('manual','No case layer: work allocated by hand or through shared nation mailboxes; service levels hardcoded at 84 days ' + '(Regulator Tooling, packaging, Nov 2026)'),
+   reex:F('partial','RREPW has tactical case management &mdash; one case type, one agency. Research asks for stage tracking and risk-based prioritisation'),
+   dwt:F('netnew','No regulator decision workflow in DWT today; expected to use Regulator Tooling case management',true),
+   regimes:['bat','pkg','reex','dwt'],
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD has no case concept: approvals are actioned from lists, and enforcement is tracked in a separate EA case system. <span class="gap-flag gf-pkg">PKG</span> Regulators log in to complete one action at a time. Allocation is manual or via shared nation mailboxes, alerts go only to a shared mailbox, and service levels are hardcoded (84 days, at-risk at 14). Whether the clock pauses while a query is with the operator is undecided. <span class="gap-flag gf-reex">ReEx</span> The RREPW programme built a tactical case management backend for re-accreditation &mdash; the candidate foundation for the shared platform. <span class="gap-flag gf-dwt">DWT</span> No regulator approval step today; the stated direction is to use Regulator Tooling case management. Added November 2026: the core task of the shared Case Management platform, missing from the May matrix.'},
+
+  {n:'39', title:'Handle rejections and appeals',
+   sub:'Rejection and determination notices with appeal rights, appeal routes by nation',
+   bat:F('manual','Determinations communicated by email, not recorded in NPWD',true),
+   pkg:F('manual','Rejection letters sent by hand outside the service; must include appeal rights; appeal routes differ by nation ' + '(Regulator Tooling, packaging, Nov 2026)'),
+   reex:F('manual','Research confirms regulators need to issue legally compliant determination notices, with peer review on denials'),
+   dwt:F('none'),
+   regimes:['bat','pkg','reex'],
+   detail:'<span class="gap-flag gf-bat">BAT</span> Compliance determinations are emailed, not recorded in NPWD. <span class="gap-flag gf-pkg">PKG</span> Rejection letters are written and sent by hand, outside the service, and must include appeal-rights content. Appeal and payment routes differ by nation. <span class="gap-flag gf-reex">ReEx</span> Research confirms the need for determination notices that inform applicants in a legally compliant way, and for peer review on denials. Added November 2026: a regulator task common to the regimes, missing from the May matrix.'},
+
 ];
 
 /* ── Constants ── */
+
+/* ── Shared layer: what Manage Account and Regulator Tooling provide, by phase ──
+   s: 'planned' | 'part' | 'open'. ph: the delivery phase it arrives in.
+   src: 'TA' (TA proposal and diagrams) or 'UCD' (Manage Account UCD insights). */
+const SHARED = {
+  '03': {s:'planned', ph:1, src:'TA', q:'One organisation record for every service, in the Manage Account Organisation Store. Regulator Tooling reads, edits and approves organisations through its API.',
+         d:'Phase 1 loads organisation records from Azure Synapse into a point-in-time Organisation Store and makes it the single point of truth. Regulator Tooling reads, edits and approves organisations through the Organisations API. This is the link between one legal entity&rsquo;s records in different regimes that the matrix flags as missing. Batteries joins the shared services in Phase 5. The approved person is named once in Manage Account; the regulator approves it with each service registration, not on the account (UCD insights).'},
+  '04': {s:'planned', ph:1, src:'TA', q:'Scheme membership held in the Organisation Store; regulators approve schemes through Regulator Tooling. Schemes register members themselves from Phase 5.',
+         d:'Phase 1 migrates compliance scheme membership from the Azure account service into the Organisation Store, and Regulator Tooling approves organisations and schemes. Phase 5 adds a compliance scheme screen where operators register schemes and their members. Reconciling scheme membership across packaging and batteries becomes a read of one record rather than a manual check.'},
+  '07': {s:'part', ph:5, src:'UCD', q:'Phase 5 covers compliance schemes acting for members. Agents and consultants are not modelled.',
+         d:'The Phase 5 compliance scheme screen is the first organisation-to-organisation relationship in the architecture. Agents and consultants acting for clients are not modelled, and person-level invitations cannot express one organisation acting for another. Delegated authority stays manual in every regime until that is decided (UCD insights, open questions).'},
+  '19': {s:'part', ph:1, src:'TA', q:'A register could read the one organisation record. Publishing a register is not in the proposal.',
+         d:'The Organisation Store gives every producer register one source for organisation details. Publishing the register itself is not part of the Manage Account proposal, so each regime still owns it.'},
+  '21': {s:'part', ph:1, src:'TA', q:'Organisation and role events go to Regulator Tooling and the A&amp;I Data Platform. Covers organisation data, not each service&rsquo;s submissions.',
+         d:'From Phase 1, Manage Account sends events through an outbox to Regulator Tooling and the A&amp;I Data Platform, which feeds Azure Synapse. Role events join from Phase 2. Devolved regulators would see the same organisation data; each service&rsquo;s own submissions still travel separately. Check: role events are not shown going to the outbox from Phase 4.'},
+  '22': {s:'part', ph:1, src:'TA', q:'The Data Platform receives Manage Account events; in the target it produces the Master Script for regulator processing.',
+         d:'The A&amp;I Data Platform receives Manage Account events from Phase 1. The proposal says a new data platform replaces Synapse in the target and produces the Master Script for regulator processing &mdash; but Synapse is still in the Phase 5 diagram. Statistical reporting on each service&rsquo;s own data stays with that service.'},
+  '25': {s:'planned', ph:2, src:'TA', q:'Roles held centrally from Phase 2, assigned in Manage Account from Phase 3, checked by one Authorisation Service from Phase 4.',
+         d:'Phase 2 adds the Roles API and Roles Store. Phase 3 moves role assignment into the Manage Account screen (packaging first). Phase 4 adds the Authorisation Service and Session API, so services check access in one place; Phase 5 extends that to every waste service and to Azure B2C sign-ins. Regulators keep signing in with Microsoft Entra ID. Check: what regulators can do with roles is unclear in the diagrams.'},
+  '37': {s:'planned', ph:1, src:'TA', q:'The Organisation Store is point-in-time, so a regulator can see an organisation as it was when a decision was made.',
+         d:'Phase 1&rsquo;s Organisation Store keeps history (&ldquo;as-of&rdquo;), which answers the open question of what a regulator sees when a record changes under a registration being assessed. It covers organisation records, not each service&rsquo;s submissions, which keep their own audit trail.'},
+  '23': {s:'open', ph:0, src:'UCD', q:'Risk across systems needs one view of the organisation; nothing in the proposal assembles it.',
+         d:'Risk profiling across regimes depends on seeing one organisation&rsquo;s behaviour in every service. The shared organisation record makes that possible, but no phase of the proposal builds a cross-service risk view. A shared need without a home.'},
+};
+
+/* ── Case Management: Regulator Tooling's platform for regulatory decisions ──
+   Source: insights/W&CE Case Management.md (high-level solution overview, draft).
+   when: 'First release' (CSoC Iteration 2) | 'Target' | 'Future' | 'Exists for ReEx'. */
+const CASE = {
+  '10': {s:'part', when:'Stated direction', q:'DWT is expected to use Regulator Tooling case management for its regulatory decisions.',
+         d:'The stated platform direction is that Regulator Tooling and Manage Account are platform-wide, and that digital waste tracking uses Regulator Tooling case management. Who owns that direction is still to be named.'},
+  '11': {s:'planned', when:'Basic: Sept 2027', q:'One case per submission, routed to the right agency and team, worked through tasks, with the decision sent back to the service.',
+         d:'Each submission becomes a case in a shared queue, scoped to an agency, team and case type. Caseworkers work its tasks, record notes and a decision, and Case Management sends the outcome back to the source system. Cases that meet set criteria can be approved automatically at intake (future). Replaces recording decisions directly in each source system, with no shared queue or allocation. Basic case management (EMR-664) is due in September 2027 and has to land before the master script can be retired. Against its ten requirements, Regulator Tooling is ready on six; the checklist needs rebuilding; grouped field layouts, service-level settings per case type and routing by organisation history are not there yet.'},
+  '38': {s:'planned', when:'Basic: Sept 2027', q:'Shared queues per agency, team and case type; manual assignment first, automatic later; service-level timestamps per case.',
+         d:'This is the core of Case Management: an unallocated pool per agency, team and case type, assignment by a team leader (and later an Auto Assignment Service using Entra ID), notifications to keep work moving, and a submittedAt timestamp so each case type can set and enforce its own service levels. Basic case management (EMR-664) is due September 2027.'},
+  '39': {s:'part', when:'Target', q:'Decisions are recorded with reasons and sent back to the service. Writing the letter, with appeal rights, stays with each service or a future notifications service.',
+         d:'Case Management records each decision, with its reason, against the exact submission version reviewed, and sends the outcome to the source system. It does not send outbound communications &mdash; that is a future notifications domain &mdash; so rejection letters and appeal-rights content still need a home.'},
+  '12': {s:'planned', when:'First release', q:'The first case type is the Compliance Statement of Compliance (CSoC): manual assignment, accept or cancel.',
+         d:'CSoC Iteration 2 is the first delivery: one source system, a minimal state machine (submitted to accepted or cancelled) and manual assignment only. The full platform builds on it.'},
+  '18': {s:'part', when:'Target', q:'Compliance decisions become cases with tasks, notes and a recorded reason. The assessment rules stay with each service.',
+         d:'Case Management handles the workflow, allocation, notes and audit of a decision. It does not interpret submission content: each service&rsquo;s case screens show the domain data and hold the rules for a valid decision.'},
+  '03': {s:'part', when:'Target', q:'Producer registration is the worked example of a case type: review and compliance-check tasks before approval.',
+         d:'The overview uses registration as its example: states from submitted through in review and queried to approved or rejected, with two required tasks that must pass before approval. Adding a case type is configuration, not code.'},
+  '05': {s:'part', when:'Exists for ReEx', q:'RREPW already has a case management backend for re-accreditation &mdash; a candidate foundation, pending a spike.',
+         d:'RREPW&rsquo;s backend covers one case type and one agency (Environment Agency). It copies submission content and hardcodes its workflow, so it needs reworking before it can serve every service; a technical spike is planned to test that.'},
+  '21': {s:'planned', when:'Target', q:'One platform for EA, NRW, SEPA and NIEA. Cases route by nation to each agency&rsquo;s own teams, kept separate from the others.',
+         d:'Each case carries a nation set by the source system and is routed to that agency&rsquo;s pools. Agency isolation is enforced by the platform rather than by separate systems, so devolved regulators work in the same tool on their own cases.'},
+  '23': {s:'part', when:'Future', q:'Compliance intelligence &mdash; late, missing or unusual submissions &mdash; raised automatically as cases. A separate, future domain.',
+         d:'Not every case starts with a submission. The overview plans for anomalies, missed deadlines and producers who never submitted to be detected and raised as cases. Compliance intelligence is a separate domain, not yet designed.'},
+  '25': {s:'part', when:'Target', q:'Regulator staff, teams, nations and roles held in Microsoft Entra ID; work scoped by agency, team and case type.',
+         d:'Case Management holds no user accounts. Entra ID is the source of truth for regulator identity, roles, team membership and nation; case screens sign people in through it, and future auto-assignment queries it. Open: whether Case Management checks the assignee against Entra ID itself.'},
+  '37': {s:'planned', when:'Target', q:'A court-defensible audit trail: append-only, every decision tied to the submission version seen, identity captured at the time.',
+         d:'Every action is written to an append-only log in the same transaction as the change, kept indefinitely. It must prove what the caseworker saw, who decided and when, the full chain of states, and that nothing was altered. With the Manage Account Organisation Store&rsquo;s point-in-time history, both the organisation and the decision can be reconstructed.'},
+};
+
+/* ── Regulator Tooling, packaging: how regulators work today and what is open ──
+   Source: insights/regulator-tooling.md. Shown in each task's detail. */
+const RT = {
+  '03': 'Producer and compliance scheme registration decisions run on a <strong>28-day statutory clock</strong>. Rejections are sent by hand today, outside the service, and must include appeal rights.',
+  '04': 'Compliance scheme registration decisions run on the same <strong>28-day statutory clock</strong> as producers.',
+  '05': 'ReEx accreditation and reaccreditation run on a <strong>12-week clock</strong>. Regulator Tooling&rsquo;s existing case management came from here.',
+  '09': 'About <strong>60 checks</strong> are run on packaging data, today on offline checklists. Each is to be classed as data accuracy, flag to user, prompt for comment, or back office only. Some can move earlier into validation at upload; others stay as regulator checklist items; some need lookups to external sources.',
+  '11': 'Service levels are <strong>hardcoded</strong> today: 84 days, with an at-risk flag at 14 days. Whether the clock pauses while a query is with the operator is not decided. Regulators log in to complete one action at a time, and are alerted only by email to a shared mailbox.',
+  '17': 'Fees and liabilities run through Manage Liabilities and PayCal. Payment routes differ by nation (GOV.UK Pay or BACS).',
+  '21': 'Which regulator gets a case is <strong>not settled</strong>: ReEx assigns by site postcode, the new intake by the organisation&rsquo;s regulator. Appeal routes and payment routes also differ by nation.',
+  '22': 'How case data reaches the data platform (Synapse) for reporting is not designed. The master script is still in use.',
+  '23': 'One case per item, or a view across the whole organisation, is an open question (friction register E8) &mdash; and an organisation view is what risk profiling needs.',
+  '24': 'Enforcement is probably out of scope for Regulator Tooling &mdash; to confirm.',
+  '25': 'Work is allocated by hand today, or through shared nation mailboxes. Routing by organisation history is not yet in Regulator Tooling. How it hears about role changes once Manage Account stops sending role events (Phase 4) is open, as is the durable user identifier (email or Defra ID subject).',
+  '38': 'Allocation is manual or through shared nation mailboxes, alerts go only to a shared mailbox, and service levels are hardcoded (84 days, at-risk at 14). Routing by organisation history is not yet in Regulator Tooling.',
+  '39': 'Rejection letters are sent by hand, outside the service, and must include appeal-rights content. Who is told about a decision &mdash; submitter, approved person, admin or intermediary &mdash; is not settled.',
+  '37': 'Cases hold a pointer to the data, not a copy, so <strong>how to show what the regulator saw</strong> when deciding is still open. Work migrated mid-case needs its source and audit history.',
+};
+
+const COMPONENT = {MA:'Manage Account', CM:'Case Management'};
+const SOURCE = {TA:'TA proposal', UCD:'UCD insights', CM:'Case Management overview'};
+/* One list of shared entries per task, Manage Account first */
+const LAYER = {};
+Object.entries(SHARED).forEach(([n, x]) => (LAYER[n] = LAYER[n] || []).push(Object.assign({c:'MA', when: x.ph ? 'Phase ' + x.ph : ''}, x)));
+Object.entries(CASE).forEach(([n, x]) => (LAYER[n] = LAYER[n] || []).push(Object.assign({c:'CM', src:'CM'}, x)));
+const helps = n => (LAYER[n] || []).some(x => x.s !== 'open');
+
+const SYSTEMS = ['bat','pkg','reex','dwt'];
+const SYS_NAME = {bat:'Batteries', pkg:'Packaging', reex:'ReEx', dwt:'DWT'};
 const GROUP_LABELS = {
-  gui:'Guidance &amp; rules',
-  reg:'Registration &amp; onboarding',
-  sub:'Data submission &amp; validation',
-  evi:'Evidence &amp; obligation',
-  pub:'Registers &amp; publication',
-  ovs:'Oversight &amp; enforcement'
+  gui:'Guidance and rules', reg:'Registration and onboarding', sub:'Data submission and validation',
+  evi:'Evidence and obligation', pub:'Registers and publication', ovs:'Oversight and enforcement'
 };
-
-const STATUS_HTML = {
-  full:    '<span class="m-full">●</span>',
-  partial: '<span class="m-partial">◐</span>',
-  manual:  '<span class="m-manual">manual</span>',
-  netnew:  '<span class="m-netnew">new</span>',
-  none:    '<span class="m-none">—</span>',
+const ST = {
+  full:    ['st-full', '&#9679; In system'],
+  partial: ['st-partial', '&#9680; Partial'],
+  manual:  ['st-manual', '&#9998; Manual'],
+  netnew:  ['st-netnew', '+ New'],
+  none:    ['st-none', '&mdash;']
 };
+const GAP = ['manual','netnew','partial'];
+const tasks = TASKS.filter(t => t.group === undefined);
 
-function renderCell(f){
-  if(!f) return STATUS_HTML.none;
-  if(f.s === 'none') return `<div class="cell-r">${STATUS_HTML.none}</div>`;
-  const html = STATUS_HTML[f.s] || STATUS_HTML.none;
-  const qual = f.q ? `<span class="cell-qual">${f.q}</span>` : '';
-  const badge = f.inf ? `<span class="inf-badge" title="Inferred — not backed by direct discovery evidence">inferred</span>`
-                      : `<span class="val-badge" title="Validated by direct discovery evidence">validated</span>`;
-  return `<div class="cell-r">${html}${qual}${badge}</div>`;
+function cell(f) {
+  if (!f || f.s === 'none') return '<span class="st st-none" aria-label="Does not apply">&mdash;</span>';
+  const [cls, label] = ST[f.s] || ST.none;
+  return '<span class="st ' + cls + '">' + label + '</span>' +
+    (f.q ? '<span class="q">' + f.q + '</span>' : '') +
+    (f.inf ? '<span class="ev ev-inf">inferred</span>' : '<span class="ev ev-val">validated</span>');
+}
+function sharedCell(list) {
+  if (!list) return '<span class="st st-none" aria-label="Stays with each service">&mdash;</span>';
+  return list.map(x => {
+    const label = x.s === 'planned' ? x.when : x.s === 'part' ? 'Partly &middot; ' + x.when : 'Not planned';
+    return '<div class="sh-entry"><span class="comp">' + COMPONENT[x.c] + '</span><span class="st sh-' + x.s + '">' + label + '</span>' +
+      '<span class="q">' + x.q + '</span><span class="src">' + SOURCE[x.src] + '</span></div>';
+  }).join('');
 }
 
-/* ── State ── */
-let activeRegime = 'all';
-let gapOnly = false;
-let evidenceFilter = null; // null | 'inf' | 'val'
-
-/* ── Build ── */
-function build(){
+function build() {
   const tb = document.getElementById('tbody');
-  let taskNum = 0;
-
   TASKS.forEach(item => {
-    if(item.group !== undefined){
+    if (item.group !== undefined) {
       const tr = document.createElement('tr');
-      tr.className = 'task-group-hdr';
-      tr.dataset.group = item.group;
-      tr.innerHTML = `<td colspan="6">${GROUP_LABELS[item.group]}</td>`;
-      tb.appendChild(tr);
-      return;
+      tr.className = 'grp'; tr.dataset.group = item.group;
+      tr.innerHTML = '<th colspan="7" scope="colgroup">' + GROUP_LABELS[item.group] + '</th>';
+      tb.appendChild(tr); return;
     }
-
-    taskNum++;
-    const hasGap = ['manual','netnew','partial'].includes(item.bat?.s) ||
-                   ['manual','netnew','partial'].includes(item.pkg?.s) ||
-                   ['manual','netnew','partial'].includes(item.reex?.s) ||
-                   ['manual','netnew','partial'].includes(item.dwt?.s);
-
-    const cells = [item.bat, item.pkg, item.reex, item.dwt];
-    const evidenced = cells.filter(c => c && c.s !== 'none');
-    const hasInferred = evidenced.some(c => c.inf);
-    const hasValidated = evidenced.some(c => !c.inf);
-
+    const cells = SYSTEMS.map(k => item[k]);
+    const used = cells.filter(c => c && c.s !== 'none');
     const tr = document.createElement('tr');
-    tr.className = 'task-row';
-    tr.dataset.regimes = (item.regimes||[]).join(',');
-    tr.dataset.gap = hasGap;
-    tr.dataset.hasInf = hasInferred;
-    tr.dataset.hasVal = hasValidated;
-    tr.innerHTML =
-      `<td>${item.n}</td>` +
-      `<td><div class="task-title">${item.title}<span class="chev">▶</span></div><div class="task-sub">${item.sub}</div></td>` +
-      `<td>${renderCell(item.bat)}</td>` +
-      `<td>${renderCell(item.pkg)}</td>` +
-      `<td>${renderCell(item.reex)}</td>` +
-      `<td>${renderCell(item.dwt)}</td>`;
-    tr.addEventListener('click', () => toggleDetail(item.n, tr));
+    tr.className = 'row';
+    tr.dataset.regimes = (item.regimes || []).join(',');
+    tr.dataset.gap = used.some(c => GAP.includes(c.s));
+    tr.dataset.inf = used.some(c => c.inf);
+    tr.dataset.val = used.some(c => !c.inf);
+    tr.dataset.shared = helps(item.n);
+    tr.innerHTML = '<td class="num">' + item.n + '</td>' +
+      '<th scope="row" class="task"><button type="button" class="task-btn" aria-expanded="false" aria-controls="d-' + item.n + '">' + item.title + '</button><div class="task-sub">' + item.sub + '</div></th>' +
+      cells.map(c => '<td>' + cell(c) + '</td>').join('') +
+      '<td class="shared">' + sharedCell(LAYER[item.n]) + '</td>';
     tb.appendChild(tr);
-
     const det = document.createElement('tr');
-    det.className = 'task-detail';
-    det.id = 'd-' + item.n;
-    det.innerHTML = `<td colspan="6"><div class="detail-inner">${item.detail}</div></td>`;
+    det.className = 'detail hide'; det.id = 'd-' + item.n;
+    const sh = (LAYER[item.n] || []).map(x => '<div class="shared-detail"><strong>' + COMPONENT[x.c] + '.</strong> ' + x.d + '</div>').join('') +
+      (RT[item.n] ? '<div class="shared-detail rt"><strong>Regulator Tooling, packaging (November 2026).</strong> ' + RT[item.n] + '</div>' : '');
+    det.innerHTML = '<td colspan="7"><div class="inner">' + item.detail.replace(/gap-flag gf-/g, 'gf gf-') + sh + '</div></td>';
     tb.appendChild(det);
+    tr.querySelector('.task-btn').addEventListener('click', e => toggle(item.n, e.currentTarget));
   });
 }
 
-function toggleDetail(n, tr){
+function toggle(n, btn, force) {
   const det = document.getElementById('d-' + n);
-  const isOpen = det.classList.contains('show');
-  det.classList.toggle('show', !isOpen);
-  tr.classList.toggle('open', !isOpen);
-}
-
-function setRegime(val, btn){
-  activeRegime = val;
-  document.querySelectorAll('.fb[data-f="all"],.fb[data-f="bat"],.fb[data-f="pkg"],.fb[data-f="reex"],.fb[data-f="dwt"]')
-    .forEach(b => b.classList.remove('on'));
-  btn.classList.add('on');
+  const open = typeof force === 'boolean' ? force : btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  det.dataset.open = open;
   applyFilters();
 }
-
-function toggleGaps(btn){
-  gapOnly = !gapOnly;
-  btn.classList.toggle('on', gapOnly);
-  applyFilters();
+function expandAll(open) {
+  document.querySelectorAll('tr.row:not(.hide) .task-btn').forEach(b => toggle(b.getAttribute('aria-controls').slice(2), b, open));
 }
 
-function toggleEvidence(kind, btn){
-  if(evidenceFilter === kind){
-    evidenceFilter = null;
-    btn.classList.remove('on');
-  } else {
-    evidenceFilter = kind;
-    document.querySelectorAll('.fb[data-f="inf"],.fb[data-f="val"]').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-  }
-  applyFilters();
-}
-
-function expandAll(open){
-  document.querySelectorAll('.task-row').forEach(r => r.classList.toggle('open', open));
-  document.querySelectorAll('.task-detail:not(.filtered-out)').forEach(d => d.classList.toggle('show', open));
-}
-
-function applyFilters(){
-  let visible = 0;
-  const groups = new Set();
-
-  document.querySelectorAll('tr.task-row').forEach(row => {
-    const regimes = row.dataset.regimes.split(',');
-    const hasGap  = row.dataset.gap === 'true';
-    const det     = row.nextElementSibling;
-    const grpRow  = row.previousElementSibling?.classList.contains('task-group-hdr')
-                    ? row.previousElementSibling : null;
-
-    let show = true;
-    if(activeRegime !== 'all' && !regimes.includes(activeRegime)) show = false;
-    if(gapOnly && !hasGap) show = false;
-    if(evidenceFilter === 'inf' && row.dataset.hasInf !== 'true') show = false;
-    if(evidenceFilter === 'val' && row.dataset.hasVal !== 'true') show = false;
-
-    row.classList.toggle('filtered-out', !show);
-    if(det && det.classList.contains('task-detail')){
-      det.classList.toggle('filtered-out', !show);
-      if(!show) det.classList.remove('show');
-    }
-    if(show){
-      visible++;
-      if(grpRow) groups.add(grpRow);
-    }
+let sys = 'all';
+const only = new Set();
+function applyFilters() {
+  let shown = 0;
+  document.querySelectorAll('tr.row').forEach(tr => {
+    const ok = (sys === 'all' || tr.dataset.regimes.split(',').includes(sys)) &&
+      (!only.has('gap') || tr.dataset.gap === 'true') &&
+      (!only.has('shared') || tr.dataset.shared === 'true') &&
+      (!only.has('inf') || tr.dataset.inf === 'true') &&
+      (!only.has('val') || tr.dataset.val === 'true');
+    tr.classList.toggle('hide', !ok);
+    const det = tr.nextElementSibling;
+    det.classList.toggle('hide', !ok || det.dataset.open !== 'true');
+    if (ok) shown++;
   });
-
-  /* show/hide group headers */
-  document.querySelectorAll('tr.task-group-hdr').forEach(g => {
-    g.classList.toggle('filtered-out', !groups.has(g));
+  document.querySelectorAll('tr.grp').forEach(g => {
+    let n = g.nextElementSibling, any = false;
+    while (n && !n.classList.contains('grp')) { if (n.classList.contains('row') && !n.classList.contains('hide')) any = true; n = n.nextElementSibling; }
+    g.classList.toggle('hide', !any);
   });
-
-  const total = TASKS.filter(t => t.n).length;
-  document.getElementById('shown-count').innerHTML = visible + '<span>/' + total + '</span>';
+  const parts = [];
+  if (sys !== 'all') parts.push(SYS_NAME[sys]);
+  if (only.has('gap')) parts.push('with a gap');
+  if (only.has('shared')) parts.push('where the shared layer helps');
+  if (only.has('inf')) parts.push('with inferred cells');
+  if (only.has('val')) parts.push('with validated cells');
+  document.getElementById('viewNote').textContent = 'Showing ' + shown + ' of ' + tasks.length + ' tasks' + (parts.length ? ': ' + parts.join(', ') + '.' : '.');
+  document.getElementById('shownN').innerHTML = shown + '<small>/' + tasks.length + '</small>';
 }
 
-build();
+function stats() {
+  const n = (k, ss) => tasks.filter(t => t[k] && ss.includes(t[k].s)).length;
+  const any = s => tasks.filter(t => SYSTEMS.some(k => t[k] && t[k].s === s)).length;
+  let inf = 0, tot = 0;
+  tasks.forEach(t => SYSTEMS.forEach(k => { const c = t[k]; if (c && c.s !== 'none') { tot++; if (c.inf) inf++; } }));
+  const sh = tasks.filter(t => helps(t.n)).length;
+  const tiles = [
+    ['<span id="shownN"></span>', 'Tasks shown'],
+    [n('bat', ['full','partial']), 'In the batteries system (NPWD), fully or partly'],
+    [n('pkg', ['full','partial']), 'In the packaging system, fully or partly'],
+    [any('manual'), 'Tasks with a manual workaround somewhere'],
+    [any('netnew'), 'Tasks with a net-new requirement'],
+    [inf + '<small>/' + tot + '</small>', 'Cells inferred, not directly evidenced'],
+    [sh, 'Tasks the shared layer takes on, fully or partly', 'shared']
+  ];
+  document.getElementById('stats').innerHTML = tiles.map(([v, l, c]) =>
+    '<div class="stat' + (c ? ' ' + c : '') + '"><div class="stat-n">' + v + '</div><div class="stat-l">' + l + '</div></div>').join('');
+}
 
-/* ── JSON export ── */
-function exportJson(){
-  const stripHtml = s => {
-    if(!s) return s;
-    return s.replace(/<span class="gap-flag gf-(\w+)">(\w+)<\/span>/g, '[$2]')
-            .replace(/<code[^>]*>([^<]*)<\/code>/g, '`$1`')
-            .replace(/<strong>([^<]*)<\/strong>/g, '**$1**')
-            .replace(/<em>([^<]*)<\/em>/g, '*$1*')
-            .replace(/<[^>]+>/g, '')
-            .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-            .replace(/&nbsp;/g, ' ').replace(/&rsquo;/g, "'")
-            .replace(/\s+/g, ' ').trim();
-  };
-  const cell = c => c ? { status: c.s, qualifier: stripHtml(c.q), evidence: c.inf ? 'inferred' : 'validated' }
-                      : { status: 'none', qualifier: null, evidence: null };
-  let currentGroup = null, seq = 0;
-  const tasks = [];
+/* ── JSON export: the same shape as data/capabilities.json, plus the shared layer ── */
+function buildExport() {
+  const strip = s => s == null ? s : s.replace(/<span class="gap-flag gf-(\w+)">(\w+)<\/span>/g, '[$2]')
+    .replace(/<strong>([^<]*)<\/strong>/g, '**$1**').replace(/<em>([^<]*)<\/em>/g, '*$1*').replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&rsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const c = x => x ? { status: x.s, qualifier: strip(x.q), evidence: x.inf ? 'inferred' : 'validated' } : { status: 'none', qualifier: null, evidence: null };
+  let group = null, seq = 0; const out = [];
   TASKS.forEach(item => {
-    if(item.group !== undefined){ currentGroup = item.group; return; }
+    if (item.group !== undefined) { group = item.group; return; }
     seq++;
-    const cells = [item.bat, item.pkg, item.reex, item.dwt];
-    const evidenced = cells.filter(c => c && c.s !== 'none');
-    tasks.push({
-      n: item.n,
-      seq,
-      group: { code: currentGroup, label: (GROUP_LABELS[currentGroup] || currentGroup || '').replace(/&amp;/g,'&') },
-      title: item.title,
-      sub: item.sub,
+    const used = SYSTEMS.map(k => item[k]).filter(x => x && x.s !== 'none');
+    const sh = LAYER[item.n] || [];
+    out.push({ n: item.n, seq, group: { code: group, label: GROUP_LABELS[group] }, title: item.title, sub: item.sub,
       appliesTo: item.regimes || [],
-      cells: { bat: cell(item.bat), pkg: cell(item.pkg), reex: cell(item.reex), dwt: cell(item.dwt) },
-      evidenceSummary: {
-        hasValidated: evidenced.some(c => !c.inf),
-        hasInferred:  evidenced.some(c =>  c.inf),
-        validatedCount: evidenced.filter(c => !c.inf).length,
-        inferredCount:  evidenced.filter(c =>  c.inf).length,
-        populatedCount: evidenced.length
-      },
-      detail: stripHtml(item.detail)
-    });
+      cells: { bat: c(item.bat), pkg: c(item.pkg), reex: c(item.reex), dwt: c(item.dwt) },
+      sharedLayer: sh.map(x => ({ component: COMPONENT[x.c], status: x.s, when: x.when || null, source: SOURCE[x.src], summary: strip(x.q), detail: strip(x.d) })),
+      evidenceSummary: { hasValidated: used.some(x => !x.inf), hasInferred: used.some(x => x.inf),
+        validatedCount: used.filter(x => !x.inf).length, inferredCount: used.filter(x => x.inf).length, populatedCount: used.length },
+      regulatorTooling: RT[item.n] ? strip(RT[item.n]) : null,
+      detail: strip(item.detail) });
   });
-  const out = {
-    meta: {
-      title: 'Regulator capabilities across Batteries, Packaging, ReEx & DWT',
-      project: 'DEFRA Discovery — Producer Responsibility',
-      source: 'app/views/shared/SD/capabilities.html',
-      exportedAt: new Date().toISOString(),
-      totalTasks: tasks.length,
-      statusLegend: {
-        full: 'Handled in-system today',
-        partial: 'Partial — extension or schema change needed',
-        manual: 'Handled offline / email / spreadsheet workaround',
-        netnew: 'Not in scope — net-new requirement',
-        none: 'Not applicable to this regime'
-      },
-      evidenceLegend: {
-        validated: 'Backed by direct discovery evidence',
-        inferred: 'Extrapolated from policy text, analogy or future requirement'
-      },
-      systems: {
-        bat:  { code: 'BAT',  name: 'Batteries — NPWD' },
-        pkg:  { code: 'PKG',  name: 'Packaging — EPR producer register' },
-        reex: { code: 'ReEx', name: 'Reprocessors / Exporters accreditation' },
-        dwt:  { code: 'DWT',  name: 'Downstream waste tracking' }
-      }
-    },
-    tasks
-  };
-  const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
+  return { meta: { title: 'Regulator capabilities across waste services', project: 'Defra discovery — Waste and Circular Economy',
+    source: 'app/views/shared/SD/capabilities.html', exportedAt: new Date().toISOString(), totalTasks: out.length,
+    statusLegend: { full: 'Handled in the system today', partial: 'Needs an extension or schema change', manual: 'Offline, email or spreadsheet workaround', netnew: 'Not in scope today — a net-new requirement', none: 'Does not apply to this system' },
+    sharedLegend: { planned: 'Delivered by a shared component, from the given phase or release', part: 'The shared layer covers part of the task', open: 'A shared need with no home in any phase yet' },
+    evidenceLegend: { validated: 'Backed by direct discovery evidence', inferred: 'Extrapolated from policy text, analogy or future requirement' },
+    systems: { bat: { code: 'BAT', name: 'Batteries — NPWD' }, pkg: { code: 'PKG', name: 'Packaging — EPR producer register' },
+      reex: { code: 'ReEx', name: 'Reprocessors / Exporters accreditation' }, dwt: { code: 'DWT', name: 'Digital waste tracking' },
+      shared: { code: 'Shared', name: 'Shared layer — Manage Account and Case Management' } } }, tasks: out };
+}
+function downloadJson() {
+  const blob = new Blob([JSON.stringify(buildExport(), null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0,10);
-  a.href = url;
-  a.download = `regulator-capabilities-${stamp}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  a.href = URL.createObjectURL(blob); a.download = 'regulator-capabilities-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
 }
 
-/* Count inferred cells across all tasks */
-(function countInferred(){
-  let inf = 0, total = 0;
-  TASKS.forEach(t => {
-    if(t.group !== undefined) return;
-    ['bat','pkg','reex','dwt'].forEach(k => {
-      const c = t[k];
-      if(c && c.s !== 'none'){
-        total++;
-        if(c.inf) inf++;
-      }
-    });
-  });
-  document.getElementById('inf-count').innerHTML = inf + '<span>/' + total + '</span>';
-})();
-
-function setStickyTops(){
-  const hdrH = document.querySelector('.hdr').offsetHeight;
-  const filters = document.querySelector('.filters');
-  filters.style.top = hdrH + 'px';
-  const theadTop = hdrH + filters.offsetHeight;
-  document.querySelectorAll('thead th').forEach(th => th.style.top = theadTop + 'px');
-}
-setStickyTops();
-window.addEventListener('resize', setStickyTops);
+/* ── Wire up ── */
+document.querySelectorAll('[data-sys]').forEach(b => b.addEventListener('click', () => {
+  sys = b.dataset.sys;
+  document.querySelectorAll('[data-sys]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  applyFilters();
+}));
+document.querySelectorAll('[data-only]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.only, on = !only.has(k);
+  on ? only.add(k) : only.delete(k);
+  if (on && (k === 'inf' || k === 'val')) {   /* inferred and validated are alternatives */
+    const other = k === 'inf' ? 'val' : 'inf';
+    only.delete(other); document.querySelector('[data-only="' + other + '"]').setAttribute('aria-pressed', 'false');
+  }
+  b.setAttribute('aria-pressed', String(on));
+  applyFilters();
+}));
+build(); stats(); applyFilters();
 </script>
 </body>
 </html>

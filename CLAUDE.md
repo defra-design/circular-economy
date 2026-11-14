@@ -85,7 +85,7 @@ app/
     └── shared/                            # cross-regime area
         ├── CLAUDE.md, README.md           # scoped docs for this folder
         ├── SD/
-        │   ├── capabilities.html          # 37 regulator capabilities
+        │   ├── capabilities.html          # 39 regulator capabilities
         │   ├── service-patterns.html      # cross-regime reuse map
         │   ├── roadmaps.html
         │   └── TO-BE_cross-epr-blueprint.html
