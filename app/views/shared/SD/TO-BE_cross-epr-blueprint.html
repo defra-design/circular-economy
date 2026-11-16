@@ -82,6 +82,10 @@ body { font-family:var(--font); background:#eceef0; color:var(--g-black); font-s
 .ov-meta { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--g-grey-3); margin-bottom:6px; }
 .ov-title { font-size:24px; font-weight:700; color:var(--g-black); line-height:1.2; margin-bottom:6px; }
 .ov-sub { font-size:14px; color:var(--g-grey-3); max-width:1100px; line-height:1.6; margin-bottom:18px; }
+.ov-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 20px; font-size:14px; }
+.ov-cta { background:#1d70b8; color:#fff; border:none; border-bottom:2px solid #0b0c0c; padding:10px 16px; font-size:15px; font-weight:700; font-family:var(--font); cursor:pointer; }
+.ov-cta:hover { background:#003078; }
+.ov-cta:focus-visible, .ov-tile:focus-visible { outline:3px solid #ffdd00; outline-offset:0; box-shadow:0 0 0 6px #0b0c0c; }
 .ov-tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:16px; }
 .ov-tile { padding:14px; text-align:left; cursor:pointer; color:#fff; border:none; border-radius:4px; font-family:var(--font); transition:transform 0.15s, filter 0.15s; }
 .ov-tile:hover { transform:translateY(-2px); filter:brightness(1.08); }
@@ -279,15 +283,17 @@ footer a { color:var(--g-blue); }
   <div class="ov-sub">Eight stages of regulator activity across the whole waste &amp; circular economy estate — EPR (Packaging, Batteries, WEEE), ReEx accreditation, Digital Waste Tracking, ABTO/ABE treatment, and adjacent permitting. The platform serves EA, OPSS, SEPA, NRW, NIEA and DEFRA Policy as primary users, with regulated entities (producers, schemes, operators, carriers) as system actors feeding it. Designed to drive the five platform outcomes shown below; mapped to the capability matrix and the unified regulator journey identified in discovery.</div>
 
   <div class="ov-tiles">
-    <button class="ov-tile" style="background:#2c5282" onclick="focusStage(1)"><div class="ov-tile-num">Stage 01</div><div class="ov-tile-name">Rules &amp; guidance</div><div class="ov-tile-desc">Define and publish rules, classifications, guidance.</div></button>
-    <button class="ov-tile" style="background:#2d6a4f" onclick="focusStage(2)"><div class="ov-tile-num">Stage 02</div><div class="ov-tile-name">Registration &amp; approvals</div><div class="ov-tile-desc">Approve registrations, accreditations, delegations.</div></button>
-    <button class="ov-tile" style="background:#0F6E56" onclick="focusStage(3)"><div class="ov-tile-num">Stage 03</div><div class="ov-tile-name">Data submission oversight</div><div class="ov-tile-desc">Receive, validate, approve/reject periodic returns.</div></button>
-    <button class="ov-tile" style="background:#854F0B" onclick="focusStage(4)"><div class="ov-tile-num">Stage 04</div><div class="ov-tile-name">Evidence &amp; obligation</div><div class="ov-tile-desc">Calculate obligation, reconcile evidence, NoL, fees.</div></button>
-    <button class="ov-tile" style="background:#1a5276" onclick="focusStage(5)"><div class="ov-tile-num">Stage 05</div><div class="ov-tile-name">Risk &amp; intelligence</div><div class="ov-tile-desc">Risk-profile submitters, detect anomalies, market signals.</div></button>
-    <button class="ov-tile" style="background:#166534" onclick="focusStage(6)"><div class="ov-tile-num">Stage 06</div><div class="ov-tile-name">Compliance &amp; enforcement</div><div class="ov-tile-desc">Investigate, inspect, issue notices, coordinate action.</div></button>
-    <button class="ov-tile" style="background:#8B2500" onclick="focusStage(7)"><div class="ov-tile-num">Stage 07</div><div class="ov-tile-name">Records &amp; insight</div><div class="ov-tile-desc">Public registers, statistical reports, devolved access.</div></button>
-    <button class="ov-tile" style="background:#374151" onclick="focusStage(8)"><div class="ov-tile-num">Stage 08</div><div class="ov-tile-name">Cross-cutting platform</div><div class="ov-tile-desc">Identity, audit, passport, CFD, due diligence, incidents.</div></button>
+    <button class="ov-tile" style="background:#2c5282" onclick="openStage(1)" title="Open stage 1 in the detailed blueprint"><div class="ov-tile-num">Stage 01</div><div class="ov-tile-name">Rules &amp; guidance</div><div class="ov-tile-desc">Define and publish rules, classifications, guidance.</div></button>
+    <button class="ov-tile" style="background:#2d6a4f" onclick="openStage(2)" title="Open stage 2 in the detailed blueprint"><div class="ov-tile-num">Stage 02</div><div class="ov-tile-name">Registration &amp; approvals</div><div class="ov-tile-desc">Approve registrations, accreditations, delegations.</div></button>
+    <button class="ov-tile" style="background:#0F6E56" onclick="openStage(3)" title="Open stage 3 in the detailed blueprint"><div class="ov-tile-num">Stage 03</div><div class="ov-tile-name">Data submission oversight</div><div class="ov-tile-desc">Receive, validate, approve/reject periodic returns.</div></button>
+    <button class="ov-tile" style="background:#854F0B" onclick="openStage(4)" title="Open stage 4 in the detailed blueprint"><div class="ov-tile-num">Stage 04</div><div class="ov-tile-name">Evidence &amp; obligation</div><div class="ov-tile-desc">Calculate obligation, reconcile evidence, NoL, fees.</div></button>
+    <button class="ov-tile" style="background:#1a5276" onclick="openStage(5)" title="Open stage 5 in the detailed blueprint"><div class="ov-tile-num">Stage 05</div><div class="ov-tile-name">Risk &amp; intelligence</div><div class="ov-tile-desc">Risk-profile submitters, detect anomalies, market signals.</div></button>
+    <button class="ov-tile" style="background:#166534" onclick="openStage(6)" title="Open stage 6 in the detailed blueprint"><div class="ov-tile-num">Stage 06</div><div class="ov-tile-name">Compliance &amp; enforcement</div><div class="ov-tile-desc">Investigate, inspect, issue notices, coordinate action.</div></button>
+    <button class="ov-tile" style="background:#8B2500" onclick="openStage(7)" title="Open stage 7 in the detailed blueprint"><div class="ov-tile-num">Stage 07</div><div class="ov-tile-name">Records &amp; insight</div><div class="ov-tile-desc">Public registers, statistical reports, devolved access.</div></button>
+    <button class="ov-tile" style="background:#374151" onclick="openStage(8)" title="Open stage 8 in the detailed blueprint"><div class="ov-tile-num">Stage 08</div><div class="ov-tile-name">Cross-cutting platform</div><div class="ov-tile-desc">Identity, audit, passport, CFD, due diligence, incidents.</div></button>
   </div>
+
+  <p class="ov-cta-row"><button class="ov-cta" onclick="openStage()">Open the detailed blueprint &rarr;</button> <span>or select a stage above to open the blueprint at that stage.</span></p>
 
   <div class="ov-dcard">
     <h3>Reading this blueprint</h3>
@@ -918,6 +924,18 @@ function setView(v) {
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
   document.querySelectorAll('.ctrl-group.bp-only').forEach(g => g.style.display = (v === 'blueprint') ? '' : 'none');
   if (window.location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+}
+
+// From the overview: switch to the detailed blueprint, optionally focused on
+// one stage and scrolled to it.
+function openStage(s) {
+  setView('blueprint');
+  clearFocus();
+  window.scrollTo(0, 0);
+  if (!s) return;
+  focusStage(s);
+  const hdr = document.querySelector('.shc[data-s="' + s + '"]');
+  if (hdr) hdr.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 
 function focusStage(s) {

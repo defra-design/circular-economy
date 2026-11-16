@@ -91,6 +91,9 @@ app/views/**
 !app/views/shared/SD/service-patterns.html
 !app/views/shared/SD/roadmaps.html
 !app/views/shared/SD/TO-BE_cross-epr-blueprint.html
+!app/views/shared/SD/regulator-tooling-strategy.html
+!app/views/shared/SD/regulator-caseworking-ownership.html
+!app/views/shared/SD/regulator-tooling-evidence.html
 
 # Screenshots the artefacts embed. These are artefact assets, not research,
 # which is why they live in screens/ rather than insights/screens/.

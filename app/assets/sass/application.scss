@@ -45,6 +45,33 @@
   }
 }
 
+// A tile that holds several links instead of being one. Used when a piece of
+// work has a main document plus companions: a link can't sit inside a link,
+// so the tile is a plain box and each document is its own standard link.
+
+.app-prototype-tile--group {
+  &:hover {
+    background-color: govuk-colour("black", $variant: "tint-95");
+  }
+
+  .app-prototype-tile__title {
+    text-decoration: none;
+  }
+
+  .govuk-link {
+    color: $govuk-link-colour;
+  }
+
+  .govuk-link:focus {
+    color: $govuk-focus-text-colour;
+  }
+
+  .govuk-list {
+    margin-top: govuk-spacing(3);
+    margin-bottom: 0;
+  }
+}
+
 .app-prototype-tile__label {
   @include govuk-font($size: 16, $weight: bold);
 

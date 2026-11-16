@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who owns the regulator experience | Waste and Circular Economy</title>
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root{
+  --black:#0b0c0c; --white:#fff; --blue:#1d70b8; --dark-blue:#003078; --light-blue:#5694ca;
+  --green:#00703c; --light-green:#cce2d8; --red:#d4351c; --yellow:#ffdd00;
+  --purple:#4c2c92; --grey1:#f3f2f1; --grey2:#b1b4b6; --grey3:#505a5f; --grey4:#e8e8e8;
+  --font:'GDS Transport',arial,helvetica,sans-serif;
+}
+
+html{ font-size:100%; }
+body{ font-family:var(--font); background:var(--white); color:var(--black); font-size:19px; line-height:1.31579; -webkit-font-smoothing:antialiased; }
+
+/* ── GOV.UK header ── */
+.gv-header{ background:var(--black); border-bottom:10px solid var(--blue); padding:10px 0; }
+.gv-header__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.gv-logo{ color:var(--white); font-size:26px; font-weight:700; line-height:1; text-decoration:none; letter-spacing:.02em; }
+.gv-logo span{ font-weight:400; }
+.gv-header__link{ color:var(--white); font-size:16px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+.gv-header__link:hover{ border-bottom-width:3px; }
+
+/* ── phase banner ── */
+.phase{ border-bottom:1px solid var(--grey2); padding:10px 0; }
+.phase__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.tag{ display:inline-block; background:var(--blue); color:var(--white); font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; }
+.tag--grey{ background:var(--grey1); color:#383f43; }
+.tag--green{ background:#cce2d8; color:#005a30; }
+.tag--purple{ background:#dbd5e9; color:#3d2375; }
+.tag--yellow{ background:#fff7bf; color:#594d00; }
+.tag--red{ background:#f6d7d2; color:#942514; }
+.phase__text{ font-size:16px; color:var(--grey3); }
+
+/* ── layout ── */
+.wrap{ max-width:1100px; margin:0 auto; padding:0 15px; }
+main{ padding:40px 0 60px; }
+.col{ max-width:740px; }
+h1{ font-size:48px; line-height:1.09; font-weight:700; margin-bottom:12px; letter-spacing:-.01em; }
+.caption{ font-size:24px; color:var(--grey3); margin-bottom:8px; display:block; }
+h2{ font-size:34px; line-height:1.11; font-weight:700; margin:50px 0 18px; }
+h3{ font-size:24px; line-height:1.19; font-weight:700; margin:32px 0 12px; }
+p{ margin-bottom:20px; }
+.lead{ font-size:24px; line-height:1.31; margin-bottom:24px; }
+ul,ol{ margin:0 0 20px 20px; }
+li{ margin-bottom:8px; }
+strong{ font-weight:700; }
+a{ color:var(--blue); text-decoration:underline; text-underline-offset:.1em; }
+a:hover{ color:var(--dark-blue); text-decoration-thickness:3px; }
+hr{ border:0; border-top:1px solid var(--grey2); margin:45px 0; }
+
+/* ── GOV.UK components ── */
+.panel{ background:var(--green); color:var(--white); text-align:center; padding:35px 25px; margin:30px 0; }
+.panel h2{ font-size:34px; margin:0 0 12px; }
+.panel p{ font-size:22px; margin:0; line-height:1.35; }
+
+.inset{ border-left:10px solid var(--grey2); padding:15px 0 15px 20px; margin:25px 0; }
+.inset p:last-child{ margin-bottom:0; }
+
+.warning{ display:flex; gap:15px; align-items:flex-start; margin:28px 0; }
+.warning__icon{ flex:0 0 35px; width:35px; height:35px; border-radius:50%; background:var(--black); color:var(--white);
+  font-weight:700; font-size:26px; line-height:31px; text-align:center; border:3px solid var(--black); }
+.warning__text{ font-weight:700; font-size:19px; line-height:1.31; }
+
+blockquote{ border-left:5px solid var(--blue); background:#f0f4f8; padding:18px 20px; margin:25px 0; font-size:21px; line-height:1.35; }
+blockquote p:last-child{ margin-bottom:0; }
+
+table{ width:100%; border-collapse:collapse; margin:25px 0 30px; font-size:17px; }
+caption{ text-align:left; font-weight:700; font-size:21px; margin-bottom:12px; }
+th,td{ text-align:left; padding:11px 20px 11px 0; border-bottom:1px solid var(--grey2); vertical-align:top; line-height:1.4; }
+thead th{ border-bottom:2px solid var(--black); font-weight:700; }
+.t-num{ white-space:nowrap; }
+
+/* ── GDS design principle callout ── */
+.principle{ font-size:16px; line-height:1.45; background:#f0f4f8; border-left:5px solid var(--blue);
+  padding:11px 15px; margin:0 0 22px; border-radius:0 4px 4px 0; }
+.principle span{ display:block; font-size:12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--dark-blue); margin-bottom:2px; }
+.principle b{ font-weight:700; }
+
+/* ══ INFOGRAPHICS ══ */
+figure.ig{ margin:30px 0 36px; }
+figure.ig figcaption{ font-size:16px; color:var(--grey3); line-height:1.5; margin-top:14px; max-width:640px; }
+.ig-title{ font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--grey3); margin-bottom:16px; }
+.ig-key{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:16px; margin-top:14px; }
+.ig-key span{ display:flex; align-items:center; gap:8px; }
+.ig-key i{ width:14px; height:14px; border-radius:3px; flex:0 0 auto; }
+
+/* 1 · unit chart: 13 questions, 7 already held */
+.hero{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+/* hero number wears ink, not the series colour; the squares below carry identity */
+.hero__n{ font-size:58px; font-weight:700; line-height:.95; letter-spacing:-.02em; color:var(--black); }
+.hero__t{ font-size:19px; line-height:1.35; max-width:430px; }
+.units{ display:flex; flex-wrap:wrap; gap:6px; }
+.unit{ width:40px; height:40px; border-radius:4px; }
+.u-held{ background:var(--red); }
+.u-new{ background:var(--blue); }
+
+/* 2 · what drops away */
+.jc{ border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.jc-row{ display:grid; grid-template-columns:150px 1fr; align-items:stretch; }
+.jc-row + .jc-row{ border-top:1px solid var(--grey2); }
+.jc-lbl{ background:var(--grey1); padding:14px 14px; font-size:15px; line-height:1.3; display:flex; flex-direction:column; justify-content:center; }
+.jc-lbl b{ font-size:17px; }
+.jc-steps{ display:flex; flex-wrap:wrap; gap:8px; padding:14px; margin:0; list-style:none; }
+.jc-steps li{ flex:1 1 130px; min-width:120px; border:2px solid var(--blue); border-radius:5px; padding:9px 10px;
+  font-size:14px; line-height:1.3; font-weight:700; color:var(--dark-blue); background:#f0f6fc; margin:0; }
+.jc-steps li.keep{ border-color:var(--green); background:#e8f5ee; color:#005a30; }
+.jc-steps li.gone{ border-style:dashed; border-color:var(--grey2); background:transparent; color:var(--grey3);
+  font-weight:400; text-decoration:line-through; text-decoration-thickness:1px; }
+.jc-steps li small{ display:block; font-weight:400; font-size:12.5px; text-decoration:none; margin-top:3px; }
+
+/* 3 · ownership stack */
+.stack{ display:flex; flex-direction:column; gap:4px; }
+.tier{ display:grid; grid-template-columns:210px 1fr; gap:0; border-radius:6px; overflow:hidden; border:1px solid var(--grey2); }
+.tier__n{ padding:15px 16px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
+.tier__n b{ font-size:17px; line-height:1.2; }
+.tier__n span{ font-size:13px; opacity:.85; margin-top:3px; line-height:1.3; }
+.tier__d{ padding:15px 16px; font-size:16px; line-height:1.45; background:#fff; }
+.t-svc .tier__n{ background:#166534; }
+.t-ma  .tier__n{ background:#6d28d9; }
+.t-id  .tier__n{ background:#0e7490; }
+.t-ch  { border-style:dashed; }
+.t-ch .tier__n{ background:var(--grey3); }
+.stack-up{ display:flex; align-items:center; gap:10px; font-size:15px; color:var(--grey3);
+  background:#f0f6fc; border-left:5px solid var(--blue); padding:11px 14px; border-radius:0 5px 5px 0; margin:4px 0; }
+.stack-up b{ color:var(--dark-blue); }
+
+/* 4 · step-by-step comparison of the two journeys
+   A semantic table, styled as a comparison grid — so the chart and its accessible
+   table view are the same object rather than two things to keep in step.
+   State is carried by three independent channels, not colour alone: hue, dot
+   shape, and a written label. That is what lets the blue/green pair stand, since
+   their tritan separation (ΔE 7.4) sits in the band that requires a second cue. */
+.cmp{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.cmp caption{ text-align:left; font-size:14px; font-weight:400; color:var(--grey3); padding:0 0 10px; margin:0; }
+.cmp th, .cmp td{ padding:12px 14px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--grey4); }
+.cmp tr:last-child th, .cmp tr:last-child td{ border-bottom:0; }
+.cmp thead th{ background:var(--grey1); font-size:14px; line-height:1.3; border-bottom:1px solid var(--grey2); vertical-align:bottom; }
+.cmp thead th b{ display:block; font-size:16px; margin-top:2px; }
+.cmp tbody th{ font-weight:400; font-size:16px; line-height:1.35; background:#fff; width:30%; }
+.cmp tbody th span{ display:block; font-size:13px; color:var(--grey3); margin-top:2px; }
+.cmp td{ background:#fff; }
+.cmp td:nth-of-type(1){ width:27%; }
+.cmp td:nth-of-type(2){ width:43%; }
+/* The state chip: a dot beside a stacked label + note. The note must sit in its
+   own wrapper — as a bare sibling in the flex row it becomes a second flex item
+   and squeezes the label into one word per line. */
+.st{ display:flex; align-items:flex-start; gap:9px; font-size:15px; line-height:1.3; font-weight:700; }
+.st::before{ content:""; width:14px; height:14px; border-radius:50%; flex:0 0 auto; margin-top:2px; }
+.st__t{ display:block; min-width:0; }
+.st small{ display:block; font-weight:400; font-size:13px; color:var(--grey3); margin-top:3px; }
+.st-do{ color:var(--dark-blue); }
+.st-do::before{ background:var(--blue); }
+/* easier: a ring, so the shape differs from "do it" as well as the hue */
+.st-easy{ color:#005a30; }
+.st-easy::before{ background:var(--white); border:4px solid var(--green); }
+/* gone: hollow ring, greyed, struck through — three cues that it is absent */
+.st-gone{ color:var(--grey3); font-weight:400; }
+.st-gone .st__t{ text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:var(--grey3); }
+.st-gone::before{ background:transparent; border:2px solid var(--grey2); }
+.cmp tr.is-gone td, .cmp tr.is-gone th{ background:#fbfbfa; }
+/* the count sits in the table, so the headline number is never colour-only */
+.cmp tfoot td, .cmp tfoot th{ background:var(--grey1); font-size:15px; font-weight:700; border-top:1px solid var(--grey2); }
+/* legend swatches mirror the dot shapes exactly, so the key reads as the chart does */
+.ig-key i.k-do{ border-radius:50%; background:var(--blue); }
+.ig-key i.k-easy{ width:16px; height:16px; border-radius:50%; background:var(--white); border:4px solid var(--green); }
+.ig-key i.k-gone{ width:16px; height:16px; border-radius:50%; background:transparent; border:2px solid var(--grey2); }
+
+@media (max-width:640px){
+  .jc-row,.tier{ grid-template-columns:1fr; }
+  .hero__n{ font-size:44px; }
+  .unit{ width:32px; height:32px; }
+  /* The comparison grid keeps its columns rather than stacking — the whole point
+     is reading across — so it scrolls inside itself instead of the page. */
+  .cmp-scroll{ overflow-x:auto; }
+  .cmp{ min-width:520px; }
+  .cmp th, .cmp td{ padding:10px 11px; }
+  .cmp tbody th{ font-size:15px; }
+  .st{ font-size:14px; }
+}
+
+/* ── questions for tech arch ── */
+.qgroup{ border:1px solid var(--grey2); border-left:8px solid var(--blue); padding:20px 22px 8px; margin:26px 0; background:#fbfcfd; }
+.qgroup h3{ margin:0 0 12px; font-size:21px; }
+.assume{ background:#fff7bf; border-left:5px solid var(--yellow); padding:12px 16px; margin:0 0 14px; font-size:17px; line-height:1.45; }
+.assume .lbl{ display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#594d00; margin-bottom:5px; }
+.why{ font-size:17px; color:var(--grey3); line-height:1.45; margin-bottom:13px; }
+.why strong{ color:var(--black); }
+ul.q{ margin:0 0 14px 20px; }
+ul.q li{ font-size:17px; line-height:1.45; margin-bottom:9px; }
+.risk-flag{ display:inline-block; background:#f6d7d2; color:#942514; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; margin-bottom:10px; }
+
+footer{ border-top:1px solid var(--grey2); background:var(--grey1); padding:30px 0 50px; margin-top:50px; font-size:16px; color:var(--grey3); line-height:1.5; }
+footer .wrap{ max-width:1100px; }
+footer p{ margin-bottom:12px; max-width:820px; }
+footer a{ color:var(--dark-blue); }
+code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5px; font-size:16px; }
+
+@media (max-width:640px){
+  h1{ font-size:32px; } h2{ font-size:24px; } h3{ font-size:20px; }
+  body{ font-size:16px; } .lead{ font-size:19px; } .caption{ font-size:19px; }
+  .panel p{ font-size:19px; }
+}
+@media print{ .gv-header,.phase{ background:#fff; color:#000; } body{ font-size:12pt; } }
+
+/* ── regulator paper additions ── */
+.draft{ background:#fff7bf; border-left:10px solid var(--yellow); padding:15px 20px; margin:25px 0; }
+.draft p:last-child{ margin-bottom:0; }
+
+/* 1 · unit chart: 47 research findings */
+.units--sm{ gap:5px; max-width:560px; }
+.units--sm .unit{ width:26px; height:26px; border-radius:3px; }
+.u-out{ background:var(--red); }
+.u-in{ background:var(--white); border:3px solid var(--blue); }
+.ig-key i.k-out{ background:var(--red); }
+.ig-key i.k-in{ background:var(--white); border:3px solid var(--blue); width:16px; height:16px; }
+
+/* 2 · regulator stations */
+.stations{ counter-reset:st; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; list-style:none; margin:0; }
+.stations li{ counter-increment:st; border:2px solid var(--blue); border-radius:5px; background:#f0f6fc; color:var(--dark-blue);
+  font-size:15px; font-weight:700; line-height:1.3; padding:10px 10px 10px 12px; margin:0; }
+.stations li::before{ content:counter(st); display:block; font-size:12px; font-weight:700; color:var(--grey3); margin-bottom:2px; }
+
+/* 3 · needs × services */
+.needs-scroll{ overflow-x:auto; }
+.needs{ font-size:16px; }
+.needs th[scope=row]{ font-weight:700; width:34%; }
+.needs th[scope=row] span{ display:block; font-weight:400; font-size:14px; color:var(--grey3); margin-top:3px; }
+.heard{ display:flex; align-items:flex-start; gap:7px; font-weight:700; color:#005a30; font-size:15px; }
+.heard::before{ content:""; width:12px; height:12px; border-radius:50%; background:var(--green); flex:0 0 auto; margin-top:3px; }
+.heard small{ display:block; font-weight:400; color:var(--grey3); font-size:13px; margin-top:2px; }
+.needs tfoot td, .needs tfoot th{ font-size:15px; background:var(--grey1); padding-left:8px; }
+
+/* 4 · unit of oversight vs unit of work */
+.org{ border:2px solid var(--purple); border-radius:8px; overflow:hidden; }
+.org__h{ background:var(--purple); color:#fff; padding:12px 16px; font-size:17px; font-weight:700; }
+.org__h span{ display:block; font-weight:400; font-size:14px; opacity:.9; margin-top:2px; }
+.org__b{ padding:14px 16px 6px; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; }
+.org__panel{ border:1px solid var(--grey2); border-radius:5px; padding:10px 12px; font-size:15px; line-height:1.35; background:#fff; }
+.org__panel b{ display:block; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--grey3); margin-bottom:4px; }
+.org__cases{ padding:4px 16px 16px; }
+.org__cases b{ display:block; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--grey3); margin:6px 0 8px; }
+.cases{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; }
+.cases li{ border:2px solid var(--blue); border-radius:5px; padding:7px 10px; font-size:14px; line-height:1.3; margin:0; background:#f0f6fc; }
+.cases li small{ display:block; color:var(--grey3); font-size:12.5px; }
+
+/* 5 · ownership stack colours */
+.t-rt .tier__n{ background:#1d4ed8; }
+.t-ent .tier__n{ background:#0e7490; }
+.t-dp .tier__n{ background:#9a3412; }
+
+/* 6 · who owns the regulator's screen */
+.scr{ border:2px solid var(--black); border-radius:8px; overflow:hidden; }
+.scr__bar{ background:var(--black); color:#fff; padding:10px 14px; font-size:15px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.scr__bar b{ font-size:16px; }
+.own{ display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:3px; white-space:nowrap; }
+.own--rt{ background:#dbe7f7; color:#003078; }
+.own--svc{ background:#cce2d8; color:#005a30; }
+.scr__body{ padding:14px; display:grid; gap:10px; }
+.scr__rt{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.scr__box{ border:2px solid #1d4ed8; border-radius:5px; padding:10px 12px; font-size:15px; line-height:1.35; background:#f0f6fc; }
+.scr__box b{ display:block; font-size:16px; margin-bottom:3px; }
+.scr__hand{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; color:var(--grey3); padding:2px 4px; }
+.scr__hand::before, .scr__hand::after{ content:""; flex:1 1 auto; border-top:2px dashed var(--grey2); }
+.scr__svc{ border:2px solid #166534; border-radius:5px; padding:10px 12px; background:#e8f5ee; font-size:15px; line-height:1.35; }
+.scr__svc b{ display:block; font-size:16px; margin-bottom:3px; }
+.scr__svcs{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:8px 0 0; }
+.scr__svcs li{ border:1px solid #166534; border-radius:3px; padding:3px 8px; font-size:13.5px; background:#fff; margin:0; }
+.scr__foot{ border-top:1px solid var(--grey2); background:var(--grey1); padding:10px 14px; font-size:15px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+
+@media (max-width:640px){
+  .needs{ min-width:560px; }
+  .units--sm .unit{ width:22px; height:22px; }
+}
+
+/* ── ownership page additions ── */
+.own-tbl td:nth-child(2){ white-space:nowrap; }
+.own-tbl td small{ display:block; color:var(--grey3); font-size:14px; margin-top:3px; }
+
+/* route through the experience */
+.route{ list-style:none; margin:0; counter-reset:r; }
+.route li{ counter-increment:r; display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:start; padding:12px 0; border-bottom:1px solid var(--grey4); margin:0; }
+.route li::before{ content:counter(r); width:32px; height:32px; border-radius:50%; background:var(--black); color:#fff; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; }
+.route li b{ display:block; font-size:17px; }
+.route li span.d{ display:block; font-size:15px; color:var(--grey3); line-height:1.4; margin-top:2px; }
+.route li.hand{ background:#f3f2f1; border-top:2px dashed var(--grey2); border-bottom:2px dashed var(--grey2); padding-left:8px; padding-right:8px; }
+.route li.hand::before{ background:var(--grey3); }
+.route .owns{ display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+
+/* two routes side by side */
+.routes{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:10px 0 18px; }
+.routes .route-h{ border-top:5px solid var(--black); padding-top:10px; margin-bottom:4px; }
+.routes .route-h b{ display:block; font-size:19px; }
+.routes .route-h span{ display:block; font-size:15px; color:var(--grey3); line-height:1.4; margin-top:2px; }
+.routes .route li{ grid-template-columns:34px 1fr; gap:10px; }
+.routes .route li::before{ width:28px; height:28px; font-size:14px; }
+.routes .route .owns{ grid-column:2; flex-direction:row; flex-wrap:wrap; align-items:flex-start; }
+.alt{ border-left:5px solid var(--blue); background:#f0f4f8; padding:12px 16px; font-size:16px; line-height:1.45; margin:6px 0 20px; }
+.alt b{ display:block; }
+
+/* how a new pattern happens */
+.flow{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; list-style:none; margin:0; }
+.flow > li{ border:2px solid var(--blue); border-radius:6px; padding:12px; background:#f0f6fc; margin:0; position:relative; }
+.flow > li .n{ display:block; font-size:12px; font-weight:700; color:var(--grey3); text-transform:uppercase; letter-spacing:.04em; }
+.flow > li b{ display:block; font-size:16px; line-height:1.25; margin:2px 0 6px; color:var(--dark-blue); }
+.flow > li p{ font-size:14.5px; line-height:1.4; margin:0 0 8px; }
+.flow .rtjob{ font-size:13.5px; line-height:1.35; border-top:1px solid #b9cfe6; padding-top:7px; color:var(--black); }
+.flow .rtjob strong{ color:#003078; }
+.flow ul{ margin:0 0 8px 16px; font-size:14.5px; }
+.flow ul li{ margin-bottom:4px; }
+
+/* what RT curates */
+.cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+.card{ border:1px solid var(--grey2); border-top:5px solid #1d4ed8; padding:12px 14px; font-size:15px; line-height:1.4; }
+.card b{ display:block; font-size:17px; margin-bottom:4px; }
+
+@media (max-width:760px){
+  .routes{ grid-template-columns:1fr; }
+  .flow{ grid-template-columns:1fr; }
+  .route li{ grid-template-columns:36px 1fr; }
+  .route .owns{ grid-column:2; flex-direction:row; flex-wrap:wrap; align-items:flex-start; }
+  .own-tbl td:nth-child(2){ white-space:normal; }
+}
+</style>
+</head>
+<body>
+
+<header class="gv-header">
+  <div class="gv-header__inner">
+    <a class="gv-logo" href="/">Defra <span>| Waste &amp; Circular Economy</span></a>
+    <a class="gv-header__link" href="regulator-tooling-strategy.html">Back to One view for regulators</a>
+  </div>
+</header>
+
+<div class="phase">
+  <div class="phase__inner">
+    <strong class="tag">Draft</strong>
+    <span class="phase__text">A draft working agreement between Regulator Tooling and the waste services. Not yet agreed by either.</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap col">
+
+    <span class="caption">Regulator Tooling</span>
+    <h1>Who owns the regulator experience</h1>
+
+    <p class="lead">How ownership of the regulator&rsquo;s screens, and of the patterns they are built from, is split between Regulator Tooling and the waste services.</p>
+
+    <div class="panel">
+      <h2>The split in one line</h2>
+      <p><strong>Regulator Tooling (RT) owns the frame and the way in. Each waste service owns what happens once a regulator is inside it.</strong> RT helps services reuse; it does not approve or block.</p>
+    </div>
+
+    <div class="draft">
+      <p><strong>Draft, November 2026.</strong> These are service design&rsquo;s first answers, worked through question by question. They have not been agreed with RT or the service teams. The case for shared regulator tooling is in <a href="regulator-tooling-strategy.html">One view for regulators</a>; this page sets out who builds what.</p>
+    </div>
+
+    <p>The services in scope are extended producer responsibility (EPR) for packaging and for batteries, reprocessors and exporters (ReEx), digital waste tracking (DWT), Green List Waste (GLW), and any waste service that comes later.</p>
+
+    <h2>The regulator&rsquo;s screen</h2>
+
+    <figure class="ig">
+      <div class="ig-title">One regulator screen, two kinds of owner</div>
+      <div class="scr">
+        <div class="scr__bar"><b>Header &middot; single sign-on</b><span class="own own--rt">RT</span></div>
+        <div class="scr__body">
+          <div class="scr__rt">
+            <div class="scr__box"><span class="own own--rt">RT</span><b>Regulator dashboard</b>One key page. A tile for each service, a way in to search for an organisation or a case, and later a case list across services.</div>
+            <div class="scr__box"><span class="own own--rt">RT</span><b>Organisation view</b>RT&rsquo;s page and the organisation details from Manage Account. Each service supplies, and owns, its own panel.</div>
+          </div>
+          <div class="scr__hand">The regulator follows a link into a service: handover</div>
+          <div class="scr__svc"><span class="own own--svc">Each service</span><b>Service area</b>A landing page or deeper levels, as the service needs. Its work queues and its case pages, built from RT&rsquo;s case components and Case Management&rsquo;s API.
+            <ul class="scr__svcs"><li>EPR packaging</li><li>EPR batteries</li><li>ReEx</li><li>DWT</li><li>GLW</li></ul>
+          </div>
+        </div>
+        <div class="scr__foot"><span>Footer &middot; patterns and components, curated by RT</span><span class="own own--rt">RT</span></div>
+      </div>
+      <figcaption>RT&rsquo;s header and footer stay on every page, inside services too: services take the frame as a shared package and own only the content area. Ownership is written as a label in each box, so it is not shown by colour alone.</figcaption>
+    </figure>
+
+    <h2>Ownership, part by part</h2>
+
+    <table class="own-tbl">
+      <caption>Who owns each part of the regulator experience</caption>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">Owner</th><th scope="col">Minimum viable product (MVP)</th><th scope="col">Target, where different</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Header and footer</strong></td><td><span class="own own--rt">RT</span></td><td>On every regulator page, including inside services. Services consume them as a shared package.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Sign-in and session</strong></td><td><span class="own own--rt">RT</span></td><td>Single sign-on through Microsoft Entra ID. One seamless session: no second sign-in; signing out and timeouts behave the same everywhere.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Regulator dashboard</strong></td><td><span class="own own--rt">RT</span></td><td>One key page: a tile for each service, and a way in to search.</td><td>Adds a case list across services, for regulators who work in more than one.</td></tr>
+        <tr><td><strong>Search</strong></td><td><span class="own own--rt">RT</span></td><td>An entry point from the dashboard, on the page or as a tile linking to a search page. Finds an organisation, in whichever services it is in, or a case.<small>Not in the header: each service may have its own search tool.</small></td><td>&mdash;</td></tr>
+        <tr><td><strong>Organisation view: the page</strong></td><td><span class="own own--rt">RT</span></td><td>The page, and the organisation details from Manage Account.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Organisation view: service panels</strong></td><td><span class="own own--svc">Each service</span></td><td>Each service supplies its panel through an agreed contract, and owns its content and accuracy.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Service landing page and deeper levels</strong></td><td><span class="own own--svc">Each service</span></td><td>The service decides whether it needs a landing page, or several levels.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Work queues</strong></td><td><span class="own own--svc">Each service</span></td><td>Queues in each service only.</td><td>A case list on the RT dashboard too, across services, mainly for the devolved regulators, whose small teams are more likely to work across services.</td></tr>
+        <tr><td><strong>Case pages</strong></td><td><span class="own own--svc">Each service</span></td><td>The whole page sits in the service area, built from RT&rsquo;s case components and Case Management&rsquo;s API.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Case Management platform</strong></td><td><span class="own own--rt">RT</span></td><td>Behind every service&rsquo;s queues and case pages: allocation, tasks, notes, decisions and audit.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Patterns and components</strong></td><td><span class="own own--rt">RT</span> curates</td><td>The starting set comes from regulator screens the services have already delivered.</td><td>Grows through the regulator caseworking calls.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Two routes through it</h2>
+
+    <p>Regulators come in two ways. Some start from <strong>an organisation</strong>: someone has asked about it, or something looks wrong. Most start from <strong>their work</strong>: the cases waiting in their service. Both begin on the RT dashboard and end on a service&rsquo;s case page.</p>
+
+    <div class="routes">
+      <div>
+        <div class="route-h"><b>Route 1: search and find</b><span>Organisation first. For a question about one organisation, in whichever services it is in.</span></div>
+        <ol class="route">
+          <li><span><b>Signs in once</b><span class="d">With Microsoft Entra ID. Not asked again in any service.</span></span><span class="owns"><span class="own own--rt">RT</span></span></li>
+          <li><span><b>Lands on the regulator dashboard</b><span class="d">The way in to search and to each service.</span></span><span class="owns"><span class="own own--rt">RT</span></span></li>
+          <li><span><b>Searches for an organisation</b><span class="d">By name or reference: a producer, compliance scheme, reprocessor, exporter or waste operator. Could equally search for a case.</span></span><span class="owns"><span class="own own--rt">RT</span></span></li>
+          <li><span><b>Reads the organisation view</b><span class="d">Organisation details from Manage Account, and a panel from each service the organisation is in.</span></span><span class="owns"><span class="own own--rt">RT page</span><span class="own own--svc">Service panels</span></span></li>
+          <li class="hand"><span><b>Follows a link into a service: handover</b><span class="d">From a service&rsquo;s panel, to that service&rsquo;s record or case. RT&rsquo;s header and footer stay.</span></span><span class="owns"><span class="own own--rt">RT</span><span class="own own--svc">Service</span></span></li>
+          <li><span><b>Works the case and records a decision</b><span class="d">The service&rsquo;s case page. Allocation, tasks, the decision and its audit run on Case Management.</span></span><span class="owns"><span class="own own--svc">Service page</span><span class="own own--rt">RT platform</span></span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="route-h"><b>Route 2: work through cases</b><span>Case list first. The everyday route, for working the queue in one service.</span></div>
+        <ol class="route">
+          <li><span><b>Signs in once</b><span class="d">With Microsoft Entra ID. Not asked again in any service.</span></span><span class="owns"><span class="own own--rt">RT</span></span></li>
+          <li><span><b>Lands on the regulator dashboard</b><span class="d">A tile for each service they work in.</span></span><span class="owns"><span class="own own--rt">RT</span></span></li>
+          <li class="hand"><span><b>Selects their service&rsquo;s tile: handover</b><span class="d">From here, the service owns the experience. RT&rsquo;s header and footer stay.</span></span><span class="owns"><span class="own own--rt">RT</span><span class="own own--svc">Service</span></span></li>
+          <li><span><b>Opens the case list</b><span class="d">Through the service&rsquo;s landing page, or straight in, as the service decides. Their own cases and the team&rsquo;s unallocated work.</span></span><span class="owns"><span class="own own--svc">Service</span></span></li>
+          <li><span><b>Selects a case, or the organisation behind it</b><span class="d">A case, or the producer, scheme or operator it is about.</span></span><span class="owns"><span class="own own--svc">Service</span></span></li>
+          <li><span><b>Works the case and records a decision</b><span class="d">The service&rsquo;s case page. Allocation, tasks, the decision and its audit run on Case Management.</span></span><span class="owns"><span class="own own--svc">Service page</span><span class="own own--rt">RT platform</span></span></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="alt">
+      <b>For regulators who work across services: a case list on the dashboard</b>
+      Some regulators, more often in the devolved agencies, work cases from several services. For them, the RT dashboard could show their cases from every service in one list. Selecting a case hands over to that service&rsquo;s case page, so route 2 starts one step later. This is the target, not the minimum viable product (MVP): the MVP keeps case lists in each service.
+    </div>
+
+    <h2>How a new pattern happens</h2>
+
+    <p>RT maintains and curates the shared patterns <strong>to make reuse easy, not to approve or block</strong>. Before building something new, a service brings it to the regulator caseworking calls. Proposing first is the safer bet for now: it stops several services building their own version of the same thing.</p>
+
+    <figure class="ig">
+      <div class="ig-title">From a need to a shared pattern</div>
+      <ol class="flow">
+        <li><span class="n">Step 1</span><b>Check what exists</b>
+          <p>The team looks for a shared pattern that already does the job.</p>
+          <div class="rtjob"><strong>RT helps</strong> by keeping patterns easy to find, with examples.</div></li>
+        <li><span class="n">Step 2</span><b>Bring it to the caseworking call</b>
+          <p>Before building: is another team doing the same? What do they need?</p>
+          <div class="rtjob"><strong>RT helps</strong> by connecting teams solving the same problem.</div></li>
+        <li><span class="n">Step 3</span><b>Choose a route</b>
+          <ul><li>reuse what exists</li><li>shape it together and build once</li><li>build what you need</li></ul>
+          <div class="rtjob"><strong>RT does not block.</strong> If nothing shared fits, the service builds.</div></li>
+        <li><span class="n">Step 4</span><b>Share what works</b>
+          <p>Good patterns join the shared set for the next team.</p>
+          <div class="rtjob"><strong>RT helps</strong> by taking them in and keeping them maintained.</div></li>
+      </ol>
+      <figcaption>Proposing first must not turn into waiting for permission. The calls are a place to find and shape patterns, not an approval board.</figcaption>
+    </figure>
+
+    <h3>What RT curates</h3>
+    <div class="cards">
+      <div class="card"><b>Components</b>Case summary, task list, status tag, decision panel, audit timeline, service-level clock.</div>
+      <div class="card"><b>Page types</b>Service landing page, queue, case page, organisation panel.</div>
+      <div class="card"><b>Regulator conventions</b>Grouped field layouts instead of one thing per page, dense tables, keyboard-first working.</div>
+      <div class="card"><b>Content and language</b>Case states, decision reasons, appeal-rights text, service-level labels.</div>
+    </div>
+
+    <div class="principle" style="margin-top:24px">
+      <span>GDS design principle 9</span>
+      <b>Be consistent, not uniform.</b> The frame, the patterns and the way in are the same for every regulator. What happens inside packaging, ReEx or waste tracking is different, and the people who know that domain design it.
+    </div>
+
+    <hr>
+
+    <h2>Still open</h2>
+
+    <table>
+      <caption>Questions this agreement still needs answering</caption>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">For</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>How do search results for cases respect agency isolation, so an Environment Agency officer does not find SEPA&rsquo;s cases?</td><td>Architects</td></tr>
+        <tr><td>What is the contract for a service&rsquo;s panel on the organisation view, and who defines it? What does the view show for an organisation the officer&rsquo;s agency does not regulate?</td><td>RT and services</td></tr>
+        <tr><td>How do services consume RT&rsquo;s header and footer as a shared package, and how are new versions released?</td><td>Architects and RT</td></tr>
+        <tr><td>Can separately deployed services share one Entra ID session, including signing out and timeouts?</td><td>Architects</td></tr>
+        <tr><td>What helps a team find an existing pattern before the call: a catalogue, examples, a named contact?</td><td>Design and research</td></tr>
+        <tr><td>How often do devolved regulators&rsquo; staff work across services, and does a case list on the dashboard meet that need?</td><td>Research</td></tr>
+      </tbody>
+    </table>
+
+    <p>The wider technical and research questions are in <a href="regulator-tooling-evidence.html#tech-questions">One view: evidence and open questions</a>.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Draft, Defra Waste &amp; Circular Economy, November 2026.</strong> A working agreement in progress, not a decision. Responses are service design&rsquo;s first view and need agreeing with Regulator Tooling and each service team.</p>
+    <p>Source: <code>insights/regulator-caseworking-plan.md</code>.</p>
+    <p>Related: <a href="regulator-tooling-strategy.html">One view for regulators</a> (the draft vision this page details) · <a href="regulator-tooling-evidence.html">One view: evidence and open questions</a> · <a href="capabilities.html">Regulator capabilities across waste services</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

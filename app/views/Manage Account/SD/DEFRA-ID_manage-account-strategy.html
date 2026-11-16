@@ -246,6 +246,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </strong>
     </div>
 
+    <div class="inset">
+      <p><strong class="tag tag--purple">Updated November 2026</strong></p>
+      <p><strong>The argument has not changed; the delivery picture has.</strong> The technical architecture (TA) proposal delivers Manage Account in five phases, not two. There are no Manage Account screens until Phase 3, and the first are RPD&rsquo;s new-organisation enrolment, on Azure B2C. ReEx users meet the account in Phase 4, when Manage Account takes over the ReEx Defra ID client. So the up-front account step this paper argues for arrives later than it assumed, and arrives first for packaging, not ReEx. See <a href="#phases">getting there in five phases</a>, and the <a href="#tech-questions">technical questions</a>, now marked answered or open.</p>
+    </div>
+
     <h2>Start with what people actually came to do</h2>
 
     <p>Someone who needs to register as a reprocessor or exporter starts on a GOV.UK page. They want <strong>one thing</strong>: to register for ReEx.</p>
@@ -278,13 +283,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
             <li>Start on GOV.UK</li>
             <li>Sign in with GOV.UK One Login</li>
             <li>Create a Defra ID, if they do not have one</li>
-            <li class="keep">Enrol for Waste and Circular Economy<small>on Defra ID — W&amp;CE is what they join, services sit inside it</small></li>
-            <li class="keep">Set up the W&amp;CE account<small>organisation details, personal details, approved person</small></li>
+            <li class="keep">Enrol for Waste and Circular Economy<small>on Defra ID — W&amp;CE is what they join, services sit inside it. Open: one W&amp;CE enrolment, or one per service</small></li>
+            <li class="keep">Set up the W&amp;CE account<small>organisation details, personal details, approved person. Open: is the approved person held per organisation or per service</small></li>
             <li>Continue to the service they came for</li>
           </ol>
         </div>
       </div>
-      <figcaption>Steps 4 and 5 are the change. Enrolment says <em>which domain you belong to</em>; the account set-up captures the details every service in that domain will read. Only then does the person reach ReEx, which asks for what only ReEx needs.</figcaption>
+      <figcaption>Steps 4 and 5 are the change. Enrolment says <em>which domain you belong to</em>; the account set-up captures the details every service in that domain will read. Only then does the person reach ReEx, which asks for what only ReEx needs. <strong>This is the target journey.</strong> Under the TA proposal it cannot run for ReEx until Phase 4, when Manage Account takes over the ReEx Defra ID client.</figcaption>
     </figure>
 
     <p><strong>Enrolment and account set-up are two different things</strong>, and it is worth keeping them apart. Enrolling for W&amp;CE on Defra ID is an entitlement: it records that this organisation belongs to the waste domain. Setting up the W&amp;CE account is the data: the organisation record, the person's own details, and who the approved person is. The first is plumbing the user barely notices. The second is the bit they need to remember, because it is what they will come back to.</p>
@@ -303,7 +308,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>Two reasons, and only the second is new.</p>
 
-    <p><strong>It still avoids a migration.</strong> If ReEx holds organisation data privately, moving to a shared model later becomes a data migration project. Building the record now reduces that to a configuration change. That was always true and it is still true.</p>
+    <p><strong>It avoids a second migration.</strong> The TA proposal migrates organisation data once, in Phase 1: records are loaded from Synapse, and ReEx and RPD move onto the shared Organisations API. Every service that joins after that reads the shared record from the start, rather than building a private copy that has to be migrated later.</p>
 
     <p><strong>It gives people somewhere to go back to.</strong> This is the reason we changed our minds. Organisation details are not write-once. They change: addresses, trading names, the approved person leaves. Every one of those changes affects every service the organisation holds. A person who understands they have a <strong>Waste and Circular Economy account</strong> can go and change it in one place. A person who does not will go looking in a service, and we will have to teach them the model anyway — later, under pressure, and one at a time.</p>
 
@@ -384,6 +389,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p><strong>EPR Packaging is an example</strong>, not a special case. The same shape applies to Batteries EPR, Digital Waste Tracking, or any other waste service.</p>
 
+    <p><strong>Read this as the end state, not the first release.</strong> Packaging EPR (RPD) is already live, and its users sign in through Azure B2C. RPD moves to Defra ID after ReEx, in a phase not yet set. Until then, a reprocessor who is also a packaging producer has two sign-ins, so the &ldquo;just sign in&rdquo; row only holds between services on the same identity provider. If B2C is not retired, two sign-in routes remain at the end of Phase 5.</p>
+
     <div class="principle">
       <span>GDS design principle 4</span>
       <b>Do the hard work to make it simple.</b> The work that makes the second journey short is work nobody sees, done during the first one. Simple for the user is rarely simple to build.
@@ -441,11 +448,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         </div>
         <div class="tier t-ma">
           <div class="tier__n"><b>Manage Account</b><span>the W&amp;CE layer</span></div>
-          <div class="tier__d"><strong>Your organisation.</strong> Which services the organisation holds, and the one shared copy of its details: the record every service reads from.</div>
+          <div class="tier__d"><strong>Your organisation.</strong> Which services the organisation holds, and the one shared copy of its details: the record every service reads from. The single point of truth for organisation data from Phase 1 (TA proposal).</div>
         </div>
         <div class="tier t-id">
-          <div class="tier__n"><b>Defra ID</b><span>with GOV.UK One Login</span></div>
-          <div class="tier__d"><strong>Who you are.</strong> Signing in, proving identity, and checking the company against Companies House.</div>
+          <div class="tier__n"><b>Defra ID</b><span>with GOV.UK One Login or Government Gateway</span></div>
+          <div class="tier__d"><strong>Who you are.</strong> Signing in, proving identity, and checking the company against Companies House. RPD signs in through <strong>Azure B2C</strong> today, and moves to Defra ID after ReEx.</div>
         </div>
         <div class="tier t-ch">
           <div class="tier__n"><b>Companies House</b><span>outside Defra</span></div>
@@ -499,28 +506,52 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>Both rules are written up properly, with the field-by-field detail and the awkward edge cases, in the data patterns note.</p>
 
-    <h2>Getting there in two phases</h2>
+    <h2 id="phases">Getting there in five phases</h2>
+
+    <p>The TA proposal (ADR-001) delivers Manage Account in five phases. This paper used to assume two: a tactical phase that shipped the account step, and a strategic one that took over the record. The table shows when the account this paper describes actually becomes possible.</p>
 
     <table>
-      <caption>What we build, and when</caption>
+      <caption>What is built, and when the account step becomes possible</caption>
       <thead>
-        <tr><th scope="col">Phase</th><th scope="col">What happens</th><th scope="col">What people notice</th></tr>
+        <tr><th scope="col">Phase</th><th scope="col">What happens (TA proposal)</th><th scope="col">What people notice</th><th scope="col">What it means for this paper</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td class="t-num"><strong class="tag tag--grey">Phase 1</strong><br>Tactical</td>
-          <td>ReEx builds its registration journey. People sign in per service, and their roles stay in Defra ID. Organisation details start landing in the shared record.</td>
-          <td><strong>The account set-up step.</strong> Named, and reachable afterwards. What it cannot yet do is aggregate — there is only one service to show.</td>
+          <td class="t-num"><strong class="tag tag--grey">Phase 1</strong><br>Organisation record</td>
+          <td>An organisation store with point-in-time history, loaded from Synapse. Public IDs and scheme membership migrated from the Azure account service. Manage Account becomes the single point of truth and sends updates to Synapse.</td>
+          <td>Nothing. The risk they could notice is migrated details looking wrong.</td>
+          <td>The record exists before the account does. Records are <strong>migrated</strong>, not created by the person.</td>
         </tr>
         <tr>
-          <td class="t-num"><strong class="tag tag--purple">Phase 2</strong><br>Strategic</td>
-          <td>Manage Account takes ownership of the organisation record, of which services an organisation has, and of who can do what.</td>
-          <td><strong>The payoff.</strong> A second service fills itself in, and the account they already know starts holding more than one thing.</td>
+          <td class="t-num"><strong class="tag tag--grey">Phase 2</strong><br>Roles</td>
+          <td>Roles API and store. Sign-in stays with each service.</td>
+          <td>Nothing. RPD admins still manage their team in RPD.</td>
+          <td>Still no account to introduce.</td>
+        </tr>
+        <tr>
+          <td class="t-num"><strong class="tag tag--purple">Phase 3</strong><br>First screens</td>
+          <td>An early Manage Account enrolment journey for RPD, on CDP. RPD still signs in through Azure B2C.</td>
+          <td>Packaging organisations enrolling for the first time.</td>
+          <td><strong>The first chance to introduce the account up front</strong> &mdash; for RPD, on B2C. No entry point is shown yet.</td>
+        </tr>
+        <tr>
+          <td class="t-num"><strong class="tag tag--purple">Phase 4</strong><br>ReEx client</td>
+          <td>Manage Account takes over the ReEx Defra ID client, adds an Authorisation Service and Session API, and takes in the Manage Account interface.</td>
+          <td>ReEx users sign in through Manage Account and arrive with their roles known.</td>
+          <td>The ReEx first journey above becomes possible.</td>
+        </tr>
+        <tr>
+          <td class="t-num"><strong class="tag tag--purple">Phase 5</strong><br>More services</td>
+          <td>Compliance scheme interface. The Defra ID client opens to the other waste services. B2C sign-ins route through the Authorisation Service.</td>
+          <td>Compliance scheme operators; DWT, batteries and FSS users.</td>
+          <td><strong>The second-service payoff.</strong> Two identity providers remain unless B2C is retired.</td>
         </tr>
       </tbody>
     </table>
 
-    <p><strong>The pivot moves work into Phase 1.</strong> Under the old plan Phase 1 shipped no account interface at all, which is what made it cheap. Now Phase 1 has to ship the set-up journey and a page people can return to. That is a real cost, and it lands on the phase that was meant to be the light one.</p>
+    <p><strong>The pivot no longer costs Phase 1 anything &mdash; but the risk has moved.</strong> The earlier plan put the account step in Phase 1, which made the light phase heavy. The TA proposal has no Manage Account screens until Phase 3, so that cost has gone. In its place: the first people to meet the account will be <strong>packaging organisations enrolling on Azure B2C</strong>, not reprocessors on Defra ID. The up-front step needs designing, and testing, for them first.</p>
+
+    <p>The phases are drawn, with what each user sees, in the <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>.</p>
 
     <p>You can walk the journeys screen by screen in the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, and click through them in the <a href="/manage-account">Manage Account prototype</a>.</p>
 
@@ -561,16 +592,17 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </thead>
       <tbody>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form re-asks things the account already holds. We checked, screen by screen.</td></tr>
-        <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the home for organisation details in Phase 2. This is in the architecture proposal.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the single point of truth for organisation data in <strong>Phase 1</strong>, loaded from Synapse. This is in the TA proposal.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>There are no Manage Account screens before <strong>Phase 3</strong>, and the first are RPD&rsquo;s new-organisation enrolment, on Azure B2C. TA proposal, confirmed by the TA in November 2026.</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>That people expect their organisation details to be shared between services rather than owned by each one.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That introducing the account up front is worth the friction — that people understand what they have set up, remember it, and come back to it rather than hunting inside a service. <strong>This is the pivot, and it is a bet.</strong></td></tr>
-        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That a service can <em>write back</em> to the shared record at all. If it turns out to be read-only, rule 2 above does not work as written.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That a service can <em>write back</em> to the shared record at all. If it turns out to be read-only, rule 2 above does not work as written. The TA proposal gives services a service-to-service Organisations API, but does not say which fields they can correct.</td></tr>
       </tbody>
     </table>
 
     <p>The first unproven row is the one this paper now rests on. It replaced a row that said the opposite — that hiding the layer until the second service was the right call — and swapping one untested assumption for another is not progress on its own. What makes it worth doing is that this one is <strong>testable in a usability session</strong>: set someone up, then a week later ask them to change their registered address and watch where they go.</p>
 
-    <p>The second is a question for the Defra ID team, and it is <a href="#tech-questions">question 4</a> below.</p>
+    <p>The second is now a question for the Manage Account architects rather than the Defra ID team, because Manage Account holds the record. It is <a href="#tech-questions">question 4</a> below.</p>
 
     <div class="inset">
       <p><strong class="tag tag--yellow">Watch this case</strong></p>
@@ -582,20 +614,23 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <h2 id="tech-questions">What we need from technical architecture</h2>
 
     <p>Everything above assumes the platform can do certain things. It might not. Below is each assumption in service-design terms, what breaks if it is wrong, and the sharpest question it raises. The full question list, in a form you can paste into a ticket, is in the strategy note.</p>
+    <p><strong>Revised November 2026:</strong> each question is marked <strong class="tag tag--green">Answered</strong>, <strong class="tag tag--yellow">Partly answered</strong> or <strong class="tag tag--grey">Open</strong> against the TA proposal.</p>
 
     <div class="qgroup">
       <h3>1. Enrolment happens at the domain level</h3>
+      <p><strong class="tag tag--grey">Open</strong> The TA proposal does not say. The UCD insights carry the same question: one W&amp;CE enrolment, or one per service?</p>
       <p class="assume"><span class="lbl">We are assuming</span>Adding ReEx also enrols the organisation in W&amp;CE, so W&amp;CE is something the organisation belongs to and services sit inside it.</p>
       <p class="why"><strong>If that is wrong:</strong> Defra ID enrols per service, flat. If it cannot represent the nesting, domain-level enrolment is a Manage Account idea that Defra ID never sees.</p>
       <ul class="q">
         <li>Can Defra ID represent a <strong>hierarchy</strong> of entitlement, or is enrolment flat and per-service only?</li>
-        <li>The proposal keeps per-service onboarding in Phase 1. Does that make domain-level enrolment impossible until Phase 2, and if so, is our Phase 1 story wrong?</li>
+        <li>Each service keeps its own Defra ID client until Manage Account takes over the ReEx client in Phase 4. Is domain-level enrolment possible before then?</li>
       </ul>
     </div>
 
     <div class="qgroup">
-      <span class="risk-flag">Biggest risk</span>
+      <span class="risk-flag">Was the biggest risk</span>
       <h3>2. There is one organisation record, but two places already hold one</h3>
+      <p><strong class="tag tag--green">Answered</strong> The TA proposal makes the <strong>Manage Account store</strong> the single point of truth for organisation data, from Phase 1. Still open: where Companies House checks happen (Defra ID, or the Companies House API the proposal exposes through Boomi) and what keeps them in step with the store.</p>
       <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE organisation record is where organisation details live.</p>
       <p class="why"><strong>If that is wrong:</strong> the architecture proposal gives Defra ID the Companies House validation <em>and</em> gives Manage Account an organisation store. That is two stores holding the same thing, and the whole "one place only" rule assumes one.</p>
       <ul class="q">
@@ -606,6 +641,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>3. The record is created by the person, before any service</h3>
+      <p><strong class="tag tag--grey">Open</strong> Not covered by the TA proposal. Note that Phase 1 records are migrated, not created by people; this question is about new organisations from Phase 3.</p>
       <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE account set-up creates the shared record directly, and the service registration that follows reads it.</p>
       <p class="why"><strong>What the pivot changes:</strong> this used to be a write performed by ReEx into a store it did not own, which raised ownership and atomicity problems. Creating it up front removes those — but introduces a record that exists with <strong>no service attached to it</strong>, which nothing in the architecture proposal describes.</p>
       <ul class="q">
@@ -617,6 +653,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>3a. The account needs no approval, but the registrations reading it do</h3>
+      <p><strong class="tag tag--grey">Open</strong> Also open in Case Management: cases hold a pointer to the data, not a copy, so how to show what the regulator saw is unresolved there too.</p>
       <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE account completes without assessment, and approval sits on the service registrations that consume the record — an EPR registration, a ReEx accreditation.</p>
       <p class="why"><strong>Why it matters:</strong> it is what keeps the up-front account step from becoming a stop. It also means a record can be <strong>edited while a registration that quoted it is under assessment</strong>, which nothing currently describes.</p>
       <ul class="q">
@@ -629,16 +666,18 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <div class="qgroup">
       <span class="risk-flag">Unproven</span>
       <h3>4. A service can write back to the record</h3>
+      <p><strong class="tag tag--yellow">Partly answered</strong> ReEx and RPD use a service-to-service Organisations API, and Regulator Tooling can read, edit and approve organisations through Manage Account. Which fields a service can correct is not stated.</p>
       <p class="assume"><span class="lbl">We are assuming</span>A correction someone makes in a service updates the shared record, so it reaches every other service.</p>
       <p class="why"><strong>What we now know:</strong> the W&amp;CE screens show Companies House details are read-only and refreshed from source. So this is settled for proved fields, and still open for everything else.</p>
       <ul class="q">
-        <li>Does <strong>CustomerSync</strong> support write-back at all, and from which phase?</li>
+        <li>Can a service write corrections through the <strong>Organisations API</strong>, and for which fields? (CustomerSync, which this question used to name, is not in the TA proposal.)</li>
         <li>For the fields Companies House does <em>not</em> hold, such as trading name and contact details, where does a correction actually go?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>5. Services read the record when they need it</h3>
+      <p><strong class="tag tag--yellow">Partly answered</strong> Today ReEx and RPD read Waste Organisations, a live read-only cache from Synapse; Manage Account takes it over in Phase 1. Availability while someone is in a form is still open.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Services read the record live, so a change made in one is visible in the next.</p>
       <p class="why"><strong>If that is wrong:</strong> reading live makes Manage Account a runtime dependency of every registration journey, which is a big commitment for something described as not being in the critical path.</p>
       <ul class="q">
@@ -648,33 +687,36 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </div>
 
     <div class="qgroup">
-      <span class="risk-flag">Changed by the pivot</span>
+      <span class="risk-flag">Superseded</span>
       <h3>6. Phase 1 can ship an account interface, not just a record</h3>
+      <p><strong class="tag tag--green">Answered</strong> <strong>No.</strong> There are no Manage Account screens in Phases 1 or 2. The first is RPD&rsquo;s enrolment journey in Phase 3, on Azure B2C.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Phase 1 delivers the set-up journey <em>and</em> a page people can return to, while Manage Account does not yet own the store.</p>
       <p class="why"><strong>What the pivot changes:</strong> this question used to ask whether the API existed while the UI was withheld. Now the UI is the point. If organisation details are still mastered in Defra ID during Phase 1, the account page is reading and writing somebody else's store while presenting itself to the user as the home for that data.</p>
       <ul class="q">
-        <li>In Phase 1, where do edits made on the account page actually land — Defra ID, or a Manage Account store that does not own the data yet?</li>
-        <li>Is there a version of Phase 1 where the account page is <strong>read-only</strong>, and would that still teach people the model?</li>
+        <li>In Phase 3, how does someone reach the enrolment screen: from GOV.UK, from inside RPD, or after signing in?</li>
+        <li>Does the Phase 3 screen write organisation data, or only read it? If only read, does it still teach people the model?</li>
         <li>The view is eventually meant to show obligations and deadlines from each service. Does that require every service to expose an API, and who defines that contract?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
+      <p><strong class="tag tag--green">Answered differently</strong> Phase 1 <strong>is</strong> the migration: records loaded from Synapse, public IDs and scheme membership moved from the Azure account service, and ReEx and RPD moved onto the new APIs. The ReEx Defra ID client moves in Phase 4. Roles and people move later, and will probably need migrating too.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
       <p class="why"><strong>Why it matters:</strong> this was the main justification for doing invisible work in Phase 1. It survives the pivot — the record is still built early — but the stake is higher now, because Phase 1 also ships an interface people will have learned. A Phase 2 that reshapes the record is no longer just a data problem; it is a change to something users can see.</p>
       <ul class="q">
-        <li>What is the migration for ReEx&rsquo;s existing Defra ID connection, and for services that already have their own?</li>
-        <li>Will the Phase 1 record be in the shape Phase 2 needs, or is a transform unavoidable?</li>
+        <li>If a migrated record is wrong, how does someone correct it before Phase 3 gives them a screen?</li>
+        <li>When roles and people move into Manage Account, what does an existing user see?</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>8. Regulators sit outside all of this</h3>
+      <p><strong class="tag tag--yellow">Partly answered</strong> Regulator Tooling calls Manage Account service to service to read, edit and approve organisations and schemes, so regulators do not need a Defra ID identity.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Implicitly, throughout. This paper describes organisation users. Regulators sign in with Microsoft Entra ID, per service.</p>
       <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation details, but they are not part of the model above at all.</p>
       <ul class="q">
-        <li>How do regulators read the shared record when they do not have a Defra ID identity?</li>
+        <li>Which fields can a regulator edit, and is the organisation told?</li>
         <li>If someone changes their details while a registration is under assessment, does the regulator see what they assessed or what is current?</li>
       </ul>
     </div>
@@ -712,6 +754,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li>How many organisations hold <strong>more than one</strong> W&amp;CE service? If the answer is "very few", the trade this paper makes is a bad one.</li>
       <li>When someone changes a detail that other services rely on, <strong>how and when do we tell them</strong>?</li>
       <li>What do we actually call the account on screen?</li>
+      <li>How do we introduce the account to <strong>packaging organisations enrolling on Azure B2C in Phase 3</strong>, the first people who will meet it?</li>
+      <li>Is the <strong>approved person</strong> held per organisation or per service? It decides whether the approved person belongs in the account set-up at all.</li>
+      <li>Can a colleague be <strong>invited</strong> with a service role? A Manage Account invitation is on hold, and a Defra ID invitation carries only the organisation role.</li>
     </ol>
 
   </div>
@@ -721,7 +766,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
   <div class="wrap">
     <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification, and the service blueprints have deliberately not been updated to match it. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
     <p><strong>Revised August 2026</strong> to introduce the W&amp;CE account up front rather than build it invisibly. The reversal, and the argument it replaced, are set out in <a href="#what-changed">what changed and why</a>. Source: <code>insights/manage-account-pivot.md</code>.</p>
-    <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. <strong>That note still carries the old position and needs the same revision.</strong> The Phase 1 view is in <code>insights/manage-account-tactical.md</code>, and the two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> · <a href="/manage-account">Manage Account prototype</a>.</p>
+    <p><strong>Revised November 2026</strong> against the TA&rsquo;s five-phase proposal: the delivery section now has five phases, the technical questions are marked answered or open, and the first journey is marked as the target. The argument is unchanged. Sources: <code>insights/TA-proposal.md</code>, <code>insights/TA-questions.md</code>, <code>insights/manage-account-ucd-insights.md</code>.</p>
+    <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. The two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a> · <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> · <a href="/manage-account">Manage Account prototype</a>.</p>
   </div>
 </footer>
 
