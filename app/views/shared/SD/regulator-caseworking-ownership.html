@@ -358,7 +358,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </div>
 
     <div class="draft">
-      <p><strong>Draft, November 2026.</strong> These are service design&rsquo;s first answers, worked through question by question. They have not been agreed with RT or the service teams. The case for shared regulator tooling is in <a href="regulator-tooling-strategy.html">One view for regulators</a>; this page sets out who builds what.</p>
+      <p><strong>Draft, November 2026.</strong> These are service design&rsquo;s first answers, worked through question by question. They have not been agreed with RT or the service teams. Two of them answer points the Case Management overview leaves open: who builds each service&rsquo;s case screens, and whether the dashboard is shared or per service. The case for shared regulator tooling is in <a href="regulator-tooling-strategy.html">One view for regulators</a>; this page sets out who builds what.</p>
     </div>
 
     <p>The services in scope are extended producer responsibility (EPR) for packaging and for batteries, reprocessors and exporters (ReEx), digital waste tracking (DWT), Green List Waste (GLW), and any waste service that comes later.</p>
@@ -401,7 +401,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong>Service landing page and deeper levels</strong></td><td><span class="own own--svc">Each service</span></td><td>The service decides whether it needs a landing page, or several levels.</td><td>&mdash;</td></tr>
         <tr><td><strong>Work queues</strong></td><td><span class="own own--svc">Each service</span></td><td>Queues in each service only.</td><td>A case list on the RT dashboard too, across services, mainly for the devolved regulators, whose small teams are more likely to work across services.</td></tr>
         <tr><td><strong>Case pages</strong></td><td><span class="own own--svc">Each service</span></td><td>The whole page sits in the service area, built from RT&rsquo;s case components and Case Management&rsquo;s API.</td><td>&mdash;</td></tr>
-        <tr><td><strong>Case Management platform</strong></td><td><span class="own own--rt">RT</span></td><td>Behind every service&rsquo;s queues and case pages: allocation, tasks, notes, decisions and audit.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Case Management platform</strong></td><td><span class="own own--rt">RT</span></td><td>Behind every service&rsquo;s queues and case pages: cases, tasks, assignment, notes, decisions and audit.</td><td>Separate services for auto-assignment and auto-approval rules</td></tr>
+        <tr><td><strong>Getting cases into Case Management</strong></td><td><span class="own own--svc">Each service</span></td><td>A case intake processor for the service, and the source system contract: a read API by submission reference, data that never changes under a reference, writing the case ID back, and display data for the case list.</td><td>&mdash;</td></tr>
         <tr><td><strong>Patterns and components</strong></td><td><span class="own own--rt">RT</span> curates</td><td>The starting set comes from regulator screens the services have already delivered.</td><td>Grows through the regulator caseworking calls.</td></tr>
       </tbody>
     </table>

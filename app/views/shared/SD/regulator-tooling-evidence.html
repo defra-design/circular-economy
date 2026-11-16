@@ -358,7 +358,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <div class="stack">
         <div class="tier t-rt">
           <div class="tier__n"><b>Regulator Tooling</b><span>including Case Management</span></div>
-          <div class="tier__d"><strong>The platform.</strong> Case Management behind every service&rsquo;s queues and case pages: allocation, tasks, notes, decisions and audit. The screens RT owns are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</div>
+          <div class="tier__d"><strong>The platform.</strong> Case Management behind every service&rsquo;s queues and case pages: cases, tasks, assignment, notes, decisions and audit. The rules for who gets a case sit in a separate auto-assignment service (future). The screens RT owns are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</div>
         </div>
         <div class="tier t-svc">
           <div class="tier__n"><b>The services</b><span>EPR packaging and batteries · ReEx · DWT · GLW</span></div>
@@ -381,7 +381,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
           <div class="tier__d"><strong>Authoritative sources.</strong> Company details and payment activity, read to check legitimacy and reconcile obligations.</div>
         </div>
       </div>
-      <figcaption>Not owned by anyone yet: <strong>outbound letters</strong>, including rejection letters with appeal rights. Case Management does not send communications; that is a future notifications service.</figcaption>
+      <figcaption>Not owned by anyone yet: <strong>outbound letters</strong>, including rejection letters with appeal rights. Case Management does not send communications; that is a future notifications service. The Case Management overview also places these outside the platform, as separate future services: <strong>compliance intelligence</strong> (cases that don&rsquo;t start with a submission), <strong>auto-approval</strong> and <strong>auto-assignment</strong> rules, and <strong>payments</strong>. The vision&rsquo;s risk and intelligence feature depends on them.</figcaption>
     </figure>
 
     <h2 id="delivery">Getting there: delivery detail</h2>
@@ -412,18 +412,17 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>2. Showing what the regulator saw</h3>
-      <p><strong class="tag tag--grey">Open</strong> Cases hold a pointer to the data, not a copy.</p>
+      <p><strong class="tag tag--yellow">Partly answered</strong> The Case Management overview proposes that data under each submission reference never changes (an update gets a new reference), every decision records the submission version reviewed, and that version can be rebuilt from the service&rsquo;s read API. Not yet agreed by the W&amp;CE architects.</p>
       <ul class="q">
-        <li>How is the version of the data a regulator decided on captured, so the decision can be defended later?</li>
-        <li>If the organisation&rsquo;s details change mid-assessment, what does the regulator see? (Also open in Manage Account.)</li>
+        <li>If the organisation&rsquo;s details from Manage Account change mid-assessment, what does the regulator see, and is that version recorded too? (Also open in Manage Account.)</li>
       </ul>
     </div>
 
     <div class="qgroup">
       <h3>3. Which regulator gets a case</h3>
-      <p><strong class="tag tag--grey">Open</strong> ReEx assigns by site postcode; the new intake by the organisation&rsquo;s regulator.</p>
+      <p><strong class="tag tag--yellow">Partly answered</strong> The Case Management overview has the source system set the nation on each case, and Case Management routes it to that agency&rsquo;s pool. So each service decides the rule. Today ReEx assigns by site postcode; the new intake by the organisation&rsquo;s regulator.</p>
       <ul class="q">
-        <li>What is the rule, and is it the same for every case type?</li>
+        <li>Should services agree one rule, or is it set per case type?</li>
         <li>For an organisation with sites in several nations, who sees the organisation view?</li>
       </ul>
     </div>
