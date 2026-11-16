@@ -19,6 +19,8 @@
       }) }}
       {{ govukButton({ text: "Save" }) }}
     </form>
+
+    <p class="govuk-body">To make them an approved person, the regulator has to approve them first. <a class="govuk-link" href="{{ base }}person/{{ p.id }}/make-approved">Add them as an approved person</a></p>
   </div>
 </div>
 {% endblock %}

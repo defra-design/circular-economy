@@ -22,7 +22,7 @@
 
     <form method="POST" action="{{ base }}add-details" novalidate>
       {% if member.role == "approved" %}
-        <p class="govuk-body"><strong>{{ member.name }}</strong>, {{ member.companiesHouseRole | lower }} at Companies House</p>
+        <p class="govuk-body"><strong>{{ member.name }}</strong>, registered as a {{ member.companiesHouseRole | lower }} on Companies House</p>
       {% else %}
         {{ govukInput({
           label: { text: "First name" },

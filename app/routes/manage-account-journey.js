@@ -324,6 +324,16 @@ module.exports = function (router) {
     res.redirect(base + (role === 'approved' ? 'add-approved' : 'add-details'))
   })
 
+  // Making an existing delegated person or team member an approved person goes through the
+  // same journey as adding one, because the regulator has to approve them. Their email and
+  // telephone number carry over, and they replace the existing entry rather than adding a second.
+  router.get(root + '/person/:id/make-approved', (req, res, next) => {
+    const p = (req.session.data.managePeople || []).find((x) => x.id === req.params.id)
+    if (!p || p.role === 'approved' || p.you) return next()
+    req.session.data.managePending = { role: 'approved', promoteId: p.id, email: p.email, telephone: p.telephone }
+    res.redirect(base + 'add-approved')
+  })
+
   // Officers not already on the account.
   const availableOfficers = (acct) => OFFICERS.filter((o) => !acct.people.some((p) => p.id === o.id))
 
@@ -378,7 +388,7 @@ module.exports = function (router) {
     if (p.role !== 'approved' && !jobTitle) errors.jobTitle = 'Enter their role in the organisation'
     if (!email) errors.email = 'Enter an email address'
     else if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = 'Enter an email address in the correct format, like name@example.com'
-    else if (acct.people.some((x) => x.email.toLowerCase() === email.toLowerCase())) errors.email = 'This person is already on your account'
+    else if (acct.people.some((x) => x.id !== p.promoteId && x.email.toLowerCase() === email.toLowerCase())) errors.email = 'This person is already on your account'
     if (!telephone) errors.telephone = 'Enter their telephone number'
     const needsActingFor = p.role === 'delegate' && acct.approvedPeople.length > 1
     if (needsActingFor && !acct.approvedPeople.some((a) => a.id === actingFor)) errors.actingFor = 'Select who they will act for'
@@ -405,6 +415,7 @@ module.exports = function (router) {
     const d = req.session.data
     const p = pending(req)
     if (!p || !p.email) return res.redirect(base + 'add-role')
+    if (p.promoteId) d.managePeople = d.managePeople.filter((x) => x.id !== p.promoteId)
     d.managePeople.push({
       id: p.officerId || ('p' + Date.now()),
       name: p.role === 'approved' ? (p.name || '') : (p.nameEntered || ''),
