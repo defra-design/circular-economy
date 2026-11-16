@@ -241,7 +241,7 @@ footer a { color:var(--g-blue); }
   <div class="ctrl-group" style="border-right:2px solid #e5e7eb;padding-right:16px;margin-right:12px">
     <div>
       <div style="font-size:14px;font-weight:700;color:var(--g-black);letter-spacing:-0.2px;white-space:nowrap">TO-BE Cross Waste &amp; Circular Economy Regulator Platform</div>
-      <div style="font-size:11px;color:var(--g-grey-3);margin-top:2px;white-space:nowrap">Cross Waste &amp; CE · regulator as primary user · DEFRA Discovery · May 2026 · <span style="background:#1d70b8;color:white;padding:1px 6px;border-radius:2px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;font-size:9px">TO-BE</span></div>
+      <div style="font-size:11px;color:var(--g-grey-3);margin-top:2px;white-space:nowrap">Cross Waste &amp; CE · regulator as primary user · DEFRA Discovery · May 2026, revised November 2026 · <span style="background:#1d70b8;color:white;padding:1px 6px;border-radius:2px;font-weight:700;letter-spacing:0.4px;text-transform:uppercase;font-size:9px">TO-BE</span></div>
     </div>
   </div>
 
@@ -280,7 +280,7 @@ footer a { color:var(--g-blue); }
 <div class="ov">
   <div class="ov-meta">TO-BE Service Blueprint · Cross Waste &amp; Circular Economy Regulator Platform · DEFRA Discovery 2026</div>
   <div class="ov-title">Future regulator platform — cross Waste &amp; Circular Economy</div>
-  <div class="ov-sub">Eight stages of regulator activity across the whole waste &amp; circular economy estate — EPR (Packaging, Batteries, WEEE), ReEx accreditation, Digital Waste Tracking, ABTO/ABE treatment, and adjacent permitting. The platform serves EA, OPSS, SEPA, NRW, NIEA and DEFRA Policy as primary users, with regulated entities (producers, schemes, operators, carriers) as system actors feeding it. Designed to drive the five platform outcomes shown below; mapped to the capability matrix and the unified regulator journey identified in discovery.</div>
+  <div class="ov-sub">Eight stages of regulator activity across the whole waste &amp; circular economy estate — EPR (Packaging, Batteries, WEEE), ReEx accreditation, Digital Waste Tracking, Green List Waste (GLW), ABTO/ABE treatment, and adjacent permitting. The platform serves EA, OPSS, SEPA, NRW, NIEA and DEFRA Policy as primary users, with regulated entities (producers, schemes, operators, carriers) as system actors feeding it. Designed to drive the five platform outcomes shown below; mapped to the capability matrix and the unified regulator journey identified in discovery.</div>
 
   <div class="ov-tiles">
     <button class="ov-tile" style="background:#2c5282" onclick="openStage(1)" title="Open stage 1 in the detailed blueprint"><div class="ov-tile-num">Stage 01</div><div class="ov-tile-name">Rules &amp; guidance</div><div class="ov-tile-desc">Define and publish rules, classifications, guidance.</div></button>
@@ -294,6 +294,17 @@ footer a { color:var(--g-blue); }
   </div>
 
   <p class="ov-cta-row"><button class="ov-cta" onclick="openStage()">Open the detailed blueprint &rarr;</button> <span>or select a stage above to open the blueprint at that stage.</span></p>
+
+  <div class="ov-dcard" style="margin-bottom:14px">
+    <h3>How this maps to the shared layer (November 2026)</h3>
+    <ul>
+      <li><strong>&ldquo;The platform&rdquo; is several owners, not one system.</strong> Regulator Tooling (RT) owns the regulator frame, dashboard, organisation view, shared patterns and the Case Management platform. Each waste service owns its own landing pages, work queues and case pages, built from RT&rsquo;s patterns. Manage Account owns the organisation record that every regime reads from. See <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</li>
+      <li><strong>Queues sit in each service first.</strong> Where this blueprint shows a single queue or workspace across regimes, read it as the target: a case list across services on the RT dashboard, after each service has its own queue on Case Management.</li>
+      <li><strong>Identity.</strong> Regulators sign in once with Microsoft Entra ID. Regulated organisations use Defra ID, and their organisation record comes from Manage Account.</li>
+      <li><strong>Not owned yet:</strong> outbound notices and letters, including rejections with appeal rights. Case Management records decisions but does not send communications.</li>
+      <li><strong>Eight stages, nine stations.</strong> <a href="regulator-tooling-strategy.html">One view for regulators</a> describes the regulator&rsquo;s job as nine stations. They cover the same ground: the vision splits out waste movements and reporting, and this blueprint groups identity, passports and incidents into a cross-cutting stage 8.</li>
+    </ul>
+  </div>
 
   <div class="ov-dcard">
     <h3>Reading this blueprint</h3>
@@ -333,7 +344,7 @@ footer a { color:var(--g-blue); }
       <div class="outcome">
         <div class="outcome-icon">☺</div>
         <div class="outcome-name">Improved user satisfaction</div>
-        <div class="outcome-desc">Easier for producers, schemes, operators and regulators alike. Driven by GOV.UK One Login, API-first submissions, real-time validation, queryable history, tile-based dashboard.</div>
+        <div class="outcome-desc">Easier for producers, schemes, operators and regulators alike. Driven by single sign-on (Defra ID for organisations, Microsoft Entra ID for regulators), API-first submissions, real-time validation, queryable history, tile-based dashboard.</div>
       </div>
       <div class="outcome">
         <div class="outcome-icon">£</div>
@@ -346,10 +357,10 @@ footer a { color:var(--g-blue); }
   <!-- ══ USER RESEARCH VALIDATION ══ -->
   <div class="ur-panel">
     <div class="ur-eyebrow">User research validation</div>
-    <h3>Grounded in regulator UR — 38 evidence items across RPD, ReEx and DWT</h3>
+    <h3>Grounded in research with regulators across RPD, ReEx and DWT</h3>
     <div class="ur-intro">
       <strong>Regulators told us, repeatedly, the same set of problems.</strong>
-      The themes below are the dominant patterns from primary research with regulators, frontline officers, analysts and policy makers. They map directly to the stages and tiles of this blueprint. Full evidence log in <code>insights/regulatorURinsights.md</code>.
+      The themes below are the dominant patterns from primary research with regulators, frontline officers, analysts and policy makers. They map directly to the stages and tiles of this blueprint. The findings are summarised in <a href="regulator-tooling-evidence.html">One view: evidence and open questions</a>.
     </div>
     <div class="ur-themes-grid">
 
@@ -357,8 +368,7 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-name">Unified organisation view</div>
         <div class="ur-theme-quote">"Information is spread across pages and sources… I need to see a complete view of an organisation."</div>
         <div class="ur-theme-meta">
-          <span class="ur-stage-tag">S5</span>Risk &amp; intelligence · Search-for-organisation tile<br>
-          <span class="ur-refs">E-002, E-014, E-027, E-101</span>
+          <span class="ur-stage-tag">S5</span>Organisation view (RT page, a panel from each service) · Search for organisation<br>
         </div>
       </div>
 
@@ -367,7 +377,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"I need access to reporting with up-to-date data so that I can trust that the data reflects reality."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S3</span><span class="ur-stage-tag">S7</span>API-first submissions · embedded analytics · self-serve exports<br>
-          <span class="ur-refs">E-008, E-086, E-099</span>
         </div>
       </div>
 
@@ -375,8 +384,7 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-name">In-service case management</div>
         <div class="ur-theme-quote">"Case progress, issues and decisions are tracked across spreadsheets and ad hoc records."</div>
         <div class="ur-theme-meta">
-          <span class="ur-stage-tag">S2</span><span class="ur-stage-tag">S6</span>Unified investigations workspace · accreditation casework<br>
-          <span class="ur-refs">E-001, E-010, E-013, E-019, E-031</span>
+          <span class="ur-stage-tag">S2</span><span class="ur-stage-tag">S6</span>Case Management · accreditation casework<br>
         </div>
       </div>
 
@@ -385,7 +393,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Anomaly detection depends on offline data analysis rather than embedded service support."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S5</span>Risk profiling · evidence market monitoring<br>
-          <span class="ur-refs">E-009, E-011, E-023, E-033</span>
         </div>
       </div>
 
@@ -394,7 +401,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Submission histories and amendments are difficult to trace across versions."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S3</span><span class="ur-stage-tag">S5</span>Audit trail · resubmission tracker · year-on-year comparison<br>
-          <span class="ur-refs">E-003, E-004, E-005, E-022, E-030, E-100</span>
         </div>
       </div>
 
@@ -403,7 +409,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Legitimacy checks rely on manual lookups across external sources."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S2</span>Companies House integration · operator verification<br>
-          <span class="ur-refs">E-007, E-020, E-032</span>
         </div>
       </div>
 
@@ -412,7 +417,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Inspection and audit records are not maintained in a single structured system."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S6</span>Mobile inspection app · capability #35 (site inspections)<br>
-          <span class="ur-refs">E-018, E-021</span>
         </div>
       </div>
 
@@ -421,7 +425,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Regulators lack access to the producer-facing view needed to investigate user-reported problems."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S3</span>Producer-portal mirror touchpoint<br>
-          <span class="ur-refs">E-101</span>
         </div>
       </div>
 
@@ -430,7 +433,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Performance reporting requires manual compilation from multiple datasets."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S7</span>Reporting tile · custom queries · dashboards by lens<br>
-          <span class="ur-refs">E-012, E-024, E-036, E-087, E-088, E-105</span>
         </div>
       </div>
 
@@ -439,7 +441,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Approved-person rules are unclear, creating confusion about legal responsibility."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S2</span>Delegation workflow · accountability surfacing (new — UR-driven)<br>
-          <span class="ur-refs">E-103</span>
         </div>
       </div>
 
@@ -448,7 +449,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"External users cannot reliably tell whether they have completed key steps, so regulators must provide manual reassurance."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S3</span>Progress confirmation in producer journey (reduces support load)<br>
-          <span class="ur-refs">E-106</span>
         </div>
       </div>
 
@@ -457,7 +457,6 @@ footer a { color:var(--g-blue); }
         <div class="ur-theme-quote">"Waste chain records are not linked end-to-end in one service."</div>
         <div class="ur-theme-meta">
           <span class="ur-stage-tag">S5</span><span class="ur-stage-tag">S7</span>DWT chain-of-custody · cross-regime intelligence<br>
-          <span class="ur-refs">E-025, E-026, E-028, E-034</span>
         </div>
       </div>
 
@@ -523,12 +522,12 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
-      <div class="chip"><span class="act-n">2.1</span>Review and determine producer / scheme / operator registrations — single queue across all regimes</div>
+      <div class="chip"><span class="act-n">2.1</span>Review and determine producer / scheme / operator registrations — in each service&rsquo;s queue on the shared Case Management platform; one case list across regimes is the target</div>
       <div class="chip"><span class="act-n">2.2</span>Assign producer / operator identifier (shared across regimes — no separate BPRN / packaging ID)</div>
       <div class="chip"><span class="act-n">2.3</span>Process accreditation applications (ReEx, ABTO/ABE) — assess methodology, sampling, sites, conditions</div>
       <div class="chip"><span class="act-n">2.4</span>Manage delegation requests in-service — audit trail, time-bound expiry, instant revocation</div>
       <div class="chip"><span class="act-n">2.5</span>Validate carrier / broker / dealer registrations (DWT) and link to permits</div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">2.6</span>Surface approved-person rules, legal accountability and approval arrangements clearly — replace today's confusion about who is legally responsible for what<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-103</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">2.6</span>Surface approved-person rules, legal accountability and approval arrangements clearly — replace today's confusion about who is legally responsible for what<span class="ur-badge ur-new">UR · NEW</span></div>
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
@@ -536,8 +535,8 @@ footer a { color:var(--g-blue); }
       <div class="chip"><span class="act-n">3.2</span>Review automated validation results — cross-regime data quality checks (kg/tonne, Companies House, SIC code, duplicate detection)</div>
       <div class="chip"><span class="act-n">3.3</span>Approve / reject / send back for amendment — full state-machine, no artificial Q1 gate</div>
       <div class="chip"><span class="act-n">3.4</span>Receive and assess annual compliance declarations from producers, schemes, operators</div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.5</span>Detect &amp; prevent conflicting / duplicate scheme submissions for the same producer — replaces today's silent data-quality risk where multiple schemes can submit for one producer<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-102</span></div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.6</span>Surface full submission and amendment history — every original, resubmitted and revised version with what changed and when; auto-flag pending revisions<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-004, E-100</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.5</span>Detect &amp; prevent conflicting / duplicate scheme submissions for the same producer — replaces today's silent data-quality risk where multiple schemes can submit for one producer<span class="ur-badge ur-new">UR · NEW</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">3.6</span>Surface full submission and amendment history — every original, resubmitted and revised version with what changed and when; auto-flag pending revisions<span class="ur-badge ur-new">UR · NEW</span></div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
@@ -553,12 +552,12 @@ footer a { color:var(--g-blue); }
       <div class="chip"><span class="act-n">5.2</span>Receive real-time anomaly alerts — outliers, late submissions, chemistry mix shifts, lead-acid POM/recycled mismatch</div>
       <div class="chip"><span class="act-n">5.3</span>Monitor evidence market activity — PRN/PERN/BEN price patterns, scheme-on-scheme trading, unusual issuance volumes</div>
       <div class="chip"><span class="act-n">5.4</span>Query queryable compliance history — past warnings, enforcement, rejections per entity</div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.5</span>Year-on-year submission comparison built into the service — no more downloading data and stitching together spreadsheets to spot inconsistencies<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-003, E-022, E-030</span></div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.6</span>Facility capacity vs reported activity cross-check — auto-flag where reported tonnages approach or exceed permitted limits<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-034</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.5</span>Year-on-year submission comparison built into the service — no more downloading data and stitching together spreadsheets to spot inconsistencies<span class="ur-badge ur-new">UR · NEW</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px"><span class="act-n">5.6</span>Facility capacity vs reported activity cross-check — auto-flag where reported tonnages approach or exceed permitted limits<span class="ur-badge ur-new">UR · NEW</span></div>
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
-      <div class="chip"><span class="act-n">6.1</span>Open and manage investigation cases — unified workspace across regimes</div>
+      <div class="chip"><span class="act-n">6.1</span>Open and manage investigation cases — on Case Management, linked to the organisation across regimes</div>
       <div class="chip"><span class="act-n">6.2</span>Schedule and record site inspections — mobile app with offline capability; sampling and physical material verification</div>
       <div class="chip"><span class="act-n">6.3</span>Issue enforcement notices (warning, suspension, revocation) — decisions linked to accreditation / registration record</div>
       <div class="chip"><span class="act-n">6.4</span>Refer for prosecution — case file auto-assembled from in-system evidence trail</div>
@@ -574,7 +573,7 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip"><span class="act-n">8.1</span>Administer regulator user accounts and access via GOV.UK One Login</div>
+      <div class="chip"><span class="act-n">8.1</span>Administer regulator user accounts and access via Microsoft Entra ID — staff, teams, nation and roles</div>
       <div class="chip"><span class="act-n">8.2</span>Process take-back scheme / collection-point audits (NEW capability — closes the no-audit gap)</div>
       <div class="chip"><span class="act-n">8.3</span>Process material / substance declarations (chemistry, recyclability, recycled content)</div>
       <div class="chip"><span class="act-n">8.4</span>Manage digital product passport records — battery passport (Feb 2027), ESPR for other categories</div>
@@ -596,11 +595,11 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
-      <div class="chip">Unified approval workspace — single queue spanning all regimes; filterable by regime, status, age</div>
+      <div class="chip">Approval queues in each service, on shared Case Management components; target: a case list across regimes on the RT dashboard, filterable by regime, status, age</div>
       <div class="chip">Companies House lookup integration — automatic verification at registration</div>
       <div class="chip">Delegation workflow — in-service paper-form replacement; signatory journey end-to-end</div>
       <div class="chip">Decision history per organisation — every approval, query, rejection captured</div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Reliable contact update sync — email and phone changes propagate to all relevant records immediately; no manual lookup or bulk chasing<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-104</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Reliable contact update sync — email and phone changes propagate to all relevant records immediately; no manual lookup or bulk chasing<span class="ur-badge ur-new">UR · NEW</span></div>
       <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=epr-packaging">EPR Packaging</a> · <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a> · <a href="mockup/tile-detail.html?tile=reex">ReEx</a> · <a href="mockup/tile-detail.html?tile=dwt">DWT</a></div>
     </div></div>
 
@@ -609,7 +608,7 @@ footer a { color:var(--g-blue); }
       <div class="chip">Real-time validation preview — same checks producer sees, regulator can replay</div>
       <div class="chip">Cross-submission reconciliation view — POM ↔ waste ↔ evidence per period</div>
       <div class="chip">Producer-portal mirror — see what the producer / scheme sees of their own data</div>
-      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Submission progress confirmation for external users — clear feedback that uploads are received and progressing, so regulators don't have to chase or reassure manually<span class="ur-badge ur-new">UR · NEW</span><span class="ur-ref">E-106</span></div>
+      <div class="chip" style="outline:2px solid #5b21b6;outline-offset:-1px">Submission progress confirmation for external users — clear feedback that uploads are received and progressing, so regulators don't have to chase or reassure manually<span class="ur-badge ur-new">UR · NEW</span></div>
       <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> submission queues inside <a href="mockup/tile-detail.html?tile=epr-packaging">EPR Packaging</a>, <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a>, <a href="mockup/tile-detail.html?tile=reex">ReEx</a>, <a href="mockup/tile-detail.html?tile=dwt">DWT</a></div>
     </div></div>
 
@@ -630,9 +629,9 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
-      <div class="chip">Unified investigations workspace — cases span regimes (same operator can breach multiple)</div>
+      <div class="chip">Investigations on Case Management — cases linked through the organisation view (same operator can breach multiple regimes)</div>
       <div class="chip">Mobile inspection app — offline capability, sampling tools, photo evidence, attaches to record</div>
-      <div class="chip">Notice generator — draft → review → sign → serve → publish workflow</div>
+      <div class="chip">Notice generator — draft → review → sign → serve → publish workflow (owner not yet agreed: Case Management does not send communications)</div>
       <div class="chip">Cross-regime case linkage — view all current actions against an organisation</div>
       <div class="chip from-tile"><strong>↳ Dashboard tiles:</strong> <a href="mockup/tile-detail.html?tile=search-organisation">Search for organisation</a> (cross-regime case linkage) · enforcement queues inside <a href="mockup/tile-detail.html?tile=reex">ReEx</a> and <a href="mockup/tile-detail.html?tile=epr-batteries">EPR Batteries</a> (inspections)</div>
     </div></div>
@@ -646,7 +645,7 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip">User &amp; access admin — GOV.UK One Login backbone; role and tier management</div>
+      <div class="chip">User &amp; access admin — Microsoft Entra ID for regulators; role and tier management</div>
       <div class="chip">Battery passport ingestion + lookup API — QR-resolvable</div>
       <div class="chip">CFD / due-diligence attestation workspace — third-party verifier reference linkage</div>
       <div class="chip">Safety incident intake — structured form + fire-authority API; routes to OPSS / DESNZ</div>
@@ -804,6 +803,8 @@ footer a { color:var(--g-blue); }
       <div class="chip"><span class="cap-tag"><a href="capabilities.html">#10</a></span>Accept &amp; validate waste / collection data</div>
       <div class="chip"><span class="cap-tag"><a href="capabilities.html">#11</a></span>Approve / reject quarterly / periodic returns</div>
       <div class="chip"><span class="cap-tag"><a href="capabilities.html">#12</a></span>Process annual compliance declarations</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#38</a></span>Allocate and manage casework — queues, assignment, service-level clocks</div>
+      <div class="chip"><span class="cap-tag"><a href="capabilities.html">#39</a></span>Handle rejections and appeals — notices with appeal rights, routes by nation</div>
     </div></div>
 
     <div class="sw-cell" data-s="4"><div class="chips">
@@ -857,10 +858,10 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="2"><div class="chips">
-      <div class="chip">Shared producer / operator identity across regimes — replaces fragmented BPRN / packaging ID / WEEE ID</div>
+      <div class="chip">One organisation record from Manage Account, shared across regimes — replaces fragmented BPRN / packaging ID / WEEE ID</div>
       <div class="chip">In-service delegation with audit trail — replaces Form LIT 10397 paper + EA Excel tracker</div>
       <div class="chip">Companies House integration at registration — replaces unverified CH refs</div>
-      <div class="chip">Single approval queue across regimes — replaces separate NPWD / EPR / ReEx workflows</div>
+      <div class="chip">Shared Case Management behind every service&rsquo;s queue — replaces separate NPWD / EPR / ReEx workflows</div>
     </div></div>
 
     <div class="sw-cell" data-s="3"><div class="chips">
@@ -885,7 +886,7 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="6"><div class="chips">
-      <div class="chip">Integrated investigations workspace — replaces Nexus / Memex / EA case management / spreadsheet patchwork</div>
+      <div class="chip">Shared Case Management for investigations — replaces Nexus / Memex / EA case management / spreadsheet patchwork</div>
       <div class="chip">In-system inspection records linked to accreditation — replaces offline ABTO / ABE / ReEx site visits</div>
       <div class="chip">Pre-prosecution warning stage for batteries (NEW) — closes the gap vs packaging's Notice of Liability</div>
       <div class="chip">Fit-and-proper-person test for ABTO/ABE renewal — closes the new-entity loophole</div>
@@ -899,11 +900,11 @@ footer a { color:var(--g-blue); }
     </div></div>
 
     <div class="sw-cell" data-s="8"><div class="chips">
-      <div class="chip">GOV.UK One Login — replaces static 6-digit PINs and superuser bottleneck</div>
+      <div class="chip">Single sign-on (Entra ID for regulators, Defra ID for organisations) — replaces static 6-digit PINs and superuser bottleneck</div>
       <div class="chip">Battery passport infrastructure (Feb 2027) — net-new; no current capability</div>
       <div class="chip">CFD + due-diligence + recycled-content data — net-new declaration domain</div>
       <div class="chip">Safety incident routing — replaces no-formal-pathway today; closes cross-body visibility gap</div>
-      <div class="chip">Cross-EPR identity — replaces batteries ≠ packaging ≠ WEEE fragmentation</div>
+      <div class="chip">One organisation record (Manage Account) — replaces batteries ≠ packaging ≠ WEEE fragmentation</div>
     </div></div>
   </div>
 
@@ -911,8 +912,8 @@ footer a { color:var(--g-blue); }
 </section>
 
 <footer>
-  <strong>TO-BE Cross Waste &amp; Circular Economy Regulator Platform Blueprint · DEFRA Discovery · May 2026.</strong>
-  Companion to <a href="capabilities.html">capabilities.html</a> (capability matrix), <a href="service-patterns.html">service-patterns.html</a> (composite patterns) and <a href="../batteries/AS-IS_epr_batteries_blueprint.html">AS-IS batteries blueprint</a> (current-state batteries view). The 8 stages map to the unified regulator journey and the 6 capability groups (guidance &amp; rules · registration &amp; onboarding · data submission &amp; validation · evidence &amp; obligation · registers &amp; publication · oversight &amp; enforcement). Capability lane chips deep-link to the relevant row in <code>capabilities.html</code>. Activities are illustrative TO-BE targets, not formal requirements.
+  <strong>TO-BE Cross Waste &amp; Circular Economy Regulator Platform Blueprint · DEFRA Discovery · May 2026, revised November 2026.</strong>
+  Companion to <a href="regulator-tooling-strategy.html">One view for regulators</a> (the vision), <a href="capabilities.html">capabilities.html</a> (capability matrix), <a href="service-patterns.html">service-patterns.html</a> (composite patterns) and the AS-IS batteries blueprint (current-state batteries view, in the producer responsibility prototype). The 8 stages map to the unified regulator journey and the 6 capability groups (guidance &amp; rules · registration &amp; onboarding · data submission &amp; validation · evidence &amp; obligation · registers &amp; publication · oversight &amp; enforcement). Capability lane chips deep-link to the relevant row in <code>capabilities.html</code>. Activities are illustrative TO-BE targets, not formal requirements.
 </footer>
 
 <script>
