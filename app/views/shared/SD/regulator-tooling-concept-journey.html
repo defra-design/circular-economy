@@ -148,15 +148,6 @@ table.m th{ font-weight:700; }
 .screen input[type=checkbox]{ width:20px; height:20px; }
 .fake-link{ color:#1d70b8; text-decoration:underline; }
 .vh{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.checks{ list-style:none; }
-.checks li{ border:1px solid #b1b4b6; border-left:5px solid #b1b4b6; padding:10px 12px; margin-bottom:8px; font-size:15px; }
-.checks li.done{ border-left-color:#00703c; }
-.checks li.fail{ border-left-color:#d4351c; }
-.ck-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
-.ck{ display:inline-block; font-size:12px; font-weight:700; padding:2px 6px; border:1px solid; }
-.ck.auto{ background:#cce2d8; color:#005a30; } .ck.assist{ background:#bbd4ea; color:#0c2d4a; } .ck.manual{ background:#fff7bf; color:#594d00; }
-.ck-act{ margin-top:8px; }
-.ck-act .m-btn{ font-size:15px; padding:6px 10px; }
 .screen .m-btn:disabled{ opacity:.5; cursor:default; }
 
 /* ---------- overlays ---------- */
@@ -191,7 +182,7 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
   <div class="controls">
     <div><span class="ctl-label" id="route-l">Route</span>
       <div class="toggle" role="group" aria-labelledby="route-l">
-        <button type="button" id="r-search" aria-pressed="true" onclick="setRoute('search')">Search and find</button><button type="button" id="r-cases" aria-pressed="false" onclick="setRoute('cases')">Work through cases</button><button type="button" id="r-checks" aria-pressed="false" onclick="setRoute('checks')">Check an approved person</button>
+        <button type="button" id="r-cases" aria-pressed="true" onclick="setRoute('cases')">Work through cases</button><button type="button" id="r-search" aria-pressed="false" onclick="setRoute('search')">Search and find</button>
       </div>
     </div>
     <div><span class="ctl-label" id="show-l">Show</span>
@@ -329,7 +320,7 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
           <p style="margin-bottom:14px">Choose the work you want to do.</p>
           <div class="tiles" data-pattern="service landing page">
             <div class="tile"><span class="mlink big" style="text-decoration:underline;color:#1d70b8">Manage registrations</span><ul><li><span class="st blue">14 new</span></li><li><span class="st red">2 overdue</span></li></ul></div>
-            <div class="tile"><button type="button" class="mlink big" onclick="goScreen('apqueue')">Approved person requests</button><ul><li><span class="st blue">5 waiting</span></li></ul></div>
+            <div class="tile"><span class="mlink big" style="text-decoration:underline;color:#1d70b8">Approved person requests</span><ul><li><span class="st blue">5 waiting</span></li></ul></div>
             <div class="tile"><span class="mlink big" style="text-decoration:underline;color:#1d70b8">Certificates of compliance</span><ul><li><span class="st blue">8 to review</span></li></ul></div>
             <div class="tile"><button type="button" class="mlink big" onclick="goScreen('queue')">Packaging data submissions</button><ul><li><span class="st blue">3 resubmissions</span></li><li><span class="st red">1 overdue</span></li></ul></div>
             <div class="tile"><span class="mlink big" style="text-decoration:underline;color:#1d70b8">Fees and payments</span><ul><li><span class="st yellow">11 unpaid</span></li></ul></div>
@@ -380,74 +371,7 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
         <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
       </section>
 
-            <!-- 3d APPROVED PERSON QUEUE (service) -->
-      <section class="screen" id="s-apqueue" aria-label="Mock screen: approved person requests" hidden>
-        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
-        <div class="m-nav" data-own="svc" data-own-label="Service navigation · Packaging EPR"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">All services</button></span><span><button type="button" class="mlink" onclick="goScreen('service')">Packaging EPR</button></span><span><b>Approved person requests</b></span></div>
-        <div class="m-body" data-own="svc" data-own-label="Service area · Packaging EPR team">
-          <h2 class="m-h1">Approved person requests</h2>
-          <div data-pattern="queue page">
-            <div class="tabs"><span class="on">Unassigned (3)</span><span>Assigned to me (2)</span><span>Assigned to team (6)</span><span>Completed</span></div>
-            <table class="m"><thead><tr><th>Person</th><th>Organisation</th><th>Checks</th><th>Time</th></tr></thead>
-              <tbody>
-                <tr><td><button type="button" class="mlink" onclick="goScreen('apcase')">Alex Morgan</button></td><td>Example Packaging Ltd</td><td><span class="st green">2 passed</span> <span class="st blue">2 for you</span></td><td>Day 3 of 20</td></tr>
-                <tr><td><span style="color:#1d70b8;text-decoration:underline">Priya Shah</span></td><td>Sample Foods Ltd</td><td><span class="st green">3 passed</span> <span class="st blue">1 for you</span></td><td>Day 1 of 20</td></tr>
-                <tr><td><span style="color:#1d70b8;text-decoration:underline">Chris Evans</span></td><td>Demo Drinks Ltd</td><td><span class="st red">1 failed</span></td><td>Day 6 of 20</td></tr>
-              </tbody></table>
-            <p class="m-cap" style="margin-top:8px">Automatic checks have already run. &ldquo;For you&rdquo; means a check needs a regulator.</p>
-          </div>
-        </div>
-        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
-      </section>
-
-      <!-- 3e APPROVED PERSON CASE (service) -->
-      <section class="screen" id="s-apcase" aria-label="Mock screen: approved person request" hidden>
-        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
-        <div class="m-nav" data-own="svc" data-own-label="Service navigation · Packaging EPR"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">All services</button></span><span><button type="button" class="mlink" onclick="goScreen('service')">Packaging EPR</button></span><span><button type="button" class="mlink" onclick="goScreen('apqueue')">Approved person requests</button></span></div>
-        <div class="m-body" data-own="svc" data-own-label="Case page · Packaging EPR team">
-          <div data-pattern="case summary" class="box" style="margin-bottom:14px">
-            <p class="m-cap">Approved person request APR-2026-0087</p>
-            <h2 class="m-h1" style="margin:2px 0 8px">Alex Morgan</h2>
-            <dl class="dl">
-              <dt>For</dt><dd><button type="button" class="mlink" onclick="goScreen('org')">Example Packaging Ltd</button></dd>
-              <dt>Named by</dt><dd>Sam Patel, during registration</dd>
-              <dt>Status</dt><dd><span class="st blue" id="ap-status">Checks in progress</span></dd>
-              <dt>Time</dt><dd>Day 3 of 20</dd>
-            </dl>
-          </div>
-          <h3 class="m-h2" style="margin-top:0">Checks <span class="m-cap" id="ap-count" style="font-weight:400">2 of 4 complete</span></h3>
-          <ol class="checks" data-pattern="activity checks">
-            <li>
-              <div class="ck-head"><b>Identity is proved</b><span><span class="ck auto">Automatic</span> <span class="st green">Passed</span></span></div>
-              <p>Defra ID: identity verified on 2 November 2026.</p>
-            </li>
-            <li>
-              <div class="ck-head"><b>Belongs to the organisation</b><span><span class="ck auto">Automatic</span> <span class="st green">Passed</span></span></div>
-              <p>Manage Account: member of Example Packaging Ltd since March 2024.</p>
-            </li>
-            <li id="ck3">
-              <div class="ck-head"><b>Holds a senior role</b><span><span class="ck assist">Assisted</span> <span class="st yellow" id="ck3-st">Flagged</span></span></div>
-              <p>Companies House lists <b>Alexandra Morgan</b> as a director. The name is close but does not match exactly.</p>
-              <div class="ck-act" id="ck3-act"><button type="button" class="m-btn" onclick="apCheck(3,'Confirmed by Sam Taylor: same person, full name on Companies House')">Same person</button> <button type="button" class="m-btn sec" onclick="apCheck(3,null)">Not the same person</button></div>
-            </li>
-            <li id="ck4">
-              <div class="ck-head"><b>No relevant convictions or refusals</b><span><span class="ck manual">Manual</span> <span class="st grey" id="ck4-st">To do</span></span></div>
-              <p>No rule yet. Search the enforcement records and record what you found.</p>
-              <div class="ck-act" id="ck4-act"><button type="button" class="m-btn" onclick="apCheck(4,'Recorded by Sam Taylor: enforcement records searched, nothing found')">Nothing found</button> <button type="button" class="m-btn sec" onclick="apCheck(4,null)">Found something</button></div>
-            </li>
-          </ol>
-          <div class="box" style="margin-top:14px" data-pattern="decision panel">
-            <p style="font-weight:700;margin-bottom:8px">Decision</p>
-            <button type="button" class="m-btn" id="ap-approve" disabled onclick="apDecide()">Approve</button>
-            <button type="button" class="m-btn warn" id="ap-refuse" disabled onclick="return false">Refuse</button>
-            <p class="m-cap" style="margin-top:8px" id="ap-hint">You can decide when every check is complete.</p>
-          </div>
-          <button type="button" class="mlink" style="margin-top:12px;font-size:14px" onclick="apReset()">Reset this example</button>
-        </div>
-        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
-      </section>
-
-      <!-- CASE (service) -->
+            <!-- CASE (service) -->
       <section class="screen" id="s-case" aria-label="Mock screen: case page" hidden>
         <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
         <div class="m-nav" data-own="svc" data-own-label="Service navigation · Packaging EPR"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">All services</button></span><span><button type="button" class="mlink" onclick="goScreen('service')">Packaging EPR</button></span><span><button type="button" class="mlink" onclick="goScreen('queue')">Packaging data submissions</button></span></div>
@@ -572,20 +496,6 @@ const SCREENS = {
     needs: ['Manage cases', 'Prioritise'],
     open: ['Case Management has not exposed un-assign yet, and the design depends on it.', '&ldquo;Assigned to team&rdquo; needs team membership in Entra ID from the first release.', 'When a resubmission arrives, does the first submission close? That is the service&rsquo;s intake rule.']
   },
-  apqueue: {
-    title: 'Approved person requests', owner: 'svc', url: 'regulators.defra.example/packaging/approved-persons',
-    what: 'The queue for one kind of work. The automatic checks have already run before a regulator opens anything, so the queue can show what is left for a person to do.',
-    points: ['&ldquo;2 passed, 2 for you&rdquo; comes from the checks pattern, not from this service', 'A failed automatic check can go to the top of the queue'],
-    needs: ['Prioritise', 'Manage cases'],
-    open: ['Should requests where every check passes automatically still wait for a regulator? Approving a whole task automatically would be a separate rules service, not Case Management.']
-  },
-  apcase: {
-    title: 'Checking an approved person', owner: 'svc', url: 'regulators.defra.example/packaging/approved-persons/APR-2026-0087',
-    what: 'One task, four activities, three kinds of check. Each check uses whatever data is available: try confirming the flagged check and recording the manual one, then approve.',
-    points: ['<b>Automatic:</b> trusted data and a rule decide; the regulator sees the outcome and its source', '<b>Assisted:</b> a rule can only flag; the regulator confirms or overrides, and that is recorded', '<b>Manual:</b> no rule or no data; the regulator checks and records what they found', 'Rules decide activities; the regulator decides the task'],
-    needs: ['Manage cases and record decisions', 'Check an organisation is legitimate'],
-    open: ['A check can move from manual to automatic when a rule and the data arrive, without changing the task. Who owns those rules: the service or policy?', 'Is &ldquo;assisted&rdquo; a type of its own, or an automatic check that falls back to manual?']
-  },
   case: {
     title: 'The case page', owner: 'svc', url: 'regulators.defra.example/packaging/cases/PKG-2026-0412',
     what: 'Wholly the service&rsquo;s page. The service builds it from Regulator Tooling&rsquo;s case components and calls Case Management&rsquo;s API, inside Regulator Tooling&rsquo;s frame.',
@@ -595,11 +505,10 @@ const SCREENS = {
   }
 };
 const ROUTES = {
-  search: { steps: ['signin', 'dashboard', 'search', 'org', 'case'], handoverBefore: 'case' },
   cases:  { steps: ['signin', 'dashboard', 'service', 'queue', 'case', 'org'], handoverBefore: 'service' },
-  checks: { steps: ['signin', 'dashboard', 'service', 'apqueue', 'apcase'], handoverBefore: 'service' }
+  search: { steps: ['signin', 'dashboard', 'search', 'org', 'case'], handoverBefore: 'case' }
 };
-let route = 'search', idx = 0, current = 'signin';
+let route = 'cases', idx = 0, current = 'signin';
 
 function renderSteps() {
   const r = ROUTES[route], ol = document.getElementById('steps');
@@ -667,35 +576,6 @@ function qAssign(to) {
   document.getElementById('q-me-n').textContent = document.querySelectorAll('#q-me-body tr').length;
   document.getElementById('q-all').checked = false; qCount();
   msg.textContent = rows.length + (rows.length === 1 ? ' case' : ' cases') + ' assigned to ' + who + '. Case Management records who assigned it and when.';
-}
-function apCheck(n, note) {
-  const li = document.getElementById('ck' + n), st = document.getElementById('ck' + n + '-st'), act = document.getElementById('ck' + n + '-act');
-  if (note) { st.className = 'st green'; st.textContent = n === 3 ? 'Confirmed' : 'Passed'; li.className = 'done'; act.innerHTML = '<p class="m-cap">' + note + '</p>'; }
-  else { st.className = 'st red'; st.textContent = 'Failed'; li.className = 'fail'; act.innerHTML = '<p class="m-cap">Recorded by Sam Taylor, with a reason. The request can now only be refused.</p>'; }
-  apUpdate();
-}
-function apUpdate() {
-  const done = document.querySelectorAll('#s-apcase .checks li.done').length + 2, failed = document.querySelectorAll('#s-apcase .checks li.fail').length;
-  document.getElementById('ap-count').textContent = (done + failed) + ' of 4 complete';
-  const complete = done + failed === 4;
-  document.getElementById('ap-approve').disabled = !complete || failed > 0;
-  document.getElementById('ap-refuse').disabled = !complete;
-  document.getElementById('ap-hint').textContent = !complete ? 'You can decide when every check is complete.' : (failed ? 'A check failed. Refusing adds the appeal-rights text.' : 'Every check is complete. The decision and each check outcome go into the audit.');
-  const s = document.getElementById('ap-status'); s.textContent = complete ? 'Ready for a decision' : 'Checks in progress';
-}
-function apDecide() {
-  const s = document.getElementById('ap-status'); s.className = 'st green'; s.textContent = 'Approved';
-  document.getElementById('ap-approve').disabled = true; document.getElementById('ap-refuse').disabled = true;
-  document.getElementById('ap-hint').textContent = 'Approved. Manage Account records Alex Morgan as the approved person, and the outbox tells the other services.';
-}
-function apReset() {
-  [3, 4].forEach(n => { document.getElementById('ck' + n).className = ''; });
-  document.getElementById('ck3-st').className = 'st yellow'; document.getElementById('ck3-st').textContent = 'Flagged';
-  document.getElementById('ck4-st').className = 'st grey'; document.getElementById('ck4-st').textContent = 'To do';
-  document.getElementById('ck3-act').innerHTML = '<button type="button" class="m-btn" onclick="apCheck(3,\'Confirmed by Sam Taylor: same person, full name on Companies House\')">Same person</button> <button type="button" class="m-btn sec" onclick="apCheck(3,null)">Not the same person</button>';
-  document.getElementById('ck4-act').innerHTML = '<button type="button" class="m-btn" onclick="apCheck(4,\'Recorded by Sam Taylor: enforcement records searched, nothing found\')">Nothing found</button> <button type="button" class="m-btn sec" onclick="apCheck(4,null)">Found something</button>';
-  document.getElementById('ap-status').className = 'st blue';
-  apUpdate();
 }
 function goScreen(id) {
   if (ROUTES[route].steps.indexOf(id) < 0) {
