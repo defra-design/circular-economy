@@ -94,6 +94,7 @@ app/views/**
 !app/views/shared/SD/regulator-tooling-strategy.html
 !app/views/shared/SD/regulator-caseworking-ownership.html
 !app/views/shared/SD/regulator-tooling-evidence.html
+!app/views/shared/SD/regulator-tooling-concept-journey.html
 
 # Screenshots the artefacts embed. These are artefact assets, not research,
 # which is why they live in screens/ rather than insights/screens/.

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulator Tooling concept journey</title>
+<style>
+:root{
+  --ink:#0b0c0c; --bg:#fff; --panel:#f3f2f1; --line:#b1b4b6; --muted:#505a5f;
+  --blue:#1d70b8; --link:#1d70b8; --focus:#ffdd00;
+  --rt:#4c2c92; --rt-bg:#dbd5e9; --rt-ink:#3d2375;
+  --svc:#00625e; --svc-bg:#d2ebe9; --svc-ink:#00504d;
+  --pat:#b54d00; --pat-bg:#fde6d4; --pat-ink:#6e2f00;
+  --font:'GDS Transport',arial,helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#f3f2f1; --bg:#141414; --panel:#1f2022; --line:#5c6166; --muted:#b9bfc4;
+    --link:#8ab8e6; --rt:#b7a3e6; --rt-bg:#2e2547; --rt-ink:#d8ccf5;
+    --svc:#5fc9c0; --svc-bg:#163634; --svc-ink:#b5e7e2;
+    --pat:#f0a265; --pat-bg:#3d2a1a; --pat-ink:#f8cfaa;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#f3f2f1; --bg:#141414; --panel:#1f2022; --line:#5c6166; --muted:#b9bfc4;
+  --link:#8ab8e6; --rt:#b7a3e6; --rt-bg:#2e2547; --rt-ink:#d8ccf5;
+  --svc:#5fc9c0; --svc-bg:#163634; --svc-ink:#b5e7e2;
+  --pat:#f0a265; --pat-bg:#3d2a1a; --pat-ink:#f8cfaa;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:var(--font); background:var(--bg); color:var(--ink); font-size:17px; line-height:1.4; }
+a{ color:var(--link); }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:0; box-shadow:0 0 0 6px var(--ink); }
+.wrap{ max-width:1280px; margin:0 auto; padding:0 16px; }
+
+/* page header */
+.top{ background:#0b0c0c; color:#fff; border-bottom:8px solid var(--blue); padding:12px 0; }
+.top .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+.top b{ font-size:20px; }
+.top a{ color:#fff; font-size:15px; }
+.banner{ border-bottom:1px solid var(--line); padding:10px 0; font-size:15px; color:var(--muted); }
+.tag{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; margin-right:6px; background:var(--panel); color:var(--ink); border:1px solid var(--line); }
+h1{ font-size:34px; line-height:1.15; margin:24px 0 8px; }
+.lede{ font-size:19px; max-width:52em; margin-bottom:18px; }
+
+/* controls */
+.controls{ display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.ctl-label{ font-size:14px; font-weight:700; color:var(--muted); margin-right:6px; }
+.toggle{ display:inline-flex; flex-wrap:wrap; }
+.toggle button, .btn{ font:inherit; font-size:15px; border:2px solid var(--ink); background:var(--bg); color:var(--ink); padding:6px 12px; cursor:pointer; margin:0 -2px 0 0; }
+.toggle button[aria-pressed="true"]{ background:var(--ink); color:var(--bg); }
+.chip{ font:inherit; font-size:15px; border:2px solid var(--ink); background:var(--bg); color:var(--ink); padding:6px 12px; cursor:pointer; }
+.chip[aria-pressed="true"]{ background:var(--ink); color:var(--bg); }
+.chip[aria-pressed="true"]::before{ content:"✓ "; }
+
+/* step strip */
+.steps{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; align-items:stretch; }
+.steps li{ display:flex; align-items:center; gap:6px; }
+.steps button{ font:inherit; font-size:15px; text-align:left; border:2px solid var(--line); background:var(--bg); color:var(--ink); padding:6px 10px; cursor:pointer; min-height:44px; }
+.steps button[aria-current="step"]{ border-color:var(--ink); background:var(--panel); font-weight:700; }
+.steps .n{ display:inline-block; min-width:1.6em; font-weight:700; }
+.steps .own{ display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.steps .own.rt{ color:var(--rt); } .steps .own.svc{ color:var(--svc); }
+.hand{ font-size:13px; font-weight:700; color:var(--svc); border:2px dashed var(--svc); padding:4px 8px; }
+
+/* layout */
+.stage{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; margin:20px 0 32px; align-items:start; }
+@media (max-width:980px){ .stage{ grid-template-columns:1fr; } }
+
+/* annotation */
+.note{ border-left:6px solid var(--line); padding:4px 0 4px 16px; }
+.note.rt{ border-color:var(--rt); } .note.svc{ border-color:var(--svc); }
+.note h2{ font-size:22px; line-height:1.2; margin:6px 0 10px; }
+.note h3{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:16px 0 4px; }
+.note p, .note li{ font-size:16px; }
+.note ul{ padding-left:20px; }
+.owner{ display:inline-block; font-size:14px; font-weight:700; padding:3px 8px; }
+.owner.rt{ background:var(--rt-bg); color:var(--rt-ink); } .owner.svc{ background:var(--svc-bg); color:var(--svc-ink); }
+.open{ background:var(--panel); padding:10px 12px; margin-top:12px; font-size:15px; }
+.open b{ display:block; margin-bottom:2px; }
+.nav{ display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; }
+.btn.primary{ background:#00703c; border-color:#00703c; color:#fff; box-shadow:0 2px 0 #002d18; }
+.btn:disabled{ opacity:.45; cursor:default; }
+
+/* ---------- the mock screen: always a light GOV.UK-style page ---------- */
+.device{ border:2px solid var(--line); background:#dee0e2; padding:10px; }
+.device-bar{ display:flex; gap:6px; align-items:center; margin-bottom:8px; font-size:13px; color:#383f43; }
+.device-bar i{ width:10px; height:10px; border-radius:50%; background:#b1b4b6; display:inline-block; }
+.device-bar span{ background:#fff; border:1px solid #b1b4b6; padding:2px 10px; margin-left:8px; flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.screen{ background:#fff; color:#0b0c0c; min-height:560px; font-size:16px; }
+.screen a{ color:#1d70b8; }
+.screen[hidden]{ display:none; }
+.m-head{ background:#0b0c0c; color:#fff; border-bottom:6px solid #1d70b8; padding:10px 16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; }
+.m-head b{ font-size:17px; }
+.m-head small{ font-size:14px; }
+.m-head a{ color:#fff; }
+.m-nav{ background:#f3f2f1; border-bottom:1px solid #b1b4b6; padding:6px 16px; font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }
+.m-body{ padding:18px 16px 24px; }
+.m-foot{ border-top:1px solid #b1b4b6; background:#f3f2f1; padding:10px 16px; font-size:13px; color:#505a5f; }
+.m-h1{ font-size:26px; line-height:1.2; margin:4px 0 14px; }
+.m-h2{ font-size:19px; margin:18px 0 8px; }
+.m-cap{ font-size:15px; color:#505a5f; }
+.m-btn{ display:inline-block; font:inherit; font-size:16px; background:#00703c; color:#fff; border:0; box-shadow:0 2px 0 #002d18; padding:8px 14px; cursor:pointer; text-decoration:none; }
+.m-btn.sec{ background:#f3f2f1; color:#0b0c0c; box-shadow:0 2px 0 #929191; }
+.m-btn.warn{ background:#d4351c; box-shadow:0 2px 0 #55150b; }
+.screen .m-btn{ color:#fff; } .screen .m-btn.sec{ color:#0b0c0c; }
+.m-input{ display:flex; gap:0; max-width:520px; }
+.m-input span{ flex:1; border:2px solid #0b0c0c; padding:6px 8px; font-size:16px; }
+.m-input .m-btn{ box-shadow:none; }
+.tiles{ display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+.tile{ border:1px solid #b1b4b6; border-top:5px solid #1d70b8; padding:10px 12px; background:#fff; }
+.tile a{ font-weight:700; font-size:17px; }
+.tile ul{ list-style:none; margin-top:6px; font-size:14px; }
+.tile.later{ border-top-color:#b1b4b6; color:#505a5f; }
+.st{ display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding:2px 6px; }
+.st.blue{ background:#bbd4ea; color:#0c2d4a; } .st.green{ background:#cce2d8; color:#005a30; }
+.st.yellow{ background:#fff7bf; color:#594d00; } .st.red{ background:#f4cdc6; color:#2a0b06; } .st.grey{ background:#e5e6e7; color:#0b0c0c; }
+table.m{ width:100%; border-collapse:collapse; font-size:15px; }
+table.m th, table.m td{ text-align:left; padding:7px 8px 7px 0; border-bottom:1px solid #b1b4b6; vertical-align:top; }
+table.m th{ font-weight:700; }
+.split{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+.box{ border:1px solid #b1b4b6; padding:12px; }
+.dl{ display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; font-size:15px; }
+.dl dt{ font-weight:700; }
+.tabs{ display:flex; gap:4px; border-bottom:1px solid #b1b4b6; margin-bottom:10px; font-size:15px; flex-wrap:wrap; }
+.tabs span{ padding:6px 12px; border:1px solid transparent; }
+.tabs span.on{ border-color:#b1b4b6; border-bottom-color:#fff; margin-bottom:-1px; background:#fff; font-weight:700; }
+.tasks{ list-style:none; font-size:15px; }
+.tasks li{ display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid #b1b4b6; padding:7px 0; }
+.timeline{ list-style:none; border-left:3px solid #1d70b8; padding-left:12px; font-size:14px; }
+.timeline li{ margin-bottom:8px; }
+.target{ border:2px dashed #505a5f; padding:12px; margin-top:16px; }
+.signin{ max-width:440px; margin:40px auto; border:1px solid #b1b4b6; padding:24px; }
+.signin .ms{ display:flex; align-items:center; gap:10px; border:1px solid #8a8886; padding:10px 12px; margin:16px 0 8px; font-size:16px; background:#fff; cursor:pointer; width:100%; font-family:inherit; }
+.signin .ms i{ display:grid; grid-template-columns:8px 8px; gap:2px; }
+.signin .ms i b{ width:8px; height:8px; display:block; }
+.field{ margin-bottom:16px; }
+.field label{ display:block; font-weight:700; margin-bottom:4px; }
+.m-hint{ display:block; color:#505a5f; font-size:15px; margin-bottom:4px; }
+.field input{ font:inherit; font-size:16px; width:100%; border:2px solid #0b0c0c; padding:6px 8px; background:#fff; color:#0b0c0c; }
+.mlink{ background:none; border:0; padding:0; font:inherit; color:#1d70b8; text-decoration:underline; cursor:pointer; text-align:left; }
+.mlink.big{ font-weight:700; font-size:17px; }
+
+/* ---------- overlays ---------- */
+[data-own], [data-pattern]{ position:relative; }
+body.show-own [data-own]{ outline:3px solid var(--o); outline-offset:-3px; }
+body.show-own [data-own]::before{ content:attr(data-own-label); position:absolute; right:0; top:0; z-index:2; background:var(--o); color:#fff; font:700 12px/1.2 var(--font); padding:3px 7px; letter-spacing:.02em; }
+[data-own="rt"]{ --o:#4c2c92; } [data-own="svc"]{ --o:#00625e; }
+body.show-pat [data-pattern]{ outline:2px dashed #b54d00; outline-offset:2px; }
+body.show-pat [data-pattern]::after{ content:"Pattern: " attr(data-pattern); position:absolute; left:0; bottom:100%; z-index:3; background:#fde6d4; color:#6e2f00; border:1px solid #b54d00; font:700 11px/1.2 var(--font); padding:2px 6px; white-space:nowrap; }
+.legend{ display:flex; flex-wrap:wrap; gap:8px 18px; font-size:14px; margin-top:10px; }
+.legend span{ display:inline-flex; align-items:center; gap:6px; }
+.sw{ width:16px; height:16px; display:inline-block; }
+.sw.rt{ background:#4c2c92; } .sw.svc{ background:#00625e; } .sw.pat{ border:2px dashed #b54d00; background:#fde6d4; }
+
+.below{ border-top:1px solid var(--line); padding:20px 0 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+.below h2{ font-size:20px; margin-bottom:8px; }
+.below li, .below p{ font-size:16px; margin-bottom:6px; }
+.below ul{ padding-left:20px; }
+footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body class="show-own">
+
+<header class="top"><div class="wrap"><b>Defra | Waste &amp; Circular Economy</b><a href="../../">Back to the index</a></div></header>
+<div class="banner"><div class="wrap"><span class="tag">Concept</span> A simplified concept to explore with the team. Not a prototype, and not agreed.</div></div>
+
+<main class="wrap">
+  <span class="tag" style="margin-top:20px">Regulator Tooling</span>
+  <h1>Regulator Tooling: a concept journey</h1>
+  <p class="lede">One regulator, signing in once and finding their way to a case. It shows the two routes in from <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>, and where Regulator Tooling hands over to a waste service. The screens are sketches at the level of the idea, not the design.</p>
+
+  <div class="controls">
+    <div><span class="ctl-label" id="route-l">Route</span>
+      <div class="toggle" role="group" aria-labelledby="route-l">
+        <button type="button" id="r-search" aria-pressed="true" onclick="setRoute('search')">Search and find</button><button type="button" id="r-cases" aria-pressed="false" onclick="setRoute('cases')">Work through cases</button>
+      </div>
+    </div>
+    <div><span class="ctl-label" id="show-l">Show</span>
+      <button type="button" class="chip" id="t-own" aria-pressed="true" onclick="toggle('own')">Who owns what</button>
+      <button type="button" class="chip" id="t-pat" aria-pressed="false" onclick="toggle('pat')">Shared patterns</button>
+    </div>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw rt"></i> Regulator Tooling owns</span>
+    <span><i class="sw svc"></i> The waste service owns</span>
+    <span><i class="sw pat"></i> A pattern Regulator Tooling curates for reuse</span>
+  </div>
+
+  <nav aria-label="Steps in this route"><ol class="steps" id="steps"></ol></nav>
+
+  <div class="stage">
+    <div class="device">
+      <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i><span id="url"></span></div>
+
+      <!-- 1 SIGN IN -->
+      <section class="screen" id="s-signin" aria-label="Mock screen: sign in" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b></div>
+        <div class="m-body">
+          <div class="signin" data-own="rt" data-own-label="Sign-in · RT">
+            <h2 class="m-h1">Sign in</h2>
+            <p>You only need to sign in once for every waste service.</p>
+            <div class="field"><label for="m-email">Email address</label><span class="m-hint">Use your Environment Agency, NRW, SEPA or NIEA email</span><input id="m-email" type="email" value="sam.taylor@example.gov.uk" readonly></div>
+            <div class="field"><label for="m-pass">Password</label><input id="m-pass" type="password" value="password123" readonly></div>
+            <button type="button" class="m-btn" onclick="go(1)">Sign in</button>
+            <p style="margin-top:14px"><a href="#" onclick="return false">I have forgotten my password</a></p>
+          </div>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+
+      <!-- 2 DASHBOARD -->
+      <section class="screen" id="s-dashboard" aria-label="Mock screen: regulator dashboard" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
+        <div class="m-nav" data-own="rt" data-own-label="Global frame · RT"><span><b>Home</b></span><span>Organisations</span><span>Help</span></div>
+        <div class="m-body" data-own="rt" data-own-label="Regulator dashboard · RT">
+          <h2 class="m-h1">Your services</h2>
+          <div class="box" data-pattern="search entry point" style="margin-bottom:18px">
+            <p style="font-weight:700;margin-bottom:6px">Find an organisation or a case</p>
+            <div class="m-input"><span>Name, company number or case reference</span><button type="button" class="m-btn" onclick="goScreen('search')">Search</button></div>
+          </div>
+          <div class="tiles">
+            <div class="tile" data-pattern="service tile"><button type="button" class="mlink big" onclick="goScreen('queue')">Packaging EPR</button><ul><li><span class="st blue">14 new</span></li><li><span class="st red">3 overdue</span></li></ul></div>
+            <div class="tile"><span class="mlink big" style="text-decoration:none;color:#1d70b8">Reprocessors and exporters</span><ul><li><span class="st blue">6 new</span></li><li><span class="st red">1 overdue</span></li></ul></div>
+            <div class="tile"><span class="mlink big" style="text-decoration:none;color:#1d70b8">Digital waste tracking</span><ul><li><span class="st yellow">9 missing returns</span></li></ul></div>
+            <div class="tile"><span class="mlink big" style="text-decoration:none;color:#1d70b8">Green List Waste</span><ul><li><span class="st blue">2 new</span></li></ul></div>
+            <div class="tile later"><span style="font-weight:700">Batteries EPR</span><ul><li>Joining later</li></ul></div>
+          </div>
+          <div class="target">
+            <p><span class="st grey">Target, not MVP</span> <b>Your cases across services</b></p>
+            <table class="m" style="margin-top:8px"><thead><tr><th>Case</th><th>Service</th><th>Due</th></tr></thead>
+            <tbody><tr><td>Packaging data resubmission</td><td>Packaging EPR</td><td>Day 12 of 84</td></tr><tr><td>Reaccreditation query</td><td>ReEx</td><td>Clock paused</td></tr></tbody></table>
+            <p class="m-cap" style="margin-top:6px">Mainly for devolved regulators, whose small teams work across every service.</p>
+          </div>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+
+      <!-- 3a SEARCH -->
+      <section class="screen" id="s-search" aria-label="Mock screen: search results" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
+        <div class="m-nav" data-own="rt" data-own-label="Global frame · RT"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">Home</button></span><span><b>Organisations</b></span><span>Help</span></div>
+        <div class="m-body" data-own="rt" data-own-label="Search · RT">
+          <h2 class="m-h1">Results for &lsquo;Example Packaging&rsquo;</h2>
+          <p class="m-cap">Showing Environment Agency results only.</p>
+          <h3 class="m-h2">Organisations (2)</h3>
+          <table class="m" data-pattern="results list"><thead><tr><th>Organisation</th><th>Company number</th><th>Services</th></tr></thead>
+            <tbody>
+              <tr><td><button type="button" class="mlink" onclick="goScreen('org')">Example Packaging Ltd</button></td><td>12345678</td><td>Packaging EPR, ReEx</td></tr>
+              <tr><td><span style="color:#1d70b8;text-decoration:underline">Example Packaging Group Ltd</span></td><td>87654321</td><td>Packaging EPR</td></tr>
+            </tbody></table>
+          <h3 class="m-h2">Cases (1)</h3>
+          <table class="m"><thead><tr><th>Case</th><th>Organisation</th><th>Status</th></tr></thead>
+            <tbody><tr><td><button type="button" class="mlink" onclick="goScreen('case')">PKG-2026-0412 Packaging data resubmission</button></td><td>Example Packaging Ltd</td><td><span class="st blue">In review</span></td></tr></tbody></table>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+
+      <!-- 4a ORGANISATION VIEW -->
+      <section class="screen" id="s-org" aria-label="Mock screen: organisation view" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
+        <div class="m-nav" data-own="rt" data-own-label="Global frame · RT"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">Home</button></span><span><b>Organisations</b></span><span>Help</span></div>
+        <div class="m-body" data-own="rt" data-own-label="Organisation view · RT">
+          <p class="m-cap">Organisation</p>
+          <h2 class="m-h1" style="margin-top:0">Example Packaging Ltd</h2>
+          <div class="split">
+            <div class="box" data-pattern="organisation summary">
+              <dl class="dl">
+                <dt>Company number</dt><dd>12345678</dd>
+                <dt>Registered address</dt><dd>1 Example Street, Exampletown, EX1 2MP</dd>
+                <dt>Companies House</dt><dd><span class="st green">Checked today</span></dd>
+                <dt>Compliance scheme</dt><dd>Example Compliance Scheme</dd>
+              </dl>
+              <p class="m-cap" style="margin-top:8px">From the Manage Account organisation record.</p>
+            </div>
+            <div class="box" data-pattern="risk indicator">
+              <p style="font-weight:700">Risk indicator</p>
+              <p style="margin:4px 0"><span class="st yellow">Medium</span></p>
+              <p class="m-cap">Packaging tonnage down 40% on last year. A simple, explainable rule.</p>
+            </div>
+          </div>
+          <h3 class="m-h2">Services this organisation holds</h3>
+          <div class="split">
+            <div class="box" data-own="svc" data-own-label="Panel · Packaging EPR team" data-pattern="organisation panel">
+              <p style="font-weight:700">Packaging EPR</p>
+              <table class="m" style="margin-top:6px"><tbody>
+                <tr><td>Registration 2026</td><td><span class="st green">Approved</span></td></tr>
+                <tr><td><button type="button" class="mlink" onclick="goScreen('case')">Packaging data resubmission</button></td><td><span class="st blue">In review</span> day 12 of 84</td></tr>
+                <tr><td>Fee</td><td><span class="st red">Unpaid 21 days</span></td></tr>
+              </tbody></table>
+            </div>
+            <div class="box" data-own="svc" data-own-label="Panel · ReEx team" data-pattern="organisation panel">
+              <p style="font-weight:700">Reprocessors and exporters</p>
+              <table class="m" style="margin-top:6px"><tbody>
+                <tr><td>Reaccreditation</td><td><span class="st yellow">Queried</span></td></tr>
+                <tr><td>Site inspection</td><td>Due March 2027</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+
+      <!-- 3b WORK QUEUE (service) -->
+      <section class="screen" id="s-queue" aria-label="Mock screen: Packaging EPR work queue" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
+        <div class="m-nav" data-own="svc" data-own-label="Service navigation · Packaging EPR"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">All services</button></span><span><b>Packaging EPR</b></span><span>Registrations</span><span>Packaging data</span><span>Fees</span></div>
+        <div class="m-body" data-own="svc" data-own-label="Service area · Packaging EPR team">
+          <h2 class="m-h1">Packaging EPR work</h2>
+          <div data-pattern="queue page">
+            <div class="tabs"><span class="on">Unassigned (14)</span><span>Assigned to me (5)</span><span>Overdue (3)</span></div>
+            <table class="m"><thead><tr><th>Case</th><th>Organisation</th><th>Status</th><th>Time</th></tr></thead>
+              <tbody>
+                <tr><td><button type="button" class="mlink" onclick="goScreen('case')">Packaging data resubmission</button></td><td>Example Packaging Ltd</td><td><span class="st blue" data-pattern="status tag">In review</span></td><td data-pattern="service-level clock">Day 12 of 84</td></tr>
+                <tr><td><span style="color:#1d70b8;text-decoration:underline">Producer registration</span></td><td>Sample Foods Ltd</td><td><span class="st grey">New</span></td><td>Day 2 of 84</td></tr>
+                <tr><td><span style="color:#1d70b8;text-decoration:underline">Fee query</span></td><td>Demo Drinks Ltd</td><td><span class="st red">Overdue</span></td><td>Day 90 of 84</td></tr>
+              </tbody></table>
+          </div>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+
+      <!-- CASE (service) -->
+      <section class="screen" id="s-case" aria-label="Mock screen: case page" hidden>
+        <div class="m-head" data-own="rt" data-own-label="Global frame · RT"><b>Waste and Circular Economy: regulators</b><small>Sam Taylor · Environment Agency · <a href="#" onclick="return false">Sign out</a></small></div>
+        <div class="m-nav" data-own="svc" data-own-label="Service navigation · Packaging EPR"><span><button type="button" class="mlink" onclick="goScreen('dashboard')">All services</button></span><span><button type="button" class="mlink" onclick="goScreen('queue')">Packaging EPR work</button></span></div>
+        <div class="m-body" data-own="svc" data-own-label="Case page · Packaging EPR team">
+          <div data-pattern="case summary" class="box" style="margin-bottom:14px">
+            <p class="m-cap">Case PKG-2026-0412</p>
+            <h2 class="m-h1" style="margin:2px 0 8px">Packaging data resubmission</h2>
+            <dl class="dl">
+              <dt>Organisation</dt><dd><button type="button" class="mlink" onclick="goScreen('org')">Example Packaging Ltd</button></dd>
+              <dt>Status</dt><dd><span class="st blue">In review</span></dd>
+              <dt>Time</dt><dd>Day 12 of 84</dd>
+              <dt>Assigned to</dt><dd>Sam Taylor</dd>
+            </dl>
+          </div>
+          <div class="split">
+            <div>
+              <h3 class="m-h2" style="margin-top:0">Tasks</h3>
+              <ul class="tasks" data-pattern="task list">
+                <li><span>Check against last year&rsquo;s data</span><span class="st green">Done</span></li>
+                <li><span>Review the tonnage anomaly</span><span class="st blue">In progress</span></li>
+                <li><span>Record a decision</span><span class="st grey">Not started</span></li>
+              </ul>
+              <div class="box" style="margin-top:14px" data-pattern="decision panel">
+                <p style="font-weight:700;margin-bottom:8px">Decision</p>
+                <button type="button" class="m-btn" onclick="return false">Accept</button>
+                <button type="button" class="m-btn warn" onclick="return false">Reject</button>
+                <p class="m-cap" style="margin-top:8px">A rejection adds the appeal-rights text and records the version that was reviewed.</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="m-h2" style="margin-top:0">History</h3>
+              <ul class="timeline" data-pattern="audit timeline">
+                <li><b>Today</b> Sam Taylor opened the anomaly task</li>
+                <li><b>3 days ago</b> Risk rule raised: tonnage down 40%</li>
+                <li><b>12 days ago</b> Resubmission received, version 2</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="m-foot" data-own="rt" data-own-label="Global frame · RT">Accessibility · Cookies · Privacy</div>
+      </section>
+    </div>
+
+    <aside class="note" id="note" aria-live="polite"></aside>
+  </div>
+</main>
+
+<div class="wrap">
+  <section class="below" aria-label="About this concept">
+    <div>
+      <h2>What the concept leaves out</h2>
+      <ul>
+        <li>Risk and intelligence beyond one simple indicator</li>
+        <li>Reporting and the service dashboards&rsquo; detail</li>
+        <li>Inside a service beyond one queue and one case: landing pages and deeper levels are the service&rsquo;s choice</li>
+        <li>Notices, letters and payments</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions it is meant to provoke</h2>
+      <ul>
+        <li>Does the handover feel seamless, with the same frame and no second sign-in?</li>
+        <li>Is search on the dashboard enough, or do regulators expect it in the header?</li>
+        <li>Is the organisation view where a regulator would start, or the queue?</li>
+        <li>Which panels would each service put on the organisation view?</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Related</h2>
+      <ul>
+        <li><a href="regulator-tooling-strategy.html">One view for regulators</a> (the vision)</li>
+        <li><a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a></li>
+        <li><a href="regulator-tooling-evidence.html">One view: evidence and open questions</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">Regulator Tooling · concept journey · November 2026. A sketch to explore the idea, not a design or a prototype. All organisations and people are fictional.</div></footer>
+
+<script>
+const SCREENS = {
+  signin: {
+    title: 'Sign in once', owner: 'rt', url: 'regulators.defra.example/sign-in',
+    what: 'A standard sign-in with an email address and password. The agency comes from the account, so the rest of the journey only shows that agency&rsquo;s organisations and cases.',
+    points: ['Single sign-on: behind the scenes this is the regulator&rsquo;s work account (Microsoft Entra ID), so the screen may in practice be their organisation&rsquo;s own sign-in','One session across Regulator Tooling and every service: signing out and timeouts behave the same everywhere'],
+    needs: [],
+    open: ['One shared session implies one session service for Regulator Tooling and the waste services. That is for the architects.']
+  },
+  dashboard: {
+    title: 'The regulator dashboard', owner: 'rt', url: 'regulators.defra.example/',
+    what: 'Probably one key page. A tile for each waste service, with what has arrived and what is overdue, and a way to search for an organisation or a case.',
+    points: ['Selecting a service tile is the handover: from there the service owns the experience', 'MVP: work queues live in each service', 'Target: a case list across services, mainly for the devolved regulators'],
+    needs: ['Trust the data', 'Spot risk and prioritise'],
+    open: ['The counts on each tile need every service to expose them. Who defines that?']
+  },
+  search: {
+    title: 'Search and find', owner: 'rt', url: 'regulators.defra.example/search?q=Example+Packaging',
+    what: 'An entry point from the dashboard to an organisation or a case. It is not in the global header, because services may have their own search and two boxes on one page would compete.',
+    points: ['Finds organisations from the Manage Account organisation record', 'Finds cases from Case Management'],
+    needs: ['Complete view of an organisation'],
+    open: ['How do case results respect agency isolation, so an EA officer does not find SEPA&rsquo;s cases?']
+  },
+  org: {
+    title: 'One view of the organisation', owner: 'rt', url: 'regulators.defra.example/organisations/12345678',
+    what: 'Regulator Tooling&rsquo;s page, with the organisation details from Manage Account. Each service supplies its own panel through an agreed contract, and owns that panel&rsquo;s content and accuracy.',
+    points: ['The organisation is the unit of oversight; the case is the unit of work', 'The view holds the cases, it does not replace them', 'A link from a panel into a case is another handover into the service'],
+    needs: ['Complete view of an organisation', 'History over time', 'Check an organisation is legitimate', 'Spot risk'],
+    open: ['Who defines what each panel shows, and who fixes it when it is wrong?', 'Does Case Management offer an organisation-level view, or does this page build one?']
+  },
+  queue: {
+    title: 'The service&rsquo;s work queue', owner: 'svc', url: 'regulators.defra.example/packaging/work',
+    what: 'Inside Packaging EPR. The service decides whether it has a landing page, a queue or deeper levels. Regulator Tooling&rsquo;s frame stays around it.',
+    points: ['Built from Regulator Tooling&rsquo;s patterns: the queue page, status tags, the service-level clock', 'Cases come from Case Management, through the service&rsquo;s intake processor'],
+    needs: ['Manage cases', 'Prioritise'],
+    open: ['Shared queues per agency and team are planned in basic case management (September 2027, not confirmed).']
+  },
+  case: {
+    title: 'The case page', owner: 'svc', url: 'regulators.defra.example/packaging/cases/PKG-2026-0412',
+    what: 'Wholly the service&rsquo;s page. The service builds it from Regulator Tooling&rsquo;s case components and calls Case Management&rsquo;s API, inside Regulator Tooling&rsquo;s frame.',
+    points: ['Case summary, task list, decision panel and audit timeline are shared patterns', 'The decision is tied to the version reviewed, and a rejection carries appeal rights', 'The organisation link goes back to Regulator Tooling&rsquo;s organisation view'],
+    needs: ['Manage cases and record decisions'],
+    open: ['A new pattern is brought to the regulator caseworking call first. Regulator Tooling helps reuse; it does not approve or block.']
+  }
+};
+const ROUTES = {
+  search: { steps: ['signin', 'dashboard', 'search', 'org', 'case'], handoverBefore: 'case' },
+  cases:  { steps: ['signin', 'dashboard', 'queue', 'case', 'org'], handoverBefore: 'queue' }
+};
+let route = 'search', idx = 0, current = 'signin';
+
+function renderSteps() {
+  const r = ROUTES[route], ol = document.getElementById('steps');
+  ol.innerHTML = '';
+  r.steps.forEach((id, i) => {
+    if (id === r.handoverBefore) {
+      const h = document.createElement('li');
+      h.innerHTML = '<span class="hand">Handover into the service</span>';
+      ol.appendChild(h);
+    }
+    if (route === 'cases' && id === 'org') {
+      const h = document.createElement('li');
+      h.innerHTML = '<span class="hand" style="color:var(--rt);border-color:var(--rt)">Back to Regulator Tooling</span>';
+      ol.appendChild(h);
+    }
+    const s = SCREENS[id], li = document.createElement('li');
+    li.innerHTML = '<button type="button"' + (id === current ? ' aria-current="step"' : '') + ' onclick="go(' + i + ')"><span class="n">' + (i + 1) + '</span>' + s.title +
+      '<span class="own ' + s.owner + '">' + (s.owner === 'rt' ? 'Regulator Tooling' : 'Waste service') + '</span></button>';
+    ol.appendChild(li);
+  });
+}
+function renderNote() {
+  const s = SCREENS[current], r = ROUTES[route], i = r.steps.indexOf(current);
+  const ownerTxt = s.owner === 'rt' ? 'Regulator Tooling owns this page' : 'The waste service owns this page';
+  let h = '<span class="owner ' + s.owner + '">' + ownerTxt + '</span>';
+  h += '<h2>' + (i >= 0 ? (i + 1) + '. ' : '') + s.title + '</h2><p>' + s.what + '</p>';
+  h += '<h3>The idea</h3><ul>' + s.points.map(p => '<li>' + p + '</li>').join('') + '</ul>';
+  if (s.needs.length) h += '<h3>Regulator needs it answers</h3><ul>' + s.needs.map(p => '<li>' + p + '</li>').join('') + '</ul>';
+  h += s.open.map(o => '<div class="open"><b>Open</b>' + o + '</div>').join('');
+  h += '<div class="nav"><button type="button" class="btn" onclick="step(-1)"' + (i <= 0 ? ' disabled' : '') + '>Previous</button>' +
+       '<button type="button" class="btn primary" onclick="step(1)"' + (i < 0 || i >= r.steps.length - 1 ? ' disabled' : '') + '>Next step</button></div>';
+  const note = document.getElementById('note');
+  note.className = 'note ' + s.owner; note.innerHTML = h;
+}
+function show(id) {
+  current = id;
+  document.querySelectorAll('.screen').forEach(el => { el.hidden = el.id !== 's-' + id; });
+  document.getElementById('url').textContent = SCREENS[id].url;
+  renderSteps(); renderNote();
+}
+function go(i) { idx = i; show(ROUTES[route].steps[i]); }
+function goScreen(id) { const i = ROUTES[route].steps.indexOf(id); if (i >= 0) idx = i; show(id); }
+function step(d) { const n = ROUTES[route].steps.indexOf(current) + d; if (n >= 0 && n < ROUTES[route].steps.length) go(n); }
+function setRoute(r) {
+  route = r;
+  ['search', 'cases'].forEach(k => document.getElementById('r-' + k).setAttribute('aria-pressed', String(k === r)));
+  const i = ROUTES[r].steps.indexOf(current);
+  i >= 0 ? go(i) : go(1);
+}
+function toggle(what) {
+  const b = document.getElementById('t-' + what), on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(on));
+  document.body.classList.toggle('show-' + what, on);
+}
+go(0);
+</script>
+</body>
+</html>

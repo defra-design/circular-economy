@@ -146,6 +146,13 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
 .gds-view table.govuk-table thead th:first-child{width:auto;text-align:left}
 .gds-view table.govuk-table tbody th{font-weight:700;width:240px}
 .gds-view .gds-includes{display:block;margin-top:6px;font-size:16px;color:#505a5f;line-height:1.3}
+.chk{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;white-space:nowrap}
+.chk-auto{background:#cce2d8;color:#005a30}
+.chk-assist{background:#bbd4ea;color:#0c2d4a}
+.chk-manual{background:#fff7bf;color:#594d00}
+.gds-view .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0 24px;font-size:16px}
+.gds-view .flow div{border:2px solid #0b0c0c;padding:8px 12px;background:#fff}
+.gds-view .flow .arr{border:0;padding:8px 0;font-weight:700}
 .gds-view .gds-only{display:inline-block;font-size:13px;font-weight:700;color:#594d00;background:#fff7bf;padding:1px 7px;border-radius:3px;margin-left:6px;letter-spacing:.02em;vertical-align:2px}
 .gds-view .gds-dash{color:#b1b4b6}
 </style>
@@ -161,7 +168,7 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
   <button class="tab on" data-tab="universal" onclick="setTab('universal')">Universal patterns <span class="tab-n">7+7</span></button>
   <button class="tab"    data-tab="epr" onclick="setTab('epr')">Service composites <span class="tab-n">18</span></button>
   <button class="tab"    data-tab="dwt" onclick="setTab('dwt')">DWT by actor <span class="tab-n">13</span></button>
-  <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">12</span></button>
+  <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">13</span></button>
 </div>
 
 <!-- ══════════ TAB 0 — Universal patterns (GDS guidance style) ══════════ -->
@@ -181,6 +188,7 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
         <li><a href="#u-front">Front-stage actor patterns</a></li>
         <li><a href="#u-reg">Regulator patterns</a></li>
         <li><a href="#u-mirror">How the two sides mirror</a></li>
+        <li><a href="#u-checks">Tasks, activities and checks</a></li>
         <li><a href="#u-test">Platform or service — the test</a></li>
         <li><a href="#u-account">The shared account layer</a></li>
         <li><a href="#u-teams">Platform team or service team</a></li>
@@ -243,6 +251,44 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
         <tr><th><span class="gds-dash">—</span></th><td>Investigating and enforcing <span class="gds-only">regulator-only</span></td></tr>
       </tbody>
     </table>
+
+    <hr class="gds-break">
+
+    <h2 class="gds-h2" id="u-checks">Tasks, activities and checks</h2>
+    <p class="gds-body">Underneath the regulator patterns is one shape that repeats whatever the task is. A regulator <strong>task</strong> is made of a number of <strong>activities</strong>, and each activity needs a <strong>check</strong>. What kind of check depends on the data available about that activity, not on the task, the service or the regime.</p>
+    <div class="flow" aria-label="A task is made of activities; each activity has a check; the outcome is shown to the regulator">
+      <div><strong>Task</strong><br>for example, approve an approved person</div><span class="arr" aria-hidden="true">→</span>
+      <div><strong>Activities</strong><br>the things that must be true</div><span class="arr" aria-hidden="true">→</span>
+      <div><strong>Check</strong><br>automatic, assisted or manual</div><span class="arr" aria-hidden="true">→</span>
+      <div><strong>Outcome</strong><br>shown to the regulator, recorded in the audit</div>
+    </div>
+    <table class="govuk-table">
+      <caption>Three types of check · chosen by the data available</caption>
+      <thead><tr><th>Check</th><th>When it applies</th><th>What the regulator sees and does</th></tr></thead>
+      <tbody>
+        <tr><th><span class="chk chk-auto">Automatic</span></th><td>Trusted data exists and a rule can decide.</td><td>The outcome and the rule that produced it. Nothing to do unless it fails.</td></tr>
+        <tr><th><span class="chk chk-assist">Assisted</span></th><td>Some data exists, but a rule can only flag, not decide.</td><td>The flag and the data behind it. The regulator confirms or overrides, with a reason.</td></tr>
+        <tr><th><span class="chk chk-manual">Manual</span></th><td>No rule, or no data to run one on.</td><td>What to check and where. The regulator records what they found and the evidence.</td></tr>
+      </tbody>
+    </table>
+    <p class="gds-body"><strong>Example: approving an approved person.</strong> The task is the same in every service; the checks move from manual to automatic as the data improves.</p>
+    <table class="govuk-table">
+      <caption>One task, four activities</caption>
+      <thead><tr><th>Activity</th><th>Check today could be</th><th>Data it relies on</th></tr></thead>
+      <tbody>
+        <tr><th>The person is who they say they are</th><td><span class="chk chk-auto">Automatic</span></td><td>Identity proved through Defra ID</td></tr>
+        <tr><th>The person belongs to the organisation</th><td><span class="chk chk-auto">Automatic</span></td><td>Membership in Manage Account</td></tr>
+        <tr><th>The person holds a senior role, such as a director</th><td><span class="chk chk-assist">Assisted</span></td><td>Companies House officers. A name match can flag, not prove</td></tr>
+        <tr><th>The organisation has no relevant convictions or refusals</th><td><span class="chk chk-manual">Manual</span></td><td>No shared source yet</td></tr>
+      </tbody>
+    </table>
+    <p class="gds-body">The rules are <strong>policy-owned</strong> and differ by service; the way checks are run, shown and recorded is the same everywhere. So the check engine and its components are <span class="badge b-broad">Platform + edge</span>: a shared engine with each service&rsquo;s rules at the edge.</p>
+    <ul class="gds-body" style="padding-left:20px">
+      <li><strong>Start manual, automate later.</strong> An activity can begin as a manual check and become assisted or automatic when a rule and the data arrive, without changing the task.</li>
+      <li><strong>Show the outcome, not just the answer.</strong> An automatic pass still shows what was checked and against what, so the decision stays defensible.</li>
+      <li><strong>The regulator stays accountable.</strong> Rules decide activities; the regulator decides the task. Whether some whole tasks can be approved automatically is a separate rules service, not part of Case Management.</li>
+    </ul>
+    <p class="gds-body" style="color:#505a5f;font-size:16px">Assumption to test: whether &ldquo;assisted&rdquo; is a type of its own, or an automatic check that can fail into a manual one. Composite pattern 13 on the <a href="#" onclick="setTab('reg');return false;">Regulator patterns</a> tab.</p>
 
     <hr class="gds-break">
 
@@ -413,8 +459,8 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
 <!-- ══════════ TAB 2 — Regulator patterns ══════════ -->
 <div class="view" id="view-reg">
   <div class="stats">
-    <div class="stat"><div class="stat-n" id="reg-count">12<span>/12</span></div><div class="stat-l">Patterns shown</div></div>
-    <div class="stat"><div class="stat-n">7</div><div class="stat-l">Universal — every regime</div></div>
+    <div class="stat"><div class="stat-n" id="reg-count">13<span>/13</span></div><div class="stat-l">Patterns shown</div></div>
+    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Universal — every regime</div></div>
     <div class="stat"><div class="stat-n">3</div><div class="stat-l">Broad reuse</div></div>
     <div class="stat"><div class="stat-n">1</div><div class="stat-l">EPR-specific</div></div>
     <div class="stat"><div class="stat-n">1</div><div class="stat-l">Fragmented today</div></div>
@@ -689,7 +735,7 @@ function eprApplyFilters(){
 }
 
 /* ════════════════════════════════════════
-   REG — regulator patterns (12 patterns)
+   REG — regulator patterns (13 patterns)
    ════════════════════════════════════════ */
 const REG_PATTERNS = [
   {n:'01', title:'Approving a registration or accreditation', sub:'Authenticating + Assessing + Determining + Communicating',
@@ -751,6 +797,11 @@ const REG_PATTERNS = [
    epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
    shared:'broad', label:'Broad reuse',
    detail:'<span class="saving">Pattern shared</span> Freedom of Information requests, Environmental Information Regulations requests, parliamentary questions, ministerial correspondence, data sharing with HMRC, NCA, fire authorities on safety incidents. The handling pattern — receive, scope, retrieve, redact, respond, log — is identical across regimes. Today handled separately per regulator and per regime. <strong>One handling service across the regulator estate</strong> reduces duplicated work and improves consistency of public response.<span class="universals"><strong>Universals:</strong> Authenticating + Managing submitted information + Communicating</span>'},
+
+  {n:'13', title:'Checking the activities in a task', sub:'Assessing + Determining (automatic, assisted or manual checks)',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Any regulator task breaks into activities, and each activity needs a check. The type of check depends on the data available, not on the task: <strong>automatic</strong> when trusted data exists and a rule can decide, so the regulator sees the outcome; <strong>assisted</strong> when a rule can only flag, so the regulator confirms or overrides; <strong>manual</strong> when there is no rule or no data, so the regulator checks by hand and records the evidence. Example: approving an approved person — identity from Defra ID and membership from Manage Account can be checked automatically, a senior role against Companies House officers can be flagged, and anything with no shared source stays manual. Today most of these are manual: about 60 packaging checks run on offline checklists. <strong>One way of running, showing and recording checks, with policy-owned rules at the edge</strong>, lets each activity move from manual to automatic as data improves without redesigning the task, and keeps every outcome defensible. Builds on 05 (validating data quality) and feeds 01 and 02. See <em>Tasks, activities and checks</em> on the Universal patterns tab.<span class="universals"><strong>Universals:</strong> Assessing + Determining</span>'},
 ];
 
 const REG_REUSE_BADGE = {universal:'b-universal', broad:'b-broad', specific:'b-specific', frag:'b-frag'};
