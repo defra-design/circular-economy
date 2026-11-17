@@ -464,7 +464,7 @@ const SCREENS = {
   dashboard: {
     title: 'The regulator dashboard', owner: 'rt', url: 'regulators.defra.example/',
     what: 'Probably one key page. A tile for each waste service, with what has arrived and what is overdue, and a way to search for an organisation or a case.',
-    points: ['Selecting a service tile is the handover: from there the service owns the experience', 'MVP: work queues live in each service', 'Target: a case list across services, mainly for the devolved regulators'],
+    points: ['Selecting a service tile is the handover: from there the service owns the experience', 'Work queues live in each service, on the assignment dashboard Case Management builds once for W&amp;CE', 'Target: a case list across services, mainly for the devolved regulators'],
     needs: ['Trust the data', 'Spot risk and prioritise'],
     open: ['The counts on each tile need every service to expose them. Who defines that?']
   },
@@ -492,7 +492,7 @@ const SCREENS = {
   queue: {
     title: 'The work queue', owner: 'svc', url: 'regulators.defra.example/packaging/packaging-data',
     what: 'One kind of work in Packaging EPR, organised the way the packaging allocation design does it: unassigned, assigned to me, assigned to team and completed. Try selecting cases and assigning them.',
-    points: ['The same four tabs work for registration, packaging data, approved and delegate people, and certificates of compliance', 'Take work yourself, give it to one or several colleagues, or un-assign it back to the pool', 'Case Management stores and audits the assignment; a later auto-assignment service can do it for you', 'A candidate shared pattern: the queue page and its allocation controls, curated by Regulator Tooling for every service'],
+    points: ['The same four tabs work for registration, packaging data, approved and delegate people, and certificates of compliance', 'Take work yourself, give it to one or several colleagues, or un-assign it back to the pool', 'Case Management stores and audits the assignment; a later auto-assignment service can do it for you', 'Built once by Case Management and shown in each service: the service decides which case types and columns its queue shows'],
     needs: ['Manage cases', 'Prioritise'],
     open: ['Case Management has not exposed un-assign yet, and the design depends on it.', '&ldquo;Assigned to team&rdquo; needs team membership in Entra ID from the first release.', 'When a resubmission arrives, does the first submission close? That is the service&rsquo;s intake rule.']
   },
