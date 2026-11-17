@@ -153,6 +153,37 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
 .legend ul { list-style:none; padding:0; margin:0; }
 .legend li { margin-bottom:8px; font-size:16px; }
 .below p, .below li { max-width:960px; }
+
+/* ─── View toggle: by regulator task, or by technical capability ─── */
+.view-switch { margin:0 0 25px; }
+.tech { padding-bottom:30px; }
+.tech h2 { font-size:24px; margin:35px 0 15px; }
+@media (min-width:40.0625em) { .tech h2 { font-size:36px; } }
+.tech h2:first-child { margin-top:0; }
+.tech h3 { font-size:19px; margin:25px 0 10px; }
+.tech p, .tech ul { max-width:960px; }
+.tech li { margin-bottom:8px; }
+.tech-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 25px; border-top:1px solid var(--border); }
+table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:900px; font-size:16px; line-height:1.35; }
+.techt caption { text-align:left; padding:12px 0; color:var(--secondary); font-size:16px; }
+.techt th, .techt td { text-align:left; vertical-align:top; border-bottom:1px solid var(--border); padding:12px; background:var(--white); }
+.techt thead th { background:var(--text); color:var(--white); }
+.techt .num { width:40px; color:var(--secondary); font-weight:700; }
+.techt .cap-name { width:300px; }
+.techt .cap-name b { display:block; margin-bottom:4px; }
+.techt .cap-name span { font-size:14px; color:var(--secondary); font-weight:400; }
+.techt tr.flash th, .techt tr.flash td { background:#fff7bf; transition:background 1.5s; }
+.techt tr:target th, .techt tr:target td { background:#fff7bf; }
+.tc-svc { background:#e5e6e7; color:#282d30; }
+.tc-out { background:#d2e2f1; color:#0f385c; }
+.tk { font-family:var(--font); font-size:14px; font-weight:700; line-height:1.2; border:1px solid var(--link); background:var(--white); color:var(--link); padding:2px 6px; margin:0 4px 4px 0; cursor:pointer; text-decoration:underline; text-underline-offset:.15em; }
+.tk:hover { color:var(--link-hover); text-decoration-thickness:3px; }
+.tk:focus, .tclink:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); border-color:var(--focus-text); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); text-decoration:none; }
+.tclink { font-family:var(--font); font-size:16px; background:none; border:0; padding:0; color:var(--link); text-decoration:underline; text-underline-offset:.15em; cursor:pointer; }
+.tclink:hover { color:var(--link-hover); text-decoration-thickness:3px; }
+.notech li { display:flex; gap:8px; align-items:baseline; }
+.assume { max-width:960px; margin:0 0 20px; padding:15px; border-left:5px solid #b38a00; background:#fffbe6; font-size:16px; }
+.assume strong:first-child { display:block; margin-bottom:4px; }
 </style>
 </head>
 <body>
@@ -173,9 +204,17 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
     <h1>Regulator capabilities across waste services</h1>
     <p class="lead">39 tasks a regulator performs, and how each is handled today in batteries, packaging, ReEx and digital waste tracking &mdash; plus what the shared layer, Manage Account and Case Management, will take on, and when.</p>
 
-    <div class="stats" id="stats" aria-live="polite"></div>
+    <div class="fgroup view-switch">
+      <span class="ftitle" id="f-view">View</span>
+      <div class="toggle" role="group" aria-labelledby="f-view">
+        <button type="button" data-view="tasks" aria-pressed="true">By regulator task</button>
+        <button type="button" data-view="tech" aria-pressed="false">By technical capability</button>
+      </div>
+    </div>
 
-    <div class="filters">
+    <div class="stats v-task" id="stats" aria-live="polite"></div>
+
+    <div class="filters v-task">
       <div class="fgroup">
         <span class="ftitle" id="f-sys">System</span>
         <div class="toggle" role="group" aria-labelledby="f-sys">
@@ -204,11 +243,11 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
         </div>
       </div>
     </div>
-    <p class="view-note" role="status" aria-live="polite" id="viewNote"></p>
+    <p class="view-note v-task" role="status" aria-live="polite" id="viewNote"></p>
   </div>
 </div>
 
-<div class="canvas">
+<div class="canvas v-task">
 <table class="cap" id="cap">
   <caption>Rows are regulator tasks, grouped by area. Select a task to see the detail for each system.</caption>
   <thead><tr>
@@ -224,8 +263,59 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
 </table>
 </div>
 
+<div class="width tech" id="v-tech" hidden>
+  <h2 id="tech-h">What needs building</h2>
+  <p>The 39 regulator tasks come down to about a dozen technical capabilities. About half are already planned in Manage Account or Case Management. Select a task number to see that task in the matrix.</p>
+  <div class="tech-scroll">
+  <table class="techt">
+    <caption>Technical capabilities behind the regulator tasks, November 2026</caption>
+    <thead><tr>
+      <th scope="col" class="num">#</th>
+      <th scope="col" class="cap-name">Technical capability</th>
+      <th scope="col">Regulator tasks it serves</th>
+      <th scope="col">Who builds it</th>
+      <th scope="col">Where it stands</th>
+    </tr></thead>
+    <tbody id="techBody"></tbody>
+  </table>
+  </div>
+
+  <h2 id="notech-h">Tasks with no shared technical capability</h2>
+  <div id="noTech"></div>
+
+  <h2 id="dup-h">Is it duplication?</h2>
+  <p><strong>Today, yes.</strong> Batteries (NPWD), packaging, ReEx (RREPW) and digital waste tracking each handle allocation, audit, clocks, letters and organisation data in their own way. Allocation is manual in batteries and packaging, partly built in ReEx, and does not exist yet in DWT. Audit is partial or manual in all four. Capabilities 1 to 5 replace that with one build each, which is the point of the shared layer.</p>
+  <p><strong>The three views of this work are not duplicates</strong>, but they describe the same ground from different sides:</p>
+  <ul>
+    <li><strong>This matrix</strong> is what regulators have to do.</li>
+    <li><a href="service-patterns.html">Service patterns</a> are how the screens and journeys get reused.</li>
+    <li><strong>Case Management and Manage Account</strong> are the platforms that do the work.</li>
+  </ul>
+  <p>For example, task 38, regulator pattern 14 (allocating casework) and capability 4 are the same thing, seen three ways. They should link to each other, not be kept as three separate lists.</p>
+
+  <div class="assume"><strong>Our reading, not agreed</strong>The four overlaps below, and treating different clocks as one engine, are our reading of the evidence. They have not been agreed with technical architecture.</div>
+
+  <h3>Where new duplication is appearing</h3>
+  <ol>
+    <li><strong>Organisation data.</strong> Case Management holds generic organisation fields, such as company number and registered address, while Manage Account is meant to be the single source. Case Management should hold the organisation ID and read the rest. A copy will drift.</li>
+    <li><strong>Allocation.</strong> Packaging has designed its allocation screen in detail, and on 17 November it was agreed that Case Management builds that screen centrally. Unless the packaging design becomes the starting point, two teams design the same thing.</li>
+    <li><strong>Checks.</strong> A check that moves forward into validation at upload can also stay on the regulator&rsquo;s checklist, so one rule is kept in two places. With no owner for rules and checks (capability 7), that is likely.</li>
+    <li><strong>Audit trails.</strong> Case Management, each service and Manage Account&rsquo;s history all record events. Showing what the regulator saw (task 37) needs one of them named as the record.</li>
+  </ol>
+
+  <h3>What looks like duplication but is not</h3>
+  <ul>
+    <li><strong>Statutory clocks</strong> differ (28 days, 12 weeks, 84 days), but they are one engine configured per case type.</li>
+    <li><strong>Nation and regulator powers</strong> differ. Shared tooling has to respect those differences, not flatten them.</li>
+    <li><strong>Letters built by each service</strong> are duplication by choice, accepted until a notifications service exists.</li>
+  </ul>
+
+  <h3>The gaps that matter more</h3>
+  <p><strong>Rules and checks</strong> (capability 7) and the <strong>feed from cases to reporting</strong> (capability 10). The automatic, assisted and manual checks pattern in <a href="service-patterns.html">service patterns</a> has nothing behind it, and retiring the master script depends on the feed. Both are on the critical path, and nobody owns either.</p>
+</div>
+
 <div class="width below">
-  <section aria-labelledby="key-h">
+  <section aria-labelledby="key-h" class="v-task">
     <h2 id="key-h">Key</h2>
     <div class="legend">
       <div><h3>Each system today</h3><ul>
@@ -255,6 +345,7 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
     <p>Each row is a task the Environment Agency, or a devolved regulator, has to perform. The four system columns show whether that task is supported in the system today, handled by a workaround, or not yet in scope. Tasks with manual or new cells in several systems are the strongest build-once opportunities; tasks with gaps in all four are the most urgent policy and design decisions.</p>
     <p><strong>New in November 2026: the shared layer.</strong> Two shared components now give regulators capabilities that span services. <strong>Manage Account</strong> brings one organisation record with point-in-time history, Regulator Tooling that reads, edits and approves organisations and schemes, central roles, and events sent to the data platform &mdash; by delivery phase (see <a href="/Manage%20Account/SD/DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>). <strong>Case Management</strong>, Regulator Tooling&rsquo;s platform, brings one case per submission, shared queues for every agency, allocation, recorded decisions and a court-defensible audit trail &mdash; starting with the Compliance Statement of Compliance. The Shared layer column shows which regulator tasks each touches, and when. Sources: the Manage Account TA proposal and UCD insights, and the Case Management high-level solution overview (a draft, not yet agreed by W&amp;CE architects).</p>
     <p><strong>Revised cells and two new tasks.</strong> Packaging registration (03, 04), data validation (09) and approving returns (11) move from in-system to partial: the decision is in the service, but the work around it &mdash; checks, rejection letters, allocation &mdash; is offline. Task 25 now says packaging signs in through Azure B2C. Two regulator tasks missing from the May matrix are added: <strong>38 Allocate and manage casework</strong> and <strong>39 Handle rejections and appeals</strong>. Each revised cell names its source.</p>
+    <p><strong>New: the technical capability view.</strong> Switch the view to <em>By technical capability</em> to see the regulator tasks grouped by what has to be built to support them, who builds it, and where it stands, with a note on where the work duplicates and where it does not. Sources: the Case Management overview, the Manage Account delivery plan and a call with technical architecture on 17 November 2026.</p>
     <p><strong>Also new: how packaging regulators work today.</strong> Eighteen tasks now carry a Regulator Tooling note in their detail &mdash; the 28-day and 12-week statutory clocks, the 60 or so data checks, hardcoded service levels, manual rejection letters, and what is still open, such as which regulator a case goes to and how to show what a regulator saw when deciding. Basic case management is planned for September 2027, though its scope and date are not yet confirmed. Source: packaging EPR&rsquo;s input to the cross-W&amp;CE regulator document.</p>
   </section>
 </div>
@@ -262,7 +353,7 @@ tr.detail .inner { max-width:960px; font-size:16px; line-height:1.5; }
 
 <footer><div class="width">
   <strong>W&amp;CE &middot; Regulator capabilities across waste services &middot; discovery artefact.</strong>
-  Task matrix May 2026, revised November 2026: shared layer added (Manage Account and Case Management), four packaging cells revised from Regulator Tooling&rsquo;s input, and tasks 38 and 39 added. Not a requirements specification.
+  Task matrix May 2026, revised November 2026: shared layer added (Manage Account and Case Management), four packaging cells revised from Regulator Tooling&rsquo;s input, tasks 38 and 39 added, and a technical capability view. Not a requirements specification.
 </div></footer>
 
 <script>
@@ -708,6 +799,46 @@ const RT = {
   '37': 'Cases hold a pointer to the data, not a copy, so <strong>how to show what the regulator saw</strong> when deciding is still open. Work migrated mid-case needs its source and audit history.',
 };
 
+/* ── Technical capabilities: what has to be built to support the tasks ──
+   Sources: Case Management overview, Manage Account delivery plan, and the call with
+   technical architecture on 17 November 2026 (insights/ta-call-2026-11-17-case-management.md).
+   s: 'planned' | 'part' | 'open' | 'svc' (each service) | 'out' (outside Defra). */
+const TECH = [
+  {id:1, name:'Organisation record and roles', what:'One organisation record with point-in-time history, roles and scheme membership', tasks:['03','04','07','19','25','37'], owner:'Manage Account', s:'planned', when:'Phases 1 to 5',
+   d:'Organisation store and outbox in Phase 1; roles and memberships from Phase 2; one Authorisation Service in Phase 5.'},
+  {id:2, name:'Regulator identity and teams', what:'Who the regulator is: staff, teams, nation and roles', tasks:['21','25','38'], owner:'Microsoft Entra ID', s:'part', when:'Exists; teams to confirm',
+   d:'Case Management holds no user accounts. Open: whether teams exist from the first release, which the &ldquo;Assigned to team&rdquo; tab needs.'},
+  {id:3, name:'Case engine', what:'Case types, states, tasks, the mandatory-task rule, decisions, notes, attachments and audit', tasks:['03','05','11','12','18','37','39'], owner:'Case Management', s:'planned', when:'First release: CSoC Iteration 2',
+   d:'Each service configures its case types, states and tasks. A case cannot be decided until every mandatory task is complete.'},
+  {id:4, name:'Front door and assignment dashboard', what:'Queues, assigning, un-assigning, filtering by nation and case type', tasks:['21','25','38'], owner:'Case Management, centrally for W&amp;CE', s:'planned', when:'Agreed 17 November 2026',
+   d:'Built once, not by each service. The un-assign endpoint is not exposed yet.'},
+  {id:5, name:'Service-level clocks', what:'A clock per case type: 28 days, 12 weeks, 84 days', tasks:['03','04','05','11'], owner:'Case Management', s:'part', when:'Basic case management, to confirm',
+   d:'Planned in basic case management (EMR-664). Whether a clock pauses during a query is undecided.'},
+  {id:6, name:'Case intake', what:'Turns a service event into a new case or an update, with the organisation ID and nation', tasks:['03','04','05','11','12','18'], owner:'Each service', s:'svc', when:'One per service',
+   d:'Built to Case Management&rsquo;s contract: a read API by submission reference, immutable data per reference, case ID written back. Every case must link to an organisation ID.'},
+  {id:7, name:'Rules and checks', what:'Automatic, assisted and manual checks on each task; auto-approval', tasks:['02','09','10','23'], owner:'Nobody yet', s:'open', when:'No owner',
+   d:'About 60 packaging checks sit on offline checklists. Auto-approval is a separate future service. See tasks, activities and checks in service patterns.'},
+  {id:8, name:'Search and organisation view', what:'Find an organisation or case across services; one page per organisation', tasks:['19','21','23'], owner:'Regulator Tooling', s:'part', when:'Search agreed; view needs approval',
+   d:'Search is feasible because every case links to an organisation ID. The organisation view needs approval and an API from each service.'},
+  {id:9, name:'Letters and notifications', what:'Decision letters, including appeal rights', tasks:['03','39'], owner:'Each service, for now', s:'svc', when:'No shared service',
+   d:'Case Management tells the service the outcome; the service writes to the organisation.'},
+  {id:10, name:'Case data to reporting', what:'Case events reaching the data platform', tasks:['21','22','27'], owner:'Data platform', s:'open', when:'Not designed',
+   d:'Retiring the master script depends on it.'},
+  {id:11, name:'Compliance intelligence and risk', what:'Anomalies, late or missing returns raised as cases; risk scores', tasks:['13','15','23','36'], owner:'A separate future service', s:'open', when:'Not designed',
+   d:'Flags issues for a regulator to review. Its triggers are not written up.'},
+  {id:12, name:'Payments link', what:'Fee payments and liabilities', tasks:['17'], owner:'Outside Defra: PayCal, GOV.UK Pay', s:'out', when:'API to confirm',
+   d:'Whether finance data can be read through an API, and who owns the link, is open.'},
+];
+/* Tasks no shared technical capability serves, and why */
+const NO_TECH = [
+  {h:'Stays in each service', p:'Domain logic: the substance differs between regimes, not just the screens.', tasks:['06','08','13','14','15','16','20','28','30']},
+  {h:'Not technology, or out of scope', p:'Guidance lives on GOV.UK; enforcement is probably out of scope; inspections happen on site.', tasks:['01','24','35']},
+  {h:'No home yet', p:'Gaps, not duplication.', tasks:['26','29','31','32','33','34']},
+];
+const TC_ST = {planned:'sh-planned', part:'sh-part', open:'sh-open', svc:'tc-svc', out:'tc-out'};
+const TECH_OF = {};
+TECH.forEach(c => c.tasks.forEach(n => (TECH_OF[n] = TECH_OF[n] || []).push(c.id)));
+
 const COMPONENT = {MA:'Manage Account', CM:'Case Management'};
 const SOURCE = {TA:'TA proposal', UCD:'UCD insights', CM:'Case Management overview', RT:'Regulator Tooling, packaging'};
 /* One list of shared entries per task, Manage Account first */
@@ -774,7 +905,8 @@ function build() {
     const det = document.createElement('tr');
     det.className = 'detail hide'; det.id = 'd-' + item.n;
     const sh = (LAYER[item.n] || []).map(x => '<div class="shared-detail"><strong>' + COMPONENT[x.c] + '.</strong> ' + x.d + '</div>').join('') +
-      (RT[item.n] ? '<div class="shared-detail rt"><strong>Regulator Tooling, packaging (November 2026).</strong> ' + RT[item.n] + '</div>' : '');
+      (RT[item.n] ? '<div class="shared-detail rt"><strong>Regulator Tooling, packaging (November 2026).</strong> ' + RT[item.n] + '</div>' : '') +
+      (TECH_OF[item.n] ? '<div class="shared-detail tc"><strong>Technical capabilities.</strong> ' + TECH_OF[item.n].map(id => '<button type="button" class="tclink" data-tc="' + id + '">' + id + ' ' + TECH[id - 1].name + '</button>').join(' &middot; ') + '</div>' : '');
     det.innerHTML = '<td colspan="7"><div class="inner">' + item.detail.replace(/gap-flag gf-/g, 'gf gf-') + sh + '</div></td>';
     tb.appendChild(det);
     tr.querySelector('.task-btn').addEventListener('click', e => toggle(item.n, e.currentTarget));
@@ -841,6 +973,51 @@ function stats() {
     '<div class="stat' + (c ? ' ' + c : '') + '"><div class="stat-n">' + v + '</div><div class="stat-l">' + l + '</div></div>').join('');
 }
 
+/* ── Technical capability view ── */
+const TITLE = {}; tasks.forEach(t => TITLE[t.n] = t.title);
+const chip = n => '<button type="button" class="tk" data-task="' + n + '" aria-label="Task ' + n + ': ' + TITLE[n] + '" title="' + TITLE[n] + '">' + n + '</button>';
+function buildTech() {
+  document.getElementById('techBody').innerHTML = TECH.map(c =>
+    '<tr id="tc-' + c.id + '"><td class="num">' + c.id + '</td>' +
+    '<th scope="row" class="cap-name" tabindex="-1"><b>' + c.name + '</b><span>' + c.what + '</span></th>' +
+    '<td>' + c.tasks.map(chip).join('') + '</td>' +
+    '<td>' + c.owner + '</td>' +
+    '<td><span class="st ' + TC_ST[c.s] + '">' + c.when + '</span><span class="q">' + c.d + '</span></td></tr>').join('');
+  document.getElementById('noTech').innerHTML = NO_TECH.map(g =>
+    '<h3>' + g.h + '</h3><p>' + g.p + '</p><ul class="notech">' +
+    g.tasks.map(n => '<li>' + chip(n) + '<span>' + TITLE[n] + '</span></li>').join('') + '</ul>').join('');
+}
+let view = 'tasks';
+function setView(v) {
+  view = v;
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  document.querySelectorAll('.v-task').forEach(el => el.hidden = v !== 'tasks');
+  document.getElementById('v-tech').hidden = v !== 'tech';
+  try { history.replaceState(null, '', v === 'tech' ? '#technical' : location.pathname + location.search); } catch (e) {}
+}
+/* From a technical capability to a task in the matrix: clear filters so the row shows */
+function goTask(n) {
+  setView('tasks');
+  sys = 'all'; only.clear();
+  document.querySelectorAll('[data-sys]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.sys === 'all')));
+  document.querySelectorAll('[data-only]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  const btn = document.querySelector('[aria-controls="d-' + n + '"]');
+  toggle(n, btn, true);
+  btn.scrollIntoView({block:'center'}); btn.focus({preventScroll:true});
+}
+/* From a task's detail to its technical capability */
+function goTech(id) {
+  setView('tech');
+  const row = document.getElementById('tc-' + id);
+  row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600);
+  row.scrollIntoView({block:'center'}); row.querySelector('th').focus({preventScroll:true});
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-task]'); if (t) { goTask(t.dataset.task); return; }
+  const c = e.target.closest('[data-tc]'); if (c) goTech(+c.dataset.tc);
+});
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
 /* ── JSON export: the same shape as data/capabilities.json, plus the shared layer ── */
 function buildExport() {
   const strip = s => s == null ? s : s.replace(/<span class="gap-flag gf-(\w+)">(\w+)<\/span>/g, '[$2]')
@@ -861,6 +1038,7 @@ function buildExport() {
       evidenceSummary: { hasValidated: used.some(x => !x.inf), hasInferred: used.some(x => x.inf),
         validatedCount: used.filter(x => !x.inf).length, inferredCount: used.filter(x => x.inf).length, populatedCount: used.length },
       regulatorTooling: RT[item.n] ? strip(RT[item.n]) : null,
+      technicalCapabilities: TECH_OF[item.n] || [],
       detail: strip(item.detail) });
   });
   return { meta: { title: 'Regulator capabilities across waste services', project: 'Defra discovery — Waste and Circular Economy',
@@ -870,7 +1048,11 @@ function buildExport() {
     evidenceLegend: { validated: 'Backed by direct discovery evidence', inferred: 'Extrapolated from policy text, analogy or future requirement' },
     systems: { bat: { code: 'BAT', name: 'Batteries — NPWD' }, pkg: { code: 'PKG', name: 'Packaging — EPR producer register' },
       reex: { code: 'ReEx', name: 'Reprocessors / Exporters accreditation' }, dwt: { code: 'DWT', name: 'Digital waste tracking' },
-      shared: { code: 'Shared', name: 'Shared layer — Manage Account and Case Management' } } }, tasks: out };
+      shared: { code: 'Shared', name: 'Shared layer — Manage Account and Case Management' } },
+    technicalLegend: { planned: 'Planned in a shared component', part: 'Partly in place or partly agreed', open: 'No owner or not designed', svc: 'Built by each service', out: 'Outside Defra' } },
+    technicalCapabilities: TECH.map(c => ({ id: c.id, name: strip(c.name), what: strip(c.what), owner: strip(c.owner), status: c.s, when: strip(c.when), detail: strip(c.d), tasks: c.tasks })),
+    tasksWithoutTechnicalCapability: NO_TECH.map(g => ({ reason: g.h, note: strip(g.p), tasks: g.tasks })),
+    tasks: out };
 }
 function downloadJson() {
   const blob = new Blob([JSON.stringify(buildExport(), null, 2)], { type: 'application/json' });
@@ -895,7 +1077,8 @@ document.querySelectorAll('[data-only]').forEach(b => b.addEventListener('click'
   b.setAttribute('aria-pressed', String(on));
   applyFilters();
 }));
-build(); stats(); applyFilters();
+build(); stats(); applyFilters(); buildTech();
+if (location.hash === '#technical') setView('tech');
 </script>
 </body>
 </html>
