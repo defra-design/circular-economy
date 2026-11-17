@@ -175,6 +175,7 @@ table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:
 .techt tr.flash th, .techt tr.flash td { background:#fff7bf; transition:background 1.5s; }
 .techt tr:target th, .techt tr:target td { background:#fff7bf; }
 .tc-svc { background:#e5e6e7; color:#282d30; }
+.tc-fut { background:#fff; color:#3d2375; border:1px dashed #54319f; }
 .tc-out { background:#d2e2f1; color:#0f385c; }
 .tk { font-family:var(--font); font-size:14px; font-weight:700; line-height:1.2; border:1px solid var(--link); background:var(--white); color:var(--link); padding:2px 6px; margin:0 4px 4px 0; cursor:pointer; text-decoration:underline; text-underline-offset:.15em; }
 .tk:hover { color:var(--link-hover); text-decoration-thickness:3px; }
@@ -267,7 +268,7 @@ table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:
 
 <div class="width tech" id="v-tech" hidden>
   <h2 id="tech-h">What needs building</h2>
-  <p>The 39 regulator tasks come down to 16 technical capabilities. <strong>Regulator Tooling builds seven of them at platform level</strong>: the case engine, the front door and assignment dashboard, clocks, querying, recording checks, search and the organisation view, and the shared frame, sign-on and case components. Validation, case intake, letters, and case pages and organisation view panels sit with each service, which also shows the assignment dashboard in its own area; the organisation record, regulator identity, reporting, intelligence and payments sit with other platforms. Select a task number to see that task in the matrix.</p>
+  <p>The 39 regulator tasks come down to 19 technical capabilities, checked against Case Management&rsquo;s high-level solution overview (11 November 2026) and the call with technical architecture on 17 November. <strong>Regulator Tooling builds ten of them at platform level</strong>: the case engine, the front door and assignment dashboard, clocks, querying, search and the organisation view, and the shared frame, sign-on and case components; and, as separate future services, auto assignment, auto approval, an admin front end and caseworker notifications. Where an entry comes from service design rather than the technical solution, it says so. Validation, case intake, letters to organisations, and case pages and organisation view panels sit with each service, which also shows the assignment dashboard in its own area; the organisation record, regulator identity, reporting, intelligence and payments sit with other platforms. Select a task number to see that task in the matrix.</p>
   <div class="fgroup view-switch">
     <span class="ftitle" id="f-tby">Who builds it</span>
     <div class="toggle" role="group" aria-labelledby="f-tby">
@@ -296,7 +297,7 @@ table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:
   <div id="noTech"></div>
 
   <h2 id="dup-h">Is it duplication?</h2>
-  <p><strong>Today, yes.</strong> Batteries (NPWD), packaging, ReEx (RREPW) and digital waste tracking each handle allocation, audit, clocks, letters and organisation data in their own way. Allocation is manual in batteries and packaging, partly built in ReEx, and does not exist yet in DWT. Audit is partial or manual in all four. Capabilities 1 to 3 and 12 replace that with one build each, which is the point of the shared layer.</p>
+  <p><strong>Today, yes.</strong> Batteries (NPWD), packaging, ReEx (RREPW) and digital waste tracking each handle allocation, audit, clocks, letters and organisation data in their own way. Allocation is manual in batteries and packaging, partly built in ReEx, and does not exist yet in DWT. Audit is partial or manual in all four. Capabilities 1, 2 and 15 replace that with one build each, which is the point of the shared layer.</p>
   <p><strong>The three views of this work are not duplicates</strong>, but they describe the same ground from different sides:</p>
   <ul>
     <li><strong>This matrix</strong> is what regulators have to do.</li>
@@ -311,7 +312,7 @@ table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:
   <ol>
     <li><strong>Organisation data.</strong> Case Management holds generic organisation fields, such as company number and registered address, while Manage Account is meant to be the single source. Case Management should hold the organisation ID and read the rest. A copy will drift.</li>
     <li><strong>Allocation.</strong> Packaging has designed its allocation screen in detail, and on 17 November it was agreed that Case Management builds that screen centrally. Unless the packaging design becomes the starting point, two teams design the same thing.</li>
-    <li><strong>Checks.</strong> Validation at submission belongs to the submitting team (capability 8); recording checks on a case is Regulator Tooling&rsquo;s (capability 5). The risk is one rule kept in both. A rule should live in one place: if it can run at upload, it runs there, and the case records only what a regulator still has to check.</li>
+    <li><strong>Checks.</strong> Validation at submission belongs to the submitting team (capability 11); tasks on a case are Regulator Tooling&rsquo;s (capability 1). The risk is one rule kept in both. A rule should live in one place: if it can run at upload, it runs there, and the case records only what a regulator still has to check.</li>
     <li><strong>Audit trails.</strong> Case Management, each service and Manage Account&rsquo;s history all record events. Showing what the regulator saw (task 37) needs one of them named as the record.</li>
   </ol>
 
@@ -323,7 +324,7 @@ table.techt { border-collapse:separate; border-spacing:0; width:100%; min-width:
   </ul>
 
   <h3>The gaps that matter more</h3>
-  <p><strong>Querying</strong> (capability 4) and the <strong>feed from cases to reporting</strong> (capability 14). A query state exists, but the clock, the organisation&rsquo;s side and how a resubmission meets the queried case are not designed, and they cross from Regulator Tooling into every service. Retiring the master script depends on the feed, and nobody owns it. Classifying the 60 or so packaging checks, between validation at upload and checks on the case, is the other piece of work that decides how much capability 5 has to do.</p>
+  <p><strong>Querying</strong> (capability 4) and the <strong>feed from cases to reporting</strong> (capability 17). A query state exists, but the clock, the organisation&rsquo;s side and how a resubmission meets the queried case are not designed, and they cross from Regulator Tooling into every service. Retiring the master script depends on the feed, and nobody owns it. Classifying the 60 or so packaging checks, between validation at upload and checks on the case, is the other piece of work that decides how many tasks each case type needs. <strong>Service-level clocks</strong> (capability 3) are a third: Case Management records only when a case was submitted, and nobody yet owns counting, flagging or pausing the clock.</p>
 </div>
 
 <div class="width below">
@@ -817,39 +818,45 @@ const RT = {
    s: 'planned' | 'part' | 'open' | 'svc' (each service) | 'out' (outside Defra). */
 const TECH = [
   /* Regulator Tooling: the platform */
-  {id:1, by:'rt', name:'Case engine', what:'Case types, states, tasks, the mandatory-task rule, decisions, notes, attachments and audit', tasks:['03','05','11','12','18','37','39'], owner:'Regulator Tooling (Case Management)', s:'planned', when:'First release: CSoC Iteration 2',
-   d:'Each service configures its case types, states and tasks. A case cannot be decided until every mandatory task is complete. Decisions go back to the service.'},
+  {id:1, by:'rt', name:'Case engine', what:'Case types, states and task states; routing into pools by agency, team and case type; decisions, notes, attachments and audit', tasks:['03','05','09','11','12','18','21','37','39'], owner:'Regulator Tooling (Case Management)', s:'planned', when:'First release: CSoC Iteration 2',
+   d:'Each case type is configuration: its states, transitions and required tasks. A task is its own small state machine (pending, in progress, verified or failed) and a case cannot be decided until its required tasks reach the right state. Each case carries a nation and is routed to that agency&rsquo;s pool; agency isolation is enforced by the platform. Display data from intake lets the dashboard list, sort and filter without calling the service. Decisions go back to the service. <em>Service design proposal, not in the technical solution:</em> showing the result of an automatic check on each task (see tasks, activities and checks in service patterns).'},
   {id:2, by:'rt', name:'Front door and assignment dashboard', what:'Queues, assigning, un-assigning, filtering by nation and case type', tasks:['21','25','38'], owner:'Regulator Tooling (Case Management), once for W&amp;CE', s:'planned', when:'Agreed 17 November 2026',
-   d:'Built once, not by each service. Each service shows it in its own area and decides which case types and columns its queue shows. The un-assign endpoint is not exposed yet.'},
-  {id:3, by:'rt', name:'Service-level clocks', what:'A clock per case type: 28 days, 12 weeks, 84 days', tasks:['03','04','05','11'], owner:'Regulator Tooling (Case Management)', s:'part', when:'Basic case management, to confirm',
-   d:'Planned in basic case management (EMR-664). Whether a clock pauses during a query is undecided (see capability 4).'},
+   d:'Built once, not by each service. Each service shows it in its own area and decides which case types and columns its queue shows. The written solution still leaves shared or per-service dashboard open; the 17 November call settled it. The un-assign endpoint is not exposed yet.'},
+  {id:3, by:'rt', name:'Service-level clocks', what:'Counting time against a target per case type: 28 days, 12 weeks, 84 days', tasks:['03','04','05','11'], owner:'Not settled', s:'open', when:'Timestamps only',
+   d:'Case Management records when a case was submitted, and whether targets are set and enforced is decided per case type. Counting the clock, flagging cases at risk and pausing during a query have no owner yet.'},
   {id:4, by:'rt', name:'Querying', what:'A regulator asks the organisation a question on a case, and the answer or a resubmission comes back to the same case', tasks:['03','04','09','11'], owner:'Regulator Tooling, with each service for the organisation&rsquo;s side', s:'part', when:'Query state exists; the rest is not designed',
-   d:'&ldquo;Query&rdquo; is a state in the registration case type. Not settled: whether the clock pauses, how the organisation sees and answers the query (the service&rsquo;s side), and whether a resubmission links to the queried case or closes it.'},
-  {id:5, by:'rt', name:'Recording checks on a case', what:'Each task shows the result of an automatic check, or is ticked by hand', tasks:['09','11','18'], owner:'Regulator Tooling (Case Management)', s:'part', when:'Manual ticks first',
-   d:'A task records only that an audited action was done. Automatic results come from the service&rsquo;s rules. Auto-approval is a separate future service. See tasks, activities and checks in service patterns.'},
-  {id:6, by:'rt', name:'Search and organisation view', what:'Find an organisation or case across services; one page per organisation', tasks:['19','21','23'], owner:'Regulator Tooling', s:'part', when:'Search agreed; view needs approval',
-   d:'Search is feasible because every case links to an organisation ID. The organisation view needs approval and an API from each service.'},
-  {id:7, by:'rt', name:'Shared frame, sign-on and case components', what:'Header and footer as a package; one Entra ID session; the case components services build case pages from', tasks:['25','37','39'], owner:'Regulator Tooling', s:'open', when:'Draft response; not designed',
-   d:'Case components: case summary, task list, status tag, decision panel, audit timeline, service-level clock. The draft ownership response puts Regulator Tooling&rsquo;s frame on every page. Sharing the frame and components as a package, and one session across separate services, are questions for the architects.'},
+   d:'The registration case type has a queried state, with query and respond transitions. Not settled: whether the clock pauses, how the organisation sees and answers the query (the service&rsquo;s side), and whether a resubmission joins the queried case or closes it.'},
+  {id:5, by:'rt', name:'Search and organisation view', what:'Find an organisation or case across services; one page per organisation', tasks:['19','21','23'], owner:'Regulator Tooling', s:'part', when:'Search agreed; view needs approval',
+   d:'Not in the written solution. Search is feasible because every case carries an organisation ID (agreed 17 November 2026). The organisation view needs approval and an API from each service.'},
+  {id:6, by:'rt', name:'Shared frame, sign-on and case components', what:'Header and footer as a package; one Entra ID session; the case components services build case pages from', tasks:['25','37','39'], owner:'Regulator Tooling (service design draft)', s:'open', when:'Draft; not in the technical solution',
+   d:'From service design&rsquo;s draft ownership agreement, not the technical solution, which leaves who builds each service&rsquo;s case pages as a separate decision. Case components: case summary, task list, status tag, decision panel, audit timeline, service-level clock.'},
+  {id:7, by:'rt', name:'Auto assignment', what:'Assigns a new case to an eligible caseworker, or leaves it in the pool', tasks:['38'], owner:'A separate Regulator Tooling service', s:'fut', when:'Future',
+   d:'Asks Entra ID for eligible staff by case type, nation and role. Kept separate because assignment rules change for operational reasons, not with the workflow.'},
+  {id:8, by:'rt', name:'Auto approval', what:'Approves a case at intake when criteria for its case type are met', tasks:['11','12'], owner:'A separate Regulator Tooling service', s:'fut', when:'Future',
+   d:'Case Management closes the case and sends the decision straight away; the case record and audit are kept. Kept separate because approval rules follow policy, not workflow.'},
+  {id:9, by:'rt', name:'Admin front end', what:'Configures case types and task types at runtime, with no deployment', tasks:[], owner:'Regulator Tooling', s:'fut', when:'Future',
+   d:'Until it exists, case and task types are set up as database records. It is how new services onboard without significant Regulator Tooling involvement.'},
+  {id:10, by:'rt', name:'Caseworker notifications', what:'Alerts caseworkers and team leaders when a case arrives or is assigned to them', tasks:['11','38'], owner:'A notification service, if required', s:'fut', when:'If required',
+   d:'Triggered by events Case Management publishes; Case Management knows nothing about recipients. Today alerts go only to a shared mailbox.'},
   /* Each service */
-  {id:8, by:'svc', name:'Validation at submission', what:'Checks on the data as the organisation submits it', tasks:['02','09','10'], owner:'Each service (the submitting team)', s:'svc', when:'In each service today',
-   d:'About 60 packaging checks sit on offline checklists. Each is to be classed: some move into validation at upload; others stay as tasks on the case (capability 5).'},
-  {id:9, by:'svc', name:'Case intake', what:'Turns a service event into a new case or an update, with the organisation ID and nation', tasks:['03','04','05','11','12','18'], owner:'Each service', s:'svc', when:'One per service',
-   d:'Built to Case Management&rsquo;s contract: a read API by submission reference, immutable data per reference, case ID written back. Every case must link to an organisation ID.'},
-  {id:10, by:'svc', name:'Letters and notifications', what:'Decision letters, including appeal rights, and telling the organisation about a query', tasks:['03','39'], owner:'Each service, for now', s:'svc', when:'No shared service',
-   d:'Case Management tells the service the outcome; the service writes to the organisation.'},
-  {id:11, by:'svc', name:'Case pages and organisation view panels', what:'Each service&rsquo;s case pages, and its panel on the organisation view', tasks:['03','05','11','12','18','23'], owner:'Each service', s:'svc', when:'Built from Regulator Tooling&rsquo;s components',
-   d:'Case pages sit in the service area and call Case Management&rsquo;s API; they tell it when a task is done, the assignee changes, or a note or attachment is added. Each panel is supplied through an agreed contract, once the organisation view is approved.'},
+  {id:11, by:'svc', name:'Validation at submission', what:'Checks on the data as the organisation submits it', tasks:['02','09','10'], owner:'Each service (the submitting team)', s:'svc', when:'In each service today',
+   d:'About 60 packaging checks sit on offline checklists. Each is to be classed: some move into validation at upload; others stay as tasks on the case (capability 1).'},
+  {id:12, by:'svc', name:'Case intake', what:'Turns a service event into a new case or an update, with the organisation ID and nation', tasks:['03','04','05','11','12','18'], owner:'Each service', s:'svc', when:'One per service',
+   d:'Built to Case Management&rsquo;s contract: a read API by submission reference, immutable data per reference, case ID written back, and display data for the dashboard. Every case must link to an organisation ID.'},
+  {id:13, by:'svc', name:'Letters to organisations', what:'Decision letters, including appeal rights, and telling the organisation about a query', tasks:['03','39'], owner:'Each service, for now', s:'svc', when:'No shared service',
+   d:'Case Management tells the service the outcome; the service writes to the organisation. The written solution places outbound communications in a future notifications domain.'},
+  {id:14, by:'svc', name:'Case pages and organisation view panels', what:'Each service&rsquo;s case pages, and its panel on the organisation view', tasks:['03','05','11','12','18','23'], owner:'Each service', s:'svc', when:'One per service',
+   d:'Case pages fetch the service&rsquo;s own data, hold the rules for a valid decision, and tell Case Management when a task is done, the assignee changes, or a note or attachment is added. Each panel is supplied through an agreed contract, once the organisation view is approved.'},
   /* Other platforms */
-  {id:12, by:'oth', name:'Organisation record and roles', what:'One organisation record with point-in-time history, roles and scheme membership', tasks:['03','04','07','19','25','37'], owner:'Manage Account', s:'planned', when:'Phases 1 to 5',
+  {id:15, by:'oth', name:'Organisation record and roles', what:'One organisation record with point-in-time history, roles and scheme membership', tasks:['03','04','07','19','25','37'], owner:'Manage Account', s:'planned', when:'Phases 1 to 5',
    d:'Organisation store and outbox in Phase 1; roles and memberships from Phase 2; one Authorisation Service in Phase 5.'},
-  {id:13, by:'oth', name:'Regulator identity and teams', what:'Who the regulator is: staff, teams, nation and roles', tasks:['21','25','38'], owner:'Microsoft Entra ID', s:'part', when:'Exists; teams to confirm',
-   d:'Case Management holds no user accounts. Open: whether teams exist from the first release, which the &ldquo;Assigned to team&rdquo; tab needs.'},
-  {id:14, by:'oth', name:'Case data to reporting', what:'Case events reaching the data platform', tasks:['21','22','27'], owner:'Data platform', s:'open', when:'Not designed',
+  {id:16, by:'oth', name:'Regulator identity and teams', what:'Who the regulator is: staff, teams, nation and roles', tasks:['21','25','38'], owner:'Microsoft Entra ID', s:'part', when:'Exists; teams to confirm',
+   d:'Case Management holds no user accounts. Open: whether teams exist from the first release, which the &ldquo;Assigned to team&rdquo; tab needs, and whether Case Management checks the assignee against Entra ID itself.'},
+  {id:17, by:'oth', name:'Case data to reporting', what:'Case events reaching the data platform', tasks:['21','22','27'], owner:'Data platform', s:'open', when:'Not designed',
    d:'Retiring the master script depends on it.'},
-  {id:15, by:'oth', name:'Compliance intelligence and risk', what:'Anomalies, late or missing returns raised as cases; risk scores', tasks:['13','15','23','36'], owner:'A separate future service; owner not named', s:'open', when:'Not designed',
+  {id:18, by:'oth', name:'Compliance intelligence and risk', what:'Anomalies, late or missing returns raised as cases; risk scores', tasks:['13','15','23','36'], owner:'A separate future domain; owner not named', s:'open', when:'Not designed',
    d:'Flags issues for a regulator to review, as cases. Its triggers are not written up.'},
-  {id:16, by:'oth', name:'Payments link', what:'Fee payments and liabilities', tasks:['17'], owner:'Outside Defra: PayCal, GOV.UK Pay', s:'out', when:'API to confirm',
+  {id:19, by:'oth', name:'Payments link', what:'Fee payments and liabilities', tasks:['17'], owner:'Outside Defra: PayCal, GOV.UK Pay', s:'out', when:'API to confirm',
    d:'Whether finance data can be read through an API, and who owns the link, is open.'},
 ];
 const BY = {rt:'Regulator Tooling builds', svc:'Each service builds', oth:'Other platforms build'};
@@ -859,7 +866,7 @@ const NO_TECH = [
   {h:'Not technology, or out of scope', p:'Guidance lives on GOV.UK; enforcement is probably out of scope; inspections happen on site.', tasks:['01','24','35']},
   {h:'No home yet', p:'Gaps, not duplication.', tasks:['26','29','31','32','33','34']},
 ];
-const TC_ST = {planned:'sh-planned', part:'sh-part', open:'sh-open', svc:'tc-svc', out:'tc-out'};
+const TC_ST = {planned:'sh-planned', part:'sh-part', open:'sh-open', fut:'tc-fut', svc:'tc-svc', out:'tc-out'};
 const TECH_OF = {};
 TECH.forEach(c => c.tasks.forEach(n => (TECH_OF[n] = TECH_OF[n] || []).push(c.id)));
 
@@ -1006,7 +1013,7 @@ function buildTech() {
     (c.by !== last ? (last = c.by, '<tr class="tgrp" data-by="' + c.by + '"><th colspan="5" scope="colgroup">' + BY[c.by] + ' <small>' + TECH.filter(x => x.by === c.by).length + '</small></th></tr>') : '') +
     '<tr id="tc-' + c.id + '" data-by="' + c.by + '"><td class="num">' + c.id + '</td>' +
     '<th scope="row" class="cap-name" tabindex="-1"><b>' + c.name + '</b><span>' + c.what + '</span></th>' +
-    '<td>' + c.tasks.map(chip).join('') + '</td>' +
+    '<td>' + (c.tasks.length ? c.tasks.map(chip).join('') : '<span class="q">All casework</span>') + '</td>' +
     '<td>' + c.owner + '</td>' +
     '<td><span class="st ' + TC_ST[c.s] + '">' + c.when + '</span><span class="q">' + c.d + '</span></td></tr>').join('');
   document.getElementById('noTech').innerHTML = NO_TECH.map(g =>
@@ -1082,7 +1089,7 @@ function buildExport() {
     systems: { bat: { code: 'BAT', name: 'Batteries — NPWD' }, pkg: { code: 'PKG', name: 'Packaging — EPR producer register' },
       reex: { code: 'ReEx', name: 'Reprocessors / Exporters accreditation' }, dwt: { code: 'DWT', name: 'Digital waste tracking' },
       shared: { code: 'Shared', name: 'Shared layer — Manage Account and Case Management' } },
-    technicalLegend: { planned: 'Planned in a shared component', part: 'Partly in place or partly agreed', open: 'No owner or not designed', svc: 'Built by each service', out: 'Outside Defra' } },
+    technicalLegend: { planned: 'Planned in a shared component', part: 'Partly in place or partly agreed', open: 'No owner, not designed, or a draft', fut: 'A future separate service in the technical solution', svc: 'Built by each service', out: 'Outside Defra' } },
     technicalCapabilities: TECH.map(c => ({ id: c.id, builtBy: BY[c.by], name: strip(c.name), what: strip(c.what), owner: strip(c.owner), status: c.s, when: strip(c.when), detail: strip(c.d), tasks: c.tasks })),
     tasksWithoutTechnicalCapability: NO_TECH.map(g => ({ reason: g.h, note: strip(g.p), tasks: g.tasks })),
     tasks: out };
