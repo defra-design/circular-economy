@@ -321,7 +321,10 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Regulators rebuild the picture outside the service, in every service researched (medium confidence).</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Case Management&rsquo;s first release is CSoC Iteration 2; basic case management is planned for September 2027.</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the single point of truth for organisation data in its Phase 1, and Regulator Tooling reads, edits and approves organisations through it.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Case Management builds the front door and the assignment dashboard once, centrally, across W&amp;CE, rather than each service building its own (agreed with technical architecture, 17 November 2026).</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Every case must link to an organisation ID, so a search can find an organisation and its cases across services (agreed with technical architecture, 17 November 2026).</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>The six shared needs are the same need in each service, not six that look alike. The findings are mostly workshop notes.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>Regulator Tooling&rsquo;s scope includes a single organisation view drawing on several services. Not agreed: it needs approval.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>A single organisation view reduces investigation time.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>Risk scoring improves prioritisation, and regulators trust it enough to act on it.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>A dashboard improves understanding of current activity and priorities.</td></tr>
@@ -358,11 +361,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <div class="stack">
         <div class="tier t-rt">
           <div class="tier__n"><b>Regulator Tooling</b><span>including Case Management</span></div>
-          <div class="tier__d"><strong>The platform.</strong> Case Management behind every service&rsquo;s queues and case pages: cases, tasks, assignment, notes, decisions and audit. The rules for who gets a case sit in a separate auto-assignment service (future). The screens RT owns are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</div>
+          <div class="tier__d"><strong>The platform.</strong> Case Management, with one front door and assignment dashboard for all of W&amp;CE, behind every service&rsquo;s case pages: cases, tasks, assignment, notes, attachments, decisions and audit. The rules for who gets a case sit in a separate auto-assignment service (future). The screens RT owns are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</div>
         </div>
         <div class="tier t-svc">
           <div class="tier__n"><b>The services</b><span>EPR packaging and batteries · ReEx · DWT · GLW</span></div>
-          <div class="tier__d"><strong>The domain.</strong> Submissions and their data, and the rules for a valid decision. Each receives decisions back from Case Management.</div>
+          <div class="tier__d"><strong>The domain.</strong> Submissions and their data; case types, allowed states and tasks; and the rules for a valid decision. Each receives decisions back from Case Management and tells the organisation.</div>
         </div>
         <div class="tier t-ma">
           <div class="tier__n"><b>Manage Account</b><span>the W&amp;CE layer</span></div>
@@ -381,18 +384,22 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
           <div class="tier__d"><strong>Authoritative sources.</strong> Company details and payment activity, read to check legitimacy and reconcile obligations.</div>
         </div>
       </div>
-      <figcaption>Not owned by anyone yet: <strong>outbound letters</strong>, including rejection letters with appeal rights. Case Management does not send communications; that is a future notifications service. The Case Management overview also places these outside the platform, as separate future services: <strong>compliance intelligence</strong> (cases that don&rsquo;t start with a submission), <strong>auto-approval</strong> and <strong>auto-assignment</strong> rules, and <strong>payments</strong>. The vision&rsquo;s risk and intelligence feature depends on them.</figcaption>
+      <figcaption><strong>Outbound letters</strong>, including rejection letters with appeal rights, come from the services, not Case Management (technical architecture, 17 November 2026). Whether a shared notifications service follows is not settled. The Case Management overview also places these outside the platform, as separate future services: <strong>compliance intelligence</strong> (cases that don&rsquo;t start with a submission), <strong>auto-approval</strong> and <strong>auto-assignment</strong> rules, and <strong>payments</strong>. The vision&rsquo;s risk and intelligence feature depends on them.</figcaption>
     </figure>
 
     <h2 id="delivery">Getting there: delivery detail</h2>
 
+    <p>Updated after a call with technical architecture on 17 November 2026.</p>
+
     <ul>
       <li><strong>Today:</strong> RREPW has tactical case management for ReEx reaccreditation (one case type, one agency). Elsewhere, decisions are recorded directly in each service. The master script and offline checklists carry the rest.</li>
-      <li><strong>First release:</strong> manual assignment, accept or cancel.</li>
+      <li><strong>First release:</strong> manual assignment. A case moves from submitted to accepted, or is cancelled by a regulator. Tasks are mostly ticked by hand at first. CSoC cases can be approved automatically when business rules are met, with the case record and audit still kept.</li>
+      <li><strong>Front door and assignment dashboard:</strong> built once by Case Management for all of W&amp;CE, not by each service. The backend supports views across schemes and filtering by nation and case type, which covers devolved regulators who work across services. Each service still builds its own case pages, which tell Case Management when a task is done, the assignee changes, or a note or attachment is added.</li>
       <li><strong>Basic case management (EMR-664):</strong> shared queues per agency, team and case type; service levels set per case type. Scope and date not yet confirmed. Must land before the master script is retired.</li>
-      <li><strong>Organisation view:</strong> needs Manage Account&rsquo;s organisation record (Phase 1) and an API from each service. See <a href="/Manage%20Account/SD/DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>.</li>
-      <li><strong>Dashboard:</strong> reporting from the data platform. The RT dashboard gains a case list across services, for regulators who work in more than one.</li>
-      <li><strong>Risk and intelligence:</strong> linked recycling evidence and packaging data; auto-approval of low-risk submissions once validation is trusted.</li>
+      <li><strong>Search:</strong> across organisations and cases. Feasible, because every case must link to an organisation ID. Results respect agency isolation, which the architecture includes.</li>
+      <li><strong>Organisation view:</strong> <strong>not agreed.</strong> Extending Regulator Tooling&rsquo;s scope to an organisation view across services needs approval. Case Management holds only generic organisation fields, such as company number and registered address, not service data such as packaging figures or fees. So the view needs Manage Account&rsquo;s organisation record (Phase 1) and an API from each service. See <a href="/Manage%20Account/SD/DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>.</li>
+      <li><strong>Reporting:</strong> from the data platform.</li>
+      <li><strong>Risk and intelligence:</strong> compliance intelligence flags data anomalies for a regulator to review; linked recycling evidence and packaging data; auto-approval of low-risk submissions once validation is trusted.</li>
       <li><strong>More services:</strong> ReEx moves onto the shared platform; DWT uses Regulator Tooling case management (stated direction); batteries follows.</li>
     </ul>
 
@@ -407,6 +414,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>1. Regulators need an organisation view, but cases are per submission</h3>
       <p><strong class="tag tag--grey">Open</strong> Friction register E8: one case per item, or a view across the whole organisation?</p>
       <p class="assume"><span class="lbl">We are assuming</span>Cases stay per submission, and a separate organisation view gathers them, with data from Manage Account and each service.</p>
+      <p>Technical architecture said an organisation view across services is beyond what Case Management holds, and extending Regulator Tooling&rsquo;s scope to it needs approval (17 November 2026).</p>
       <p>The draft response is RT&rsquo;s page with a panel from each service. The questions about the panel contract are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>.</p>
     </div>
 
@@ -420,7 +428,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>3. Which regulator gets a case</h3>
-      <p><strong class="tag tag--yellow">Partly answered</strong> The Case Management overview has the source system set the nation on each case, and Case Management routes it to that agency&rsquo;s pool. So each service decides the rule. Today ReEx assigns by site postcode; the new intake by the organisation&rsquo;s regulator.</p>
+      <p><strong class="tag tag--yellow">Partly answered</strong> The Case Management overview has the source system set the nation on each case, and Case Management routes it to that agency&rsquo;s pool. So each service decides the rule. Today ReEx assigns by site postcode; the new intake by the organisation&rsquo;s regulator. The backend supports filtering by nation and case type, and views across schemes.</p>
       <ul class="q">
         <li>Should services agree one rule, or is it set per case type?</li>
         <li>For an organisation with sites in several nations, who sees the organisation view?</li>
@@ -429,7 +437,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>4. Regulator identity and agency isolation</h3>
-      <p><strong class="tag tag--green">Answered</strong> Entra ID holds regulator staff, teams, nation and roles. Agencies are kept apart by the platform.</p>
+      <p><strong class="tag tag--green">Answered</strong> Entra ID holds regulator staff, teams, nation and roles. Agency isolation is built into the architecture, so all data can be retrieved by agency (confirmed 17 November 2026).</p>
       <ul class="q">
         <li>Does Case Management check the assignee against Entra ID itself?</li>
         <li>Do teams exist in Entra ID from the first release? The packaging allocation design has an &ldquo;Assigned to team&rdquo; tab even while everyone shares one role, so it needs team membership from day one.</li>
@@ -456,9 +464,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>7. Telling organisations about decisions</h3>
-      <p><strong class="tag tag--yellow">Partly answered</strong> Case Management records the decision and sends it to the service. It does not send letters.</p>
+      <p><strong class="tag tag--yellow">Partly answered</strong> Case Management records the decision and tells the service the outcome; the service fetches notes through the API only when it needs them. Notifications to organisations come from the services, not Case Management (17 November 2026).</p>
       <ul class="q">
-        <li>Who sends rejection letters with appeal rights until a notifications service exists?</li>
+        <li>Does each service build its own letters, including rejection letters with appeal rights, or does a shared notifications service follow?</li>
         <li>Who is told: the submitter, the approved person, the admin, or an intermediary?</li>
       </ul>
     </div>
@@ -483,16 +491,26 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <div class="qgroup">
       <h3>10. One frame and one session across separate services</h3>
-      <p><strong class="tag tag--grey">Open</strong> The draft response puts RT&rsquo;s frame on every page and asks for one seamless Entra ID session. The questions (sharing the frame as a package, one session across services, search and agency isolation) are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>, under Still open.</p>
+      <p><strong class="tag tag--grey">Open</strong> The draft response puts RT&rsquo;s frame on every page and asks for one seamless Entra ID session. Search across services is feasible, because every case links to an organisation ID. The questions (sharing the frame as a package, one session across services, search and agency isolation) are in <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>, under Still open.</p>
     </div>
 
     <div class="qgroup">
       <h3>11. Allocating work, and un-assigning it</h3>
-      <p><strong class="tag tag--yellow">Partly answered</strong> The packaging allocation design (November 2026) covers four kinds of work &mdash; registration, packaging data, approved and delegate people, and certificates of compliance &mdash; with the same four tabs: unassigned, assigned to me, assigned to team and completed. Regulators can take work, assign one or many cases to one or many colleagues, and un-assign. Case Management supports assigning one case, many, or yourself, but its un-assign endpoint is not exposed yet.</p>
+      <p><strong class="tag tag--yellow">Partly answered</strong> The packaging allocation design (November 2026) covers four kinds of work &mdash; registration, packaging data, approved and delegate people, and certificates of compliance &mdash; with the same four tabs: unassigned, assigned to me, assigned to team and completed. Regulators can take work, assign one or many cases to one or many colleagues, and un-assign. Case Management supports assigning one case, many, or yourself, but its un-assign endpoint is not exposed yet. Un-assigning is logged.</p>
+      <p>On 17 November 2026 technical architecture agreed that Case Management builds the assignment dashboard centrally for W&amp;CE. So the tabs, and selecting and assigning work, become one shared screen rather than a packaging one.</p>
       <ul class="q">
         <li>When will Case Management expose un-assign? The design depends on it.</li>
-        <li>Should the four tabs, and selecting and assigning, become a shared queue pattern for every service, rather than a packaging one?</li>
+        <li>Does the packaging allocation design become the starting point for the central assignment dashboard? And where does a regulator land after following a service tile: the central dashboard filtered to that service, or the service&rsquo;s own landing page?</li>
         <li>When a resubmission arrives, does the first submission close, or stay open? In the Case Management overview that is each service&rsquo;s intake processor&rsquo;s rule; packaging has not set it yet.</li>
+      </ul>
+    </div>
+
+    <div class="qgroup">
+      <h3>12. Tasks, states and statuses</h3>
+      <p><strong class="tag tag--yellow">Partly answered</strong> Each service defines its case types, allowed states and tasks. A task records only that an audited action was completed, not how it was shown. Case Management will not let a case be decided until every mandatory task is complete. Statuses are configurable text; a standard set across W&amp;CE is a stretch goal, because regulators differ (17 November 2026).</p>
+      <ul class="q">
+        <li>Should there be a standard set of case statuses across W&amp;CE, and who would own it?</li>
+        <li>When a rule-based check fails, does the task fail and block the decision, or pass to a regulator to check by hand? See <a href="service-patterns.html#u-checks">Tasks, activities and checks</a>.</li>
       </ul>
     </div>
 
@@ -533,7 +551,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 <footer>
   <div class="wrap">
     <p><strong>Draft, Defra Waste &amp; Circular Economy, November 2026.</strong> Working detail for a proposed direction. Where it says regulators want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
-    <p>Sources: <code>insights/regulator_3r_opportunitiy.md</code> (packaging regulator problem statement), <code>insights/regulatorURinsights.md</code> (research evidence log), <code>insights/regulator_tasks_insights.md</code>, <code>insights/regulator-tooling.md</code>, <code>insights/W&amp;CE Case Management.md</code> and <code>insights/regulator-caseworking-plan.md</code>.</p>
+    <p>Sources: <code>insights/regulator_3r_opportunitiy.md</code> (packaging regulator problem statement), <code>insights/regulatorURinsights.md</code> (research evidence log), <code>insights/regulator_tasks_insights.md</code>, <code>insights/regulator-tooling.md</code>, <code>insights/W&amp;CE Case Management.md</code> and <code>insights/regulator-caseworking-plan.md</code> and <code>insights/ta-call-2026-11-17-case-management.md</code>.</p>
     <p>Related: <a href="regulator-tooling-strategy.html">One view for regulators</a> (the vision) · <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a> · <a href="capabilities.html">Regulator capabilities across waste services</a>.</p>
   </div>
 </footer>
