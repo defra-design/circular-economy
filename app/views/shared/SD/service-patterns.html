@@ -168,7 +168,7 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
   <button class="tab on" data-tab="universal" onclick="setTab('universal')">Universal patterns <span class="tab-n">7+7</span></button>
   <button class="tab"    data-tab="epr" onclick="setTab('epr')">Service composites <span class="tab-n">18</span></button>
   <button class="tab"    data-tab="dwt" onclick="setTab('dwt')">DWT by actor <span class="tab-n">13</span></button>
-  <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">13</span></button>
+  <button class="tab"    data-tab="reg" onclick="setTab('reg')">Regulator patterns <span class="tab-n">14</span></button>
 </div>
 
 <!-- ══════════ TAB 0 — Universal patterns (GDS guidance style) ══════════ -->
@@ -459,8 +459,8 @@ table.bat-pkg thead th.tc-pkg,table.bat-pkg thead th.tc-bat{background:#1e3a5f}
 <!-- ══════════ TAB 2 — Regulator patterns ══════════ -->
 <div class="view" id="view-reg">
   <div class="stats">
-    <div class="stat"><div class="stat-n" id="reg-count">13<span>/13</span></div><div class="stat-l">Patterns shown</div></div>
-    <div class="stat"><div class="stat-n">8</div><div class="stat-l">Universal — every regime</div></div>
+    <div class="stat"><div class="stat-n" id="reg-count">14<span>/14</span></div><div class="stat-l">Patterns shown</div></div>
+    <div class="stat"><div class="stat-n">9</div><div class="stat-l">Universal — every regime</div></div>
     <div class="stat"><div class="stat-n">3</div><div class="stat-l">Broad reuse</div></div>
     <div class="stat"><div class="stat-n">1</div><div class="stat-l">EPR-specific</div></div>
     <div class="stat"><div class="stat-n">1</div><div class="stat-l">Fragmented today</div></div>
@@ -735,7 +735,7 @@ function eprApplyFilters(){
 }
 
 /* ════════════════════════════════════════
-   REG — regulator patterns (13 patterns)
+   REG — regulator patterns (14 patterns)
    ════════════════════════════════════════ */
 const REG_PATTERNS = [
   {n:'01', title:'Approving a registration or accreditation', sub:'Authenticating + Assessing + Determining + Communicating',
@@ -802,6 +802,10 @@ const REG_PATTERNS = [
    epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
    shared:'universal', label:'Universal',
    detail:'<span class="saving">High reuse</span> Any regulator task breaks into activities, and each activity needs a check. The type of check depends on the data available, not on the task: <strong>automatic</strong> when trusted data exists and a rule can decide, so the regulator sees the outcome; <strong>assisted</strong> when a rule can only flag, so the regulator confirms or overrides; <strong>manual</strong> when there is no rule or no data, so the regulator checks by hand and records the evidence. Example: approving an approved person — identity from Defra ID and membership from Manage Account can be checked automatically, a senior role against Companies House officers can be flagged, and anything with no shared source stays manual. Today most of these are manual: about 60 packaging checks run on offline checklists. <strong>One way of running, showing and recording checks, with policy-owned rules at the edge</strong>, lets each activity move from manual to automatic as data improves without redesigning the task, and keeps every outcome defensible. Builds on 05 (validating data quality) and feeds 01 and 02. See <em>Tasks, activities and checks</em> on the Universal patterns tab.<span class="universals"><strong>Universals:</strong> Assessing + Determining</span>'},
+  {n:'14', title:'Allocating casework', sub:'Assessing + Investigating (who works which case, and when)',
+   epr:'full', perm:'full', wc:'full', dwt:'full', fut:'full',
+   shared:'universal', label:'Universal',
+   detail:'<span class="saving">High reuse</span> Before any case is assessed, someone has to pick it up. Today packaging work is allocated by hand or through shared nation mailboxes, and NPWD has no case queue at all. The packaging allocation design (November 2026) uses one shape for four kinds of work &mdash; registration, packaging data, approved and delegate people, certificates of compliance: tabs for <strong>unassigned</strong>, <strong>assigned to me</strong>, <strong>assigned to team</strong> and <strong>completed</strong>; select one or many cases; assign to yourself, one colleague or several; un-assign back to the pool. First release lets everyone allocate; team leads and caseworkers, team workload and bulk distribution follow. Case Management already provides the engine &mdash; an unallocated pool per agency, team and case type, with assignment stored and audited &mdash; and a future auto-assignment service. <strong>The queue page and its allocation controls should be one shared pattern, curated by Regulator Tooling</strong>, so ReEx, DWT and later services do not each build their own. Gaps: Case Management has not exposed un-assign yet, and &ldquo;assigned to team&rdquo; needs team membership in Entra ID from the first release. Feeds 01, 02 and 13.<span class="universals"><strong>Universals:</strong> Assessing + Investigating</span>'},
 ];
 
 const REG_REUSE_BADGE = {universal:'b-universal', broad:'b-broad', specific:'b-specific', frag:'b-frag'};
