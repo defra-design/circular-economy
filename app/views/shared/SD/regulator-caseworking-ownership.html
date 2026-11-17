@@ -326,6 +326,21 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
   .route .owns{ grid-column:2; flex-direction:row; flex-wrap:wrap; align-items:flex-start; }
   .own-tbl td:nth-child(2){ white-space:normal; }
 }
+
+/* ── series pagination (GOV.UK pagination, block variant) ── */
+.pager{ margin:50px 0 0; padding-top:30px; border-top:1px solid var(--grey2); max-width:740px; }
+.pager__series{ font-size:16px; color:var(--grey3); margin-bottom:15px; }
+.pager__item{ margin-bottom:20px; }
+.pager__item--next{ border-top:1px solid var(--grey2); padding-top:20px; }
+.pager__item:first-of-type{ border-top:0; padding-top:0; }
+.pager a{ display:block; text-decoration:none; padding:5px 0; }
+.pager__title{ font-size:19px; font-weight:700; display:inline-flex; align-items:center; gap:10px; text-decoration:underline; text-underline-offset:.1em; }
+.pager__title svg{ flex-shrink:0; fill:currentColor; }
+.pager__label{ display:block; margin-left:25px; text-decoration:underline; text-underline-offset:.1em; color:var(--blue); }
+.pager a:hover .pager__title, .pager a:hover .pager__label{ text-decoration-thickness:3px; }
+.pager a:focus{ outline:3px solid transparent; background:var(--yellow); box-shadow:0 -2px var(--yellow),0 4px var(--black); color:var(--black); }
+.pager a:focus .pager__title, .pager a:focus .pager__label{ color:var(--black); text-decoration:none; }
+.vh{ position:absolute !important; width:1px; height:1px; margin:0; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 </style>
 </head>
 <body>
@@ -497,6 +512,17 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </table>
 
     <p>The wider technical and research questions are in <a href="regulator-tooling-evidence.html#tech-questions">One view: evidence and open questions</a>.</p>
+
+
+    <nav class="pager" aria-label="Regulator Tooling papers">
+      <p class="pager__series">Part 2 of 3 in the Regulator Tooling papers</p>
+      <div class="pager__item pager__item--prev">
+        <a href="regulator-tooling-strategy.html" rel="prev"><span class="pager__title"><svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true" focusable="false"><path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path></svg>Previous<span class="vh"> part</span></span><span class="pager__label">One view for regulators</span></a>
+      </div>
+      <div class="pager__item pager__item--next">
+        <a href="regulator-tooling-evidence.html" rel="next"><span class="pager__title"><svg width="15" height="13" viewBox="0 0 15 13" aria-hidden="true" focusable="false"><path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path></svg>Next<span class="vh"> part</span></span><span class="pager__label">One view: evidence and open questions</span></a>
+      </div>
+    </nav>
 
   </div>
 </main>
