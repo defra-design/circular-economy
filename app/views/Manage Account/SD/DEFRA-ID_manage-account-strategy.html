@@ -214,7 +214,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 <header class="gv-header">
   <div class="gv-header__inner">
     <a class="gv-logo" href="../index.html">Defra <span>| Waste &amp; Circular Economy</span></a>
-    <a class="gv-header__link" href="../index.html">Back to Defra ID index</a>
+    <a class="gv-header__link" href="../index.html">Back to Manage Account service design</a>
   </div>
 </header>
 
@@ -646,10 +646,10 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>2. There is one organisation record, but two places already hold one</h3>
       <p><strong class="tag tag--green">Answered</strong> The TA proposal makes the <strong>Manage Account store</strong> the single point of truth for organisation data, from Phase 1. Still open: where Companies House checks happen (Defra ID, or the Companies House API the proposal exposes through Boomi) and what keeps them in step with the store.</p>
       <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE organisation record is where organisation details live.</p>
-      <p class="why"><strong>If that is wrong:</strong> the architecture proposal gives Defra ID the Companies House validation <em>and</em> gives Manage Account an organisation store. That is two stores holding the same thing, and the whole "one place only" rule assumes one.</p>
+      <p class="why"><strong>What is left:</strong> the risk was two stores holding the same thing, Defra ID and Manage Account. The TA proposal settles that: Manage Account is master. What remains is the join between them, because Defra ID still checks the company against Companies House at sign-up.</p>
       <ul class="q">
-        <li>Which is <strong>master</strong> for organisation details: Defra ID, or the Manage Account store?</li>
-        <li>If both hold it, what keeps them in step, and what happens when they disagree?</li>
+        <li>Where do the <strong>Companies House checks</strong> happen, and what keeps their result in step with the Manage Account store?</li>
+        <li>If someone edits their organisation in &ldquo;Your Defra account&rdquo;, does Manage Account see it?</li>
       </ul>
     </div>
 
@@ -705,7 +705,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>6. Phase 1 can ship an account interface, not just a record</h3>
       <p><strong class="tag tag--green">Answered</strong> <strong>No.</strong> There are no Manage Account screens in Phases 1 or 2. The first is RPD&rsquo;s enrolment journey in Phase 3, on Azure B2C, and it is enrolment only: managing the organisation comes in Phase 5.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Phase 1 delivers the set-up journey <em>and</em> a page people can return to, while Manage Account does not yet own the store.</p>
-      <p class="why"><strong>What the pivot changes:</strong> this question used to ask whether the API existed while the UI was withheld. Now the UI is the point. If organisation details are still mastered in Defra ID during Phase 1, the account page is reading and writing somebody else's store while presenting itself to the user as the home for that data.</p>
+      <p class="why"><strong>What the delivery plan changes:</strong> the earlier worry was an account page reading and writing somebody else&rsquo;s store. That has gone: Manage Account holds the record from Phase 1, before any screen exists. The new gap is the other way round. The record exists from Phase 1, but nobody can see or manage it until Phase 3 (enrolment) and Phase 5 (managing the organisation).</p>
       <ul class="q">
         <li>In Phase 3, how does someone reach the enrolment screen: from GOV.UK, from inside RPD, or after signing in?</li>
         <li>Phase 3 enrols but does not let people manage the organisation afterwards. Between Phase 3 and Phase 5, where does someone go to correct what they entered, and does enrolment alone teach people the model?</li>
@@ -717,7 +717,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
       <p><strong class="tag tag--green">Answered differently</strong> Phase 1 <strong>is</strong> the migration: records loaded from Synapse, public IDs moved from the Azure account service (scheme membership follows, as agents, in Phase 2), and RPD moved onto the new APIs first. Roles follow in Phase 2. ReEx manages people and roles in Manage Account from Phase 4, and gets the single W&amp;CE Defra ID connection in Phase 5. People will probably need migrating too.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
-      <p class="why"><strong>Why it matters:</strong> this was the main justification for doing invisible work in Phase 1. It survives the pivot — the record is still built early — but the stake is higher now, because Phase 1 also ships an interface people will have learned. A Phase 2 that reshapes the record is no longer just a data problem; it is a change to something users can see.</p>
+      <p class="why"><strong>Why it matters:</strong> this was the main justification for doing invisible work in Phase 1. It survives the pivot — the record is still built early — but the stake is higher now, but it now runs longer. Records are migrated in Phase 1 and people first see them in Phase 3, at enrolment, and cannot manage them until Phase 5. A migrated record that is wrong, or that is reshaped between phases, reaches users before they have anywhere to fix it.</p>
       <ul class="q">
         <li>If a migrated record is wrong, how does someone correct it before Phase 5 gives them a screen to manage it?</li>
         <li>When roles and people move into Manage Account, what does an existing user see?</li>
@@ -727,9 +727,10 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <div class="qgroup">
       <h3>8. Regulators sit outside all of this</h3>
       <p><strong class="tag tag--yellow">Partly answered</strong> Regulator Tooling calls Manage Account service to service to read, edit and approve organisations and schemes, so regulators do not need a Defra ID identity.</p>
-      <p class="assume"><span class="lbl">We are assuming</span>Implicitly, throughout. This paper describes organisation users. Regulators sign in with Microsoft Entra ID, per service.</p>
-      <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation details, but they are not part of the model above at all.</p>
+      <p class="assume"><span class="lbl">We are assuming</span>Implicitly, throughout. This paper describes organisation users. Regulators sign in with Microsoft Entra ID. Today that is per service; Regulator Tooling proposes one sign-in and one frame across every service (draft, not agreed).</p>
+      <p class="why"><strong>Why it matters:</strong> regulators assess registrations, so they need to see organisation details, but they are not part of the model above at all. And the record matters more to them now: technical architecture agreed on 17 November 2026 that <strong>every case must link to an organisation ID</strong>, so regulator search and the organisation view are keyed on the Manage Account record. See <a href="../../shared/SD/regulator-tooling-strategy.html">One view for regulators</a>.</p>
       <ul class="q">
+        <li>Is the organisation ID every case links to the <strong>Manage Account organisation ID</strong>, and how is it carried into each service&rsquo;s cases?</li>
         <li>Which fields can a regulator edit, and is the organisation told?</li>
         <li>If someone changes their details while a registration is under assessment, does the regulator see what they assessed or what is current?</li>
       </ul>
@@ -781,6 +782,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification, and the service blueprints have deliberately not been updated to match it. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
     <p><strong>Revised August 2026</strong> to introduce the W&amp;CE account up front rather than build it invisibly. The reversal, and the argument it replaced, are set out in <a href="#what-changed">what changed and why</a>. Source: <code>insights/manage-account-pivot.md</code>.</p>
     <p><strong>Revised November 2026</strong> against the W&amp;CE delivery plan, which has seven phases and replaces the TA&rsquo;s five: the delivery section now has seven phases, the technical questions are marked answered or open, and the first journey is marked as the target. The argument is unchanged. Sources: <code>insights/TA-proposal.md</code>, <code>insights/TA-questions.md</code>, <code>insights/manage-account-ucd-insights.md</code>.</p>
+    <p><strong>Updated 18 November 2026:</strong> technical questions 2, 6 and 7 now reflect Manage Account holding the record from Phase 1, and question 8 adds the 17 November agreement with technical architecture that every regulator case links to an organisation ID.</p>
     <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. The two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a> · <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> · <a href="/manage-account">Manage Account prototype</a>.</p>
   </div>
 </footer>
