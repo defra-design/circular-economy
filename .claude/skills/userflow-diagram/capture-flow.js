@@ -141,6 +141,9 @@ async function runSetup (page, actions) {
       await (await visibleLocator(page, a.fill[0])).fill(a.fill[1], { timeout: 10000 })
     } else if (a.check) {
       await (await visibleLocator(page, a.check)).check({ timeout: 10000 })
+    } else if (a.select) {
+      // [selector, option value or label] for a <select>
+      await (await visibleLocator(page, a.select[0])).selectOption(a.select[1], { timeout: 10000 })
     }
   }
 }

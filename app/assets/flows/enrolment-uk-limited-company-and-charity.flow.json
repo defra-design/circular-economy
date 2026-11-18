@@ -1,0 +1,93 @@
+{
+  "title": "Enrolment in Manage Account: UK limited company and charity",
+  "description": "From the prototype start page into Manage Account enrolment, for a UK limited company and for a charity. Prototype create-and-manage-account v1.0.0.",
+  "topic": "enrolment",
+  "slug": "enrolment-uk-limited-company-and-charity",
+  "date": "2026-11-18",
+  "scenarios": [
+    {
+      "group": "UK limited company",
+      "name": "1. Start, organisation type and sign-in",
+      "steps": [
+        { "id": "start", "url": "/manage-account/create-and-manage-account-1-0-0/start", "label": "Choose a journey",
+          "setup": [ { "check": "input[name=\"journey\"][value=\"enrolment\"]" } ],
+          "next": [ { "click": "main .govuk-button:has-text(\"Continue\")", "label": "Enrolment" } ] },
+        { "id": "org-type", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/select-your-organisation-type", "label": "Organisation type",
+          "setup": [ { "check": "input[value=\"orgTypeUKLtdCompaniesHouse\"]" } ],
+          "next": [ { "click": "main .govuk-button:has-text(\"Continue\")", "label": "UK limited company" } ] },
+        { "id": "one-login", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/one-login", "label": "GOV.UK One Login", "note": "Sign-in screens shown as a montage",
+          "next": [ { "click": "main a.govuk-button:has-text(\"Continue\")", "label": "Continue" } ] },
+        { "id": "account-type", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/1", "label": "Defra account: who it is for",
+          "setup": [ { "check": "input[value=\"business\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "label": "For a business" } ] },
+        { "id": "what-we-need", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/2", "label": "Defra account: terms",
+          "setup": [ { "check": "input[value=\"agree\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "label": "Agree" } ] },
+        { "id": "your-name", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/3", "label": "Defra account: contact details",
+          "setup": [ { "fill": ["input[name=\"user-first-name\"]", "Sam"] }, { "fill": ["input[name=\"user-last-name\"]", "Example"] }, { "fill": ["input[name=\"user-telephone\"]", "01632 960 001"] } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "Save and continue" } ] },
+        { "id": "postcode", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/4", "label": "Defra account: postcode",
+          "setup": [ { "fill": ["input[name=\"user-postcode\"]", "RG1 1AA"] } ] }
+      ]
+    },
+    {
+      "group": "UK limited company",
+      "name": "2. Defra account: the organisation",
+      "steps": [
+        { "id": "registered-with", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/5", "label": "Defra account: registered with",
+          "setup": [ { "check": "input[value=\"companies-house\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "label": "Companies House" } ] },
+        { "id": "company-number", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/6", "label": "Defra account: company number",
+          "setup": [ { "fill": ["input[name=\"org-crn\"]", "12345678"] } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Find the business or organisation\")", "label": "Find" } ] },
+        { "id": "confirm-company", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/7", "label": "Defra account: confirm the company",
+          "setup": [ { "check": "input[name=\"confirm-company\"][value=\"yes\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "label": "Yes" } ] },
+        { "id": "defra-check", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/8", "label": "Defra account: check answers",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Create account\")", "label": "Create account" } ] },
+        { "id": "account-created", "url": "/manage-account/create-and-manage-account-1-0-0/defra-account/9", "label": "Defra account created",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Continue\")", "label": "Continue" } ] },
+        { "id": "company-number-ma", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-company-number", "label": "Into Manage Account enrolment" }
+      ]
+    },
+    {
+      "group": "UK limited company",
+      "name": "3. Organisation details and approved person",
+      "steps": [
+        { "id": "ma-company-number", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-company-number", "label": "Company number",
+          "setup": [ { "fill": ["input[name=\"companyNumber\"]", "12345678"] } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "Save and continue" } ] },
+        { "id": "confirm-org", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/confirm-your-organisation-details", "label": "Confirm organisation details",
+          "next": [ { "click": "main button.govuk-button:has-text(\"Confirm and continue\")", "label": "Confirm and continue" } ] },
+        { "id": "ch-role", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/what-is-your-role-in-the-organisation-as-shown-on-companies-house", "label": "Role on Companies House",
+          "setup": [ { "check": "input[name=\"companiesHouseRole\"][value=\"director\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "Director" } ] },
+        { "id": "details-role", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/your-details-and-role-reg-ch", "label": "Your details and role",
+          "setup": [ { "select": ["select[name=\"nameAndRole\"]", "Bob Mould – Director"] } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "Save and continue" } ] },
+        { "id": "approved-added", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/approved-person-added", "label": "Approved person added",
+          "setup": [ { "check": "input[name=\"addAnotherApprovedPerson\"][value=\"no\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "No more" } ] },
+        { "id": "nominate", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/do-you-want-to-nominate-a-delegate-or-compliance-scheme-for-your-organisation", "label": "Delegate or compliance scheme",
+          "setup": [ { "check": "input[name=\"nominateDelegate\"][value=\"no\"]" } ],
+          "next": [ { "click": "main button.govuk-button:has-text(\"Save and continue\")", "label": "No" } ] },
+        { "id": "cya", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/check-your-answers", "label": "Check your answers", "maxHeight": 1600,
+          "next": [ { "click": "main button.govuk-button", "label": "Submit" } ] },
+        { "id": "confirmation", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/confirmation-success", "label": "Organisation details submitted" }
+      ]
+    },
+    {
+      "group": "Charity",
+      "name": "Charities do not need an account",
+      "steps": [
+        { "id": "c-start", "url": "/manage-account/create-and-manage-account-1-0-0/start", "label": "Choose a journey",
+          "setup": [ { "check": "input[name=\"journey\"][value=\"enrolment\"]" } ],
+          "next": [ { "click": "main .govuk-button:has-text(\"Continue\")", "label": "Enrolment" } ] },
+        { "id": "c-org-type", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/select-your-organisation-type", "label": "Organisation type",
+          "setup": [ { "check": "input[value=\"orgTypeCharity\"]" } ],
+          "next": [ { "click": "main .govuk-button:has-text(\"Continue\")", "label": "Charity" } ] },
+        { "id": "c-no-account", "url": "/manage-account/create-and-manage-account-1-0-0/create-account/you-do-not-need-to-create-an-account", "label": "No account needed" }
+      ]
+    }
+  ]
+}
