@@ -238,18 +238,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <p>Build the shared layer from day one, and <strong>introduce it</strong> from day one, so people know where their organisation details live before they ever need to change them.</p>
     </div>
 
-    <div class="warning">
-      <span class="warning__icon" aria-hidden="true">!</span>
-      <strong class="warning__text">
-        This paper has changed its position.
-        <span style="font-weight:400; display:block; margin-top:8px;">It previously argued the opposite: build the record silently during the first registration, and withhold the dashboard until the organisation held a second service. That kept the way in short, but it left people with no idea the shared layer existed — which becomes a problem the first time they try to change an address. <strong>We now think the account has to be introduced up front, and we accept the friction that adds.</strong> The old argument is kept in <a href="#what-changed">what changed and why</a>, because it is still the strongest case against this one.</span>
-      </strong>
-    </div>
 
-    <div class="inset">
-      <p><strong class="tag tag--purple">Updated November 2026</strong></p>
-      <p><strong>The argument has not changed; the delivery picture has.</strong> The W&amp;CE delivery plan (November 2026) delivers Manage Account in seven phases, not two. It replaces the five phases in the technical architecture (TA) proposal. There are no Manage Account screens until Phase 3, and that first screen is <strong>enrolment only</strong>: RPD enrolling packaging producers registered at Companies House, on Azure B2C. ReEx users meet Manage Account in Phase 4, to manage people and roles. The full account step this paper argues for &mdash; enrol, then set up the organisation once &mdash; becomes possible in Phase 5, when ReEx enrols through Manage Account and both services manage the organisation there. So it arrives later than this paper assumed, and starts with packaging, not ReEx. See <a href="#phases">getting there in seven phases</a>, and the <a href="#tech-questions">technical questions</a>, now marked answered or open.</p>
-    </div>
 
     <h2>Start with what people actually came to do</h2>
 
@@ -257,13 +246,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>Before they can, they have to create a GOV.UK One Login. Then a Defra ID. Then find their company number. None of that is why they came. They will do it, because they have to, but every step we add before they reach their goal is a step they did not ask for.</p>
 
-    <p>That argument used to take us somewhere else. If the account layer is pure overhead, hide it — build the record quietly and never mention it. The trouble is what happens next. A person who was never told the layer exists has no model of it, so when they come to change their registered address they look for it inside the service they know. They find a copy, or they find nothing. Either way we then have to explain, at the worst possible moment, that these details are shared across every waste service they hold.</p>
+    <p>That argument points one way: if the account layer is pure overhead, hide it — build the record quietly and never mention it. The trouble is what happens next. A person who was never told the layer exists has no model of it, so when they come to change their registered address they look for it inside the service they know. They find a copy, or they find nothing. Either way we then have to explain, at the worst possible moment, that these details are shared across every waste service they hold.</p>
 
     <blockquote>
       <p>Friction you remove on the way in gets repaid, with interest, the first time someone needs to change something.</p>
     </blockquote>
 
-    <p>So the test is no longer "is the account invisible". It is <strong>"does the person know what they have set up, and where to go back to it"</strong>. That justifies a step before the service, but only one, and only if it is clearly named.</p>
+    <p>So the test is not "is the account invisible". It is <strong>"does the person know what they have set up, and where to go back to it"</strong>. That justifies a step before the service, but only one, and only if it is clearly named.</p>
 
     <div class="principle">
       <span>GDS design principle 1</span>
@@ -272,7 +261,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h2>The first time: they set up a W&amp;CE account, and they know they have</h2>
 
-    <p>The first journey now has a named account step in it. In order:</p>
+    <p>The first journey has a named account step in it. In order:</p>
 
     <figure class="ig">
       <div class="ig-title">The first journey, end to end</div>
@@ -300,7 +289,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <p>Approval belongs one layer up, to the <strong>service registrations</strong> that read the record. An EPR registration or a ReEx accreditation is a regulatory claim — it can be assessed and it can be refused. Giving your organisation's name and address is not a claim about anything; it is the raw material those claims are made from.</p>
     </div>
 
-    <p>That boundary is doing real work, and it is worth stating why. If the account needed approving, the pivot would have added not just a step but a <strong>stop</strong> — the person would submit, leave, and have to be brought back by email, with every abandonment risk in the journey concentrated at that one point. Because it does not, the account step lengthens the first journey without interrupting it. <strong>The cost is a longer run-up, not a broken one</strong>, and that is a materially easier thing to defend.</p>
+    <p>That boundary is doing real work, and it is worth stating why. If the account needed approving, the account step would add not just a step but a <strong>stop</strong> — the person would submit, leave, and have to be brought back by email, with every abandonment risk in the journey concentrated at that one point. Because it does not, the account step lengthens the first journey without interrupting it. <strong>The cost is a longer run-up, not a broken one</strong>, and that is a materially easier thing to defend.</p>
 
     <p>It also sets a rule for what may go in the account: <strong>if a question needs assessing, it belongs to a service, not to the account</strong>. Put an assessable question in the account set-up and the whole step acquires the wait it was designed not to have.</p>
 
@@ -382,7 +371,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <span><i class="k-gone"></i> Gone entirely</span>
       </div>
 
-      <figcaption>The three that vanish are the whole account layer — identity, enrolment and set-up — which is the point of building it once. Note what this figure does <strong>not</strong> show: the first column got <em>longer</em> under the pivot, and no second journey exists for an organisation that only ever needs one service.</figcaption>
+      <figcaption>The three that vanish are the whole account layer — identity, enrolment and set-up — which is the point of building it once. Note what this figure does <strong>not</strong> show: the first column is <em>longer</em> because of the account step, and no second journey exists for an organisation that only ever needs one service.</figcaption>
     </figure>
 
     <p><strong>Shorter, not empty.</strong> A new service can still need details the shared record never held. It might ask for all your brands, or for a role that only exists here, like a PRN signatory. You provide those, but only those. You never again give the name, company number or address you gave the first time. The saving is that you only ever fill in the <strong>delta</strong>: the bit that is genuinely new to this service.</p>
@@ -405,7 +394,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>From the start. If the person sets the account up as a named step, they have to be able to get back to it, and that means it exists from the first service rather than the second.</p>
 
-    <p>This is the part of the paper that reversed. The old rule — the record always exists, the view arrives once it has something to aggregate — was a good answer to the wrong question. It optimised for what the dashboard <em>displays</em>. The thing that actually matters is what it <em>teaches</em>: that these details are held once and shared. A person with one service still needs to know that, because they will still need to change their address.</p>
+    <p>The alternative — the record always exists, the view arrives once it has something to aggregate — answers the wrong question. It optimised for what the dashboard <em>displays</em>. The thing that actually matters is what it <em>teaches</em>: that these details are held once and shared. A person with one service still needs to know that, because they will still need to change their address.</p>
 
     <table>
       <caption>What this means in practice</caption>
@@ -415,20 +404,20 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <tbody>
         <tr><td class="t-num"><strong>One service</strong></td><td>The account exists and is reachable. It lists the one service they hold, and their organisation details. It aggregates little, but it is where their details live and it says so. <strong class="tag tag--yellow">Needs testing</strong></td></tr>
         <tr><td class="t-num"><strong>Two or more</strong></td><td>The same page, now doing the job it was designed for: several services in one view, one shared set of details behind them.</td></tr>
-        <tr><td class="t-num"><strong>Back down to one</strong></td><td>Nothing changes. Under the old rule this was an awkward edge case; now there is no threshold to fall back across.</td></tr>
+        <tr><td class="t-num"><strong>Back down to one</strong></td><td>Nothing changes. There is no threshold to fall back across.</td></tr>
       </tbody>
     </table>
 
     <p><strong>The way in is still the GOV.UK start page.</strong> Introducing the account does not make it the front door. People arrive for a service, pass through the account once to set it up, and afterwards reach it from inside a service or from a link — not by being routed through it every time.</p>
 
     <div class="inset">
-      <p><strong class="tag tag--grey">No longer parked</strong></p>
-      <p>The indicative W&amp;CE screens in <code>../screens/05 - WCE/</code> show a dashboard listing every service as <em>Added</em> or <em>Not added</em>. Those were parked as "a sketch of what is possible, not the proposed design" while the dashboard was being withheld. With the account introduced up front, that shape is now roughly what we are proposing, and it is built in the <a href="/manage-account/v2-0-0/wce/dashboard">prototype</a>. The specifics of the sketch — particularly its read-only organisation details — are superseded by the prototype, not by this paper.</p>
+      <p><strong class="tag tag--grey">Earlier sketches</strong></p>
+      <p>The indicative W&amp;CE screens in <code>../screens/05 - WCE/</code> show a dashboard listing every service as <em>Added</em> or <em>Not added</em>. That shape is roughly what we are proposing, and it is built in the <a href="/manage-account/v2-0-0/wce/dashboard">prototype</a>. The specifics of the sketch — particularly its read-only organisation details — are superseded by the prototype, not by this paper.</p>
     </div>
 
     <div class="principle">
       <span>GDS design principle 2</span>
-      <b>Do less.</b> Still the constraint, just pointed differently. One account step, clearly named, and then out of the way. The risk we are now carrying is that "do less" argued against this page, and we have overruled it on the strength of a problem we have reasoned about but not yet watched anyone have.
+      <b>Do less.</b> One account step, clearly named, and then out of the way. The risk we carry is that "do less" argues against this page, and we are overruling it on the strength of a problem we have reasoned about but not yet watched anyone have.
     </div>
 
     <h2>Who owns what</h2>
@@ -508,7 +497,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h2 id="phases">Getting there in seven phases</h2>
 
-    <p>The W&amp;CE delivery plan (November 2026) delivers Manage Account in seven phases. It replaces the five in the TA proposal (ADR-001), which still describes the architecture behind them. This paper used to assume two: a tactical phase that shipped the account step, and a strategic one that took over the record. The table shows when the account this paper describes actually becomes possible.</p>
+    <p>The W&amp;CE delivery plan (November 2026) delivers Manage Account in seven phases. It replaces the five in the TA proposal (ADR-001), which still describes the architecture behind them. The table shows when the account this paper describes actually becomes possible.</p>
 
     <table>
       <caption>What is built, and when the account step becomes possible</caption>
@@ -561,7 +550,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </tbody>
     </table>
 
-    <p><strong>The pivot no longer costs Phase 1 anything &mdash; but the risk has moved.</strong> The earlier plan put the account step in Phase 1, which made the light phase heavy. The delivery plan has no Manage Account screens until Phase 3, so that cost has gone. In its place: the first people to meet the account will be <strong>packaging producers enrolling on Azure B2C</strong>, not reprocessors on Defra ID. And because Phase 3 is enrolment only, they enrol but cannot manage what they entered until Phase 5. The up-front step needs designing, and testing, for them first.</p>
+    <p><strong>The risk is in who meets it first.</strong> There are no Manage Account screens until Phase 3, and the first people to meet the account will be <strong>packaging producers enrolling on Azure B2C</strong>, not reprocessors on Defra ID. And because Phase 3 is enrolment only, they enrol but cannot manage what they entered until Phase 5. The up-front step needs designing, and testing, for them first.</p>
 
     <p>Batteries EPR and FSS are not in the delivery plan. When they join is open.</p>
 
@@ -569,26 +558,11 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>You can walk the journeys screen by screen in the <a href="DEFRA-ID_account-to-service_journey.html">account-to-service journey</a>, and click through them in the <a href="/manage-account">Manage Account prototype</a>.</p>
 
-    <h2 id="what-changed">What changed, and why</h2>
+    <h2 id="case-against">The case against, and what would change our mind</h2>
 
-    <p>This paper used to argue for an invisible layer. It is worth keeping that argument intact, because it was deliberate and it is the strongest case against what we are now proposing.</p>
+    <p><strong>The strongest case against:</strong> a person with one service gains nothing from a page that aggregates one thing, so every second spent setting it up is a second taken from the task they came for. Withholding it costs them nothing they can perceive. That reasoning is sound as far as it goes — it just stops at enrolment, and people's relationship with their organisation details does not.</p>
 
-    <table>
-      <caption>The old position and the new one</caption>
-      <thead>
-        <tr><th scope="col">Question</th><th scope="col">Previously</th><th scope="col">Now</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="t-num"><strong>When is the record created?</strong></td><td>Silently, as a side effect of the first service registration.</td><td>By the person, as a named step, before the service.</td></tr>
-        <tr><td class="t-num"><strong>When does the dashboard appear?</strong></td><td>At the second service, when it has something to aggregate.</td><td>From the first, because it is where their details live.</td></tr>
-        <tr><td class="t-num"><strong>What does the first journey cost?</strong></td><td>Nothing above the identity steps.</td><td>An enrolment step and an account set-up step.</td></tr>
-        <tr><td class="t-num"><strong>What is the account for?</strong></td><td>Aggregating services.</td><td>Holding shared details — aggregation is the second job, not the first.</td></tr>
-      </tbody>
-    </table>
-
-    <p><strong>The old argument, stated fairly:</strong> a person with one service gains nothing from a page that aggregates one thing, so every second spent setting it up is a second taken from the task they came for. Withholding it costs them nothing they can perceive. That reasoning is sound as far as it goes — it just stops at enrolment, and people's relationship with their organisation details does not.</p>
-
-    <p><strong>What would send us back:</strong> if research shows people set the account up, complete their service registration, and six months later still go looking inside the service to change an address, then the up-front step bought us nothing and we should return to hiding it. This pivot is a bet on comprehension, and comprehension is exactly the sort of thing we are bad at predicting from a desk.</p>
+    <p><strong>What would change our mind:</strong> if research shows people set the account up, complete their service registration, and six months later still go looking inside the service to change an address, then the up-front step bought us nothing and we should hide it instead. This is a bet on comprehension, and comprehension is exactly the sort of thing we are bad at predicting from a desk.</p>
 
     <h2>What we know, and what we are guessing</h2>
 
@@ -609,18 +583,18 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account becomes the single point of truth for organisation data in <strong>Phase 1</strong>, RPD first, loaded from Synapse. This is in the TA proposal and the delivery plan.</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>There are no Manage Account screens before <strong>Phase 3</strong>, and the first is RPD&rsquo;s enrolment for producers registered at Companies House, on Azure B2C. Managing the organisation follows in <strong>Phase 5</strong>. W&amp;CE delivery plan, November 2026.</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>That people expect their organisation details to be shared between services rather than owned by each one.</td></tr>
-        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That introducing the account up front is worth the friction — that people understand what they have set up, remember it, and come back to it rather than hunting inside a service. <strong>This is the pivot, and it is a bet.</strong></td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That introducing the account up front is worth the friction — that people understand what they have set up, remember it, and come back to it rather than hunting inside a service. <strong>This is the central bet.</strong></td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>That a service can <em>write back</em> to the shared record at all. If it turns out to be read-only, rule 2 above does not work as written. The TA proposal gives services a service-to-service Organisations API, but does not say which fields they can correct.</td></tr>
       </tbody>
     </table>
 
-    <p>The first unproven row is the one this paper now rests on. It replaced a row that said the opposite — that hiding the layer until the second service was the right call — and swapping one untested assumption for another is not progress on its own. What makes it worth doing is that this one is <strong>testable in a usability session</strong>: set someone up, then a week later ask them to change their registered address and watch where they go.</p>
+    <p>The first unproven row is the one this paper rests on. What makes it worth betting on is that it is <strong>testable in a usability session</strong>: set someone up, then a week later ask them to change their registered address and watch where they go.</p>
 
-    <p>The second is now a question for the Manage Account architects rather than the Defra ID team, because Manage Account holds the record. It is <a href="#tech-questions">question 4</a> below.</p>
+    <p>The second is a question for the Manage Account architects rather than the Defra ID team, because Manage Account holds the record. It is <a href="#tech-questions">question 4</a> below.</p>
 
     <div class="inset">
       <p><strong class="tag tag--yellow">Watch this case</strong></p>
-      <p><strong>The organisation that only ever needs one service pays the whole cost of this pivot and collects none of the cross-service benefit.</strong> If most reprocessors and exporters are only ever reprocessors and exporters, we have added steps to the common journey to serve the uncommon one. Worth knowing the real distribution before committing — it is a data question, not a research one, and someone probably already knows the answer.</p>
+      <p><strong>The organisation that only ever needs one service pays the whole cost of the account step and collects none of the cross-service benefit.</strong> If most reprocessors and exporters are only ever reprocessors and exporters, we have added steps to the common journey to serve the uncommon one. Worth knowing the real distribution before committing — it is a data question, not a research one, and someone probably already knows the answer.</p>
     </div>
 
     <hr>
@@ -657,7 +631,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>3. The record is created by the person, before any service</h3>
       <p><strong class="tag tag--grey">Open</strong> Not covered by the TA proposal. Note that Phase 1 records are migrated, not created by people; this question is about new organisations from Phase 3.</p>
       <p class="assume"><span class="lbl">We are assuming</span>The W&amp;CE account set-up creates the shared record directly, and the service registration that follows reads it.</p>
-      <p class="why"><strong>What the pivot changes:</strong> this used to be a write performed by ReEx into a store it did not own, which raised ownership and atomicity problems. Creating it up front removes those — but introduces a record that exists with <strong>no service attached to it</strong>, which nothing in the architecture proposal describes.</p>
+      <p class="why"><strong>Why it matters:</strong> creating the record up front, rather than as a write by ReEx into a store it does not own, avoids ownership and atomicity problems — but introduces a record that exists with <strong>no service attached to it</strong>, which nothing in the architecture proposal describes.</p>
       <ul class="q">
         <li>Can an organisation record exist with a W&amp;CE enrolment but <strong>no service registration</strong>? What is its state, and how long can it stay there?</li>
         <li>Two people from the same organisation setting one up at once: one record or two? And what identifies an organisation with no company number?</li>
@@ -684,7 +658,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <p class="assume"><span class="lbl">We are assuming</span>A correction someone makes in a service updates the shared record, so it reaches every other service.</p>
       <p class="why"><strong>What we now know:</strong> the W&amp;CE screens show Companies House details are read-only and refreshed from source. So this is settled for proved fields, and still open for everything else.</p>
       <ul class="q">
-        <li>Can a service write corrections through the <strong>Organisations API</strong>, and for which fields? (CustomerSync, which this question used to name, is not in the TA proposal.)</li>
+        <li>Can a service write corrections through the <strong>Organisations API</strong>, and for which fields?</li>
         <li>For the fields Companies House does <em>not</em> hold, such as trading name and contact details, where does a correction actually go?</li>
       </ul>
     </div>
@@ -717,7 +691,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <h3>7. Phase 1 to Phase 2 is a switch-on, not a migration</h3>
       <p><strong class="tag tag--green">Answered differently</strong> Phase 1 <strong>is</strong> the migration: records loaded from Synapse, public IDs moved from the Azure account service (scheme membership follows, as agents, in Phase 2), and RPD moved onto the new APIs first. Roles follow in Phase 2. ReEx manages people and roles in Manage Account from Phase 4, and gets the single W&amp;CE Defra ID connection in Phase 5. People will probably need migrating too.</p>
       <p class="assume"><span class="lbl">We are assuming</span>Building the record early turns the Phase 2 step into configuration rather than a project.</p>
-      <p class="why"><strong>Why it matters:</strong> this was the main justification for doing invisible work in Phase 1. It survives the pivot — the record is still built early — but the stake is higher now, but it now runs longer. Records are migrated in Phase 1 and people first see them in Phase 3, at enrolment, and cannot manage them until Phase 5. A migrated record that is wrong, or that is reshaped between phases, reaches users before they have anywhere to fix it.</p>
+      <p class="why"><strong>Why it matters:</strong> the record is built early and people meet it much later. Records are migrated in Phase 1 and people first see them in Phase 3, at enrolment, and cannot manage them until Phase 5. A migrated record that is wrong, or that is reshaped between phases, reaches users before they have anywhere to fix it.</p>
       <ul class="q">
         <li>If a migrated record is wrong, how does someone correct it before Phase 5 gives them a screen to manage it?</li>
         <li>When roles and people move into Manage Account, what does an existing user see?</li>
@@ -752,7 +726,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </tbody>
     </table>
 
-    <p><strong>Manage Account</strong> comes from the architecture proposal, because that is the name the people building it will use. We have moved from <strong>W&amp;CE dashboard</strong> to <strong>W&amp;CE account</strong>: "dashboard" describes a page that aggregates, which is its second job, and it made no sense to a person with one service. "Account" describes the thing they set up and own. Both are working titles — what we call it on screen is a question for content design and research, and it now matters more, because the pivot depends on the name doing explanatory work.</p>
+    <p><strong>Manage Account</strong> comes from the architecture proposal, because that is the name the people building it will use. We call it the <strong>W&amp;CE account</strong>, not the dashboard: "dashboard" describes a page that aggregates, which is its second job, and it made no sense to a person with one service. "Account" describes the thing they set up and own. Both are working titles — what we call it on screen is a question for content design and research, and it now matters more, because the up-front step depends on the name doing explanatory work.</p>
 
     <p>The layering also needs its own vocabulary, and it has to hold up in front of users. <strong>Waste and Circular Economy</strong> is the domain you enrol in. A <strong>service</strong> is what sits inside it — ReEx, Packaging EPR, Batteries EPR, DWT. A <strong>sub-service</strong> sits inside a service, like Packaging EPR's <em>Submit</em> and <em>Manage liabilities</em>, and does not belong on the account page. If service and sub-service blur, the account lists things at inconsistent altitude and the model stops explaining anything.</p>
 
@@ -762,9 +736,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p>The technical questions are in <a href="#tech-questions">the section above</a>. These are the ones for design and research:</p>
     <ol>
-      <li><strong>Does the up-front step actually work?</strong> Set someone up, come back a week later, ask them to change their registered address, and watch where they go. If they go to the account, the pivot is justified. If they go into the service, it is not. This is the one that decides whether the rest of this paper stands.</li>
+      <li><strong>Does the up-front step actually work?</strong> Set someone up, come back a week later, ask them to change their registered address, and watch where they go. If they go to the account, the up-front step is justified. If they go into the service, it is not. This is the one that decides whether the rest of this paper stands.</li>
       <li>Do people understand <strong>why</strong> they are giving organisation details before choosing a service, or does it read as a form standing between them and their task?</li>
-      <li>Does <strong>"Waste and Circular Economy"</strong> mean anything to a reprocessor, or is it Defra's word for Defra's own structure? The pivot asks people to learn this label.</li>
+      <li>Does <strong>"Waste and Circular Economy"</strong> mean anything to a reprocessor, or is it Defra's word for Defra's own structure? The account step asks people to learn this label.</li>
       <li>Do people think of their organisation details as <strong>shared across services</strong>, or as belonging separately to each one? The whole model assumes the first.</li>
       <li>How many organisations hold <strong>more than one</strong> W&amp;CE service? If the answer is "very few", the trade this paper makes is a bad one.</li>
       <li>When someone changes a detail that other services rely on, <strong>how and when do we tell them</strong>?</li>
@@ -779,10 +753,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
 <footer>
   <div class="wrap">
-    <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification, and the service blueprints have deliberately not been updated to match it. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
-    <p><strong>Revised August 2026</strong> to introduce the W&amp;CE account up front rather than build it invisibly. The reversal, and the argument it replaced, are set out in <a href="#what-changed">what changed and why</a>. Source: <code>insights/manage-account-pivot.md</code>.</p>
-    <p><strong>Revised November 2026</strong> against the W&amp;CE delivery plan, which has seven phases and replaces the TA&rsquo;s five: the delivery section now has seven phases, the technical questions are marked answered or open, and the first journey is marked as the target. The argument is unchanged. Sources: <code>insights/TA-proposal.md</code>, <code>insights/TA-questions.md</code>, <code>insights/manage-account-ucd-insights.md</code>.</p>
-    <p><strong>Updated 18 November 2026:</strong> technical questions 2, 6 and 7 now reflect Manage Account holding the record from Phase 1, and question 8 adds the 17 November agreement with technical architecture that every regulator case links to an organisation ID.</p>
+    <p><strong>Discovery artefact, Defra Waste &amp; Circular Economy, 2026.</strong> This is a working paper describing a proposed direction. It is not a system specification. Where it says people want or expect something, treat that as an assumption awaiting research unless it is marked as known.</p>
+    <p><strong>Last updated 18 November 2026</strong>, against the W&amp;CE delivery plan (November 2026) and the technical architecture proposal. Sources: <code>insights/TA-proposal.md</code>, <code>insights/TA-questions.md</code>, <code>insights/manage-account-ucd-insights.md</code>.</p>
     <p>This page and <code>insights/manage-account-strategy.md</code> are kept in step; the markdown is the copy to paste into a ticket or agenda, including the questions for technical architecture. The two data patterns are specified in <code>insights/wce-data-patterns.md</code>. Related: <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a> · <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a> · <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> · <a href="/manage-account">Manage Account prototype</a>.</p>
   </div>
 </footer>
