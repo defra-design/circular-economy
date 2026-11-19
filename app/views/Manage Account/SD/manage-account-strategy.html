@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One organisation, many services | Waste and Circular Economy</title>
+<style>
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root{
+  --black:#0b0c0c; --white:#fff; --blue:#1d70b8; --dark-blue:#003078; --light-blue:#5694ca;
+  --green:#00703c; --light-green:#cce2d8; --red:#d4351c; --yellow:#ffdd00;
+  --purple:#4c2c92; --grey1:#f3f2f1; --grey2:#b1b4b6; --grey3:#505a5f; --grey4:#e8e8e8;
+  --font:'GDS Transport',arial,helvetica,sans-serif;
+}
+
+html{ font-size:100%; }
+body{ font-family:var(--font); background:var(--white); color:var(--black); font-size:19px; line-height:1.31579; -webkit-font-smoothing:antialiased; }
+
+/* ── GOV.UK header ── */
+.gv-header{ background:var(--black); border-bottom:10px solid var(--blue); padding:10px 0; }
+.gv-header__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+.gv-logo{ color:var(--white); font-size:26px; font-weight:700; line-height:1; text-decoration:none; letter-spacing:.02em; }
+.gv-logo span{ font-weight:400; }
+.gv-header__link{ color:var(--white); font-size:16px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+.gv-header__link:hover{ border-bottom-width:3px; }
+
+/* ── phase banner ── */
+.phase{ border-bottom:1px solid var(--grey2); padding:10px 0; }
+.phase__inner{ max-width:1100px; margin:0 auto; padding:0 15px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.tag{ display:inline-block; background:var(--blue); color:var(--white); font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; }
+.tag--grey{ background:var(--grey1); color:#383f43; }
+.tag--green{ background:#cce2d8; color:#005a30; }
+.tag--purple{ background:#dbd5e9; color:#3d2375; }
+.tag--yellow{ background:#fff7bf; color:#594d00; }
+.tag--red{ background:#f6d7d2; color:#942514; }
+.phase__text{ font-size:16px; color:var(--grey3); }
+
+/* ── layout ── */
+.wrap{ max-width:1100px; margin:0 auto; padding:0 15px; }
+main{ padding:40px 0 60px; }
+.col{ max-width:740px; }
+h1{ font-size:48px; line-height:1.09; font-weight:700; margin-bottom:12px; letter-spacing:-.01em; }
+.caption{ font-size:24px; color:var(--grey3); margin-bottom:8px; display:block; }
+h2{ font-size:34px; line-height:1.11; font-weight:700; margin:50px 0 18px; }
+h3{ font-size:24px; line-height:1.19; font-weight:700; margin:32px 0 12px; }
+p{ margin-bottom:20px; }
+.lead{ font-size:24px; line-height:1.31; margin-bottom:24px; }
+ul,ol{ margin:0 0 20px 20px; }
+li{ margin-bottom:8px; }
+strong{ font-weight:700; }
+a{ color:var(--blue); text-decoration:underline; text-underline-offset:.1em; }
+a:hover{ color:var(--dark-blue); text-decoration-thickness:3px; }
+hr{ border:0; border-top:1px solid var(--grey2); margin:45px 0; }
+
+/* ── GOV.UK components ── */
+.panel{ background:var(--green); color:var(--white); text-align:center; padding:35px 25px; margin:30px 0; }
+.panel h2{ font-size:34px; margin:0 0 12px; }
+.panel p{ font-size:22px; margin:0; line-height:1.35; }
+
+.inset{ border-left:10px solid var(--grey2); padding:15px 0 15px 20px; margin:25px 0; }
+.inset p:last-child{ margin-bottom:0; }
+
+.warning{ display:flex; gap:15px; align-items:flex-start; margin:28px 0; }
+.warning__icon{ flex:0 0 35px; width:35px; height:35px; border-radius:50%; background:var(--black); color:var(--white);
+  font-weight:700; font-size:26px; line-height:31px; text-align:center; border:3px solid var(--black); }
+.warning__text{ font-weight:700; font-size:19px; line-height:1.31; }
+
+blockquote{ border-left:5px solid var(--blue); background:#f0f4f8; padding:18px 20px; margin:25px 0; font-size:21px; line-height:1.35; }
+blockquote p:last-child{ margin-bottom:0; }
+
+table{ width:100%; border-collapse:collapse; margin:25px 0 30px; font-size:17px; }
+caption{ text-align:left; font-weight:700; font-size:21px; margin-bottom:12px; }
+th,td{ text-align:left; padding:11px 20px 11px 0; border-bottom:1px solid var(--grey2); vertical-align:top; line-height:1.4; }
+thead th{ border-bottom:2px solid var(--black); font-weight:700; }
+.t-num{ white-space:nowrap; }
+
+/* ── GDS design principle callout ── */
+.principle{ font-size:16px; line-height:1.45; background:#f0f4f8; border-left:5px solid var(--blue);
+  padding:11px 15px; margin:0 0 22px; border-radius:0 4px 4px 0; }
+.principle span{ display:block; font-size:12px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--dark-blue); margin-bottom:2px; }
+.principle b{ font-weight:700; }
+
+/* ══ INFOGRAPHICS ══ */
+figure.ig{ margin:30px 0 36px; }
+figure.ig figcaption{ font-size:16px; color:var(--grey3); line-height:1.5; margin-top:14px; max-width:640px; }
+.ig-title{ font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--grey3); margin-bottom:16px; }
+.ig-key{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:16px; margin-top:14px; }
+.ig-key span{ display:flex; align-items:center; gap:8px; }
+.ig-key i{ width:14px; height:14px; border-radius:3px; flex:0 0 auto; }
+
+/* 1 · unit chart: 13 questions, 7 already held */
+.hero{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+/* hero number wears ink, not the series colour; the squares below carry identity */
+.hero__n{ font-size:58px; font-weight:700; line-height:.95; letter-spacing:-.02em; color:var(--black); }
+.hero__t{ font-size:19px; line-height:1.35; max-width:430px; }
+.units{ display:flex; flex-wrap:wrap; gap:6px; }
+.unit{ width:40px; height:40px; border-radius:4px; }
+.u-held{ background:var(--red); }
+.u-new{ background:var(--blue); }
+
+/* 2 · what drops away */
+.jc{ border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.jc-row{ display:grid; grid-template-columns:150px 1fr; align-items:stretch; }
+.jc-row + .jc-row{ border-top:1px solid var(--grey2); }
+.jc-lbl{ background:var(--grey1); padding:14px 14px; font-size:15px; line-height:1.3; display:flex; flex-direction:column; justify-content:center; }
+.jc-lbl b{ font-size:17px; }
+.jc-steps{ display:flex; flex-wrap:wrap; gap:8px; padding:14px; margin:0; list-style:none; }
+.jc-steps li{ flex:1 1 130px; min-width:120px; border:2px solid var(--blue); border-radius:5px; padding:9px 10px;
+  font-size:14px; line-height:1.3; font-weight:700; color:var(--dark-blue); background:#f0f6fc; margin:0; }
+.jc-steps li.keep{ border-color:var(--green); background:#e8f5ee; color:#005a30; }
+.jc-steps li.gone{ border-style:dashed; border-color:var(--grey2); background:transparent; color:var(--grey3);
+  font-weight:400; text-decoration:line-through; text-decoration-thickness:1px; }
+.jc-steps li small{ display:block; font-weight:400; font-size:12.5px; text-decoration:none; margin-top:3px; }
+
+/* 3 · ownership stack */
+.stack{ display:flex; flex-direction:column; gap:4px; }
+.tier{ display:grid; grid-template-columns:210px 1fr; gap:0; border-radius:6px; overflow:hidden; border:1px solid var(--grey2); }
+.tier__n{ padding:15px 16px; color:#fff; display:flex; flex-direction:column; justify-content:center; }
+.tier__n b{ font-size:17px; line-height:1.2; }
+.tier__n span{ font-size:13px; opacity:.85; margin-top:3px; line-height:1.3; }
+.tier__d{ padding:15px 16px; font-size:16px; line-height:1.45; background:#fff; }
+.t-svc .tier__n{ background:#166534; }
+.t-ma  .tier__n{ background:#6d28d9; }
+.t-id  .tier__n{ background:#0e7490; }
+.t-ch  { border-style:dashed; }
+.t-ch .tier__n{ background:var(--grey3); }
+.stack-up{ display:flex; align-items:center; gap:10px; font-size:15px; color:var(--grey3);
+  background:#f0f6fc; border-left:5px solid var(--blue); padding:11px 14px; border-radius:0 5px 5px 0; margin:4px 0; }
+.stack-up b{ color:var(--dark-blue); }
+
+/* 4 · step-by-step comparison of the two journeys
+   A semantic table, styled as a comparison grid — so the chart and its accessible
+   table view are the same object rather than two things to keep in step.
+   State is carried by three independent channels, not colour alone: hue, dot
+   shape, and a written label. That is what lets the blue/green pair stand, since
+   their tritan separation (ΔE 7.4) sits in the band that requires a second cue. */
+.cmp{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--grey2); border-radius:6px; overflow:hidden; }
+.cmp caption{ text-align:left; font-size:14px; font-weight:400; color:var(--grey3); padding:0 0 10px; margin:0; }
+.cmp th, .cmp td{ padding:12px 14px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--grey4); }
+.cmp tr:last-child th, .cmp tr:last-child td{ border-bottom:0; }
+.cmp thead th{ background:var(--grey1); font-size:14px; line-height:1.3; border-bottom:1px solid var(--grey2); vertical-align:bottom; }
+.cmp thead th b{ display:block; font-size:16px; margin-top:2px; }
+.cmp tbody th{ font-weight:400; font-size:16px; line-height:1.35; background:#fff; width:30%; }
+.cmp tbody th span{ display:block; font-size:13px; color:var(--grey3); margin-top:2px; }
+.cmp td{ background:#fff; }
+.cmp td:nth-of-type(1){ width:27%; }
+.cmp td:nth-of-type(2){ width:43%; }
+/* The state chip: a dot beside a stacked label + note. The note must sit in its
+   own wrapper — as a bare sibling in the flex row it becomes a second flex item
+   and squeezes the label into one word per line. */
+.st{ display:flex; align-items:flex-start; gap:9px; font-size:15px; line-height:1.3; font-weight:700; }
+.st::before{ content:""; width:14px; height:14px; border-radius:50%; flex:0 0 auto; margin-top:2px; }
+.st__t{ display:block; min-width:0; }
+.st small{ display:block; font-weight:400; font-size:13px; color:var(--grey3); margin-top:3px; }
+.st-do{ color:var(--dark-blue); }
+.st-do::before{ background:var(--blue); }
+/* easier: a ring, so the shape differs from "do it" as well as the hue */
+.st-easy{ color:#005a30; }
+.st-easy::before{ background:var(--white); border:4px solid var(--green); }
+/* gone: hollow ring, greyed, struck through — three cues that it is absent */
+.st-gone{ color:var(--grey3); font-weight:400; }
+.st-gone .st__t{ text-decoration:line-through; text-decoration-thickness:2px; text-decoration-color:var(--grey3); }
+.st-gone::before{ background:transparent; border:2px solid var(--grey2); }
+.cmp tr.is-gone td, .cmp tr.is-gone th{ background:#fbfbfa; }
+/* the count sits in the table, so the headline number is never colour-only */
+.cmp tfoot td, .cmp tfoot th{ background:var(--grey1); font-size:15px; font-weight:700; border-top:1px solid var(--grey2); }
+/* legend swatches mirror the dot shapes exactly, so the key reads as the chart does */
+.ig-key i.k-do{ border-radius:50%; background:var(--blue); }
+.ig-key i.k-easy{ width:16px; height:16px; border-radius:50%; background:var(--white); border:4px solid var(--green); }
+.ig-key i.k-gone{ width:16px; height:16px; border-radius:50%; background:transparent; border:2px solid var(--grey2); }
+
+@media (max-width:640px){
+  .jc-row,.tier{ grid-template-columns:1fr; }
+  .hero__n{ font-size:44px; }
+  .unit{ width:32px; height:32px; }
+  /* The comparison grid keeps its columns rather than stacking — the whole point
+     is reading across — so it scrolls inside itself instead of the page. */
+  .cmp-scroll{ overflow-x:auto; }
+  .cmp{ min-width:520px; }
+  .cmp th, .cmp td{ padding:10px 11px; }
+  .cmp tbody th{ font-size:15px; }
+  .st{ font-size:14px; }
+}
+
+/* ── questions for tech arch ── */
+.qgroup{ border:1px solid var(--grey2); border-left:8px solid var(--blue); padding:20px 22px 8px; margin:26px 0; background:#fbfcfd; }
+.qgroup h3{ margin:0 0 12px; font-size:21px; }
+.assume{ background:#fff7bf; border-left:5px solid var(--yellow); padding:12px 16px; margin:0 0 14px; font-size:17px; line-height:1.45; }
+.assume .lbl{ display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#594d00; margin-bottom:5px; }
+.why{ font-size:17px; color:var(--grey3); line-height:1.45; margin-bottom:13px; }
+.why strong{ color:var(--black); }
+ul.q{ margin:0 0 14px 20px; }
+ul.q li{ font-size:17px; line-height:1.45; margin-bottom:9px; }
+.risk-flag{ display:inline-block; background:#f6d7d2; color:#942514; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 8px; margin-bottom:10px; }
+
+footer{ border-top:1px solid var(--grey2); background:var(--grey1); padding:30px 0 50px; margin-top:50px; font-size:16px; color:var(--grey3); line-height:1.5; }
+footer .wrap{ max-width:1100px; }
+footer p{ margin-bottom:12px; max-width:820px; }
+footer a{ color:var(--dark-blue); }
+code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5px; font-size:16px; }
+
+@media (max-width:640px){
+  h1{ font-size:32px; } h2{ font-size:24px; } h3{ font-size:20px; }
+  body{ font-size:16px; } .lead{ font-size:19px; } .caption{ font-size:19px; }
+  .panel p{ font-size:19px; }
+}
+@media print{ .gv-header,.phase{ background:#fff; color:#000; } body{ font-size:12pt; } }
+
+/* ══ STRATEGY ADDITIONS ══ */
+.draft{ background:#fff7bf; border-left:10px solid var(--yellow); padding:15px 20px; margin:25px 0; }
+.draft p:last-child{ margin-bottom:0; }
+
+/* two pieces of work, on one platform */
+.t-dash{ border-style:dashed; border-width:2px; border-color:var(--blue); }
+.t-dash .tier__n{ background:#1d4ed8; }
+.t-plat .tier__n{ background:#0e7490; }
+.tier__d .when{ display:block; margin-bottom:6px; }
+.tier__d ul{ margin:6px 0 0 18px; }
+.tier__d li{ margin-bottom:3px; font-size:15px; }
+.thumbs{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.thumb{ display:block; width:150px; border:1px solid var(--grey2); border-radius:4px; overflow:hidden; text-decoration:none; color:var(--black); background:#fff; }
+.thumb img{ display:block; width:100%; height:105px; object-fit:cover; object-position:top; border-bottom:1px solid var(--grey2); }
+.thumb span{ display:block; padding:5px 8px; font-size:14px; line-height:1.3; text-decoration:underline; color:var(--blue); }
+.thumb:hover span{ text-decoration-thickness:3px; }
+.thumb:focus{ outline:3px solid var(--yellow); outline-offset:0; }
+
+/* a single screen, shown large */
+.screen{ display:grid; grid-template-columns:minmax(0,300px) 1fr; gap:22px; align-items:start; }
+.screen a.screen__img{ display:block; border:1px solid var(--grey2); border-radius:4px; overflow:hidden; }
+.screen a.screen__img img{ display:block; width:100%; height:auto; }
+.screen a.screen__img:focus{ outline:3px solid var(--yellow); }
+.screen__txt{ font-size:17px; line-height:1.45; }
+.screen__txt p{ margin-bottom:14px; }
+
+/* who benefits */
+.benefit th[scope=row]{ width:30%; }
+.benefit .tag{ font-size:12px; }
+
+/* list of userflow diagrams */
+.flows{ list-style:none; margin:0 0 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+.flows li{ margin:0; border:1px solid var(--grey2); border-top:4px solid var(--purple); padding:10px 12px; font-size:16px; line-height:1.35; }
+.flows li a{ font-weight:700; }
+.flows li small{ display:block; font-size:14px; color:var(--grey3); margin-top:3px; }
+
+/* phases: which piece each one builds */
+.piece{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin:0 4px 4px 0; white-space:nowrap; }
+.piece--plat{ background:#cfe8ee; color:#0b4f5f; }
+.piece--prof{ background:#e4dcf6; color:#3d2375; }
+.piece--dash{ background:#dbe7f7; color:#003078; }
+
+@media (max-width:640px){
+  .screen{ grid-template-columns:1fr; }
+  .screen a.screen__img{ max-width:300px; }
+  .piece, .t-num{ white-space:normal; }
+  th, td{ padding-right:10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="gv-header">
+  <div class="gv-header__inner">
+    <a class="gv-logo" href="../index.html">Defra <span>| Waste &amp; Circular Economy</span></a>
+    <a class="gv-header__link" href="../index.html">Back to Manage Account service design</a>
+  </div>
+</header>
+
+<div class="phase">
+  <div class="phase__inner">
+    <strong class="tag">Draft</strong>
+    <span class="phase__text">A working paper on W&amp;CE Manage Account. It describes a direction, not a built thing or an agreed plan.</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap col">
+
+    <span class="caption">W&amp;CE Manage Account</span>
+    <h1>One organisation, many services</h1>
+
+    <p class="lead">How organisations set up and manage their details, people and roles once, for every Waste and Circular Economy (W&amp;CE) service, and how that grows from today&rsquo;s work into a single W&amp;CE dashboard.</p>
+
+    <div class="panel">
+      <h2>The idea in one line</h2>
+      <p>Build the organisation record, people and roles <strong>once, as a shared platform</strong> every W&amp;CE service uses, and give organisations <strong>one place to manage them</strong>.</p>
+    </div>
+
+    <div class="draft">
+      <p><strong>This is a working paper, November 2026.</strong> Phases and dates come from the W&amp;CE delivery plan (November 2026). Where it says people want or expect something, treat that as an assumption until research says otherwise.</p>
+    </div>
+
+    <h2>Two pieces of work, on one platform</h2>
+
+    <p>W&amp;CE Manage Account is two pieces of work that are easy to blur:</p>
+    <ol>
+      <li><strong>The Manage waste organisation profile</strong>: the screens an organisation uses to enrol, and then manage its organisation details, people and compliance scheme. This is the current work, and it is in the delivery plan.</li>
+      <li><strong>The W&amp;CE dashboard</strong>: one page per organisation, across every W&amp;CE service it holds. This is the vision. No phase of the delivery plan builds it yet.</li>
+    </ol>
+    <p>Both sit on the same platform underneath: the organisation record, roles and sign-in that Manage Account builds from Phase 1.</p>
+
+    <figure class="ig">
+      <div class="ig-title">Two pieces of work, on one platform</div>
+      <div class="stack">
+        <div class="tier t-dash">
+          <div class="tier__n"><b>W&amp;CE dashboard</b><span>the vision &middot; not yet in the plan</span></div>
+          <div class="tier__d">
+            <strong class="when">One organisation, many services.</strong>
+            Every W&amp;CE service the organisation holds, added or not, with one set of organisation details behind them.
+            <div class="thumbs">
+              <a class="thumb" href="../screens/prototype-wce-dashboard-2-0-0/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" alt="W&amp;CE dashboard: Packaging EPR and reprocessors and exporters added" src="../screens/prototype-wce-dashboard-2-0-0/dashboard.png"><span>Dashboard</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="tier t-ma">
+          <div class="tier__n"><b>Manage waste organisation profile</b><span>the current work &middot; Phases 3 to 6</span></div>
+          <div class="tier__d">
+            <strong class="when">One organisation, managed in one place.</strong>
+            <ul>
+              <li>Enrolment: the organisation and its approved person</li>
+              <li>Organisation details, read from Companies House, plus a trading name</li>
+              <li>People: approved persons, delegated persons and team members</li>
+              <li>Compliance scheme, and requests waiting on someone else</li>
+            </ul>
+            <div class="thumbs">
+              <a class="thumb" href="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png" target="_blank" rel="noopener"><img loading="lazy" alt="Enrolment: confirm your organisation details" src="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png"><span>Enrolment</span></a>
+              <a class="thumb" href="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png" target="_blank" rel="noopener"><img loading="lazy" alt="Manage account overview" src="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><span>Overview</span></a>
+              <a class="thumb" href="../screens/prototype-create-and-manage-account-1-0-0/people.png" target="_blank" rel="noopener"><img loading="lazy" alt="People on the account" src="../screens/prototype-create-and-manage-account-1-0-0/people.png"><span>People</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="stack-up">
+          <span aria-hidden="true">↑</span>
+          <span>Both read and write through the <b>same platform</b>. Nothing above it keeps its own copy.</span>
+        </div>
+        <div class="tier t-plat">
+          <div class="tier__n"><b>Manage Account platform</b><span>from Phase 1</span></div>
+          <div class="tier__d"><strong class="when">Built once, used by every service.</strong> The organisation record (Organisations API and store), roles and agents, the Authorisation Service and one W&amp;CE Defra ID connection. RPD reads it first, from December 2026.</div>
+        </div>
+      </div>
+      <figcaption>Screens are indicative, from the Manage Account prototypes. Select one to see it full size.</figcaption>
+    </figure>
+
+    <h2>Who benefits</h2>
+
+    <p>The headline, &ldquo;one organisation, many services&rdquo;, describes the benefit to organisations that hold more than one service. They are not the only ones who gain, and they may not be the largest group.</p>
+
+    <table class="benefit">
+      <caption>What each group gains</caption>
+      <thead>
+        <tr><th scope="col">Who</th><th scope="col">What they gain</th><th scope="col">Comes from</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row"><strong>Organisations with more than one service</strong></th><td>Asked once. One place for organisation details, people and roles across every service they hold.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
+        <tr><th scope="row"><strong>Organisations with one service</strong></th><td>One place to manage people, approved persons and delegates. Organisation details pre-filled to confirm, at enrolment and at every annual registration.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><th scope="row"><strong>Service teams</strong><br><small>RPD, ReEx, DWT, later batteries</small></th><td>No enrolment, people, roles or organisation store to build. Read the record through the platform&rsquo;s APIs.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><th scope="row"><strong>Defra and the regulators</strong></th><td>Built and run once. One organisation ID behind every regulatory case, agreed by technical architecture on 17 November 2026, and one record to correct.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>So there are two bets, not one.</strong> Reusing the platform pays off whatever the mix of organisations, because Defra and every service gain from building it once. The dashboard only pays off if enough organisations hold more than one service, and nobody has counted them yet.</p>
+
+    <div class="principle">
+      <span>GDS design principle 4</span>
+      <b>Do the hard work to make it simple.</b> The platform is work nobody sees. It is what lets each service ask only what is new to it.
+    </div>
+
+    <h2 id="profile">1. Manage waste organisation profile</h2>
+
+    <p>The current work. It is where an organisation enrols for a waste service and then keeps its details right. In the prototype it is called <strong>Manage waste organisation profile</strong>, a working title.</p>
+
+    <p>It covers five areas, each mapped screen by screen from the prototype:</p>
+
+    <ul class="flows">
+      <li><a href="/public/flows/enrolment-uk-limited-company-and-charity.html">Enrolment</a><small>A UK limited company, and a charity that needs no account</small></li>
+      <li><a href="/public/flows/manage-account-states.html">Overview</a><small>What the organisation sees in each of five account states</small></li>
+      <li><a href="/public/flows/manage-account-people.html">People</a><small>Approved persons, delegated persons and team members</small></li>
+      <li><a href="/public/flows/manage-account-organisation.html">Organisation</a><small>Companies House details, and a trading name</small></li>
+      <li><a href="/public/flows/manage-account-compliance-scheme.html">Compliance scheme</a><small>Changing scheme, before and after approval</small></li>
+    </ul>
+
+    <p>You can click through it in the <a href="/manage-account/create-and-manage-account-1-0-0/start">Manage Account prototype</a>.</p>
+
+    <h3>Three rules it follows</h3>
+
+    <p><strong>Ask once, then ask them to check.</strong> Never ask again for something the record holds. Show it and ask the person to confirm it. Today that does not happen.</p>
+
+    <figure class="ig">
+      <div class="ig-title">Questions on the current ReEx form</div>
+      <div class="hero">
+        <span class="hero__n">7 of 13</span>
+        <span class="hero__t">questions ask for things the record <strong>already holds</strong>, and Companies House has already checked most of them.</span>
+      </div>
+      <div class="units" role="img" aria-label="Thirteen squares, one per question: seven red for questions already held, six blue for questions new to ReEx.">
+        <span class="unit u-held"></span><span class="unit u-held"></span><span class="unit u-held"></span>
+        <span class="unit u-held"></span><span class="unit u-held"></span><span class="unit u-held"></span>
+        <span class="unit u-held"></span>
+        <span class="unit u-new"></span><span class="unit u-new"></span><span class="unit u-new"></span>
+        <span class="unit u-new"></span><span class="unit u-new"></span><span class="unit u-new"></span>
+      </div>
+      <div class="ig-key">
+        <span><i style="background:#d4351c"></i> 7 already held, asked again today</span>
+        <span><i style="background:#1d70b8"></i> 6 new to ReEx</span>
+      </div>
+      <figcaption>Held already: charity status, Companies House registration and number, organisation name, trading name, registered address, and the person&rsquo;s name, email and telephone. New to ReEx: regulator, activity, sites, partnership and job title. Field by field in <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a>.</figcaption>
+    </figure>
+
+    <p><strong>Companies House stays the master for what it holds.</strong> Name, number and registered address are shown and refreshed, never edited. The profile only edits what Companies House does not hold, such as the trading name.</p>
+
+    <p><strong>The profile is not approved. The registrations that read it are.</strong> Enrolling an organisation is not a regulatory claim, so it completes without waiting for anyone. An EPR registration or a ReEx accreditation is a claim, and the regulator assesses that. So if a question needs assessing, it belongs to a service, not to the profile.</p>
+
+    <h3>When it arrives</h3>
+
+    <table>
+      <caption>W&amp;CE delivery plan, November 2026</caption>
+      <thead>
+        <tr><th scope="col">Phase</th><th scope="col">What arrives</th><th scope="col">Builds</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t-num"><strong>1</strong> &middot; Dec 2026</td><td>Organisation record, loaded from Synapse. RPD reads it first. Nobody sees a change.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>2</strong> &middot; Mar 2027</td><td>Roles: approved and delegated persons, and scheme memberships held as agents.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>3</strong> &middot; Mar 2027</td><td><strong>First screen.</strong> RPD enrols packaging producers registered at Companies House. Enrolment only, signing in through Azure B2C.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>4</strong> &middot; Apr 2027</td><td>ReEx manages its people and roles in Manage Account.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>5</strong> &middot; 2027, to be confirmed</td><td>RPD and ReEx manage the organisation. ReEx enrols there. One W&amp;CE Defra ID connection and the Authorisation Service, ReEx first.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>6</strong> &middot; Sep 2027</td><td>Compliance scheme screen. RPD users move to Defra ID; DWT users move from their own Defra ID connection to the W&amp;CE one.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>7</strong> &middot; after Sep 2027</td><td>Compliance schemes and consultants enrol as organisations. To be confirmed.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>Not planned</strong></td><td>A page across every service an organisation holds.</td><td><span class="piece piece--dash">Dashboard</span></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>The risk is in who meets it first.</strong> The first people to see the profile are packaging producers enrolling on Azure B2C in Phase 3, not reprocessors on Defra ID. And they cannot manage what they entered until Phase 5. The profile needs designing and testing for them first.</p>
+
+    <p>Each phase is drawn, with what a ReEx user, an RPD user and an organisation using both would notice, in <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>. The routes in, step by step, are in <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>.</p>
+
+    <h2 id="dashboard">2. The W&amp;CE dashboard</h2>
+
+    <div class="screen">
+      <a class="screen__img" href="../screens/prototype-wce-dashboard-2-0-0/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" alt="W&amp;CE dashboard for Direct Producer Ltd. Packaging EPR and reprocessors and exporters are added; batteries, tobacco and digital waste tracking are not." src="../screens/prototype-wce-dashboard-2-0-0/dashboard.png"></a>
+      <div class="screen__txt">
+        <p>The vision. One page per organisation, listing every W&amp;CE service as <strong>added</strong> or <strong>not added</strong>, with the organisation profile behind them.</p>
+        <p>Adding a service starts from here, with the organisation already known. People reach the service they came for from here too.</p>
+        <p>It is built in the <a href="/manage-account/v2-0-0/wce/dashboard">dashboard prototype (v2.0.0)</a>. No phase of the delivery plan builds it.</p>
+      </div>
+    </div>
+
+    <h3>The second service is where it pays off</h3>
+
+    <p>The dashboard&rsquo;s value shows the second time an organisation registers for a service. The steps that set up the organisation have already been done.</p>
+
+    <figure class="ig">
+      <div class="ig-title">What drops away the second time</div>
+
+      <div class="hero">
+        <span class="hero__n">3 of 6</span>
+        <span class="hero__t">steps <strong>disappear entirely</strong> on the second service, and of the three that remain, two get shorter.</span>
+      </div>
+
+      <div class="cmp-scroll">
+      <table class="cmp">
+        <caption>Each step in the first journey, and what is left of it the second time.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Step</th>
+            <th scope="col">First service<b>ReEx</b></th>
+            <th scope="col">Second service<b>e.g. EPR Packaging</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Find it on GOV.UK</th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">GOV.UK One Login</th>
+            <td><span class="st st-do"><span class="st__t">Create one</span></span></td>
+            <td><span class="st st-easy"><span class="st__t">Just sign in<small>the account already exists</small></span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Create a Defra ID</th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Enrol for W&amp;CE<span>on Defra ID</span></th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr class="is-gone">
+            <th scope="row">Set up the organisation profile<span>organisation, personal details, approved person</span></th>
+            <td><span class="st st-do"><span class="st__t">Do it</span></span></td>
+            <td><span class="st st-gone"><span class="st__t">Gone</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row">Answer what the service needs</th>
+            <td><span class="st st-do"><span class="st__t">Every question</span></span></td>
+            <td><span class="st st-easy"><span class="st__t">Only the extra bits<small>what this service needs and the record doesn&rsquo;t hold</small></span></span></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">Steps to do</th>
+            <td>6</td>
+            <td>3</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+
+      <div class="ig-key">
+        <span><i class="k-do"></i> Step they have to do</span>
+        <span><i class="k-easy"></i> Easier the second time</span>
+        <span><i class="k-gone"></i> Gone entirely</span>
+      </div>
+
+      <figcaption>The end state. The three steps that go are the whole shared layer: identity, enrolment and the profile. The first journey is <em>longer</em> because of them, and an organisation that only ever needs one service never gets the second.</figcaption>
+    </figure>
+
+    <p><strong>In delivery, the order mostly runs the other way.</strong> RPD reads the record from Phase 1 and enrols producers through Manage Account from Phase 3, so for most organisations the record already exists when they add ReEx in Phase 5. That is where the payoff first shows. Sign-in is the exception: RPD users stay on Azure B2C until Phase 6, so until then a packaging producer who is also a reprocessor has two sign-ins.</p>
+
+    <h3>Show it from the first service</h3>
+
+    <p>If organisations only ever see their details inside each service, they will look for them there when something changes, and find a copy or nothing. So the dashboard should exist from an organisation&rsquo;s first service, even though it aggregates little until the second.</p>
+
+    <table>
+      <caption>What the dashboard shows</caption>
+      <thead>
+        <tr><th scope="col">Organisation holds</th><th scope="col">What they see</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="t-num"><strong>One service</strong></td><td>One service added, and the organisation profile. It aggregates little, but it says where the details live. <strong class="tag tag--yellow">Needs testing</strong></td></tr>
+        <tr><td class="t-num"><strong>Two or more</strong></td><td>The same page, doing the job it was designed for: several services, one set of details behind them.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>The way in is still the GOV.UK start page.</strong> People arrive for a service, not for the dashboard. They reach it from inside a service or from a link, not by being routed through it every time.</p>
+
+    <h2>Who owns what</h2>
+
+    <figure class="ig">
+      <div class="ig-title">Three layers, from the ground up</div>
+      <div class="stack">
+        <div class="tier t-svc">
+          <div class="tier__n"><b>The services</b><span>ReEx &middot; Packaging EPR &middot; Batteries EPR &middot; DWT</span></div>
+          <div class="tier__d"><strong>Their own work.</strong> Accreditation and sites, packaging data, obligations, invoices. Each service keeps its own.</div>
+        </div>
+        <div class="tier t-ma">
+          <div class="tier__n"><b>Manage Account</b><span>the W&amp;CE layer</span></div>
+          <div class="tier__d"><strong>The organisation.</strong> Its details, people and roles, and which services it holds: the one record every service reads. The single point of truth for organisation data from Phase 1.</div>
+        </div>
+        <div class="tier t-id">
+          <div class="tier__n"><b>Defra ID</b><span>with GOV.UK One Login or Government Gateway</span></div>
+          <div class="tier__d"><strong>Who you are.</strong> Signing in and proving identity. RPD signs in through <strong>Azure B2C</strong> until it moves to Defra ID in Phase 6.</div>
+        </div>
+        <div class="tier t-ch">
+          <div class="tier__n"><b>Companies House</b><span>outside Defra</span></div>
+          <div class="tier__d"><strong>Master for proved details.</strong> Name, number and registered address. Everything above displays and refreshes them; nothing edits them.</div>
+        </div>
+      </div>
+      <figcaption>The lower layers answer &ldquo;who are you, and which organisation?&rdquo;, so the services above can stop asking. Regulators read the same record through <a href="../../shared/SD/regulator-tooling-strategy.html">Regulator Tooling</a>.</figcaption>
+    </figure>
+
+    <h2>Principles</h2>
+
+    <ol>
+      <li><strong>Build it once for every service.</strong> The organisation record, people, roles and sign-in are platform capabilities. A new service reads them; it does not rebuild them.</li>
+      <li><strong>Ask once, then ask to check.</strong> Pre-fill what the record holds, and ask only what is new to the service.</li>
+      <li><strong>Keep one copy of the organisation.</strong> Services read the record rather than keeping their own. Companies House stays the master for what it holds.</li>
+      <li><strong>Approve registrations, not the profile.</strong> Enrolling completes without a wait. Anything that needs assessing belongs to a service.</li>
+      <li><strong>Tell people where their details live.</strong> Introduce the profile when they set it up, so they know where to come back when something changes.</li>
+    </ol>
+
+    <h2>How we will know it is working</h2>
+
+    <ul>
+      <li><strong>Ask once:</strong> questions a service asks that the record already holds (ReEx today: 7 of 13)</li>
+      <li><strong>One copy:</strong> organisations whose details differ between services</li>
+      <li><strong>One place:</strong> the share of detail changes made in Manage Account, rather than in a service or through support, from Phase 5</li>
+      <li><strong>Built once:</strong> services reading the Organisations API instead of keeping their own copy</li>
+      <li><strong>The dashboard bet:</strong> how many organisations hold more than one W&amp;CE service</li>
+    </ul>
+
+    <p>Most of these have no baseline. Measuring them before Phase 1 changes anything is the first job.</p>
+
+    <h2>What we know, and what we are guessing</h2>
+
+    <table>
+      <caption>Confidence in each claim</caption>
+      <thead>
+        <tr><th scope="col">Confidence</th><th scope="col">Claim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account holds the organisation record from <strong>Phase 1</strong>, RPD first. TA proposal and delivery plan.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>The first screen is RPD enrolment in <strong>Phase 3</strong>, on Azure B2C. Managing the organisation follows in <strong>Phase 5</strong>.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form asks again for 7 things the record holds. Checked screen by screen.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>People expect their organisation details to be shared between services, not owned by each one.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>People who set up the profile remember it, and go back to it to change their details rather than hunting inside a service.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>Enough organisations hold more than one service to justify the dashboard.</td></tr>
+        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>A service can write corrections back to the record, and for which fields.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What we want to test next</h2>
+
+    <ol>
+      <li><strong>Do people come back to the profile?</strong> Set someone up, then a week later ask them to change their registered address, and watch where they go.</li>
+      <li><strong>How many organisations hold more than one W&amp;CE service?</strong> A data question, not a research one. It decides how far to take the dashboard.</li>
+      <li>How do we introduce the profile to <strong>packaging producers in Phase 3</strong>, who cannot manage what they entered until Phase 5?</li>
+      <li>Does <strong>&ldquo;Waste and Circular Economy&rdquo;</strong> mean anything to the people using it, or is it Defra&rsquo;s word for its own structure?</li>
+      <li>What do we call the profile and the dashboard on screen? Both names are working titles.</li>
+    </ol>
+
+    <h2 id="tech-questions">What we need from technical architecture</h2>
+
+    <p>Each question is marked against the TA proposal and the delivery plan.</p>
+
+    <table>
+      <caption>Questions for technical architecture</caption>
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Enrolment level.</strong> Can Defra ID hold one W&amp;CE enrolment that services sit inside, or is it flat and per service? Is it possible before the single connection in Phase 5?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>One record.</strong> Where do Companies House checks happen, and what keeps them in step with the Manage Account store? Manage Account is master from Phase 1.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>A record with no service.</strong> Can an organisation be enrolled with no service registration yet? What identifies one with no company number, and what stops duplicates?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Snapshot or live.</strong> When a registration is assessed, does the regulator see the record as submitted or as it is now?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Write-back.</strong> Which fields can a service correct through the Organisations API? Proved Companies House fields are read only.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Availability.</strong> Live read or cached? If Manage Account is down, can someone still finish a registration?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Corrections before Phase 5.</strong> If a migrated or enrolled record is wrong, where does someone correct it before they can manage the organisation?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>The dashboard.</strong> Showing obligations and deadlines from each service needs every service to expose them. Who defines that contract?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Regulators.</strong> Is the organisation ID every case links to the Manage Account ID? Regulator Tooling reads, edits and approves organisations service to service.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2>What we call things</h2>
+
+    <table>
+      <caption>Working names</caption>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">What it is</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>W&amp;CE Manage Account</strong></td><td>The whole of this: the platform, the profile and the dashboard.</td></tr>
+        <tr><td><strong>Manage Account platform</strong></td><td>The shared capabilities: organisation record, roles, agents, sign-in. The name the architecture proposal uses.</td></tr>
+        <tr><td><strong>Manage waste organisation profile</strong></td><td>What organisations use now: enrol, then manage the organisation, people and compliance scheme.</td></tr>
+        <tr><td><strong>W&amp;CE dashboard</strong></td><td>The future page across every service an organisation holds.</td></tr>
+        <tr><td><strong>W&amp;CE organisation record</strong></td><td>The organisation details themselves.</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Waste and Circular Economy</strong> is the domain an organisation enrols in. A <strong>service</strong> sits inside it: ReEx, Packaging EPR, Batteries EPR, DWT. A <strong>sub-service</strong>, like Packaging EPR&rsquo;s <em>Submit</em>, sits inside a service and does not belong on the dashboard. What people see on screen is for content design and research to settle.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Working paper, Defra Waste &amp; Circular Economy, November 2026.</strong> It describes a proposed direction. It is not a delivery brief, a system specification or an agreed plan.</p>
+    <p><strong>Last updated 19 November 2026</strong>, against the W&amp;CE delivery plan (November 2026) and the technical architecture proposal.</p>
+    <p>Related: <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a> &middot; <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a> &middot; <a href="DEFRA-ID_data-model.html">Data model and schema</a> &middot; <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> &middot; <a href="/manage-account">Manage Account prototype</a> &middot; <a href="../../shared/SD/regulator-tooling-strategy.html">One view for regulators</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

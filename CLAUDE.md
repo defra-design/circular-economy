@@ -70,7 +70,7 @@ app/
     │   │   ├── DEFRA-ID_account-to-service_journey.html
     │   │   ├── DEFRA-ID_data-model.html
     │   │   ├── DEFRA-ID_handover-sequence.html
-    │   │   ├── DEFRA-ID_manage-account-strategy.html
+    │   │   ├── manage-account-strategy.html
     │   │   ├── DEFRA-ID_manage-account-flow.html
     │   │   └── ReEx_onboarding_data-reuse.html
     │   ├── prototype/v1-0-0/              # versioned clickable prototype

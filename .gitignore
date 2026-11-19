@@ -78,7 +78,7 @@ app/views/**
 !app/views/Manage Account/SD/DEFRA-ID_account-to-service_supporting.html
 !app/views/Manage Account/SD/DEFRA-ID_data-model.html
 !app/views/Manage Account/SD/DEFRA-ID_handover-sequence.html
-!app/views/Manage Account/SD/DEFRA-ID_manage-account-strategy.html
+!app/views/Manage Account/SD/manage-account-strategy.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account-flow.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account_phase-blueprint.html
 !app/views/Manage Account/SD/ReEx_onboarding_data-reuse.html
