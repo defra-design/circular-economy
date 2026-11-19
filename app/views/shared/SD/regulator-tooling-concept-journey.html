@@ -178,6 +178,7 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
   <span class="tag" style="margin-top:20px">Regulator Tooling</span>
   <h1>Regulator Tooling: a concept journey</h1>
   <p class="lede">One regulator, signing in once and finding their way to a case. It shows the two routes in from <a href="regulator-caseworking-ownership.html">Who owns the regulator experience</a>, and where Regulator Tooling hands over to a waste service. The screens are sketches at the level of the idea, not the design.</p>
+  <p class="lede"><strong>The primary goal is that the system does the checking.</strong> Compliance checks run when a submission arrives and their results land on the case, so the regulator starts from what has been flagged rather than from a checklist. The case page shows this.</p>
 
   <div class="controls">
     <div><span class="ctl-label" id="route-l">Route</span>
@@ -388,10 +389,17 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
           </div>
           <div class="split">
             <div>
-              <h3 class="m-h2" style="margin-top:0">Tasks</h3>
+              <h3 class="m-h2" style="margin-top:0">Checks the system ran</h3>
+              <p class="m-cap">When the submission arrived. 1 of 4 needs your review.</p>
+              <ul class="tasks" data-pattern="automated checks">
+                <li><span>Tonnage against last year<br><small>Down 40%. The rule flags changes over 25%.</small></span><span class="st red">Flagged</span></li>
+                <li><span>Companies House details match</span><span class="st green">Passed</span></li>
+                <li><span>Materials and totals add up</span><span class="st green">Passed</span></li>
+                <li><span>Registration for this year is approved</span><span class="st green">Passed</span></li>
+              </ul>
+              <h3 class="m-h2">Your tasks</h3>
               <ul class="tasks" data-pattern="task list">
-                <li><span>Check against last year&rsquo;s data</span><span class="st green">Done</span></li>
-                <li><span>Review the tonnage anomaly</span><span class="st blue">In progress</span></li>
+                <li><span>Review the flagged tonnage change</span><span class="st blue">In progress</span></li>
                 <li><span>Record a decision</span><span class="st grey">Not started</span></li>
               </ul>
               <div class="box" style="margin-top:14px" data-pattern="decision panel">
@@ -404,8 +412,8 @@ footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; c
             <div>
               <h3 class="m-h2" style="margin-top:0">History</h3>
               <ul class="timeline" data-pattern="audit timeline">
-                <li><b>Today</b> Sam Taylor opened the anomaly task</li>
-                <li><b>3 days ago</b> Risk rule raised: tonnage down 40%</li>
+                <li><b>Today</b> Sam Taylor started reviewing the flagged tonnage change</li>
+                <li><b>12 days ago</b> Checks ran: 3 passed, 1 flagged (tonnage down 40%)</li>
                 <li><b>12 days ago</b> Resubmission received, version 2</li>
               </ul>
             </div>
@@ -464,7 +472,7 @@ const SCREENS = {
   dashboard: {
     title: 'The regulator dashboard', owner: 'rt', url: 'regulators.defra.example/',
     what: 'Probably one key page. A tile for each waste service, with what has arrived and what is overdue, and a way to search for an organisation or a case.',
-    points: ['Selecting a service tile is the handover: from there the service owns the experience', 'MVP: work queues live in each service', 'Target: a case list across services, mainly for the devolved regulators'],
+    points: ['Selecting a service tile is the handover: from there the service owns the experience', 'Work queues live in each service, on the assignment dashboard Case Management builds once for W&amp;CE', 'Target: a case list across services, mainly for the devolved regulators'],
     needs: ['Trust the data', 'Spot risk and prioritise'],
     open: ['The counts on each tile need every service to expose them. Who defines that?']
   },
@@ -492,16 +500,16 @@ const SCREENS = {
   queue: {
     title: 'The work queue', owner: 'svc', url: 'regulators.defra.example/packaging/packaging-data',
     what: 'One kind of work in Packaging EPR, organised the way the packaging allocation design does it: unassigned, assigned to me, assigned to team and completed. Try selecting cases and assigning them.',
-    points: ['The same four tabs work for registration, packaging data, approved and delegate people, and certificates of compliance', 'Take work yourself, give it to one or several colleagues, or un-assign it back to the pool', 'Case Management stores and audits the assignment; a later auto-assignment service can do it for you', 'A candidate shared pattern: the queue page and its allocation controls, curated by Regulator Tooling for every service'],
+    points: ['The same four tabs work for registration, packaging data, approved and delegate people, and certificates of compliance', 'Take work yourself, give it to one or several colleagues, or un-assign it back to the pool', 'Case Management stores and audits the assignment; a later auto-assignment service can do it for you', 'Built once by Case Management and shown in each service: the service decides which case types and columns its queue shows'],
     needs: ['Manage cases', 'Prioritise'],
     open: ['Case Management has not exposed un-assign yet, and the design depends on it.', '&ldquo;Assigned to team&rdquo; needs team membership in Entra ID from the first release.', 'When a resubmission arrives, does the first submission close? That is the service&rsquo;s intake rule.']
   },
   case: {
     title: 'The case page', owner: 'svc', url: 'regulators.defra.example/packaging/cases/PKG-2026-0412',
     what: 'Wholly the service&rsquo;s page. The service builds it from Regulator Tooling&rsquo;s case components and calls Case Management&rsquo;s API, inside Regulator Tooling&rsquo;s frame.',
-    points: ['Case summary, task list, decision panel and audit timeline are shared patterns', 'The decision is tied to the version reviewed, and a rejection carries appeal rights', 'The organisation link goes back to Regulator Tooling&rsquo;s organisation view'],
+    points: ['The primary goal: the system runs the compliance checks and records each result on the case, so the regulator reviews what is flagged instead of working through a checklist by hand', 'A flag becomes a task for the regulator; a case cannot be decided until every mandatory task is complete, which the Case Management backend enforces', 'Case summary, check results, task list, decision panel and audit timeline are shared patterns', 'The decision is tied to the version reviewed, and a rejection carries appeal rights', 'The organisation link goes back to Regulator Tooling&rsquo;s organisation view'],
     needs: ['Manage cases and record decisions'],
-    open: ['A new pattern is brought to the regulator caseworking call first. Regulator Tooling helps reuse; it does not approve or block.']
+    open: ['Which checks run where: validation at submission in the service, or anomaly rules in a shared compliance intelligence service? Not agreed with technical architecture.', 'Can a case with no flags be approved automatically? Technical architecture sees this as later, once validation is good enough.', 'A new pattern is brought to the regulator caseworking call first. Regulator Tooling helps reuse; it does not approve or block.']
   }
 };
 const ROUTES = {

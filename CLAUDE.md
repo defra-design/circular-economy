@@ -83,6 +83,7 @@ app/
     │   ├── insights/                      # research notes, .md (never public)
     │   └── jira-tickets.html              # delivery tracking (never public)
     └── shared/                            # cross-regime area
+        ├── index.html                     # area landing page (Regulator Tooling)
         ├── CLAUDE.md, README.md           # scoped docs for this folder
         ├── SD/
         │   ├── capabilities.html          # 39 regulator capabilities

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+  <title>Regulator Tooling service design — Waste and Circular Economy</title>
+  <meta name="description" content="Service design artefacts for Regulator Tooling and the capabilities shared across waste services: the vision, ownership, evidence, capabilities, patterns and blueprint.">
+  <link rel="icon" sizes="48x48" href="/plugin-assets/govuk-frontend/dist/govuk/assets/images/favicon.ico">
+  <link rel="stylesheet" href="/public/stylesheets/application.css" type="text/css">
+  <style>
+    body { font-family: "GDS Transport", arial, sans-serif; }
+
+    /* Section heading with an optional right-aligned link, as in the reference. */
+    .app-section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #b1b4b6;
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+    }
+    .app-section-heading h2 { margin-bottom: 0; }
+
+    /* Card grid — GDS colours and type, with a coloured top rule per card. */
+    .app-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #b1b4b6;
+      border-top: 4px solid var(--app-card-accent, #1d70b8);
+      padding: 20px;
+    }
+    .app-card__eyebrow {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #505a5f;
+      margin-bottom: 10px;
+    }
+    .app-card__title { margin-bottom: 10px; }
+    .app-card__desc { margin-bottom: 15px; }
+    .app-card__meta { margin-top: auto; margin-bottom: 0; }
+
+    @media (max-width: 40.0625em) {
+      .app-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="govuk-template__body">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+
+<header class="govuk-header" data-module="govuk-header">
+  <div class="govuk-header__container govuk-width-container"></div>
+</header>
+
+<section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+      <span class="govuk-service-navigation__service-name">
+        <a href="/" class="govuk-service-navigation__link">Waste and Circular Economy</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<div class="govuk-width-container">
+  <div class="govuk-phase-banner">
+    <p class="govuk-phase-banner__content">
+      <strong class="govuk-tag govuk-phase-banner__content__tag">Discovery</strong>
+      <span class="govuk-phase-banner__text">A working area for Regulator Tooling and the capabilities shared across waste services. Artefacts are exploratory, not final designs.</span>
+    </p>
+  </div>
+
+  <a href="/" class="govuk-back-link">W&amp;CE index</a>
+
+  <main id="main-content" role="main" class="govuk-main-wrapper">
+    <span class="govuk-caption-xl">Regulator Tooling</span>
+    <h1 class="govuk-heading-xl">Service design artefacts</h1>
+
+    <p class="govuk-body-l">
+      How regulators see, decide and act on the organisations they regulate, across
+      every Waste and Circular Economy (W&amp;CE) service.
+    </p>
+    <p class="govuk-body">
+      The case for building regulator tooling once rather than once per service: one
+      trusted view of each organisation, one place to work its cases, and the system
+      doing the compliance checking so the regulator can do the judging.
+    </p>
+
+    <div class="govuk-inset-text">
+      The artefacts below are published to the site. The research notes and source
+      data behind them stay local.
+    </div>
+
+    <div class="app-section-heading">
+      <h2 class="govuk-heading-l">The vision and its evidence</h2>
+    </div>
+    <div class="app-cards">
+
+      <div class="app-card" style="--app-card-accent:#1d70b8;">
+        <p class="app-card__eyebrow">Strategy</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/regulator-tooling-strategy.html">One view for regulators</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          A draft vision for Regulator Tooling: one trusted view of each organisation and one place to work its cases, built once for every waste service. Grounded in research with regulators across packaging, ReEx and digital waste tracking.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--yellow">Draft</strong></p>
+      </div>
+
+      <div class="app-card" style="--app-card-accent:#1d70b8;">
+        <p class="app-card__eyebrow">Ownership</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/regulator-caseworking-ownership.html">Who owns the regulator experience</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          Who owns each part of the regulator&rsquo;s screens &mdash; Regulator Tooling, Case Management or each service &mdash; and how a pattern one service needs becomes one every service can use.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--yellow">Draft</strong></p>
+      </div>
+
+      <div class="app-card" style="--app-card-accent:#1d70b8;">
+        <p class="app-card__eyebrow">Evidence</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/regulator-tooling-evidence.html">One view: evidence and open questions</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          What is known and what is assumed, the layers behind the regulator&rsquo;s screen, and the questions for technical architecture.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--yellow">Draft</strong></p>
+      </div>
+
+
+      <div class="app-card" style="--app-card-accent:#1d70b8;">
+        <p class="app-card__eyebrow">Concept</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/regulator-tooling-concept-journey.html">Regulator Tooling: a concept journey</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          One regulator signing in once and finding their way to a case, by organisation or
+          through their work queue. Shows where Regulator Tooling hands over to a service, and
+          a case page where the system has already run the compliance checks and flagged what
+          needs a decision. Sketches at the level of the idea, not the design.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--purple">Concept</strong></p>
+      </div>
+    </div>
+
+    <div class="app-section-heading">
+      <h2 class="govuk-heading-l">Capabilities, patterns and blueprints</h2>
+    </div>
+    <div class="app-cards">
+
+      <div class="app-card" style="--app-card-accent:#00703c;">
+        <p class="app-card__eyebrow">Capabilities</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/capabilities.html">Regulator capabilities across waste services</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          39 regulator tasks across Batteries, Packaging, ReEx and Digital Waste Tracking, what the shared layer &mdash; Manage Account and Case Management &mdash; takes on, and the technical capabilities behind them.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--green">Published</strong></p>
+      </div>
+
+      <div class="app-card" style="--app-card-accent:#00703c;">
+        <p class="app-card__eyebrow">Patterns</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/service-patterns.html">Service patterns</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          A cross-regime reuse map of universal patterns, service composites and regulator patterns.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--green">Published</strong></p>
+      </div>
+
+      <div class="app-card" style="--app-card-accent:#00703c;">
+        <p class="app-card__eyebrow">Blueprint</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/TO-BE_cross-epr-blueprint.html">TO-BE cross-EPR blueprint</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          The future regulator platform across W&amp;CE, stage by stage.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--green">Published</strong></p>
+      </div>
+
+    </div>
+
+    <div class="app-section-heading">
+      <h2 class="govuk-heading-l">Delivery</h2>
+    </div>
+    <div class="app-cards">
+
+      <div class="app-card" style="--app-card-accent:#505a5f;">
+        <p class="app-card__eyebrow">Packaging</p>
+        <h3 class="govuk-heading-m app-card__title">
+          <a class="govuk-link" href="SD/roadmaps.html">Roadmaps</a>
+        </h3>
+        <p class="govuk-body app-card__desc">
+          Packaging extended producer responsibility (EPR) delivery-team roadmaps.
+        </p>
+        <p class="app-card__meta"><strong class="govuk-tag govuk-tag--green">Published</strong></p>
+      </div>
+
+    </div>
+
+    <h2 class="govuk-heading-m">Related</h2>
+    <p class="govuk-body">
+      Regulators read, edit and approve organisations through Manage Account. See
+      <a class="govuk-link" href="/Manage%20Account/index.html">Manage Account service design</a>.
+    </p>
+
+  </main>
+</div>
+
+<footer class="govuk-footer">
+  <div class="govuk-width-container">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+        <span class="govuk-footer__licence-description">
+          DEFRA · Waste and Circular Economy · Regulator Tooling
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

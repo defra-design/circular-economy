@@ -390,7 +390,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
             <div class="scr__box"><span class="own own--rt">RT</span><b>Organisation view</b>RT&rsquo;s page and the organisation details from Manage Account. Each service supplies, and owns, its own panel.</div>
           </div>
           <div class="scr__hand">The regulator follows a link into a service: handover</div>
-          <div class="scr__svc"><span class="own own--svc">Each service</span><b>Service area</b>A landing page or deeper levels, as the service needs. Its work queues and its case pages, built from RT&rsquo;s case components and Case Management&rsquo;s API.
+          <div class="scr__svc"><span class="own own--svc">Each service</span><b>Service area</b>A landing page or deeper levels, as the service needs. Its work queues, on Case Management&rsquo;s shared assignment dashboard, and its case pages, built from RT&rsquo;s case components and Case Management&rsquo;s API.
             <ul class="scr__svcs"><li>EPR packaging</li><li>EPR batteries</li><li>ReEx</li><li>DWT</li><li>GLW</li></ul>
           </div>
         </div>
@@ -411,12 +411,14 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong>Sign-in and session</strong></td><td><span class="own own--rt">RT</span></td><td>Single sign-on through Microsoft Entra ID. One seamless session: no second sign-in; signing out and timeouts behave the same everywhere.</td><td>&mdash;</td></tr>
         <tr><td><strong>Regulator dashboard</strong></td><td><span class="own own--rt">RT</span></td><td>One key page: a tile for each service, and a way in to search.</td><td>Adds a case list across services, for regulators who work in more than one.</td></tr>
         <tr><td><strong>Search</strong></td><td><span class="own own--rt">RT</span></td><td>An entry point from the dashboard, on the page or as a tile linking to a search page. Finds an organisation, in whichever services it is in, or a case.<small>Not in the header: each service may have its own search tool.</small></td><td>&mdash;</td></tr>
-        <tr><td><strong>Organisation view: the page</strong></td><td><span class="own own--rt">RT</span></td><td>The page, and the organisation details from Manage Account.</td><td>&mdash;</td></tr>
+        <tr><td><strong>Organisation view: the page</strong></td><td><span class="own own--rt">RT</span></td><td>The page, and the organisation details from Manage Account. <strong>Scope not agreed:</strong> it needs approval (technical architecture, 17 November 2026).</td><td>&mdash;</td></tr>
         <tr><td><strong>Organisation view: service panels</strong></td><td><span class="own own--svc">Each service</span></td><td>Each service supplies its panel through an agreed contract, and owns its content and accuracy.</td><td>&mdash;</td></tr>
         <tr><td><strong>Service landing page and deeper levels</strong></td><td><span class="own own--svc">Each service</span></td><td>The service decides whether it needs a landing page, or several levels.</td><td>&mdash;</td></tr>
-        <tr><td><strong>Work queues</strong></td><td><span class="own own--svc">Each service</span></td><td>Queues in each service only.</td><td>A case list on the RT dashboard too, across services, mainly for the devolved regulators, whose small teams are more likely to work across services.</td></tr>
+        <tr><td><strong>Work queues</strong></td><td><span class="own own--svc">Each service</span></td><td>In each service, on the assignment dashboard Case Management builds once for all of W&amp;CE (agreed with technical architecture, 17 November 2026). The service decides which case types it shows and what the queue displays.</td><td>A case list on the RT dashboard too, across services, mainly for the devolved regulators, whose small teams are more likely to work across services.</td></tr>
         <tr><td><strong>Case pages</strong></td><td><span class="own own--svc">Each service</span></td><td>The whole page sits in the service area, built from RT&rsquo;s case components and Case Management&rsquo;s API.</td><td>&mdash;</td></tr>
-        <tr><td><strong>Case Management platform</strong></td><td><span class="own own--rt">RT</span></td><td>Behind every service&rsquo;s queues and case pages: cases, tasks, assignment, notes, decisions and audit.</td><td>Separate services for auto-assignment and auto-approval rules</td></tr>
+        <tr><td><strong>Querying</strong></td><td><span class="own own--rt">RT</span> <span class="own own--svc">Each service</span></td><td>RT: the query on the case, its state and its record. The service: telling the organisation, and taking its answer or resubmission.</td><td>Whether the clock pauses during a query, and whether a resubmission joins the queried case or closes it, are not settled.</td></tr>
+        <tr><td><strong>Letters to organisations</strong></td><td><span class="own own--svc">Each service</span></td><td>Decision letters, including appeal rights. Case Management tells the service the outcome; it does not write to the organisation.</td><td>A shared notifications service, if one follows.</td></tr>
+        <tr><td><strong>Case Management platform</strong></td><td><span class="own own--rt">RT</span></td><td>Behind every service&rsquo;s queues and case pages: cases, tasks, assignment, notes, decisions and audit. Builds the assignment dashboard once; each service shows it in its own area.</td><td>Separate services for auto-assignment and auto-approval rules</td></tr>
         <tr><td><strong>Getting cases into Case Management</strong></td><td><span class="own own--svc">Each service</span></td><td>A case intake processor for the service, and the source system contract: a read API by submission reference, data that never changes under a reference, writing the case ID back, and display data for the case list.</td><td>&mdash;</td></tr>
         <tr><td><strong>Patterns and components</strong></td><td><span class="own own--rt">RT</span> curates</td><td>The starting set comes from regulator screens the services have already delivered.</td><td>Grows through the regulator caseworking calls.</td></tr>
       </tbody>
@@ -482,7 +484,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <h3>What RT curates</h3>
     <div class="cards">
       <div class="card"><b>Components</b>Case summary, task list, status tag, decision panel, audit timeline, service-level clock.</div>
-      <div class="card"><b>Page types</b>Service landing page, queue, case page, organisation panel.</div>
+      <div class="card"><b>Page types</b>Service landing page, queue, case page, organisation panel. Case Management builds the queue once; each service configures its own.</div>
       <div class="card"><b>Regulator conventions</b>Grouped field layouts instead of one thing per page, dense tables, keyboard-first working.</div>
       <div class="card"><b>Content and language</b>Case states, decision reasons, appeal-rights text, service-level labels.</div>
     </div>
@@ -505,6 +507,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td>How do search results for cases respect agency isolation, so an Environment Agency officer does not find SEPA&rsquo;s cases?</td><td>Architects</td></tr>
         <tr><td>What is the contract for a service&rsquo;s panel on the organisation view, and who defines it? What does the view show for an organisation the officer&rsquo;s agency does not regulate?</td><td>RT and services</td></tr>
         <tr><td>How do services consume RT&rsquo;s header and footer as a shared package, and how are new versions released?</td><td>Architects and RT</td></tr>
+        <tr><td>How does a service configure its queue on Case Management&rsquo;s shared assignment dashboard: which case types, columns and display data? Is the packaging allocation design the starting point?</td><td>Case Management and services</td></tr>
         <tr><td>Can separately deployed services share one Entra ID session, including signing out and timeouts?</td><td>Architects</td></tr>
         <tr><td>What helps a team find an existing pattern before the call: a catalogue, examples, a named contact?</td><td>Design and research</td></tr>
         <tr><td>How often do devolved regulators&rsquo; staff work across services, and does a case list on the dashboard meet that need?</td><td>Research</td></tr>

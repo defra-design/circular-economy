@@ -199,7 +199,7 @@ To write the manifest by hand instead, save it beside the built page, as `<out>`
           "url": "/start",
           "label": "Start page",
           "note": "Optional short line under the label",
-          "setup": [ { "goto": "/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "click": "text=Continue" } ],
+          "setup": [ { "goto": "/..." }, { "check": "#chk" }, { "fill": ["#field", "value"] }, { "select": ["#dropdown", "option value or label"] }, { "click": "text=Continue" } ],
           "next": [ { "click": "text=Start now", "to": "name", "label": "Start now" } ]
         },
         { "id": "name", "url": "/name", "label": "Your name", "next": [ { "click": "text=Continue", "label": "Continue" } ] },

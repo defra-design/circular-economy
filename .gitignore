@@ -87,6 +87,7 @@ app/views/**
 # design artefact. Leave it off this list.
 
 # Shared, cross-regime service-design artefacts
+!app/views/shared/index.html
 !app/views/shared/SD/capabilities.html
 !app/views/shared/SD/service-patterns.html
 !app/views/shared/SD/roadmaps.html
