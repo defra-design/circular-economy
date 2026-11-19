@@ -116,6 +116,12 @@ app/views/**
 #   !app/views/Manage Account/prototype/v1-0-0/**
 !app/views/Manage Account/prototype/**
 
+# Private work in progress — never committed or published. These sit AFTER the
+# prototype/** allowlist so they win over it. Remove them only when it is agreed
+# to publish this prototype.
+app/views/Manage Account/prototype/organisation-profile-1-0-0/
+app/routes/organisation-profile.js
+
 
 # --- Never published --------------------------------------------------------
 # Research and source data stay local. This sits last so it wins over anything
