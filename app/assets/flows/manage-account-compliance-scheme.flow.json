@@ -1,0 +1,214 @@
+{
+  "title": "Manage account: compliance scheme",
+  "description": "Changing the compliance scheme and the reporting year it starts from, from the Overview. Prototype create-and-manage-account v1.0.0.",
+  "topic": "manage-account",
+  "slug": "manage-account-compliance-scheme",
+  "date": "2026-11-19",
+  "scenarios": [
+    {
+      "name": "Change scheme on an approved account",
+      "description": "Once the registration is approved, a change goes to the regulator to review.",
+      "steps": [
+        {
+          "id": "s1-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/compliance-scheme\"]",
+              "label": "Manage compliance scheme"
+            }
+          ]
+        },
+        {
+          "id": "s1-scheme",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/compliance-scheme",
+          "label": "Compliance scheme",
+          "note": "Biffpack, 2027",
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/scheme-change\"]",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "s1-choose",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-change",
+          "label": "Choose a scheme",
+          "note": "Ecosurety (EA)",
+          "setup": [
+            {
+              "check": "input[name=\"scheme\"][value=\"Ecosurety (EA)\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s1-year",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-year",
+          "label": "Reporting year",
+          "note": "2028",
+          "setup": [
+            {
+              "check": "input[name=\"year\"][value=\"2028\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s1-check",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-check",
+          "label": "Check the change",
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Submit change\")",
+              "label": "Submit change"
+            }
+          ]
+        },
+        {
+          "id": "s1-sent",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/compliance-scheme",
+          "label": "With the regulator",
+          "note": "Current scheme stays until reviewed",
+          "next": [
+            {
+              "click": "nav a[href$=\"manage-account/requests\"], a[href$=\"manage-account/requests\"]",
+              "label": "Requests"
+            }
+          ]
+        },
+        {
+          "id": "s1-requests",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/requests",
+          "label": "Requests"
+        }
+      ]
+    },
+    {
+      "name": "Change scheme before approval",
+      "description": "While the regulator is still checking the registration, the change applies straight away.",
+      "steps": [
+        {
+          "id": "s2-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Waiting for the regulator, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"awaiting-regulator\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/compliance-scheme\"]",
+              "label": "Manage compliance scheme"
+            }
+          ]
+        },
+        {
+          "id": "s2-scheme",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/compliance-scheme",
+          "label": "Compliance scheme",
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/scheme-change\"]",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "s2-choose",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-change",
+          "label": "Choose a scheme",
+          "note": "Ecosurety (EA)",
+          "setup": [
+            {
+              "check": "input[name=\"scheme\"][value=\"Ecosurety (EA)\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s2-year",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-year",
+          "label": "Reporting year",
+          "note": "2027",
+          "setup": [
+            {
+              "check": "input[name=\"year\"][value=\"2027\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s2-check",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/scheme-check",
+          "label": "Check the change",
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save change\")",
+              "label": "Save change"
+            }
+          ]
+        },
+        {
+          "id": "s2-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/compliance-scheme",
+          "label": "Scheme updated"
+        }
+      ]
+    }
+  ]
+}

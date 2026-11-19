@@ -1,0 +1,80 @@
+{
+  "title": "Manage account: organisation",
+  "description": "Viewing the organisation and adding a trading name, from the Overview. Prototype create-and-manage-account v1.0.0.",
+  "topic": "manage-account",
+  "slug": "manage-account-organisation",
+  "date": "2026-11-19",
+  "scenarios": [
+    {
+      "name": "View the organisation and add a trading name",
+      "description": "Companies House details are read only. The trading name is the one detail the organisation adds.",
+      "steps": [
+        {
+          "id": "s1-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/organisation\"]",
+              "label": "View organisation"
+            }
+          ]
+        },
+        {
+          "id": "s1-org",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/organisation",
+          "label": "Organisation",
+          "note": "Details from Companies House",
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/trading-name\"]",
+              "label": "Change trading name"
+            }
+          ]
+        },
+        {
+          "id": "s1-trading",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/trading-name",
+          "label": "Trading name",
+          "setup": [
+            {
+              "fill": [
+                "#tradingName",
+                "Direct Packaging"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s1-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/organisation",
+          "label": "Trading name added"
+        }
+      ]
+    }
+  ]
+}

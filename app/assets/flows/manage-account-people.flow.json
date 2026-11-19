@@ -1,0 +1,507 @@
+{
+  "title": "Manage account: people",
+  "description": "Adding, changing and removing people on an approved account, from the Overview. Prototype create-and-manage-account v1.0.0.",
+  "topic": "manage-account",
+  "slug": "manage-account-people",
+  "date": "2026-11-19",
+  "scenarios": [
+    {
+      "name": "Add a delegated person",
+      "description": "A delegated person manages the account for an approved person. They get an invitation.",
+      "steps": [
+        {
+          "id": "s1-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s1-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People",
+          "next": [
+            {
+              "click": "main a.govuk-button:has-text(\"Add a person\")",
+              "label": "Add a person"
+            }
+          ]
+        },
+        {
+          "id": "s1-role",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-role",
+          "label": "What they will do",
+          "note": "Delegated person",
+          "setup": [
+            {
+              "check": "input[name=\"role\"][value=\"delegate\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "s1-details",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-details",
+          "label": "Their details",
+          "note": "Acts for Bob Mould",
+          "setup": [
+            {
+              "fill": [
+                "#firstName",
+                "Sam"
+              ]
+            },
+            {
+              "fill": [
+                "#lastName",
+                "Example"
+              ]
+            },
+            {
+              "fill": [
+                "#email",
+                "sam.example@direct-producer.com"
+              ]
+            },
+            {
+              "fill": [
+                "#telephone",
+                "01632 960123"
+              ]
+            },
+            {
+              "fill": [
+                "#jobTitle",
+                "Compliance officer"
+              ]
+            },
+            {
+              "check": "input[name=\"actingFor\"][value=\"bob\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s1-check",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-check",
+          "label": "Check the details",
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Send invitation\")",
+              "label": "Send invitation"
+            }
+          ]
+        },
+        {
+          "id": "s1-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "Invitation sent",
+          "note": "Shown as invitation sent"
+        }
+      ]
+    },
+    {
+      "name": "Add an approved person",
+      "description": "Approved persons are chosen from the officers listed at Companies House. The regulator checks them.",
+      "steps": [
+        {
+          "id": "s2-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s2-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People",
+          "next": [
+            {
+              "click": "main a.govuk-button:has-text(\"Add a person\")",
+              "label": "Add a person"
+            }
+          ]
+        },
+        {
+          "id": "s2-role",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-role",
+          "label": "What they will do",
+          "note": "Approved person",
+          "setup": [
+            {
+              "check": "input[name=\"role\"][value=\"approved\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "s2-officer",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-approved",
+          "label": "Choose from Companies House",
+          "note": "Joan Ellis, company secretary",
+          "setup": [
+            {
+              "check": "input[name=\"officer\"][value=\"joan\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "s2-details",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-details",
+          "label": "Their contact details",
+          "setup": [
+            {
+              "fill": [
+                "#email",
+                "joan.ellis@direct-producer.com"
+              ]
+            },
+            {
+              "fill": [
+                "#telephone",
+                "01632 960456"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "s2-check",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-check",
+          "label": "Check the details",
+          "note": "The regulator will check them",
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Send invitation\")",
+              "label": "Send invitation"
+            }
+          ]
+        },
+        {
+          "id": "s2-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "Invitation sent"
+        }
+      ]
+    },
+    {
+      "name": "Someone not listed at Companies House",
+      "description": "Only an officer at Companies House can be an approved person.",
+      "steps": [
+        {
+          "id": "s3-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s3-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People",
+          "next": [
+            {
+              "click": "main a.govuk-button:has-text(\"Add a person\")",
+              "label": "Add a person"
+            }
+          ]
+        },
+        {
+          "id": "s3-role",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-role",
+          "label": "What they will do",
+          "note": "Approved person",
+          "setup": [
+            {
+              "check": "input[name=\"role\"][value=\"approved\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "s3-officer",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-approved",
+          "label": "Choose from Companies House",
+          "note": "Someone else",
+          "setup": [
+            {
+              "check": "input[name=\"officer\"][value=\"other\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Continue"
+            }
+          ]
+        },
+        {
+          "id": "s3-other",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/add-approved-other",
+          "label": "They cannot be an approved person"
+        }
+      ]
+    },
+    {
+      "name": "Change a team member’s role",
+      "description": "Delegated persons and team members can swap roles. Approved persons are set by the regulator.",
+      "steps": [
+        {
+          "id": "s4-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s4-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People",
+          "note": "Team member tab",
+          "setup": [
+            {
+              "click": "main a.govuk-tabs__tab[href=\"#tab-team\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"person/chris\"]",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "s4-person",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/person/chris",
+          "label": "Chris Campbell",
+          "next": [
+            {
+              "click": "main a[href$=\"person/chris/role\"]",
+              "label": "Change role"
+            }
+          ]
+        },
+        {
+          "id": "s4-role",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/person/chris/role",
+          "label": "Change their role",
+          "note": "Delegated person",
+          "setup": [
+            {
+              "check": "input[name=\"role\"][value=\"delegate\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save\")",
+              "label": "Save"
+            }
+          ]
+        },
+        {
+          "id": "s4-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/person/chris",
+          "label": "Role updated"
+        }
+      ]
+    },
+    {
+      "name": "Remove a person",
+      "description": "Anyone but yourself can be removed, except the only approved person.",
+      "steps": [
+        {
+          "id": "s5-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "note": "Approved account, prototype controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s5-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People",
+          "note": "Team member tab",
+          "setup": [
+            {
+              "click": "main a.govuk-tabs__tab[href=\"#tab-team\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main a[href$=\"person/chris\"]",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "s5-person",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/person/chris",
+          "label": "Chris Campbell",
+          "next": [
+            {
+              "click": "main a.govuk-button--warning",
+              "label": "Remove from account"
+            }
+          ]
+        },
+        {
+          "id": "s5-confirm",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/person/chris/remove",
+          "label": "Confirm removal",
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Yes, remove from account\")",
+              "label": "Yes, remove"
+            }
+          ]
+        },
+        {
+          "id": "s5-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "Removed from the account"
+        }
+      ]
+    }
+  ]
+}

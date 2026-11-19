@@ -80,18 +80,7 @@
         {
           "id": "s2-home",
           "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
-          "label": "Overview",
-          "next": [
-            {
-              "click": "main a[href$=\"manage-account/people\"]",
-              "label": "Manage people"
-            }
-          ]
-        },
-        {
-          "id": "s2-people",
-          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
-          "label": "People"
+          "label": "Overview"
         }
       ]
     },
@@ -215,18 +204,7 @@
         {
           "id": "s5-home",
           "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
-          "label": "Overview",
-          "next": [
-            {
-              "click": "main a[href$=\"manage-account/people\"]",
-              "label": "Manage people"
-            }
-          ]
-        },
-        {
-          "id": "s5-people",
-          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
-          "label": "People"
+          "label": "Overview"
         }
       ]
     }
