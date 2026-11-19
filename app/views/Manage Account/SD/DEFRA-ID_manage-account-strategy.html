@@ -378,7 +378,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p><strong>EPR Packaging is an example</strong>, not a special case. The same shape applies to Batteries EPR, Digital Waste Tracking, or any other waste service.</p>
 
-    <p><strong>Read this as the end state, not the first release.</strong> Packaging EPR (RPD) is already live, and its users sign in through Azure B2C. RPD users start moving to Defra ID in Phase 6, after ReEx. Until that move is finished, a reprocessor who is also a packaging producer has two sign-ins, so the &ldquo;just sign in&rdquo; row only holds between services on the same identity provider.</p>
+    <p><strong>Read this as the end state, not the first release.</strong> In delivery, the order mostly runs the other way. Packaging EPR (RPD) meets Manage Account first: it reads the organisation record from Phase 1, and enrols new producers on a Manage Account screen from Phase 3. So for most organisations the record already exists by the time they add ReEx in Phase 5, and that is where the payoff first shows &mdash; no enrolment and no set-up for ReEx. Sign-in is the exception. RPD users sign in through Azure B2C until they start moving to Defra ID in Phase 6, so a packaging producer adding ReEx before then still needs a Defra ID sign-in, and the &ldquo;just sign in&rdquo; row only holds between services on the same identity provider.</p>
 
     <div class="principle">
       <span>GDS design principle 4</span>
@@ -537,7 +537,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         </tr>
         <tr>
           <td class="t-num"><strong class="tag tag--purple">Phase 6</strong><br>September 2027<br>More services</td>
-          <td>RPD users start moving to Defra ID. A compliance scheme screen to manage membership, update member details and member subsidiaries. DWT users move to Defra ID.</td>
+          <td>RPD users start moving to Defra ID. A compliance scheme screen to manage membership, update member details and member subsidiaries. DWT users, already on Defra ID through DWT&rsquo;s own connection, move to the W&amp;CE one.</td>
           <td>RPD and DWT users; compliance scheme operators.</td>
           <td><strong>The second-service payoff.</strong> Two identity providers remain until RPD&rsquo;s move off Azure B2C is finished.</td>
         </tr>

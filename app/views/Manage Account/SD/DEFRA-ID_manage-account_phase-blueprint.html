@@ -246,7 +246,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <th scope="col"><span class="ph-num">Phase 3 &middot; March 2027</span><span class="ph-name">Enrolment for packaging producers</span><span class="ph-sub">First new screen &mdash; Companies House-registered producers only</span></th>
       <th scope="col"><span class="ph-num">Phase 4 &middot; April 2027</span><span class="ph-name">ReEx manages people and roles</span><span class="ph-sub">On ReEx&rsquo;s existing Defra account</span></th>
       <th scope="col"><span class="ph-num">Phase 5 &middot; 2027, date to be confirmed</span><span class="ph-name">Manage the organisation; one Defra ID connection</span><span class="ph-sub">Authorisation layer; ReEx moves first</span></th>
-      <th scope="col"><span class="ph-num">Phase 6 &middot; September 2027</span><span class="ph-name">RPD and DWT move to Defra ID</span><span class="ph-sub">Plus a compliance scheme screen</span></th>
+      <th scope="col"><span class="ph-num">Phase 6 &middot; September 2027</span><span class="ph-name">RPD and DWT join the W&amp;CE Defra ID connection</span><span class="ph-sub">Plus a compliance scheme screen</span></th>
       <th scope="col"><span class="ph-num">Phase 7 &middot; after September 2027</span><span class="ph-name">Schemes and consultants as organisations</span><span class="ph-sub">Deliverables to be confirmed</span></th>
     </tr>
   </thead>
@@ -281,7 +281,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
         <div data-u="both"><span class="level lv-some">Split shows</span><p class="notice-t">One place to manage the organisation, two different ways to sign in</p></div>
       </td>
       <td>
-        <div data-u="reex"><span class="level lv-some">Little change</span><p class="notice-t">DWT users join the same Defra ID sign-in</p></div>
+        <div data-u="reex"><span class="level lv-some">Little change</span><p class="notice-t">DWT users, already on Defra ID, join the same W&amp;CE sign-in</p></div>
         <div data-u="rpd"><span class="level lv-major">Big change</span><p class="notice-t">Moves to Defra ID; compliance schemes manage members in Manage Account</p></div>
         <div data-u="both"><span class="level lv-some">One way in</span><p class="notice-t">Both services sign in with Defra ID, once RPD users have moved</p></div>
       </td>
@@ -451,7 +451,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>Reprocessors and exporters on the W&amp;CE Defra ID connection, as Phase 5</div>
         <div class="c" data-u="rpd both"><span class="tag tag-new">New</span><span class="who" data-u="both">RPD</span><strong>RPD users start moving to the W&amp;CE Defra ID connection</strong> (6a)</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>DWT users move to the W&amp;CE Defra ID connection</strong> (6c)</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>DWT users move to the W&amp;CE Defra ID connection</strong> from DWT&rsquo;s own Defra ID connection (6c)</div>
         <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>RPD moves to Defra ID after ReEx &mdash; now planned from September 2027</div>
         <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>During the move</strong>, packaging users not yet migrated still sign in with Azure B2C</div>
       </td>
@@ -557,7 +557,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
     <h2 id="about-h">About this blueprint</h2>
     <p>Its companion, <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, shows the order of steps, the waits and the hand-overs for each way in. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> Very little until Phase 3, and the first screen there only enrols. Managing an organisation, its people and its roles arrives in Phase 4 for ReEx teams and Phase 5 for everything else.</p>
     <p><strong>Source.</strong> The phases, dates, outcomes and deliverables come from the W&amp;CE delivery plan (November 2026). It replaces the five phases of the Tech Architect&rsquo;s earlier proposal. The proposal and its diagrams still fill in backstage detail where the plan is silent, such as the migration from Synapse and the Companies House look-ups, and are cited where used. The plan lists deliverables, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
-    <p><strong>What moved from the proposal.</strong> Enrolment in Phase 3 is enrolment only: managing the organisation is Phase 5. The authorisation layer and the single Defra ID connection move from Phase 4 to Phase 5, and Phase 4 becomes ReEx team management. RPD and DWT move to Defra ID in Phase 6. Compliance schemes get their screen in Phase 6, and enrol as organisations, with consultants, in Phase 7. <strong>EPR for batteries and FSS</strong>, which the proposal showed joining in its Phase 5, are not in this plan.</p>
+    <p><strong>What moved from the proposal.</strong> Enrolment in Phase 3 is enrolment only: managing the organisation is Phase 5. The authorisation layer and the single Defra ID connection move from Phase 4 to Phase 5, and Phase 4 becomes ReEx team management. RPD moves to Defra ID in Phase 6, and DWT, already on Defra ID through its own connection, moves to the W&amp;CE one. Compliance schemes get their screen in Phase 6, and enrol as organisations, with consultants, in Phase 7. <strong>EPR for batteries and FSS</strong>, which the proposal showed joining in its Phase 5, are not in this plan.</p>
   </section>
 
   <section id="parked" aria-labelledby="parked-h">
