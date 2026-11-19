@@ -1,0 +1,234 @@
+{
+  "title": "Manage account: the five account states",
+  "description": "From the prototype start page into Manage account in each account state, with the prototype controls hidden. Prototype create-and-manage-account v1.0.0.",
+  "topic": "manage-account",
+  "slug": "manage-account-states",
+  "date": "2026-11-19",
+  "scenarios": [
+    {
+      "name": "Approved person completed enrolment",
+      "description": "The approved person enrolled themselves; the regulator is checking.",
+      "steps": [
+        {
+          "id": "s1-start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
+          "label": "Choose a journey and state",
+          "note": "Prototype controls hidden",
+          "setup": [
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved-person-enrolled\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Manage account"
+            }
+          ]
+        },
+        {
+          "id": "s1-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "next": [
+            {
+              "click": "main a.govuk-notification-banner__link:has-text(\"View requests\")",
+              "label": "View requests"
+            }
+          ]
+        },
+        {
+          "id": "s1-requests",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/requests",
+          "label": "Requests"
+        }
+      ]
+    },
+    {
+      "name": "Approved person completed enrolment, regulator approved",
+      "description": "The approved person enrolled themselves and is the only person on the account.",
+      "steps": [
+        {
+          "id": "s2-start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
+          "label": "Choose a journey and state",
+          "note": "Prototype controls hidden",
+          "setup": [
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved-person-approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Manage account"
+            }
+          ]
+        },
+        {
+          "id": "s2-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s2-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People"
+        }
+      ]
+    },
+    {
+      "name": "Waiting for the approved person",
+      "description": "Submitted by a delegated person; the approved person has not confirmed.",
+      "steps": [
+        {
+          "id": "s3-start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
+          "label": "Choose a journey and state",
+          "note": "Prototype controls hidden",
+          "setup": [
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"awaiting-approved-person\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Manage account"
+            }
+          ]
+        },
+        {
+          "id": "s3-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "next": [
+            {
+              "click": "main a.govuk-notification-banner__link:has-text(\"View requests\")",
+              "label": "View requests"
+            }
+          ]
+        },
+        {
+          "id": "s3-requests",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/requests",
+          "label": "Requests"
+        }
+      ]
+    },
+    {
+      "name": "Waiting for the regulator",
+      "description": "The approved person has confirmed; the regulator is checking.",
+      "steps": [
+        {
+          "id": "s4-start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
+          "label": "Choose a journey and state",
+          "note": "Prototype controls hidden",
+          "setup": [
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"awaiting-regulator\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Manage account"
+            }
+          ]
+        },
+        {
+          "id": "s4-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "next": [
+            {
+              "click": "main a.govuk-notification-banner__link:has-text(\"View requests\")",
+              "label": "View requests"
+            }
+          ]
+        },
+        {
+          "id": "s4-requests",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/requests",
+          "label": "Requests"
+        }
+      ]
+    },
+    {
+      "name": "Approved",
+      "description": "Two approved persons, a delegated person and a team.",
+      "steps": [
+        {
+          "id": "s5-start",
+          "url": "/manage-account/create-and-manage-account-1-0-0/start",
+          "label": "Choose a journey and state",
+          "note": "Prototype controls hidden",
+          "setup": [
+            {
+              "check": "input[name=\"journey\"][value=\"manage-account\"]"
+            },
+            {
+              "check": "input[name=\"manageState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"hideControls\"][value=\"yes\"]"
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")",
+              "label": "Manage account"
+            }
+          ]
+        },
+        {
+          "id": "s5-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/home",
+          "label": "Overview",
+          "next": [
+            {
+              "click": "main a[href$=\"manage-account/people\"]",
+              "label": "Manage people"
+            }
+          ]
+        },
+        {
+          "id": "s5-people",
+          "url": "/manage-account/create-and-manage-account-1-0-0/manage-account/people",
+          "label": "People"
+        }
+      ]
+    }
+  ]
+}
