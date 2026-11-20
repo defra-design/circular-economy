@@ -237,6 +237,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 /* who benefits */
 .benefit th[scope=row]{ width:30%; }
 .benefit .tag{ font-size:12px; }
+.benefit th small{ display:block; font-weight:400; font-size:14px; color:var(--grey3); margin-top:3px; }
+.ig-note{ font-size:16px; color:var(--grey3); margin-top:-10px; }
 
 /* list of userflow diagrams */
 .flows{ list-style:none; margin:0 0 24px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
@@ -303,16 +305,6 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <figure class="ig">
       <div class="ig-title">Two pieces of work, on one platform</div>
       <div class="stack">
-        <div class="tier t-dash">
-          <div class="tier__n"><b>W&amp;CE dashboard</b><span>the vision &middot; not yet in the plan</span></div>
-          <div class="tier__d">
-            <strong class="when">One organisation, many services.</strong>
-            Every W&amp;CE service the organisation holds, added or not, with one set of organisation details behind them.
-            <div class="thumbs">
-              <a class="thumb" href="../screens/prototype-wce-dashboard-2-0-0/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" alt="W&amp;CE dashboard: Packaging EPR and reprocessors and exporters added" src="../screens/prototype-wce-dashboard-2-0-0/dashboard.png"><span>Dashboard</span></a>
-            </div>
-          </div>
-        </div>
         <div class="tier t-ma">
           <div class="tier__n"><b>Manage waste organisation profile</b><span>the current work &middot; Phases 3 to 6</span></div>
           <div class="tier__d">
@@ -330,6 +322,16 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
             </div>
           </div>
         </div>
+        <div class="tier t-dash">
+          <div class="tier__n"><b>W&amp;CE dashboard</b><span>the vision &middot; not yet in the plan</span></div>
+          <div class="tier__d">
+            <strong class="when">One place for your organisation.</strong>
+            Every W&amp;CE service the organisation holds, added or not, with one set of organisation details behind them. In time, its group and its deadlines too.
+            <div class="thumbs">
+              <a class="thumb" href="../screens/prototype-wce-dashboard-2-0-0/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" alt="W&amp;CE dashboard: Packaging EPR and reprocessors and exporters added" src="../screens/prototype-wce-dashboard-2-0-0/dashboard.png"><span>Dashboard</span></a>
+            </div>
+          </div>
+        </div>
         <div class="stack-up">
           <span aria-hidden="true">↑</span>
           <span>Both read and write through the <b>same platform</b>. Nothing above it keeps its own copy.</span>
@@ -344,7 +346,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h2>Who benefits</h2>
 
-    <p>The headline, &ldquo;one organisation, many services&rdquo;, describes the benefit to organisations that hold more than one service. They are not the only ones who gain, and they may not be the largest group.</p>
+    <p>The headline, &ldquo;one organisation, many services&rdquo;, describes the benefit to organisations that hold more than one service. On the registers, they are a small minority.</p>
 
     <table class="benefit">
       <caption>What each group gains</caption>
@@ -352,14 +354,17 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><th scope="col">Who</th><th scope="col">What they gain</th><th scope="col">Comes from</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row"><strong>Organisations with more than one service</strong></th><td>Asked once. One place for organisation details, people and roles across every service they hold.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
-        <tr><th scope="row"><strong>Organisations with one service</strong></th><td>One place to manage people, approved persons and delegates. Organisation details pre-filled to confirm, at enrolment and at every annual registration.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><th scope="row"><strong>Organisations with one service</strong><br><small>about 9 in 10 of the 7,864 packaging EPR parent organisations</small></th><td>One place to manage people, approved persons and delegates. Organisation details pre-filled to confirm, at enrolment and at every annual registration.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><th scope="row"><strong>Groups</strong><br><small>947 packaging EPR parents managing 4,142 subsidiaries</small></th><td>One place to manage a parent and its subsidiaries. Not designed yet: the profile handles one company today.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
+        <tr><th scope="row"><strong>Organisations with more than one service</strong><br><small>packaging EPR and ReEx: 60 parents. Packaging EPR and a waste carrier registration, a rough stand-in for DWT: 827</small></th><td>Asked once. One place for organisation details, people and roles across every service they hold.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
         <tr><th scope="row"><strong>Service teams</strong><br><small>RPD, ReEx, DWT, later batteries</small></th><td>No enrolment, people, roles or organisation store to build. Read the record through the platform&rsquo;s APIs.</td><td><span class="piece piece--plat">Platform</span></td></tr>
         <tr><th scope="row"><strong>Defra and the regulators</strong></th><td>Built and run once. One organisation ID behind every regulatory case, agreed by technical architecture on 17 November 2026, and one record to correct.</td><td><span class="piece piece--plat">Platform</span></td></tr>
       </tbody>
     </table>
 
-    <p><strong>So there are two bets, not one.</strong> Reusing the platform pays off whatever the mix of organisations, because Defra and every service gain from building it once. The dashboard only pays off if enough organisations hold more than one service, and nobody has counted them yet.</p>
+    <p class="ig-note">Counts from the 2026 public registers, matched on Companies House number and counted by parent organisation (November 2026). Not yet checked against service data.</p>
+
+    <p><strong>So there are two bets, not one.</strong> Reusing the platform pays off whatever the mix of organisations, because Defra and every service gain from building it once. The dashboard is weaker. Sold as a quicker second service, it would help a small minority of organisations today. Its case rests on <a href="#dashboard-case">other things</a>: groups, ReEx and DWT, batteries, and deadlines.</p>
 
     <div class="principle">
       <span>GDS design principle 4</span>
@@ -429,6 +434,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       </tbody>
     </table>
 
+    <p><strong>Groups are not designed yet.</strong> Over a third of packaging EPR registrations are subsidiaries, managed by 947 parent organisations. The prototype handles one company. Compliance schemes managing their members&rsquo; subsidiaries arrive in Phase 6; a group managing its own subsidiaries is in no phase.</p>
+
     <p><strong>The risk is in who meets it first.</strong> The first people to see the profile are packaging producers enrolling on Azure B2C in Phase 3, not reprocessors on Defra ID. And they cannot manage what they entered until Phase 5. The profile needs designing and testing for them first.</p>
 
     <p>Each phase is drawn, with what a ReEx user, an RPD user and an organisation using both would notice, in <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>. The routes in, step by step, are in <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>.</p>
@@ -446,7 +453,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <h3>The second service is where it pays off</h3>
 
-    <p>The dashboard&rsquo;s value shows the second time an organisation registers for a service. The steps that set up the organisation have already been done.</p>
+    <p>The dashboard&rsquo;s value shows the second time an organisation registers for a service. The steps that set up the organisation have already been done. But most organisations never get a second time: only 60 of 7,864 packaging EPR parent organisations also hold ReEx.</p>
 
     <figure class="ig">
       <div class="ig-title">What drops away the second time</div>
@@ -514,10 +521,20 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <span><i class="k-gone"></i> Gone entirely</span>
       </div>
 
-      <figcaption>The end state. The three steps that go are the whole shared layer: identity, enrolment and the profile. The first journey is <em>longer</em> because of them, and an organisation that only ever needs one service never gets the second.</figcaption>
+      <figcaption>The end state. The three steps that go are the whole shared layer: identity, enrolment and the profile. The first journey is <em>longer</em> because of them, and an organisation that only ever needs one service never gets the second. On today&rsquo;s registers, that is most of them.</figcaption>
     </figure>
 
     <p><strong>In delivery, the order mostly runs the other way.</strong> RPD reads the record from Phase 1 and enrols producers through Manage Account from Phase 3, so for most organisations the record already exists when they add ReEx in Phase 5. That is where the payoff first shows. Sign-in is the exception: RPD users stay on Azure B2C until Phase 6, so until then a packaging producer who is also a reprocessor has two sign-ins.</p>
+
+    <h3 id="dashboard-case">Where its case rests</h3>
+
+    <p>Not on a quicker second service alone. On the evidence so far, the dashboard earns its place through:</p>
+    <ul>
+      <li><strong>Groups.</strong> 947 packaging EPR parents manage 4,142 subsidiaries. One place for a parent and its subsidiaries helps more organisations than cross-service reuse does.</li>
+      <li><strong>ReEx and DWT.</strong> Reprocessors and exporters receive waste, which DWT covers, so most ReEx operators will probably need both. Not yet counted. DWT joins the W&amp;CE Defra ID connection in Phase 6.</li>
+      <li><strong>Batteries.</strong> Most battery producers sell their batteries packaged, so many will hold packaging EPR too. At most a few thousand, and only if batteries is reformed onto the platform.</li>
+      <li><strong>Deadlines.</strong> Organisations with several obligations juggle different reporting calendars. Showing them in one place may matter more to them than a shorter second registration.</li>
+    </ul>
 
     <h3>Show it from the first service</h3>
 
@@ -578,10 +595,10 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li><strong>One copy:</strong> organisations whose details differ between services</li>
       <li><strong>One place:</strong> the share of detail changes made in Manage Account, rather than in a service or through support, from Phase 5</li>
       <li><strong>Built once:</strong> services reading the Organisations API instead of keeping their own copy</li>
-      <li><strong>The dashboard bet:</strong> how many organisations hold more than one W&amp;CE service</li>
+      <li><strong>Overlap:</strong> organisations holding more than one W&amp;CE service (first count: 60 packaging EPR parents also hold ReEx, 0.8%)</li>
     </ul>
 
-    <p>Most of these have no baseline. Measuring them before Phase 1 changes anything is the first job.</p>
+    <p>Most of these have no baseline yet. Measuring them before Phase 1 changes anything is the first job.</p>
 
     <h2>What we know, and what we are guessing</h2>
 
@@ -596,7 +613,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form asks again for 7 things the record holds. Checked screen by screen.</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>People expect their organisation details to be shared between services, not owned by each one.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>People who set up the profile remember it, and go back to it to change their details rather than hunting inside a service.</td></tr>
-        <tr><td><strong class="tag tag--red">Unproven</strong></td><td>Enough organisations hold more than one service to justify the dashboard.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>Few packaging EPR organisations hold a second W&amp;CE service: 60 of 7,864 parents also hold ReEx. Public registers, not yet checked against service data.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>Most ReEx operators will also need DWT, and many battery producers will hold packaging EPR. Neither is counted yet.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>A service can write corrections back to the record, and for which fields.</td></tr>
       </tbody>
     </table>
@@ -605,7 +623,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <ol>
       <li><strong>Do people come back to the profile?</strong> Set someone up, then a week later ask them to change their registered address, and watch where they go.</li>
-      <li><strong>How many organisations hold more than one W&amp;CE service?</strong> A data question, not a research one. It decides how far to take the dashboard.</li>
+      <li><strong>Count the overlaps that matter.</strong> What share of ReEx users are also producers, battery and WEEE producers matched to packaging EPR on Companies House number, compliance scheme membership, and who DWT will cover. It decides how far to take the dashboard.</li>
+      <li><strong>What do groups need?</strong> How a parent manages its subsidiaries, and whether that belongs in the profile, the dashboard or both.</li>
       <li>How do we introduce the profile to <strong>packaging producers in Phase 3</strong>, who cannot manage what they entered until Phase 5?</li>
       <li>Does <strong>&ldquo;Waste and Circular Economy&rdquo;</strong> mean anything to the people using it, or is it Defra&rsquo;s word for its own structure?</li>
       <li>What do we call the profile and the dashboard on screen? Both names are working titles.</li>
@@ -628,6 +647,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong>Write-back.</strong> Which fields can a service correct through the Organisations API? Proved Companies House fields are read only.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>Availability.</strong> Live read or cached? If Manage Account is down, can someone still finish a registration?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>Corrections before Phase 5.</strong> If a migrated or enrolled record is wrong, where does someone correct it before they can manage the organisation?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Groups.</strong> How does the record hold a parent and its subsidiaries, and can one account manage them all, even when different entities hold different services?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>The dashboard.</strong> Showing obligations and deadlines from each service needs every service to expose them. Who defines that contract?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>Regulators.</strong> Is the organisation ID every case links to the Manage Account ID? Regulator Tooling reads, edits and approves organisations service to service.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
       </tbody>
