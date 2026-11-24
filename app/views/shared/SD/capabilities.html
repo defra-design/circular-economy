@@ -96,6 +96,8 @@ h1 { font-size:32px; line-height:1.09; font-weight:700; margin:0 0 20px; }
 
 .canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 30px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
 table.cap { border-collapse:separate; border-spacing:0; width:100%; min-width:1280px; font-size:16px; line-height:1.3; }
+table.cap.one-sys { min-width:860px; }
+.cap.one-sys thead th.sys { width:auto; }
 .cap caption { text-align:left; padding:12px 20px; color:var(--secondary); font-size:16px; }
 .cap th, .cap td { text-align:left; vertical-align:top; border-bottom:1px solid var(--border); padding:10px 12px; background:var(--white); }
 .cap thead th { position:sticky; top:0; z-index:3; background:var(--text); color:var(--white); font-size:16px; border-right:1px solid rgba(255,255,255,.25); }
@@ -389,7 +391,7 @@ const TASKS = [
    reex:F('manual','Reprocessor / exporter guidance on GOV.UK; UR shows operators need clear guidance and templates to apply without regulator queries'),
    dwt:F('manual','Waste tracking guidance on GOV.UK; no in-system contextual help',true),
    regimes:['bat','pkg','reex','dwt'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> Regulatory guidance for battery producers, schemes and ABTOs is published and maintained as GOV.UK content pages — outside NPWD. Updates are coordinated through GDS publishing workflows, not the regulatory system. Known gap: no contextual help inside NPWD; users must search GOV.UK separately. <span class="gap-flag gf-pkg">PKG</span> Same pattern for packaging EPR — guidance lives on GOV.UK with no in-service linking. <span class="gap-flag gf-reex">ReEx</span> Same for ReEx accreditation guidance. <span class="gap-flag gf-dwt">DWT</span> DWT has some inline help text but authoritative guidance lives on GOV.UK. Cross-cutting consolidation opportunity: one guidance-publishing capability with deep links into each regulatory service.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> Regulatory guidance for battery producers, schemes and ABTOs is published and maintained as GOV.UK content pages — outside NPWD. Updates are coordinated through GDS publishing workflows, not the regulatory system. Known gap: no contextual help inside NPWD; users must search GOV.UK separately. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR guidance lives on GOV.UK, outside the service, with no in-service linking. <span class="gap-flag gf-reex">ReEx</span> ReEx accreditation guidance also lives on GOV.UK, outside the service, with no contextual help inside it. <span class="gap-flag gf-dwt">DWT</span> DWT has some inline help text but authoritative guidance lives on GOV.UK. Cross-cutting consolidation opportunity: one guidance-publishing capability with deep links into each regulatory service.'},
 
   {n:'02', title:'Define and maintain reporting & validation rules',
    sub:'Submission templates, classification codes, validation rules, threshold values',
@@ -517,7 +519,7 @@ const TASKS = [
    pkg:F('full','Reconciliation in packaging EPR compliance dashboard'),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD shows compliance scheme obligation reconciliation on a dashboard — the SELL/NA/BUY status indicator shows whether the scheme has surplus, exact, or deficit evidence relative to obligation. BCS monitors this and may need to buy additional evidence notes on the open market. Known gap: no producer-level view — individual large producers cannot see their own reconciliation position against what their BCS submitted. <span class="gap-flag gf-pkg">PKG</span> Similar reconciliation mechanism in packaging EPR.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD shows compliance scheme obligation reconciliation on a dashboard — the SELL/NA/BUY status indicator shows whether the scheme has surplus, exact, or deficit evidence relative to obligation. BCS monitors this and may need to buy additional evidence notes on the open market. Known gap: no producer-level view — individual large producers cannot see their own reconciliation position against what their BCS submitted. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has a similar mechanism for reconciling compliance scheme obligations against evidence.'},
 
   {n:'16', title:'Process Notices of Liability',
    sub:'PackUK-issued NoL — formal pre-prosecution warning mechanism, packaging EPR only',
@@ -572,7 +574,7 @@ const TASKS = [
    reex:F('manual','ReEx accreditation data shared with SEPA and NRW via manual extract',true),
    dwt:F('partial','Some DWT data accessible to devolved regulators; completeness varies',true),
    regimes:['bat','pkg','reex','dwt'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> SEPA, NRW, and NIEA do not have direct access to NPWD. The EA manually compiles and emails data extracts to each devolved regulator — typically quarterly and annually. Known gap: no agreed data sharing standard, no audit trail of what was shared when, and devolved nations cannot verify UK totals independently. <span class="gap-flag gf-pkg">PKG</span> Same pattern for packaging EPR — entirely manual, bilateral, email-based. <span class="gap-flag gf-reex">ReEx</span> Accreditation data for Scottish and Welsh reprocessors shared manually. <span class="gap-flag gf-dwt">DWT</span> Partial — some data flows exist but completeness for devolved nations is not confirmed.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> SEPA, NRW, and NIEA do not have direct access to NPWD. The EA manually compiles and emails data extracts to each devolved regulator — typically quarterly and annually. Known gap: no agreed data sharing standard, no audit trail of what was shared when, and devolved nations cannot verify UK totals independently. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR data reaches the devolved regulators the same way: entirely manual, bilateral and by email. <span class="gap-flag gf-reex">ReEx</span> Accreditation data for Scottish and Welsh reprocessors shared manually. <span class="gap-flag gf-dwt">DWT</span> Partial — some data flows exist but completeness for devolved nations is not confirmed.'},
 
   {n:'22', title:'Generate statistical and compliance reports',
    sub:'Annual reports, UK-wide summaries, NI/GB split data for policy use',
@@ -593,7 +595,7 @@ const TASKS = [
    reex:F('manual','UR strongly confirms: regulators need to identify which applications need light-touch vs in-depth assessment, focus on riskiest parts of an application, and assess all applications from one operator together to spot inconsistencies'),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD has no native risk-profiling or alerting capability. EA compliance officers use SmartView — a separately licensed analytics plugin — to identify non-submitters, outliers, and scheme performance trends. SmartView is used alongside NPWD, not integrated with it. Known gap: SmartView licence is not available to devolved regulators; risk profiling is England-centric. <span class="gap-flag gf-pkg">PKG</span> Similar reliance on SmartView for packaging EPR risk profiling. <span class="gap-flag gf-reex">ReEx</span> No tool — reprocessor risk is profiled via spreadsheet review of monthly returns.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD has no native risk-profiling or alerting capability. EA compliance officers use SmartView — a separately licensed analytics plugin — to identify non-submitters, outliers, and scheme performance trends. SmartView is used alongside NPWD, not integrated with it. Known gap: SmartView licence is not available to devolved regulators; risk profiling is England-centric. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR risk profiling also relies on SmartView, a separately licensed analytics tool used alongside the service. <span class="gap-flag gf-reex">ReEx</span> No tool — reprocessor risk is profiled via spreadsheet review of monthly returns.'},
 
   {n:'24', title:'Administer enforcement actions',
    sub:'Formal notices, civil sanctions, suspension / withdrawal of accreditations',
@@ -602,7 +604,7 @@ const TASKS = [
    reex:F('manual','Accreditation suspension / withdrawal managed offline; UR confirms downstream consumers of the public register want suspended / cancelled entries clearly visible so they can avoid engaging with non-compliant businesses'),
    dwt:F('manual',null,true),
    regimes:['bat','pkg','reex','dwt'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD does not have an enforcement or sanctions workflow. Formal enforcement actions — civil sanctions, withdrawal of ABTO approvals, scheme enforcement — are managed through the EA\'s internal case management systems (Confirm/Salesforce) and are not linked to NPWD records. Known gap: no way to query "which producers are currently under enforcement action" from NPWD; cross-referencing requires manual work. <span class="gap-flag gf-pkg">PKG</span> Same gap in packaging EPR. <span class="gap-flag gf-reex">ReEx</span> Accreditation suspension and withdrawal managed offline.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD does not have an enforcement or sanctions workflow. Formal enforcement actions — civil sanctions, withdrawal of ABTO approvals, scheme enforcement — are managed through the EA\'s internal case management systems (Confirm/Salesforce) and are not linked to NPWD records. Known gap: no way to query "which producers are currently under enforcement action" from NPWD; cross-referencing requires manual work. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has no enforcement or sanctions workflow either: enforcement is managed in the EA&rsquo;s case management systems, not linked to EPR records. <span class="gap-flag gf-reex">ReEx</span> Accreditation suspension and withdrawal managed offline.'},
 
   {n:'25', title:'Administer user accounts and system access',
    sub:'Create, update, deactivate user accounts; password resets; access tier management',
@@ -619,7 +621,7 @@ const TASKS = [
    pkg:F('netnew','Packaging market surveillance coordination with OPSS not systematised',true),
    reex:F('none'), dwt:F('none'),
    regimes:['bat','pkg'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> The EA has regulatory responsibility for ABTO accreditation and scheme compliance but OPSS (Office for Product Safety and Standards) has responsibility for market surveillance of batteries. There is no formal data sharing mechanism between NPWD and OPSS systems. Battery safety incidents (fires, thermal events) are reported to multiple bodies — OPSS, fire authorities, DESNZ — with no central reporting pathway. Known gap: growing risk of battery fires in waste facilities is not visible to the batteries compliance system. <span class="gap-flag gf-pkg">PKG</span> Similar gap in packaging EPR — OPSS market surveillance for packaging-related product safety is not linked to the EPR compliance system.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> The EA has regulatory responsibility for ABTO accreditation and scheme compliance but OPSS (Office for Product Safety and Standards) has responsibility for market surveillance of batteries. There is no formal data sharing mechanism between NPWD and OPSS systems. Battery safety incidents (fires, thermal events) are reported to multiple bodies — OPSS, fire authorities, DESNZ — with no central reporting pathway. Known gap: growing risk of battery fires in waste facilities is not visible to the batteries compliance system. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR has the same gap: OPSS market surveillance for packaging-related product safety is not linked to the EPR compliance system.'},
 
   {n:'27', title:'Compile NI-specific compliance data',
    sub:'Separate NI totals, Windsor Framework obligations, devolved reporting',
@@ -694,7 +696,7 @@ const TASKS = [
    reex:F('manual','Core ReEx regulator activity — sampling, audit, physical material verification — handled offline'),
    dwt:F('manual','DWT-related site visits handled via EA permitting and ReEx inspection workflows; no in-DWT module',true),
    regimes:['bat','pkg','reex','dwt'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> ABTO and ABE pre-application audits and in-year compliance audits are conducted by EA officers on-site. Findings (sampling results, recordkeeping checks, treatment-capability verification) are recorded in EA case management systems, not in NPWD. Known gap: no in-system link between the inspection record and the ABTO/ABE accreditation. <span class="gap-flag gf-pkg">PKG</span> Same offline pattern for packaging reprocessor inspections. <span class="gap-flag gf-reex">ReEx</span> Site inspections, sampling and physical evidence-vs-material verification are the most significant single ReEx regulator activity — and the least system-supported. Audit findings, methodology reviews, and storage / handling assessments all live outside any digital regulatory system. <span class="gap-flag gf-dwt">DWT</span> Site visits relevant to waste tracking (treatment outcome verification, rejected-load review) are conducted via EA permitting and ReEx workflows and not captured in DWT. <strong>Highest-value cross-regime consolidation:</strong> an inspection workflow that links field findings to accreditation, evidence and movement records would close the largest single gap in the matrix.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> ABTO and ABE pre-application audits and in-year compliance audits are conducted by EA officers on-site. Findings (sampling results, recordkeeping checks, treatment-capability verification) are recorded in EA case management systems, not in NPWD. Known gap: no in-system link between the inspection record and the ABTO/ABE accreditation. <span class="gap-flag gf-pkg">PKG</span> Packaging reprocessor inspections are also recorded offline, in EA case management systems, with no link to the accreditation. <span class="gap-flag gf-reex">ReEx</span> Site inspections, sampling and physical evidence-vs-material verification are the most significant single ReEx regulator activity — and the least system-supported. Audit findings, methodology reviews, and storage / handling assessments all live outside any digital regulatory system. <span class="gap-flag gf-dwt">DWT</span> Site visits relevant to waste tracking (treatment outcome verification, rejected-load review) are conducted via EA permitting and ReEx workflows and not captured in DWT. <strong>Highest-value cross-regime consolidation:</strong> an inspection workflow that links field findings to accreditation, evidence and movement records would close the largest single gap in the matrix.'},
 
   {n:'36', title:'Monitor evidence market activity and trading anomalies',
    sub:'PRN / PERN / BEN price patterns, evidence transfers between schemes, unusual issuance behaviour',
@@ -703,7 +705,7 @@ const TASKS = [
    reex:F('partial','ReEx has some visibility of issuance patterns but no market-level dashboard',true),
    dwt:F('none'),
    regimes:['bat','pkg','reex'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD records BEN issuance, acceptance and transfer events but provides no market-level analysis — price patterns, scheme-on-scheme trading, unusual issuance clusters are detected manually using SmartView. Known gap: market manipulation or fraud signals (e.g. ABTOs issuing volumes that exceed plausible treatment capacity) are not surfaced by the system. <span class="gap-flag gf-pkg">PKG</span> Same pattern for the PRN / PERN market — SmartView and manual EA review. <span class="gap-flag gf-reex">ReEx</span> Issuing operators have some visibility of their own evidence flow in ReEx but no aggregated market view. <strong>Discovery context:</strong> the lead-acid "recycled volumes exceed POM" pattern flagged in EA interviews is exactly the kind of signal that market-level monitoring should surface automatically.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD records BEN issuance, acceptance and transfer events but provides no market-level analysis — price patterns, scheme-on-scheme trading, unusual issuance clusters are detected manually using SmartView. Known gap: market manipulation or fraud signals (e.g. ABTOs issuing volumes that exceed plausible treatment capacity) are not surfaced by the system. <span class="gap-flag gf-pkg">PKG</span> Unusual patterns in the PRN / PERN market are also found through SmartView and manual EA review, not by the system. <span class="gap-flag gf-reex">ReEx</span> Issuing operators have some visibility of their own evidence flow in ReEx but no aggregated market view. <strong>Discovery context:</strong> the lead-acid "recycled volumes exceed POM" pattern flagged in EA interviews is exactly the kind of signal that market-level monitoring should surface automatically.'},
 
   {n:'37', title:'Maintain audit trail and compliance history',
    sub:'Queryable history of regulatory decisions, communications, and producer / operator status changes',
@@ -712,7 +714,7 @@ const TASKS = [
    reex:F('manual','UR strongly confirms: assessors need visibility of what others have done (no repeat work), capture of decisions and reasoning (so defensible), and ability to refer back to previous assessments (to maintain consistency year-on-year and prepare for site visits)'),
    dwt:F('partial','DWT records movement history; audit trail of regulator decisions less developed',true),
    regimes:['bat','pkg','reex','dwt'],
-   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD captures some event-level logging (registrations, approvals, submissions) but the compliance history of any given producer or operator — past warnings, enforcement actions, evidence rejections, scheme transfers — is not directly queryable. Known gap: officers reconstruct compliance history manually when assessing risk or building enforcement cases. <span class="gap-flag gf-pkg">PKG</span> Same partial state in packaging EPR. <span class="gap-flag gf-reex">ReEx</span> Accreditation decision history (approvals, queries, conditions, suspensions) is held in EA case files, not the ReEx system. <span class="gap-flag gf-dwt">DWT</span> DWT records movement history well but the regulator-decision audit trail is less mature. <strong>Cross-cutting consolidation:</strong> a shared compliance-history capability would feed both routine risk profiling (#23) and enforcement-evidence assembly (#24), and would reduce the EA legal-resource burden flagged in discovery.'},
+   detail:'<span class="gap-flag gf-bat">BAT</span> NPWD captures some event-level logging (registrations, approvals, submissions) but the compliance history of any given producer or operator — past warnings, enforcement actions, evidence rejections, scheme transfers — is not directly queryable. Known gap: officers reconstruct compliance history manually when assessing risk or building enforcement cases. <span class="gap-flag gf-pkg">PKG</span> Packaging EPR also logs some events, but a producer&rsquo;s compliance history is not directly queryable. <span class="gap-flag gf-reex">ReEx</span> Accreditation decision history (approvals, queries, conditions, suspensions) is held in EA case files, not the ReEx system. <span class="gap-flag gf-dwt">DWT</span> DWT records movement history well but the regulator-decision audit trail is less mature. <strong>Cross-cutting consolidation:</strong> a shared compliance-history capability would feed both routine risk profiling (#23) and enforcement-evidence assembly (#24), and would reduce the EA legal-resource burden flagged in discovery.'},
   {n:'38', title:'Allocate and manage casework',
    sub:'Queues, assignment, workload, service-level clocks and queries back to the submitter',
    bat:F('manual','No case queue or allocation in NPWD; work is picked up from system lists and email',true),
@@ -910,13 +912,32 @@ function sharedCell(list) {
   }).join('');
 }
 
+/* Wrap each system's note in a task's detail, so the System toggle can show just
+   that system's. A note starts at a system flag at the start of the text or after
+   a full stop; a flag in mid-sentence is a mention, not a new note. */
+function bySystem(html) {
+  const re = /<span class="gap-flag gf-(bat|pkg|reex|dwt)">/g;
+  const cuts = [];
+  let m;
+  while ((m = re.exec(html))) {
+    if (m.index === 0 || /[.)>:;]\s*$/.test(html.slice(Math.max(0, m.index - 4), m.index))) cuts.push([m.index, m[1]]);
+  }
+  if (!cuts.length) return html;
+  let out = html.slice(0, cuts[0][0]);
+  cuts.forEach(([at, k], i) => {
+    const end = i + 1 < cuts.length ? cuts[i + 1][0] : html.length;
+    out += '<span class="sys-note" data-note="' + k + '">' + html.slice(at, end) + '</span>';
+  });
+  return out;
+}
+
 function build() {
   const tb = document.getElementById('tbody');
   TASKS.forEach(item => {
     if (item.group !== undefined) {
       const tr = document.createElement('tr');
       tr.className = 'grp'; tr.dataset.group = item.group;
-      tr.innerHTML = '<th colspan="7" scope="colgroup">' + GROUP_LABELS[item.group] + '</th>';
+      tr.innerHTML = '<th class="span" colspan="7" scope="colgroup">' + GROUP_LABELS[item.group] + '</th>';
       tb.appendChild(tr); return;
     }
     const cells = SYSTEMS.map(k => item[k]);
@@ -930,7 +951,7 @@ function build() {
     tr.dataset.shared = helps(item.n);
     tr.innerHTML = '<td class="num">' + item.n + '</td>' +
       '<th scope="row" class="task"><button type="button" class="task-btn" aria-expanded="false" aria-controls="d-' + item.n + '">' + item.title + '</button><div class="task-sub">' + item.sub + '</div></th>' +
-      cells.map(c => '<td>' + cell(c) + '</td>').join('') +
+      cells.map((c, i) => '<td class="c-' + SYSTEMS[i] + '">' + cell(c) + '</td>').join('') +
       '<td class="shared">' + sharedCell(LAYER[item.n]) + '</td>';
     tb.appendChild(tr);
     const det = document.createElement('tr');
@@ -938,7 +959,7 @@ function build() {
     const sh = (LAYER[item.n] || []).map(x => '<div class="shared-detail"><strong>' + COMPONENT[x.c] + '.</strong> ' + x.d + '</div>').join('') +
       (RT[item.n] ? '<div class="shared-detail rt"><strong>Regulator Tooling, packaging (November 2026).</strong> ' + RT[item.n] + '</div>' : '') +
       (TECH_OF[item.n] ? '<div class="shared-detail tc"><strong>Technical capabilities.</strong> ' + TECH_OF[item.n].map(id => '<button type="button" class="tclink" data-tc="' + id + '">' + id + ' ' + TECH[id - 1].name + ' (' + BY[TECH[id - 1].by].replace(' builds', '').replace(' build', '') + ')</button>').join(' &middot; ') + '</div>' : '');
-    det.innerHTML = '<td colspan="7"><div class="inner">' + item.detail.replace(/gap-flag gf-/g, 'gf gf-') + sh + '</div></td>';
+    det.innerHTML = '<td class="span" colspan="7"><div class="inner">' + bySystem(item.detail).replace(/gap-flag gf-/g, 'gf gf-') + sh + '</div></td>';
     tb.appendChild(det);
     tr.querySelector('.task-btn').addEventListener('click', e => toggle(item.n, e.currentTarget));
   });
@@ -959,6 +980,15 @@ let sys = 'all';
 const only = new Set();
 function applyFilters() {
   let shown = 0;
+  /* Show only the chosen system's column; the shared layer column stays. */
+  SYSTEMS.forEach(k => {
+    const off = sys !== 'all' && sys !== k;
+    document.querySelectorAll('#cap th.sys.' + k + ', #cap td.c-' + k).forEach(el => el.classList.toggle('hide', off));
+  });
+  document.querySelectorAll('#cap .span').forEach(el => { el.colSpan = sys === 'all' ? 7 : 4; });
+  document.getElementById('cap').classList.toggle('one-sys', sys !== 'all');
+  document.querySelectorAll('#cap .sys-note').forEach(el => el.classList.toggle('hide', sys !== 'all' && el.dataset.note !== sys));
+  stats();
   document.querySelectorAll('tr.row').forEach(tr => {
     const ok = (sys === 'all' || tr.dataset.regimes.split(',').includes(sys)) &&
       (!only.has('gap') || tr.dataset.gap === 'true') &&
@@ -985,18 +1015,25 @@ function applyFilters() {
   document.getElementById('shownN').innerHTML = shown + '<small>/' + tasks.length + '</small>';
 }
 
+const SYS_SYSTEM = {bat:'the batteries system (NPWD)', pkg:'the packaging system', reex:'ReEx', dwt:'DWT'};
 function stats() {
-  const n = (k, ss) => tasks.filter(t => t[k] && ss.includes(t[k].s)).length;
-  const any = s => tasks.filter(t => SYSTEMS.some(k => t[k] && t[k].s === s)).length;
+  /* With one system chosen, every tile counts that system only. */
+  const ks = sys === 'all' ? SYSTEMS : [sys];
+  const pool = sys === 'all' ? tasks : tasks.filter(t => (t.regimes || []).includes(sys));
+  const n = (k, ss) => pool.filter(t => t[k] && ss.includes(t[k].s)).length;
+  const any = s => pool.filter(t => ks.some(k => t[k] && t[k].s === s)).length;
   let inf = 0, tot = 0;
-  tasks.forEach(t => SYSTEMS.forEach(k => { const c = t[k]; if (c && c.s !== 'none') { tot++; if (c.inf) inf++; } }));
-  const sh = tasks.filter(t => helps(t.n)).length;
+  pool.forEach(t => ks.forEach(k => { const c = t[k]; if (c && c.s !== 'none') { tot++; if (c.inf) inf++; } }));
+  const sh = pool.filter(t => helps(t.n)).length;
+  const where = sys === 'all' ? 'somewhere' : 'in ' + SYS_NAME[sys];
   const tiles = [
     ['<span id="shownN"></span>', 'Tasks shown'],
-    [n('bat', ['full','partial']), 'In the batteries system (NPWD), fully or partly'],
-    [n('pkg', ['full','partial']), 'In the packaging system, fully or partly'],
-    [any('manual'), 'Tasks with a manual workaround somewhere'],
-    [any('netnew'), 'Tasks with a net-new requirement'],
+    ...(sys === 'all'
+      ? [[n('bat', ['full','partial']), 'In the batteries system (NPWD), fully or partly'],
+         [n('pkg', ['full','partial']), 'In the packaging system, fully or partly']]
+      : [[n(sys, ['full','partial']), 'In ' + SYS_SYSTEM[sys] + ', fully or partly']]),
+    [any('manual'), 'Tasks with a manual workaround ' + where],
+    [any('netnew'), 'Tasks with a net-new requirement' + (sys === 'all' ? '' : ' ' + where)],
     [inf + '<small>/' + tot + '</small>', 'Cells inferred, not directly evidenced'],
     [sh, 'Tasks the shared layer takes on, fully or partly', 'shared']
   ];
@@ -1117,7 +1154,7 @@ document.querySelectorAll('[data-only]').forEach(b => b.addEventListener('click'
   b.setAttribute('aria-pressed', String(on));
   applyFilters();
 }));
-build(); stats(); applyFilters(); buildTech(); techFilter('all');
+build(); applyFilters(); buildTech(); techFilter('all');
 if (location.hash === '#technical') setView('tech');
 </script>
 </body>
