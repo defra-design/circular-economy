@@ -68,6 +68,7 @@ hr{ border:0; border-top:1px solid var(--grey2); margin:45px 0; }
 
 blockquote{ border-left:5px solid var(--blue); background:#f0f4f8; padding:18px 20px; margin:25px 0; font-size:21px; line-height:1.35; }
 blockquote p:last-child{ margin-bottom:0; }
+blockquote footer{ font-size:16px; margin-top:10px; opacity:.8; }
 
 table{ width:100%; border-collapse:collapse; margin:25px 0 30px; font-size:17px; }
 caption{ text-align:left; font-weight:700; font-size:21px; margin-bottom:12px; }
@@ -290,7 +291,31 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </div>
 
     <div class="draft">
-      <p><strong>This is a working paper, November 2026.</strong> Phases and dates come from the W&amp;CE delivery plan (November 2026). Where it says people want or expect something, treat that as an assumption until research says otherwise.</p>
+      <p><strong>This is a working paper, November 2026.</strong> Phases and dates come from the delivery plan in the Tech Architect&rsquo;s v2 proposal (November 2026). Where it says people want or expect something, treat that as an assumption until research says otherwise.</p>
+    </div>
+
+    <h2>The product vision</h2>
+
+    <blockquote class="vision">
+      <p>Manage Account is the digital hub for organisations and authorised representatives to manage their Waste &amp; Circular Economy (W&amp;CE) obligations. It provides a centralised place to access W&amp;CE services, manage organisations, people, roles and permissions, and complete the actions that matter, powered by shared organisation management and authorisation capabilities.</p>
+      <footer>Product vision, November 2026</footer>
+    </blockquote>
+
+    <p>This paper agrees with the vision on the platform, and is more cautious about the hub. Its four product principles map onto the principles here:</p>
+
+    <table>
+      <caption>Product principles and where this paper picks them up</caption>
+      <thead><tr><th scope="col">Product principle</th><th scope="col">In this paper</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">One trusted source</th><td>Keep one copy of the organisation. Companies House stays the master for what it holds, so Manage Account is authoritative for what Defra holds.</td></tr>
+        <tr><th scope="row">Shared by default</th><td>Build it once for every service. The platform bet.</td></tr>
+        <tr><th scope="row">Consistent by design</th><td>Consistent in every service. Not true for sign-in until RPD moves to Defra ID in August 2027.</td></tr>
+        <tr><th scope="row">Built to scale</th><td>Measured by the effort to onboard a new service. Phase 8 is the first test.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="draft">
+      <p><strong>To agree with product.</strong> (1) <strong>The hub.</strong> The vision leads with it; this paper treats the dashboard as unplanned and the weaker bet, because few organisations hold more than one service. (2) <strong>Obligations.</strong> Showing them needs every service to expose them, and nobody owns that contract. (3) <strong>&ldquo;Registrations&rdquo;.</strong> Does the vision mean which services an organisation holds, or the registrations themselves? This paper assumes registrations stay with the services.</p>
     </div>
 
     <h2>Two pieces of work, on one platform</h2>
@@ -306,13 +331,13 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <div class="ig-title">Two pieces of work, on one platform</div>
       <div class="stack">
         <div class="tier t-ma">
-          <div class="tier__n"><b>Manage waste organisation profile</b><span>the current work &middot; Phases 3 to 6</span></div>
+          <div class="tier__n"><b>Manage waste organisation profile</b><span>the current work &middot; Phases 3 to 7</span></div>
           <div class="tier__d">
             <strong class="when">One organisation, managed in one place.</strong>
             <ul>
               <li>Enrolment: the organisation and its approved person</li>
               <li>Organisation details, read from Companies House, plus a trading name</li>
-              <li>People: approved persons, delegated persons and team members</li>
+              <li>People: approved persons, delegated persons and team members, with roles and permissions set per service</li>
               <li>Compliance scheme, and requests waiting on someone else</li>
             </ul>
             <div class="thumbs">
@@ -338,7 +363,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         </div>
         <div class="tier t-plat">
           <div class="tier__n"><b>Manage Account platform</b><span>from Phase 1</span></div>
-          <div class="tier__d"><strong class="when">Built once, used by every service.</strong> The organisation record (Organisations API and store), roles and agents, the Authorisation Service and one W&amp;CE Defra ID connection. RPD reads it first, from December 2026.</div>
+          <div class="tier__d"><strong class="when">Built once, used by every service.</strong> The organisation record (Organisations API and store), roles and agents, the Authorisation Service and one W&amp;CE Defra ID connection. RPD reads it first, from January 2027.</div>
         </div>
       </div>
       <figcaption>Screens are indicative, from the Manage Account prototypes. Select one to see it full size.</figcaption>
@@ -357,7 +382,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><th scope="row"><strong>Organisations with one service</strong><br><small>about 9 in 10 of the 7,864 packaging EPR parent organisations</small></th><td>One place to manage people, approved persons and delegates. Organisation details pre-filled to confirm, at enrolment and at every annual registration.</td><td><span class="piece piece--prof">Profile</span></td></tr>
         <tr><th scope="row"><strong>Groups</strong><br><small>947 packaging EPR parents managing 4,142 subsidiaries</small></th><td>One place to manage a parent and its subsidiaries. Not designed yet: the profile handles one company today.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
         <tr><th scope="row"><strong>Organisations with more than one service</strong><br><small>packaging EPR and ReEx: 60 parents. Packaging EPR and a waste carrier registration, a rough stand-in for DWT: 827</small></th><td>Asked once. One place for organisation details, people and roles across every service they hold.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--dash">Dashboard</span></td></tr>
-        <tr><th scope="row"><strong>Service teams</strong><br><small>RPD, ReEx, DWT, later batteries</small></th><td>No enrolment, people, roles or organisation store to build. Read the record through the platform&rsquo;s APIs.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><th scope="row"><strong>Authorised representatives</strong><br><small>compliance schemes, consultants and other agents acting for an organisation</small></th><td>Act for many organisations from one account, with a grant that can be checked and audited. Compliance schemes get a screen in Phase 7; consultants and other agents are in no phase yet.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><th scope="row"><strong>Service teams</strong><br><small>RPD, ReEx, then DWT and batteries from Phase 8</small></th><td>No enrolment, people, roles or organisation store to build. Read the record through the platform&rsquo;s APIs.</td><td><span class="piece piece--plat">Platform</span></td></tr>
         <tr><th scope="row"><strong>Defra and the regulators</strong></th><td>Built and run once. One organisation ID behind every regulatory case, agreed by technical architecture on 17 November 2026, and one record to correct.</td><td><span class="piece piece--plat">Platform</span></td></tr>
       </tbody>
     </table>
@@ -415,28 +441,36 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p><strong>The profile is not approved. The registrations that read it are.</strong> Enrolling an organisation is not a regulatory claim, so it completes without waiting for anyone. An EPR registration or a ReEx accreditation is a claim, and the regulator assesses that. So if a question needs assessing, it belongs to a service, not to the profile.</p>
 
+    <div class="draft">
+      <p><strong>Version 2 of the technical proposal disagrees.</strong> It has a new organisation record start <em>pending</em> until Regulator Tooling approves it. If registrations are approved too, an organisation waits twice. What someone can do while the record is pending is not stated. This is open with technical architecture.</p>
+    </div>
+
     <h3>When it arrives</h3>
 
     <table>
-      <caption>W&amp;CE delivery plan, November 2026</caption>
+      <caption>Manage Account delivery plan, v2 proposal, November 2026</caption>
       <thead>
         <tr><th scope="col">Phase</th><th scope="col">What arrives</th><th scope="col">Builds</th></tr>
       </thead>
       <tbody>
-        <tr><td class="t-num"><strong>1</strong> &middot; Dec 2026</td><td>Organisation record, loaded from Synapse. RPD reads it first. Nobody sees a change.</td><td><span class="piece piece--plat">Platform</span></td></tr>
-        <tr><td class="t-num"><strong>2</strong> &middot; Mar 2027</td><td>Roles: approved and delegated persons, and scheme memberships held as agents.</td><td><span class="piece piece--plat">Platform</span></td></tr>
-        <tr><td class="t-num"><strong>3</strong> &middot; Mar 2027</td><td><strong>First screen.</strong> RPD enrols packaging producers registered at Companies House. Enrolment only, signing in through Azure B2C.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>1</strong> &middot; Jan 2027</td><td>Organisation record, with scheme membership and subsidiaries, loaded from Synapse and the Azure account service. RPD reads it first. Nobody sees a change.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>2</strong> &middot; Feb 2027</td><td>People and roles, including approved and delegated persons.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>3</strong> &middot; Mar 2027</td><td><strong>First screen.</strong> RPD enrols organisations registered at Companies House, and those that are not as a stretch, signing in through Azure B2C. Producers can also edit details and assign roles there.</td><td><span class="piece piece--prof">Profile</span></td></tr>
         <tr><td class="t-num"><strong>4</strong> &middot; Apr 2027</td><td>ReEx manages its people and roles in Manage Account.</td><td><span class="piece piece--prof">Profile</span></td></tr>
-        <tr><td class="t-num"><strong>5</strong> &middot; 2027, to be confirmed</td><td>RPD and ReEx manage the organisation. ReEx enrols there. One W&amp;CE Defra ID connection and the Authorisation Service, ReEx first.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--plat">Platform</span></td></tr>
-        <tr><td class="t-num"><strong>6</strong> &middot; Sep 2027</td><td>Compliance scheme screen. RPD users move to Defra ID; DWT users move from their own Defra ID connection to the W&amp;CE one.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--plat">Platform</span></td></tr>
-        <tr><td class="t-num"><strong>7</strong> &middot; after Sep 2027</td><td>Compliance schemes and consultants enrol as organisations. To be confirmed.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>5</strong> &middot; Jun 2027</td><td>RPD and ReEx manage the organisation, people and roles. One W&amp;CE Defra ID connection and the Authorisation Service, for ReEx only.</td><td><span class="piece piece--prof">Profile</span><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>6</strong> &middot; Aug 2027</td><td>RPD users move to Defra ID.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>7</strong> &middot; Sep 2027</td><td>Compliance scheme screen, replacing the essential scheme functions in RPD.</td><td><span class="piece piece--prof">Profile</span></td></tr>
+        <tr><td class="t-num"><strong>8</strong> &middot; Dec 2027</td><td>DWT and EPR for batteries join for sign-in, organisations and people. FSS reads organisations only.</td><td><span class="piece piece--plat">Platform</span></td></tr>
+        <tr><td class="t-num"><strong>Still to plan</strong></td><td>ReEx enrolling organisations through Manage Account, marked low priority.</td><td><span class="piece piece--prof">Profile</span></td></tr>
         <tr><td class="t-num"><strong>Not planned</strong></td><td>A page across every service an organisation holds.</td><td><span class="piece piece--dash">Dashboard</span></td></tr>
       </tbody>
     </table>
 
-    <p><strong>Groups are not designed yet.</strong> Over a third of packaging EPR registrations are subsidiaries, managed by 947 parent organisations. The prototype handles one company. Compliance schemes managing their members&rsquo; subsidiaries arrive in Phase 6; a group managing its own subsidiaries is in no phase.</p>
+    <p><strong>Groups are not designed yet.</strong> Over a third of packaging EPR registrations are subsidiaries, managed by 947 parent organisations. The prototype handles one company. Subsidiary IDs are held in the record from Phase 1, and the compliance scheme screen arrives in Phase 7, but a group managing its own subsidiaries is in no phase.</p>
 
-    <p><strong>The risk is in who meets it first.</strong> The first people to see the profile are packaging producers enrolling on Azure B2C in Phase 3, not reprocessors on Defra ID. And they cannot manage what they entered until Phase 5. The profile needs designing and testing for them first.</p>
+    <p><strong>The risk is in who meets it first.</strong> The first people to see the profile are packaging producers enrolling on Azure B2C in Phase 3, not reprocessors on Defra ID. They can edit details and assign roles there, but full management, including changing the approved person, waits for Phase 5. The profile needs designing and testing for them first.</p>
+
+    <p><strong>ReEx may never enrol here.</strong> Enrolment for reprocessors and exporters is &ldquo;still to plan, low priority&rdquo;. Until it is planned, ReEx keeps asking for the 7 things the record already holds. Reading the record to pre-fill its own form would get most of that benefit without moving enrolment.</p>
 
     <p>Each phase is drawn, with what a ReEx user, an RPD user and an organisation using both would notice, in <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a>. The routes in, step by step, are in <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>.</p>
 
@@ -524,15 +558,15 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <figcaption>The end state. The three steps that go are the whole shared layer: identity, enrolment and the profile. The first journey is <em>longer</em> because of them, and an organisation that only ever needs one service never gets the second. On today&rsquo;s registers, that is most of them.</figcaption>
     </figure>
 
-    <p><strong>In delivery, the order mostly runs the other way.</strong> RPD reads the record from Phase 1 and enrols producers through Manage Account from Phase 3, so for most organisations the record already exists when they add ReEx in Phase 5. That is where the payoff first shows. Sign-in is the exception: RPD users stay on Azure B2C until Phase 6, so until then a packaging producer who is also a reprocessor has two sign-ins.</p>
+    <p><strong>In delivery, the payoff is not planned yet.</strong> RPD reads the record from Phase 1 and enrols producers through Manage Account from Phase 3, so for most organisations the record will already exist when they add ReEx. But ReEx enrolling through Manage Account is still to plan, so ReEx keeps its own questions. Sign-in also stays split: RPD users are on Azure B2C until Phase 6 (August 2027), so until then a packaging producer who is also a reprocessor has two sign-ins.</p>
 
     <h3 id="dashboard-case">Where its case rests</h3>
 
     <p>Not on a quicker second service alone. On the evidence so far, the dashboard earns its place through:</p>
     <ul>
       <li><strong>Groups.</strong> 947 packaging EPR parents manage 4,142 subsidiaries. One place for a parent and its subsidiaries helps more organisations than cross-service reuse does.</li>
-      <li><strong>ReEx and DWT.</strong> Reprocessors and exporters receive waste, which DWT covers, so most ReEx operators will probably need both. Not yet counted. DWT joins the W&amp;CE Defra ID connection in Phase 6.</li>
-      <li><strong>Batteries.</strong> Most battery producers sell their batteries packaged, so many will hold packaging EPR too. At most a few thousand, and only if batteries is reformed onto the platform.</li>
+      <li><strong>ReEx and DWT.</strong> Reprocessors and exporters receive waste, which DWT covers, so most ReEx operators will probably need both. Not yet counted. DWT joins the W&amp;CE Defra ID connection in Phase 8 (December 2027).</li>
+      <li><strong>Batteries.</strong> Most battery producers sell their batteries packaged, so many will hold packaging EPR too. At most a few thousand. Batteries joins the platform in Phase 8 (December 2027), as it moves off NPWD.</li>
       <li><strong>Deadlines.</strong> Organisations with several obligations juggle different reporting calendars. Showing them in one place may matter more to them than a shorter second registration.</li>
     </ul>
 
@@ -584,8 +618,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li><strong>Build it once for every service.</strong> The organisation record, people, roles and sign-in are platform capabilities. A new service reads them; it does not rebuild them.</li>
       <li><strong>Ask once, then ask to check.</strong> Pre-fill what the record holds, and ask only what is new to the service.</li>
       <li><strong>Keep one copy of the organisation.</strong> Services read the record rather than keeping their own. Companies House stays the master for what it holds.</li>
-      <li><strong>Approve registrations, not the profile.</strong> Enrolling completes without a wait. Anything that needs assessing belongs to a service.</li>
+      <li><strong>Approve registrations, not the profile.</strong> Enrolling completes without a wait. Anything that needs assessing belongs to a service. (Open: version 2 of the technical proposal has new organisations approved.)</li>
       <li><strong>Tell people where their details live.</strong> Introduce the profile when they set it up, so they know where to come back when something changes.</li>
+      <li><strong>Consistent in every service.</strong> Organisations and regulators meet the same organisation, sign-in and roles wherever they start. Until August 2027, packaging users sign in differently.</li>
     </ol>
 
     <h2>How we will know it is working</h2>
@@ -595,6 +630,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li><strong>One copy:</strong> organisations whose details differ between services</li>
       <li><strong>One place:</strong> the share of detail changes made in Manage Account, rather than in a service or through support, from Phase 5</li>
       <li><strong>Built once:</strong> services reading the Organisations API instead of keeping their own copy</li>
+      <li><strong>Consistent:</strong> services using the shared sign-in and roles (ReEx from June 2027, RPD from August, DWT and batteries from December)</li>
+      <li><strong>Built to scale:</strong> the effort and time to onboard a new service, first measured when DWT and batteries join in Phase 8</li>
       <li><strong>Overlap:</strong> organisations holding more than one W&amp;CE service (first count: 60 packaging EPR parents also hold ReEx, 0.8%)</li>
     </ul>
 
@@ -610,6 +647,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <tbody>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Manage Account holds the organisation record from <strong>Phase 1</strong>, RPD first. TA proposal and delivery plan.</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>The first screen is RPD enrolment in <strong>Phase 3</strong>, on Azure B2C. Managing the organisation follows in <strong>Phase 5</strong>.</td></tr>
+        <tr><td><strong class="tag tag--green">Known</strong></td><td>ReEx enrolling through Manage Account is <strong>not in any phase</strong>: version 2 lists it as still to plan, low priority.</td></tr>
         <tr><td><strong class="tag tag--green">Known</strong></td><td>The current ReEx form asks again for 7 things the record holds. Checked screen by screen.</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>People expect their organisation details to be shared between services, not owned by each one.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>People who set up the profile remember it, and go back to it to change their details rather than hunting inside a service.</td></tr>
@@ -625,14 +663,14 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li><strong>Do people come back to the profile?</strong> Set someone up, then a week later ask them to change their registered address, and watch where they go.</li>
       <li><strong>Count the overlaps that matter.</strong> What share of ReEx users are also producers, battery and WEEE producers matched to packaging EPR on Companies House number, compliance scheme membership, and who DWT will cover. It decides how far to take the dashboard.</li>
       <li><strong>What do groups need?</strong> How a parent manages its subsidiaries, and whether that belongs in the profile, the dashboard or both.</li>
-      <li>How do we introduce the profile to <strong>packaging producers in Phase 3</strong>, who cannot manage what they entered until Phase 5?</li>
+      <li>How do we introduce the profile to <strong>packaging producers in Phase 3</strong>, who can edit what they entered but not change the approved person until Phase 5?</li>
       <li>Does <strong>&ldquo;Waste and Circular Economy&rdquo;</strong> mean anything to the people using it, or is it Defra&rsquo;s word for its own structure?</li>
       <li>What do we call the profile and the dashboard on screen? Both names are working titles.</li>
     </ol>
 
     <h2 id="tech-questions">What we need from technical architecture</h2>
 
-    <p>Each question is marked against the TA proposal and the delivery plan.</p>
+    <p>Each question is marked against version 2 of the technical proposal (November 2026).</p>
 
     <table>
       <caption>Questions for technical architecture</caption>
@@ -640,16 +678,17 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><th scope="col">Question</th><th scope="col">Status</th></tr>
       </thead>
       <tbody>
+        <tr><td><strong>Pending organisations.</strong> Version 2 has every new organisation record start pending until Regulator Tooling approves it. Does an organisation wait for that before it can register for a service, and does it then wait again?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>Enrolment level.</strong> Can Defra ID hold one W&amp;CE enrolment that services sit inside, or is it flat and per service? Is it possible before the single connection in Phase 5?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
-        <tr><td><strong>One record.</strong> Where do Companies House checks happen, and what keeps them in step with the Manage Account store? Manage Account is master from Phase 1.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
-        <tr><td><strong>A record with no service.</strong> Can an organisation be enrolled with no service registration yet? What identifies one with no company number, and what stops duplicates?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
-        <tr><td><strong>Snapshot or live.</strong> When a registration is assessed, does the regulator see the record as submitted or as it is now?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
-        <tr><td><strong>Write-back.</strong> Which fields can a service correct through the Organisations API? Proved Companies House fields are read only.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>One record.</strong> Manage Account is master from Phase 1, and Companies House is looked up through Boomi at enrolment. What keeps the record in step with Companies House after that?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>A record with no service.</strong> A new record starts pending, and organisations not registered at Companies House are a Phase 3 stretch. What identifies one with no company number, and what stops duplicates?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Snapshot or live.</strong> The store keeps every version (ValidFrom and ValidTo). Which version does a regulator see when assessing a registration: as submitted, or as it is now?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Write-back.</strong> RPD&rsquo;s Submit Data can update organisations through the API; ReEx can only read them. Proved Companies House fields are read only.</td><td><strong class="tag tag--green">Answered</strong></td></tr>
         <tr><td><strong>Availability.</strong> Live read or cached? If Manage Account is down, can someone still finish a registration?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
-        <tr><td><strong>Corrections before Phase 5.</strong> If a migrated or enrolled record is wrong, where does someone correct it before they can manage the organisation?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
-        <tr><td><strong>Groups.</strong> How does the record hold a parent and its subsidiaries, and can one account manage them all, even when different entities hold different services?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Corrections before Phase 5.</strong> Packaging producers can edit details in the Phase 3 screen. Where does a ReEx user correct a migrated record before Phase 5?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Groups.</strong> Subsidiary IDs are held from Phase 1. Can one account manage a parent and all its subsidiaries, even when different entities hold different services?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>The dashboard.</strong> Showing obligations and deadlines from each service needs every service to expose them. Who defines that contract?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
-        <tr><td><strong>Regulators.</strong> Is the organisation ID every case links to the Manage Account ID? Regulator Tooling reads, edits and approves organisations service to service.</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Regulators.</strong> Every case links to the Manage Account organisation ID (agreed 17 November 2026). Regulator Tooling reads organisations, including pending ones, and creates, updates, approves and deletes them.</td><td><strong class="tag tag--green">Answered</strong></td></tr>
       </tbody>
     </table>
 
@@ -677,7 +716,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 <footer>
   <div class="wrap">
     <p><strong>Working paper, Defra Waste &amp; Circular Economy, November 2026.</strong> It describes a proposed direction. It is not a delivery brief, a system specification or an agreed plan.</p>
-    <p><strong>Last updated 19 November 2026</strong>, against the W&amp;CE delivery plan (November 2026) and the technical architecture proposal.</p>
+    <p><strong>Last updated 26 November 2026</strong>, against version 2 of the technical architecture proposal and its delivery plan (November 2026).</p>
     <p>Related: <a href="DEFRA-ID_manage-account_phase-blueprint.html">Manage Account delivery, phase by phase</a> &middot; <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a> &middot; <a href="DEFRA-ID_data-model.html">Data model and schema</a> &middot; <a href="ReEx_onboarding_data-reuse.html">ReEx data reuse</a> &middot; <a href="/manage-account">Manage Account prototype</a> &middot; <a href="../../shared/SD/regulator-tooling-strategy.html">One view for regulators</a>.</p>
   </div>
 </footer>

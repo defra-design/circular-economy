@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Manage Account delivery, phase by phase</title>
 <style>
-/* Phase-led service blueprint for Manage Account. Columns are the seven phases
-   of the W&CE delivery plan (November 2026); rows are the five lanes from insights/reflection.md. A user toggle
+/* Phase-led service blueprint for Manage Account. Columns are the eight phases
+   of the Manage Account delivery plan (v2 proposal, November 2026); rows are the five lanes from insights/reflection.md. A user toggle
    (ReEx / RPD / both) filters the chips: each chip lists the views it belongs to
    in data-u, and a chip with no data-u shows in every view.
 
@@ -82,8 +82,8 @@ h1 { font-size:32px; line-height:1.09; font-weight:700; margin:0 0 20px; }
 
 /* ─── Blueprint grid ─── */
 .canvas { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 0 30px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
-/* 180px lane column + seven phases at 260px minimum — wider than most screens, so it scrolls */
-table.bp { border-collapse:separate; border-spacing:0; min-width:2000px; width:100%; table-layout:fixed; font-size:16px; line-height:1.25; }
+/* 180px lane column + eight phases at 260px minimum — wider than most screens, so it scrolls */
+table.bp { border-collapse:separate; border-spacing:0; min-width:2250px; width:100%; table-layout:fixed; font-size:16px; line-height:1.25; }
 .bp caption { text-align:left; font-size:16px; color:var(--secondary); padding:12px 20px; background:var(--white); }
 .bp th, .bp td { vertical-align:top; text-align:left; border-bottom:1px solid var(--border); }
 .bp col.lane-col { width:180px; }
@@ -214,7 +214,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
   <div class="intro">
     <span class="caption-xl">Manage Account</span>
     <h1>Manage Account delivery, phase by phase</h1>
-    <p class="lead">The seven phases of delivering Manage Account, December 2026 to after September 2027, and what each one changes for the people who use it. Most of the change happens behind the screen until Phase 3, and managing an organisation arrives in Phase 5.</p>
+    <p class="lead">The eight phases of delivering Manage Account, January to December 2027, and what each one changes for the people who use it. Most of the change happens behind the screen until Phase 3, and managing an organisation arrives in Phase 5.</p>
     <p class="links"><a href="#about">About this blueprint</a><a href="#parked">Not on this blueprint</a><a href="DEFRA-ID_account-to-service_journey.html">Journeys, step by step</a></p>
 
     <div class="controls">
@@ -236,18 +236,19 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
 
 <div class="canvas">
 <table class="bp">
-  <caption>Columns are the seven delivery phases in the W&amp;CE delivery plan (November 2026). Rows are the blueprint lanes. Use &ldquo;Show it for&rdquo; to switch between a reprocessor or exporter (ReEx), a packaging producer (RPD, the packaging extended producer responsibility service), and an organisation that uses both.</caption>
-  <colgroup><col class="lane-col"><col><col><col><col><col><col><col></colgroup>
+  <caption>Columns are the eight delivery phases in the Manage Account delivery plan (v2 proposal, November 2026). Rows are the blueprint lanes. Use &ldquo;Show it for&rdquo; to switch between a reprocessor or exporter (ReEx), a packaging producer (RPD, the packaging extended producer responsibility service), and an organisation that uses both.</caption>
+  <colgroup><col class="lane-col"><col><col><col><col><col><col><col><col></colgroup>
   <thead>
     <tr>
       <th scope="col"><span class="ph-num">Lane</span></th>
-      <th scope="col"><span class="ph-num">Phase 1 &middot; December 2026</span><span class="ph-name">Organisations API for RPD</span><span class="ph-sub">Backstage only</span></th>
-      <th scope="col"><span class="ph-num">Phase 2 &middot; March 2027</span><span class="ph-name">Roles and scheme memberships centralised</span><span class="ph-sub">Backstage only</span></th>
-      <th scope="col"><span class="ph-num">Phase 3 &middot; March 2027</span><span class="ph-name">Enrolment for packaging producers</span><span class="ph-sub">First new screen &mdash; Companies House-registered producers only</span></th>
-      <th scope="col"><span class="ph-num">Phase 4 &middot; April 2027</span><span class="ph-name">ReEx manages people and roles</span><span class="ph-sub">On ReEx&rsquo;s existing Defra account</span></th>
-      <th scope="col"><span class="ph-num">Phase 5 &middot; 2027, date to be confirmed</span><span class="ph-name">Manage the organisation; one Defra ID connection</span><span class="ph-sub">Authorisation layer; ReEx moves first</span></th>
-      <th scope="col"><span class="ph-num">Phase 6 &middot; September 2027</span><span class="ph-name">RPD and DWT join the W&amp;CE Defra ID connection</span><span class="ph-sub">Plus a compliance scheme screen</span></th>
-      <th scope="col"><span class="ph-num">Phase 7 &middot; after September 2027</span><span class="ph-name">Schemes and consultants as organisations</span><span class="ph-sub">Deliverables to be confirmed</span></th>
+      <th scope="col"><span class="ph-num">Phase 1 &middot; January 2027</span><span class="ph-name">Organisations API</span><span class="ph-sub">Backstage only &middot; optimised for RPD</span></th>
+      <th scope="col"><span class="ph-num">Phase 2 &middot; February 2027</span><span class="ph-name">People API</span><span class="ph-sub">Backstage only &middot; optimised for RPD</span></th>
+      <th scope="col"><span class="ph-num">Phase 3 &middot; March 2027</span><span class="ph-name">Organisation enrolment</span><span class="ph-sub">First new screen &mdash; RPD only</span></th>
+      <th scope="col"><span class="ph-num">Phase 4 &middot; April 2027</span><span class="ph-name">People management</span><span class="ph-sub">Optimised for ReEx (RREPW)</span></th>
+      <th scope="col"><span class="ph-num">Phase 5 &middot; June 2027</span><span class="ph-name">Organisation management</span><span class="ph-sub">RPD and ReEx; one Defra ID connection, ReEx only</span></th>
+      <th scope="col"><span class="ph-num">Phase 6 &middot; August 2027</span><span class="ph-name">RPD moves to Defra ID</span><span class="ph-sub">No new screens</span></th>
+      <th scope="col"><span class="ph-num">Phase 7 &middot; September 2027</span><span class="ph-name">Agent experience</span><span class="ph-sub">Compliance scheme interface</span></th>
+      <th scope="col"><span class="ph-num">Phase 8 &middot; December 2027</span><span class="ph-name">Other services join</span><span class="ph-sub">DWT, EPR for batteries and FSS</span></th>
     </tr>
   </thead>
   <tbody>
@@ -256,18 +257,18 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
     <tr class="notice">
       <th scope="row"><span class="lane-t">What they notice</span><span class="lane-s">the story in one line</span></th>
       <td>
-        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">ReEx works as it does today</p></div>
-        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">RPD works as it does today, reading organisation data from Manage Account</p></div>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">ReEx works as it does today, reading organisation data from Manage Account</p></div>
+        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">RPD works as it does today, reading and updating organisation data in Manage Account</p></div>
         <div data-u="both"><span class="level lv-none">Nothing</span><p class="notice-t">Two services, two sign-ins, as today</p></div>
       </td>
       <td>
         <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">No change</p></div>
-        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">Team roles and scheme memberships look the same, but are stored centrally</p></div>
+        <div data-u="rpd"><span class="level lv-none">Nothing</span><p class="notice-t">People and roles are copied into Manage Account; the team is still managed inside RPD</p></div>
         <div data-u="both"><span class="level lv-none">Nothing</span><p class="notice-t">No change on either side</p></div>
       </td>
       <td>
         <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">ReEx is unchanged</p></div>
-        <div data-u="rpd"><span class="level lv-major">First new screen</span><p class="notice-t">Enrol a Companies House-registered company in Manage Account</p></div>
+        <div data-u="rpd"><span class="level lv-major">First new screen</span><p class="notice-t">Enrol the organisation in Manage Account, with save and resume, and name its people and roles</p></div>
         <div data-u="both"><span class="level lv-some">One side changes</span><p class="notice-t">New packaging producers enrol in Manage Account; ReEx does not change</p></div>
       </td>
       <td>
@@ -277,18 +278,23 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       </td>
       <td>
         <div data-u="reex"><span class="level lv-some">Some change</span><p class="notice-t">Organisation details managed in Manage Account; signs in through the shared Defra ID connection</p></div>
-        <div data-u="rpd"><span class="level lv-major">Big change</span><p class="notice-t">Organisation details, people and roles managed in Manage Account; still signs in with Azure B2C</p></div>
+        <div data-u="rpd"><span class="level lv-major">Big change</span><p class="notice-t">Organisation details, people and roles managed in Manage Account, including changing the approved person; still signs in with Azure B2C</p></div>
         <div data-u="both"><span class="level lv-some">Split shows</span><p class="notice-t">One place to manage the organisation, two different ways to sign in</p></div>
       </td>
       <td>
-        <div data-u="reex"><span class="level lv-some">Little change</span><p class="notice-t">DWT users, already on Defra ID, join the same W&amp;CE sign-in</p></div>
-        <div data-u="rpd"><span class="level lv-major">Big change</span><p class="notice-t">Moves to Defra ID; compliance schemes manage members in Manage Account</p></div>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">No change</p></div>
+        <div data-u="rpd"><span class="level lv-major">Big change</span><p class="notice-t">Signs in with Defra ID instead of Azure B2C, and can change their email address</p></div>
         <div data-u="both"><span class="level lv-some">One way in</span><p class="notice-t">Both services sign in with Defra ID, once RPD users have moved</p></div>
       </td>
       <td>
-        <div data-u="reex"><span class="level lv-some">Some change</span><p class="notice-t">Consultants acting for a reprocessor enrol as organisations</p></div>
-        <div data-u="rpd"><span class="level lv-some">Some change</span><p class="notice-t">Compliance schemes and consultants enrol as organisations and manage their own teams</p></div>
-        <div data-u="both"><span class="level lv-some">Some change</span><p class="notice-t">Intermediaries join as organisations in their own right</p></div>
+        <div data-u="reex"><span class="level lv-none">Nothing</span><p class="notice-t">No change</p></div>
+        <div data-u="rpd"><span class="level lv-some">Some change</span><p class="notice-t">Compliance schemes do their essential member tasks in Manage Account, and see each member&rsquo;s name and approved person</p></div>
+        <div data-u="both"><span class="level lv-some">Some change</span><p class="notice-t">Compliance schemes move their member tasks into Manage Account</p></div>
+      </td>
+      <td>
+        <div data-u="reex"><span class="level lv-some">Little change</span><p class="notice-t">DWT, which many reprocessors also use, joins the same W&amp;CE sign-in</p></div>
+        <div data-u="rpd"><span class="level lv-some">Little change</span><p class="notice-t">Producers who also hold batteries obligations use the same sign-in and organisation record</p></div>
+        <div data-u="both"><span class="level lv-some">Little change</span><p class="notice-t">DWT and batteries join the same sign-in and organisation record</p></div>
       </td>
     </tr>
 
@@ -302,8 +308,9 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td><figure class="frame" data-p="3"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The reprocessor notices nothing. ReEx still asks for their organisation details.</figcaption><figcaption data-u="rpd">A new packaging producer enrols on a new screen: finds their company on Companies House and confirms the address. Managing the account comes later.</figcaption><figcaption data-u="both">The packaging side moves to a new screen. The ReEx side still asks the same questions.</figcaption></figure></td>
       <td><figure class="frame" data-p="4"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The reprocessor&rsquo;s compliance manager adds a colleague to her team in Manage Account, still signing in through ReEx&rsquo;s own Defra ID.</figcaption><figcaption data-u="rpd">Nothing changes for the packaging producer: their team is still managed inside RPD.</figcaption><figcaption data-u="both">The ReEx team is managed in Manage Account; the packaging team is still managed inside RPD.</figcaption></figure></td>
       <td><figure class="frame" data-p="5"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">The reprocessor signs in through the shared Defra ID connection and updates the organisation&rsquo;s details in one place.</figcaption><figcaption data-u="rpd">The packaging producer manages their organisation and team in Manage Account, but still signs in through a different door.</figcaption><figcaption data-u="both">One place to manage the organisation &mdash; and two different ways to sign in to it.</figcaption></figure></td>
-      <td><figure class="frame" data-p="6"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">Digital waste tracking moves onto the same Defra ID sign-in the reprocessor already uses.</figcaption><figcaption data-u="rpd">A compliance scheme operator manages their members, their members&rsquo; details and subsidiaries in their own screen.</figcaption><figcaption data-u="both">Packaging users start moving to Defra ID. One front door &mdash; and while the move runs, some still carry two keys.</figcaption></figure></td>
-      <td><figure class="frame" data-p="7"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">A consultant who acts for several reprocessors enrols their firm as an organisation.</figcaption><figcaption data-u="rpd">A compliance scheme enrols as an organisation and manages who in its team can act for its members.</figcaption><figcaption data-u="both">Intermediaries &mdash; schemes and consultants &mdash; join as organisations with their own people and roles.</figcaption></figure></td>
+      <td><figure class="frame" data-p="6"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">Nothing changes for the reprocessor, who already signs in with Defra ID.</figcaption><figcaption data-u="rpd">A packaging producer signs in with Defra ID for the first time, and can finally change the email address on their account.</figcaption><figcaption data-u="both">Packaging users start moving to Defra ID. One front door &mdash; and while the move runs, some still carry two keys.</figcaption></figure></td>
+      <td><figure class="frame" data-p="7"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">Nothing changes for the reprocessor.</figcaption><figcaption data-u="rpd">A compliance scheme operator checks their members in their own screen, seeing each member&rsquo;s name and approved person.</figcaption><figcaption data-u="both">Compliance schemes do their member tasks in Manage Account instead of inside RPD.</figcaption></figure></td>
+      <td><figure class="frame" data-p="8"><div class="frame-img"><img alt="" hidden><div class="frame-empty">Storyboard frame to add<code></code></div></div><figcaption data-u="reex">Digital waste tracking moves onto the same Defra ID sign-in the reprocessor already uses.</figcaption><figcaption data-u="rpd">A producer who also places batteries on the market finds the same organisation and sign-in in the batteries service.</figcaption><figcaption data-u="both">More W&amp;CE services read the same organisation record and use the same sign-in.</figcaption></figure></td>
     </tr>
 
     <!-- ══ USER ACTIONS ══ -->
@@ -320,9 +327,11 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
         <div class="c confirmed" data-u="reex both"><span class="tag tag-confirmed">Confirmed</span>ReEx admins manage their team in Manage Account from <strong>Phase 4</strong>, not this phase</div>
       </td>
       <td>
-        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Enrols a <strong>Companies House-registered</strong> company: finds it on Companies House and confirms its details</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Enrols a <strong>Companies House-registered</strong> organisation: finds it on Companies House, confirms its details, names the approved person and chooses a compliance scheme. Can save and come back</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Can look up and edit organisation details, and assign roles, in the same interface</div>
+        <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>A new organisation record starts pending</strong> until the regulator approves it. What the person can do while they wait is not stated</div>
         <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>How do they get there?</strong> From GOV.UK, from inside RPD, or from sign-in &mdash; not yet resolved</div>
-        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>Sole traders, partnerships and other organisation types</strong> have no enrolment route in the plan yet</div>
+        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>Organisations not registered at Companies House</strong> are a stretch goal in this phase, with no fallback if it is missed</div>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>No change</div>
       </td>
       <td>
@@ -332,18 +341,22 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       </td>
       <td>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>Manages <strong>organisation details</strong> in Manage Account</div>
-        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>New reprocessors and exporters <strong>enrol through Manage Account</strong></div>
-        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Manages <strong>organisation details, people and roles</strong> in Manage Account</div>
+        <div class="c gap" data-u="reex both"><span class="tag tag-gap">Gap</span><strong>New reprocessors and exporters still enrol inside ReEx.</strong> Enrolment for RREPW is &ldquo;still to plan, low priority&rdquo;, so ReEx keeps asking for details the record holds</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Manages <strong>organisation details, people and roles</strong> in Manage Account: removing or replacing the approved person, assigning roles, tracking invitations</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Still signs in separately, through Azure B2C</div>
       </td>
       <td>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Moves to Defra ID</strong> sign-in, as the migration reaches them</div>
-        <div class="c" data-u="rpd both">Compliance scheme operators <strong>manage membership, update member organisation details, and create or change member subsidiaries</strong> in their own screen</div>
-        <div class="c reading" data-u="reex both"><span class="tag tag-reading">Reading</span>Uses DWT with the <strong>same Defra ID sign-in</strong></div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Can change the email address they sign in with, and use one email for more than one account</div>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>No change</div>
       </td>
       <td>
-        <div class="c">Compliance schemes and consultants <strong>enrol as organisations</strong>, and manage their own people and roles</div>
-        <div class="c gap"><span class="tag tag-gap">Gap</span>What they can do on a client&rsquo;s behalf is not yet defined</div>
+        <div class="c" data-u="rpd both">Compliance scheme operators do their <strong>essential scheme tasks</strong> in Manage Account, seeing each member&rsquo;s organisation name and approved person</div>
+        <div class="c gap"><span class="tag tag-gap">Gap</span><strong>Consultants and other agents</strong> acting for an organisation are in no phase</div>
+      </td>
+      <td>
+        <div class="c reading" data-u="reex both"><span class="tag tag-reading">Reading</span>Uses DWT with the <strong>same Defra ID sign-in</strong></div>
+        <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Uses the batteries service with the <strong>same organisation record</strong>, once batteries has moved off NPWD</div>
       </td>
     </tr>
 
@@ -353,34 +366,37 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td>
         <div class="c empty">No Manage Account interface</div>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>ReEx screens unchanged</div>
-        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD screens unchanged; RPD reads organisation data from the Organisations API</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD screens unchanged; Submit Data reads and updates organisations through the Organisations API</div>
       </td>
       <td>
         <div class="c empty">No Manage Account interface</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD&rsquo;s own team-management screens, unchanged</div>
       </td>
       <td>
-        <div class="c" data-u="rpd both"><strong>Manage Account interface, first version</strong> &mdash; enrolment for Companies House-registered packaging producers, on the Next Gen platform</div>
+        <div class="c" data-u="rpd both"><strong>Manage Account interface, first version</strong> &mdash; an interim replacement for RPD&rsquo;s organisation enrolment, for Companies House-registered organisations</div>
+        <div class="c" data-u="rpd both">+ enrolment for organisations not registered at Companies House (stretch)</div>
         <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span>Entry point unresolved</div>
         <div class="c empty" data-u="reex">No Manage Account interface for ReEx</div>
       </td>
       <td>
-        <div class="c" data-u="reex both"><strong>RREPW Manage Account interface</strong> &mdash; managing people and roles</div>
+        <div class="c" data-u="reex both"><strong>Manage Account interface</strong> opened to RREPW &mdash; managing people and roles</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>RPD&rsquo;s own team-management screens, unchanged</div>
       </td>
       <td>
-        <div class="c"><strong>Manage Account interface</strong> &mdash; organisation details for RPD and RREPW</div>
-        <div class="c" data-u="rpd both">+ people and roles for RPD</div>
-        <div class="c" data-u="reex both">+ enrolment for reprocessors and exporters</div>
+        <div class="c"><strong>Manage Account interface</strong> &mdash; organisation details, people and roles, for RPD and RREPW</div>
+        <div class="c empty" data-u="reex both">No enrolment for reprocessors and exporters</div>
       </td>
       <td>
         <div class="c">Manage Account interface, as Phase 5</div>
-        <div class="c" data-u="rpd both">+ <strong>Compliance scheme interface</strong> &mdash; the essential scheme functions that are in RPD today</div>
-        <div class="c reading"><span class="tag tag-reading">Reading</span>DWT signs in through the W&amp;CE Defra ID connection</div>
+        <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Sign-in moves from Azure B2C to Defra ID</div>
       </td>
       <td>
-        <div class="c">Manage Account interface</div>
-        <div class="c">+ enrolment, people and roles for <strong>compliance schemes and consultants</strong> &mdash; to be confirmed</div>
+        <div class="c">Manage Account interface, as Phase 5</div>
+        <div class="c" data-u="rpd both">+ <strong>Compliance scheme interface</strong> &mdash; replaces the essential scheme functions in RPD</div>
+      </td>
+      <td>
+        <div class="c">Manage Account interface, as Phase 7</div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>DWT and the batteries service sign in through the W&amp;CE Defra ID connection</div>
       </td>
     </tr>
 
@@ -391,11 +407,10 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td><p class="shots-note">No new screens. As Phase 1</p></td>
       <td><div class="shots"><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/org-type.png"><img loading="lazy" alt="Select your organisation type" src="../screens/prototype-create-and-manage-account-1-0-0/org-type.png"><span>Organisation type</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/company-number.png"><img loading="lazy" alt="What is your company number?" src="../screens/prototype-create-and-manage-account-1-0-0/company-number.png"><span>Company number</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png"><img loading="lazy" alt="Confirm your organisation details" src="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png"><span>Confirm details</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/ch-role.png"><img loading="lazy" alt="What is your role in the organisation, as shown on Companies House?" src="../screens/prototype-create-and-manage-account-1-0-0/ch-role.png"><span>Role at Companies House</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/check-answers.png"><img loading="lazy" alt="Check your answers" src="../screens/prototype-create-and-manage-account-1-0-0/check-answers.png"><span>Check answers</span></a><a class="shot" data-u="rpd both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/submitted.png"><img loading="lazy" alt="Organisation details submitted" src="../screens/prototype-create-and-manage-account-1-0-0/submitted.png"><span>Submitted</span></a></div><p class="shots-note" data-u="rpd both"><strong>Indicative.</strong> From the Manage Account prototype (create and manage account v1.0.0). The prototype signs in with GOV.UK One Login; Phase 3 uses Azure B2C</p><p class="shots-note" data-u="reex">ReEx is unchanged</p></td>
       <td><div class="shots"><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/people.png"><img loading="lazy" alt="People" src="../screens/prototype-create-and-manage-account-1-0-0/people.png"><span>People</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/add-role.png"><img loading="lazy" alt="What will they do?" src="../screens/prototype-create-and-manage-account-1-0-0/add-role.png"><span>Add a person</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/add-details.png"><img loading="lazy" alt="Their details" src="../screens/prototype-create-and-manage-account-1-0-0/add-details.png"><span>Their details</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/add-check.png"><img loading="lazy" alt="Check the details" src="../screens/prototype-create-and-manage-account-1-0-0/add-check.png"><span>Check details</span></a></div><p class="shots-note" data-u="reex both"><strong>Indicative.</strong> From the Manage Account prototype (create and manage account v1.0.0)</p><p class="shots-note" data-u="rpd">RPD is unchanged: the team is still managed inside RPD</p></td>
-      <td><div class="shots"><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/company-number.png"><img loading="lazy" alt="What is your company number?" src="../screens/prototype-create-and-manage-account-1-0-0/company-number.png"><span>Enrol: company number</span></a><a class="shot" data-u="reex both" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png"><img loading="lazy" alt="Confirm your organisation details" src="../screens/prototype-create-and-manage-account-1-0-0/confirm-org.png"><span>Enrol: confirm details</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><img loading="lazy" alt="Manage account overview, approved" src="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><span>Overview</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><img loading="lazy" alt="Organisation" src="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><span>Organisation</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/people.png"><img loading="lazy" alt="People" src="../screens/prototype-create-and-manage-account-1-0-0/people.png"><span>People</span></a></div><p class="shots-note"><strong>Indicative.</strong> From the Manage Account prototype (create and manage account v1.0.0)</p></td>
-      <td><div class="shots"><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><img loading="lazy" alt="Manage account overview, approved" src="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><span>Overview</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><img loading="lazy" alt="Organisation" src="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><span>Organisation</span></a></div><div class="todo" data-u="rpd both">No screen yet<span>Compliance scheme interface</span></div><p class="shots-note"><strong>Indicative.</strong> From the Manage Account prototype (create and manage account v1.0.0)</p></td>
-      <td>
-        <div class="todo">No screen yet<span>Compliance scheme and consultant enrolment</span></div>
-      </td>
+      <td><div class="shots"><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><img loading="lazy" alt="Manage account overview, approved" src="../screens/prototype-create-and-manage-account-1-0-0/overview-approved.png"><span>Overview</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><img loading="lazy" alt="Organisation" src="../screens/prototype-create-and-manage-account-1-0-0/organisation.png"><span>Organisation</span></a><a class="shot" target="_blank" rel="noopener" href="../screens/prototype-create-and-manage-account-1-0-0/people.png"><img loading="lazy" alt="People" src="../screens/prototype-create-and-manage-account-1-0-0/people.png"><span>People</span></a></div><p class="shots-note"><strong>Indicative.</strong> From the Manage Account prototype (create and manage account v1.0.0)</p></td>
+      <td><p class="shots-note">No new Manage Account screens. Sign-in changes for RPD</p></td>
+      <td><div class="todo" data-u="rpd both">No screen yet<span>Compliance scheme interface</span></div><p class="shots-note" data-u="reex">No new screens for ReEx</p></td>
+      <td><p class="shots-note">No new Manage Account screens. Other services join the sign-in and the organisation record</p></td>
     </tr>
 
     <!-- ══ LINE OF IDENTITY ══
@@ -413,28 +428,32 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s own client, as Phase 1</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; for RPD and for the new Manage Account screen</div>
-        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>New organisation enrolment for RPD signs in with <strong>Azure B2C</strong>, not Defra ID</div>
+        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>The Manage Account interface is available only to RPD in this phase, signing in with <strong>Azure B2C</strong></div>
       </td>
       <td>
-        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s existing Defra account, now also used by the RREPW Manage Account screen</div>
+        <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span><strong>Defra ID</strong> &mdash; ReEx&rsquo;s existing Defra account, now also used for the Manage Account people screens</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; as before</div>
       </td>
       <td>
-        <div class="c" data-u="reex both"><span class="tag tag-new">New</span><span class="who" data-u="both">ReEx</span><strong>A single W&amp;CE Defra ID connection</strong>, used first by reprocessors and exporters</div>
+        <div class="c" data-u="reex both"><span class="tag tag-new">New</span><span class="who" data-u="both">ReEx</span><strong>A single W&amp;CE Defra ID connection</strong>, for reprocessors and exporters only in this phase</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span><strong>Azure B2C</strong> &mdash; RPD still signs in this way</div>
-        <div class="c check" data-u="rpd both"><span class="tag tag-check">Check</span>Does RPD&rsquo;s B2C sign-in go through the Manage Account authorisation layer in this phase? The plan does not say</div>
+        <div class="c confirmed"><span class="tag tag-confirmed">Confirmed</span>Signing out ends the shared session, then signs the person out of ReEx</div>
         <div class="c watch" data-u="both"><span class="tag tag-watch">Watch</span><strong>The split.</strong> A packaging producer who is also a reprocessor has two different sign-in experiences</div>
       </td>
       <td>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>Reprocessors and exporters on the W&amp;CE Defra ID connection, as Phase 5</div>
-        <div class="c" data-u="rpd both"><span class="tag tag-new">New</span><span class="who" data-u="both">RPD</span><strong>RPD users start moving to the W&amp;CE Defra ID connection</strong> (6a)</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>DWT users move to the W&amp;CE Defra ID connection</strong> from DWT&rsquo;s own Defra ID connection (6c)</div>
-        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>RPD moves to Defra ID after ReEx &mdash; now planned from September 2027</div>
+        <div class="c" data-u="rpd both"><span class="tag tag-new">New</span><span class="who" data-u="both">RPD</span><strong>RPD users move to the W&amp;CE Defra ID connection</strong>, through the Authorisation Service</div>
+        <div class="c confirmed" data-u="rpd both"><span class="tag tag-confirmed">Confirmed</span>RPD no longer depends on Azure B2C for sign-in from August 2027</div>
         <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>During the move</strong>, packaging users not yet migrated still sign in with Azure B2C</div>
       </td>
       <td>
-        <div class="c">All three services on the W&amp;CE Defra ID connection, once migration completes</div>
-        <div class="c gap"><span class="tag tag-gap">Gap</span>Do compliance schemes and consultants sign in the same way? Not yet stated</div>
+        <div class="c">ReEx and RPD on the W&amp;CE Defra ID connection, as Phase 6</div>
+        <div class="c gap"><span class="tag tag-gap">Gap</span>Compliance scheme agents sign in as people at the scheme; how they act for members is not stated</div>
+      </td>
+      <td>
+        <div class="c"><span class="tag tag-new">New</span><strong>DWT</strong> moves from its own Defra ID connection to the W&amp;CE one</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>EPR for batteries</strong> signs in through the W&amp;CE Defra ID connection</div>
+        <div class="c">FSS reads organisations only: no sign-in, session or people</div>
       </td>
     </tr>
 
@@ -443,36 +462,41 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
     <tr class="backstage">
       <th scope="row"><span class="lane-t">Backstage</span><span class="lane-s">Manage Account APIs and stores</span></th>
       <td>
-        <div class="c"><span class="tag tag-new">New</span><strong>Organisation Store</strong> (point-in-time) and <strong>Organisations API</strong>, the source of truth for RPD&rsquo;s organisation data</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Outbox</strong> &mdash; organisation changes only, to Regulator Tooling and the Data Platform</div>
-        <div class="c">Seeded by migration from <strong>Azure Synapse</strong>, with public organisation IDs and compliance scheme membership from the <strong>Azure account service</strong> (TA proposal)</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Waste Organisations Store</strong> (point-in-time, ValidFrom and ValidTo) and <strong>Waste Organisations V2 API</strong>, the source of truth for organisation data</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Outbox</strong> &mdash; organisation changes only, to Regulator Tooling and Analytics &amp; Insights</div>
+        <div class="c">Loaded from <strong>Azure Synapse</strong>, with public organisation and subsidiary IDs and compliance scheme membership from the <strong>Azure account service</strong>, kept in step both ways while that service runs</div>
+        <div class="c">Manage Account takes over the live Waste Organisations service and the organisation part of the Accounts service</div>
+        <div class="c confirmed"><span class="tag tag-confirmed">Confirmed</span>A record is <strong>pending, approved or redacted</strong>. New records start pending</div>
       </td>
       <td>
-        <div class="c"><strong>Organisation Store</strong> and <strong>Organisations API</strong></div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Roles API</strong> and <strong>Roles Store</strong>, for RPD</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Agents</strong> &mdash; compliance scheme memberships, held inside the Organisations and Roles capability, not a separate API</div>
+        <div class="c"><strong>Waste Organisations Store and API</strong>, as Phase 1</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Waste People API</strong> and <strong>People Store</strong>, loaded from the Azure account service</div>
         <div class="c"><strong>Outbox</strong> &mdash; now also carries approved person and delegated person changes</div>
       </td>
       <td>
-        <div class="c"><strong>Organisations</strong>, <strong>Roles</strong> and <strong>Agents</strong>, as Phase 2</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Companies House</strong> and <strong>postcode</strong> look-ups, used by the enrolment screen</div>
-        <div class="c check"><span class="tag tag-check">Check</span>The TA proposal says the look-ups come through Boomi; its diagram shows them direct</div>
+        <div class="c"><strong>Organisations</strong> and <strong>People</strong>, as Phase 2</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Companies House</strong> and <strong>postcode</strong> look-ups through Boomi, used by the enrolment screen</div>
       </td>
       <td>
-        <div class="c">Organisations, Roles and Agents</div>
-        <div class="c"><span class="tag tag-new">New</span>Organisations and Roles APIs <strong>iterated for RREPW role-based access control</strong></div>
+        <div class="c">Organisations and People</div>
+        <div class="c"><span class="tag tag-new">New</span>Organisations and People APIs <strong>iterated for RREPW role-based access control</strong></div>
       </td>
       <td>
-        <div class="c">Organisations, Roles and Agents</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Authorisation capability</strong>: <strong>Session API</strong> and <strong>Session Store</strong>, so services check a session is still active</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>Single W&amp;CE Defra ID connection</strong></div>
+        <div class="c">Organisations and People</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Authorisation Service</strong> with a <strong>Session API</strong> and <strong>Session Store</strong> (Redis)</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Single W&amp;CE Defra ID connection</strong>; service roles go on the session token, grouped by service</div>
       </td>
       <td>
-        <div class="c">Organisations, Roles, Agents and the authorisation capability, as Phase 5</div>
-        <div class="c reading"><span class="tag tag-reading">Reading</span>The compliance scheme screen reads and writes members through the Agents capability</div>
+        <div class="c">Organisations, People and the Authorisation Service, as Phase 5</div>
+        <div class="c"><span class="tag tag-new">New</span>The Authorisation Service takes the RPD connection</div>
       </td>
       <td>
-        <div class="c empty">To be confirmed</div>
+        <div class="c">Organisations, People and the Authorisation Service</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Compliance Scheme UI</strong>, calling the Waste Organisations API only</div>
+      </td>
+      <td>
+        <div class="c">No new Manage Account part</div>
+        <div class="c"><span class="tag tag-new">New</span>DWT and batteries use sign-in and the Organisations and People APIs; FSS reads the Organisations API</div>
       </td>
     </tr>
 
@@ -481,33 +505,38 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
     <tr class="sup">
       <th scope="row"><span class="lane-t">Support</span><span class="lane-s">Regulator Tooling and the Data Platform</span></th>
       <td>
-        <div class="c"><span class="tag tag-new">New</span><strong>Regulator Tooling</strong> reads, edits and approves organisations and schemes, from the same records</div>
-        <div class="c"><span class="tag tag-new">New</span><strong>A&amp;I Data Platform</strong> receives organisation events</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Regulator Tooling</strong> reads organisations, including pending ones, and creates, updates, approves and deletes them</div>
+        <div class="c"><span class="tag tag-new">New</span><strong>Analytics &amp; Insights</strong> receives organisation events and keeps Azure Synapse current for the Master Script</div>
         <div class="c reading"><span class="tag tag-reading">Reading</span>Support needs a route for &ldquo;my details are wrong&rdquo; after the migration</div>
       </td>
       <td>
-        <div class="c"><strong>Regulator Tooling</strong> &mdash; organisations and schemes, and now roles</div>
-        <div class="c"><strong>A&amp;I Data Platform</strong> &mdash; receives approved person and delegated person changes alongside organisation events</div>
+        <div class="c"><strong>Regulator Tooling</strong> and <strong>Analytics &amp; Insights</strong>, as Phase 1</div>
+        <div class="c">Approved person and delegated person changes reach them alongside organisation events</div>
         <div class="c check"><span class="tag tag-check">Check</span>What can regulators do with roles: read them, or change them?</div>
       </td>
       <td>
-        <div class="c">Regulator Tooling and the A&amp;I Data Platform, as Phase 2</div>
+        <div class="c">Regulator Tooling and Analytics &amp; Insights, as Phase 2</div>
+        <div class="c check" data-u="rpd both"><span class="tag tag-check">Check</span><strong>Regulators approve each new organisation.</strong> Service design assumed only registrations are approved; an organisation could wait twice</div>
         <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Support has to cover the first Manage Account screen &mdash; help with enrolment, and who to contact</div>
       </td>
       <td>
-        <div class="c">Regulator Tooling and the A&amp;I Data Platform</div>
+        <div class="c">Regulator Tooling and Analytics &amp; Insights</div>
         <div class="c reading" data-u="reex both"><span class="tag tag-reading">Reading</span>Support covers ReEx team management in Manage Account</div>
       </td>
       <td>
-        <div class="c">Regulator Tooling and the A&amp;I Data Platform</div>
-        <div class="c check"><span class="tag tag-check">Check</span>The TA diagrams stopped sending role events once authorisation arrived. Is that still the plan?</div>
+        <div class="c">Regulator Tooling and Analytics &amp; Insights</div>
+        <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Changing an approved person no longer means RPD deletes the whole organisation account when the change is rejected</div>
       </td>
       <td>
-        <div class="c">Regulator Tooling &mdash; organisations and schemes, including scheme members and subsidiaries</div>
+        <div class="c">Regulator Tooling and Analytics &amp; Insights</div>
         <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Support has to help people through the <strong>move to Defra ID</strong> &mdash; those who can&rsquo;t sign in, or sign in the old way</div>
       </td>
       <td>
-        <div class="c empty">To be confirmed</div>
+        <div class="c">Regulator Tooling &mdash; organisations and schemes, including scheme members</div>
+      </td>
+      <td>
+        <div class="c">Regulator Tooling and Analytics &amp; Insights</div>
+        <div class="c reading"><span class="tag tag-reading">Reading</span>Support covers DWT and batteries users meeting the W&amp;CE sign-in for the first time</div>
       </td>
     </tr>
 
@@ -533,8 +562,8 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
   <section id="about" aria-labelledby="about-h">
     <h2 id="about-h">About this blueprint</h2>
     <p>Its companion, <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, shows the order of steps, the waits and the hand-overs for each way in. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> Very little until Phase 3, and the first screen there only enrols. Managing an organisation, its people and its roles arrives in Phase 4 for ReEx teams and Phase 5 for everything else.</p>
-    <p><strong>Source.</strong> The phases, dates, outcomes and deliverables come from the W&amp;CE delivery plan (November 2026). It replaces the five phases of the Tech Architect&rsquo;s earlier proposal. The proposal and its diagrams still fill in backstage detail where the plan is silent, such as the migration from Synapse and the Companies House look-ups, and are cited where used. The plan lists deliverables, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
-    <p><strong>What moved from the proposal.</strong> Enrolment in Phase 3 is enrolment only: managing the organisation is Phase 5. The authorisation layer and the single Defra ID connection move from Phase 4 to Phase 5, and Phase 4 becomes ReEx team management. RPD moves to Defra ID in Phase 6, and DWT, already on Defra ID through its own connection, moves to the W&amp;CE one. Compliance schemes get their screen in Phase 6, and enrol as organisations, with consultants, in Phase 7. <strong>EPR for batteries and FSS</strong>, which the proposal showed joining in its Phase 5, are not in this plan.</p>
+    <p><strong>Source.</strong> The phases, dates, outcomes and deliverables come from the Manage Account delivery plan in the Tech Architect&rsquo;s v2 proposal (November 2026). It replaces the seven-phase delivery plan and the five phases of the first proposal. The plan lists deliverables and pain points, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
+    <p><strong>What moved in v2.</strong> There are now eight phases, all dated, January to December 2027. The roles phase becomes the People API (February 2027), and scheme membership arrives with the organisation record in Phase 1. Phase 3 enrolment also lets producers edit organisation details and assign roles. Phase 5 has a date, June 2027, but <strong>no longer includes enrolment for reprocessors and exporters</strong>: that is &ldquo;still to plan, low priority&rdquo;. RPD moves to Defra ID on its own in Phase 6 (August 2027). The compliance scheme interface moves to Phase 7 (September 2027), and consultants are no longer in any phase. <strong>DWT, EPR for batteries and FSS</strong> join in a new Phase 8 (December 2027). New organisation records now start <strong>pending until the regulator approves them</strong>.</p>
   </section>
 
   <section id="parked" aria-labelledby="parked-h">
@@ -544,6 +573,8 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <li><strong>Inviting someone from Manage Account for a role</strong> (shadow users) &mdash; on hold. Placed by: does the September routes-in model still stand, and is there a decision record for it? (ADR-002 is Defra ID as the identity gate, not shadow users.)</li>
       <li><strong>The approved person, named once for the organisation</strong>, and the <strong>approved delegate</strong>. The plan holds approved person and delegated person changes as roles from Phase 2. Still open: whether the approved person is named once for the whole organisation, and whether a delegate can sign a declaration.</li>
       <li><strong>The eight landing states</strong> &mdash; what Manage Account shows on arrival. Placed by: the Phase 3 entry point and sign-in.</li>
+      <li><strong>Enrolling reprocessors and exporters through Manage Account</strong>, so ReEx stops asking for what the record holds. In v2 it is &ldquo;still to plan, low priority&rdquo;.</li>
+      <li><strong>Consultants and other agents</strong> acting for an organisation. Phase 7 covers compliance schemes only.</li>
       <li><strong>The waste organisation profile</strong> as a separate record. Placed by: which phase adds waste details to the Manage Account organisation record.</li>
     </ul>
   </section>
@@ -551,14 +582,14 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
   <section aria-labelledby="open-h">
     <h2 id="open-h">Questions that would change this blueprint</h2>
     <ul>
-      <li>How does someone reach the Phase 3 enrolment screen &mdash; from GOV.UK, from inside RPD, or from sign-in? (Sign-in itself is answered: Azure B2C.)</li>
-      <li>When can organisations that are not registered at Companies House &mdash; sole traders, partnerships, others &mdash; enrol?</li>
-      <li>When is Phase 5? It sits between April and September 2027 but has no date.</li>
-      <li>Does RPD&rsquo;s Azure B2C sign-in go through the Manage Account authorisation layer in Phase 5, or only once RPD moves to Defra ID in Phase 6?</li>
-      <li>What do compliance schemes and consultants get in Phase 7, and what can they do on a client&rsquo;s behalf?</li>
-      <li>Where do EPR for batteries and FSS join, now they are not in the plan?</li>
+      <li><strong>Pending organisations.</strong> Does every new organisation wait for a regulator before it exists? What can the person do while it is pending, and does a registration then wait again?</li>
+      <li>How does someone reach the Phase 3 enrolment screen &mdash; from GOV.UK, from inside RPD, or from sign-in?</li>
+      <li>If enrolment for organisations not registered at Companies House misses Phase 3, where do sole traders, partnerships and charities enrol?</li>
+      <li>When is enrolment for reprocessors and exporters planned, and can ReEx read the record to pre-fill its own form before then?</li>
+      <li>Are consultants and other agents in any phase?</li>
+      <li>What is FSS, and is it in W&amp;CE scope?</li>
     </ul>
-    <p><strong>Answered by the plan:</strong> Manage Account is the master for the organisation record from Phase 1, and Defra ID holds identity and membership; ReEx admins manage their team in Phase 4; RPD moves to Defra ID from Phase 6 (September 2027); people and roles move into Manage Account in Phase 4 (ReEx) and Phase 5 (RPD); approved person and delegated person changes are roles from Phase 2. The full question list is in <code>insights/TA-questions.md</code>.</p>
+    <p><strong>Answered by v2:</strong> Manage Account is the master for the organisation record from Phase 1, and Defra ID holds identity and an identity-time address only. Roles are held in Manage Account, not Defra ID, and go on the session token grouped by service from Phase 5. RPD moves to Defra ID in Phase 6 (August 2027), through the Authorisation Service. Companies House and postcode look-ups go through Boomi. Approved person and delegated person changes go through the outbox from Phase 2. The full question list is in <code>insights/TA-questions.md</code>.</p>
   </section>
 
 </div>
@@ -567,14 +598,14 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
 
 <footer><div class="width">
   <strong>W&amp;CE &middot; Manage Account delivery, phase by phase &middot; discovery artefact, November 2026.</strong>
-  Not a system specification. Phases, dates and deliverables come from the W&amp;CE delivery plan (November 2026), with backstage detail from the Tech Architect&rsquo;s proposal; what users notice is a service-design reading of them, to be tested.
+  Not a system specification. Phases, dates and deliverables come from the Manage Account delivery plan in the Tech Architect&rsquo;s v2 proposal (November 2026); what users notice is a service-design reading of them, to be tested.
 </div></footer>
 
 <script>
 /* ─── "Show it for" toggle: ReEx user, RPD user, or an organisation using both ─── */
 const USERS = {
-  reex: 'Showing a <strong>reprocessor or exporter (ReEx)</strong>. Nothing changes until Phase 4, when they manage their team in Manage Account. In Phase 5 they manage the organisation there and move to the shared Defra ID connection.',
-  rpd:  'Showing a <strong>packaging producer (RPD)</strong>. Phase 3 brings an enrolment screen for Companies House-registered producers. Managing the organisation, people and roles comes in Phase 5, and the move to Defra ID in Phase 6.',
+  reex: 'Showing a <strong>reprocessor or exporter (ReEx)</strong>. Nothing changes until Phase 4, when they manage their team in Manage Account. In Phase 5 they manage the organisation there and move to the shared Defra ID connection. New reprocessors still enrol inside ReEx.',
+  rpd:  'Showing a <strong>packaging producer (RPD)</strong>. Phase 3 brings an enrolment screen. Managing the organisation, people and roles comes in Phase 5, the move to Defra ID in Phase 6, and the compliance scheme screen in Phase 7.',
   both: 'Showing an <strong>organisation that uses both</strong>. The story is the split: from Phase 5 they manage one organisation but sign in two different ways, until RPD moves to Defra ID in Phase 6.'
 };
 function setUser(u) {
@@ -606,7 +637,10 @@ const STORYBOARD = {
   'p3-reex': 'p3-reex.jpg',  'p3-rpd': 'p3-rpd.jpeg', 'p3-both': 'p3-both.jpeg',
   'p4-reex': 'p4-reex.jpeg',
                               'p5-rpd': 'p5-rpd.jpeg', 'p5-both': 'p5-both.jpeg',
-  'p6-reex': 'p6-reex.jpeg', 'p6-rpd': 'p6-rpd.jpeg', 'p6-both': 'p6-both.jpeg'
+                                                         'p6-both': 'p6-both.jpeg',
+  /* These two frames were drawn for the old Phase 6, which v2 splits. */
+                              'p7-rpd': 'p6-rpd.jpeg',
+  'p8-reex': 'p6-reex.jpeg'
 };
 function loadFrames(u) {
   document.querySelectorAll('.frame').forEach(f => {
