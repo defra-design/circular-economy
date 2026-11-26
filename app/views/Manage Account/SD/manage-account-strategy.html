@@ -301,7 +301,9 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <footer>Product vision, November 2026</footer>
     </blockquote>
 
-    <p>This paper agrees with the vision on the platform, and is more cautious about the hub. Its four product principles map onto the principles here:</p>
+    <p><strong>The hub is not the dashboard.</strong> Product describes Manage Account as a hub in the sense of a central service: the one place every W&amp;CE service sends people to manage their organisation and people, whether they arrive through the dashboard or by a deep link from inside a service, for example to add an approved person. The hub exists without the dashboard. The dashboard is one possible way in.</p>
+
+    <p>The vision&rsquo;s four product principles map onto the principles here:</p>
 
     <table>
       <caption>Product principles and where this paper picks them up</caption>
@@ -315,7 +317,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </table>
 
     <div class="draft">
-      <p><strong>To agree with product.</strong> (1) <strong>The hub.</strong> The vision leads with it; this paper treats the dashboard as unplanned and the weaker bet, because few organisations hold more than one service. (2) <strong>Obligations.</strong> Showing them needs every service to expose them, and nobody owns that contract. (3) <strong>&ldquo;Registrations&rdquo;.</strong> Does the vision mean which services an organisation holds, or the registrations themselves? This paper assumes registrations stay with the services.</p>
+      <p><strong>To agree with product.</strong> (1) <strong>Obligations.</strong> Showing them needs every service to expose them, and nobody owns that contract. (2) <strong>&ldquo;Registrations&rdquo;.</strong> Does the vision mean which services an organisation holds, or the registrations themselves? This paper assumes registrations stay with the services.</p>
     </div>
 
     <h2>Two pieces of work, on one platform</h2>
@@ -439,10 +441,10 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
 
     <p><strong>Companies House stays the master for what it holds.</strong> Name, number and registered address are shown and refreshed, never edited. The profile only edits what Companies House does not hold, such as the trading name.</p>
 
-    <p><strong>The profile is not approved. The registrations that read it are.</strong> Enrolling an organisation is not a regulatory claim, so it completes without waiting for anyone. An EPR registration or a ReEx accreditation is a claim, and the regulator assesses that. So if a question needs assessing, it belongs to a service, not to the profile.</p>
+    <p><strong>Say what is waiting, and on whom.</strong> The regulator approves the approved person named at enrolment, and in the technical proposal a new organisation record stays <em>pending</em> until Regulator Tooling approves it. Registrations are assessed later. The profile has to show the person what is pending, who it is with, and what they can do meanwhile.</p>
 
     <div class="draft">
-      <p><strong>Version 2 of the technical proposal disagrees.</strong> It has a new organisation record start <em>pending</em> until Regulator Tooling approves it. If registrations are approved too, an organisation waits twice. What someone can do while the record is pending is not stated. This is open with technical architecture.</p>
+      <p><strong>Question for technical architecture.</strong> Is a pending organisation the same wait as the approved person being approved, or a separate step? And can its ID be used while it is pending? Today the ID is issued at once and compliance schemes register members with it the same day, before the approved person is approved. Packaging registrations questioned whether that should be allowed (session, 25 November 2026).</p>
     </div>
 
     <h3>When it arrives</h3>
@@ -467,6 +469,15 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     </table>
 
     <p><strong>Groups are not designed yet.</strong> Over a third of packaging EPR registrations are subsidiaries, managed by 947 parent organisations. The prototype handles one company. Subsidiary IDs are held in the record from Phase 1, and the compliance scheme screen arrives in Phase 7, but a group managing its own subsidiaries is in no phase.</p>
+
+    <p><strong>Today&rsquo;s subsidiaries module shows what to avoid.</strong> A session with packaging registrations (25 November 2026) found it was built quickly to issue subsidiary IDs, and grew into something that blocks registrations:</p>
+    <ul>
+      <li>A registration fails unless it matches the module&rsquo;s latest upload, even though the registration file is the legal declaration of a group and the only thing regulators approve.</li>
+      <li>Subsidiary IDs can never be removed, so the list of about 4,000 only grows.</li>
+      <li>There are two routes to an ID. The one checked against Companies House is hidden; the unchecked spreadsheet upload is the one the guidance explains.</li>
+      <li>Nothing tells a direct producer, after enrolling, that they need to add subsidiaries.</li>
+    </ul>
+    <p>Compliance schemes are the main users: they need to see each group from parent to subsidiary. Direct producers need one guided way to add subsidiaries, which could be offered as a next step after enrolment. Manage Account owns subsidiaries in the API; who owns the screens is still open, and they cross more than one service. The next registration window is March 2027, the same month as Phase 3.</p>
 
     <p><strong>The risk is in who meets it first.</strong> The first people to see the profile are packaging producers enrolling on Azure B2C in Phase 3, not reprocessors on Defra ID. They can edit details and assign roles there, but full management, including changing the approved person, waits for Phase 5. The profile needs designing and testing for them first.</p>
 
@@ -618,7 +629,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
       <li><strong>Build it once for every service.</strong> The organisation record, people, roles and sign-in are platform capabilities. A new service reads them; it does not rebuild them.</li>
       <li><strong>Ask once, then ask to check.</strong> Pre-fill what the record holds, and ask only what is new to the service.</li>
       <li><strong>Keep one copy of the organisation.</strong> Services read the record rather than keeping their own. Companies House stays the master for what it holds.</li>
-      <li><strong>Approve registrations, not the profile.</strong> Enrolling completes without a wait. Anything that needs assessing belongs to a service. (Open: version 2 of the technical proposal has new organisations approved.)</li>
+      <li><strong>Make every wait visible.</strong> New organisations, approved persons and registrations all wait on the regulator. Show what is pending, with whom, and what can be done meanwhile.</li>
       <li><strong>Tell people where their details live.</strong> Introduce the profile when they set it up, so they know where to come back when something changes.</li>
       <li><strong>Consistent in every service.</strong> Organisations and regulators meet the same organisation, sign-in and roles wherever they start. Until August 2027, packaging users sign in differently.</li>
     </ol>
@@ -654,6 +665,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong class="tag tag--green">Known</strong></td><td>Few packaging EPR organisations hold a second W&amp;CE service: 60 of 7,864 parents also hold ReEx. Public registers, not yet checked against service data.</td></tr>
         <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>Most ReEx operators will also need DWT, and many battery producers will hold packaging EPR. Neither is counted yet.</td></tr>
         <tr><td><strong class="tag tag--red">Unproven</strong></td><td>A service can write corrections back to the record, and for which fields.</td></tr>
+        <tr><td><strong class="tag tag--yellow">Assumed</strong></td><td>Compliance schemes are the main users of subsidiary data, and direct producers rarely add subsidiaries themselves. One subject expert&rsquo;s account, not yet researched.</td></tr>
       </tbody>
     </table>
 
@@ -662,7 +674,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
     <ol>
       <li><strong>Do people come back to the profile?</strong> Set someone up, then a week later ask them to change their registered address, and watch where they go.</li>
       <li><strong>Count the overlaps that matter.</strong> What share of ReEx users are also producers, battery and WEEE producers matched to packaging EPR on Companies House number, compliance scheme membership, and who DWT will cover. It decides how far to take the dashboard.</li>
-      <li><strong>What do groups need?</strong> How a parent manages its subsidiaries, and whether that belongs in the profile, the dashboard or both.</li>
+      <li><strong>What do groups need?</strong> A first answer from packaging registrations: schemes need the parent-to-subsidiary view, and direct producers need one guided route. Test it with compliance schemes before March 2027, and with a prototype for direct producers.</li>
       <li>How do we introduce the profile to <strong>packaging producers in Phase 3</strong>, who can edit what they entered but not change the approved person until Phase 5?</li>
       <li>Does <strong>&ldquo;Waste and Circular Economy&rdquo;</strong> mean anything to the people using it, or is it Defra&rsquo;s word for its own structure?</li>
       <li>What do we call the profile and the dashboard on screen? Both names are working titles.</li>
@@ -678,7 +690,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><th scope="col">Question</th><th scope="col">Status</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Pending organisations.</strong> Version 2 has every new organisation record start pending until Regulator Tooling approves it. Does an organisation wait for that before it can register for a service, and does it then wait again?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
+        <tr><td><strong>Pending organisations.</strong> Version 2 has every new organisation record start pending until Regulator Tooling approves it. Is that the same wait as approving the approved person, or a separate one? Can the organisation ID be used while it is pending?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>Enrolment level.</strong> Can Defra ID hold one W&amp;CE enrolment that services sit inside, or is it flat and per service? Is it possible before the single connection in Phase 5?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>One record.</strong> Manage Account is master from Phase 1, and Companies House is looked up through Boomi at enrolment. What keeps the record in step with Companies House after that?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>A record with no service.</strong> A new record starts pending, and organisations not registered at Companies House are a Phase 3 stretch. What identifies one with no company number, and what stops duplicates?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
@@ -686,7 +698,7 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong>Write-back.</strong> RPD&rsquo;s Submit Data can update organisations through the API; ReEx can only read them. Proved Companies House fields are read only.</td><td><strong class="tag tag--green">Answered</strong></td></tr>
         <tr><td><strong>Availability.</strong> Live read or cached? If Manage Account is down, can someone still finish a registration?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>Corrections before Phase 5.</strong> Packaging producers can edit details in the Phase 3 screen. Where does a ReEx user correct a migrated record before Phase 5?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
-        <tr><td><strong>Groups.</strong> Subsidiary IDs are held from Phase 1. Can one account manage a parent and all its subsidiaries, even when different entities hold different services?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
+        <tr><td><strong>Groups.</strong> Subsidiary IDs are held from Phase 1. Can one account manage a parent and all its subsidiaries, even when different entities hold different services? Who owns the subsidiaries screens, given they cross services?</td><td><strong class="tag tag--yellow">Partly</strong></td></tr>
         <tr><td><strong>The dashboard.</strong> Showing obligations and deadlines from each service needs every service to expose them. Who defines that contract?</td><td><strong class="tag tag--grey">Open</strong></td></tr>
         <tr><td><strong>Regulators.</strong> Every case links to the Manage Account organisation ID (agreed 17 November 2026). Regulator Tooling reads organisations, including pending ones, and creates, updates, approves and deletes them.</td><td><strong class="tag tag--green">Answered</strong></td></tr>
       </tbody>
@@ -703,7 +715,8 @@ code{ font-family:ui-monospace,monospace; background:var(--grey4); padding:1px 5
         <tr><td><strong>W&amp;CE Manage Account</strong></td><td>The whole of this: the platform, the profile and the dashboard.</td></tr>
         <tr><td><strong>Manage Account platform</strong></td><td>The shared capabilities: organisation record, roles, agents, sign-in. The name the architecture proposal uses.</td></tr>
         <tr><td><strong>Manage waste organisation profile</strong></td><td>What organisations use now: enrol, then manage the organisation, people and compliance scheme.</td></tr>
-        <tr><td><strong>W&amp;CE dashboard</strong></td><td>The future page across every service an organisation holds.</td></tr>
+        <tr><td><strong>The hub</strong></td><td>Product&rsquo;s word for Manage Account as a central service, whichever way people arrive: a deep link from a service or the dashboard.</td></tr>
+        <tr><td><strong>W&amp;CE dashboard</strong></td><td>The future page across every service an organisation holds. One way into the hub, not the hub itself.</td></tr>
         <tr><td><strong>W&amp;CE organisation record</strong></td><td>The organisation details themselves.</td></tr>
       </tbody>
     </table>
