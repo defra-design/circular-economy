@@ -329,7 +329,8 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <td>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Enrols a <strong>Companies House-registered</strong> organisation: finds it on Companies House, confirms its details, names the approved person and chooses a compliance scheme. Can save and come back</div>
         <div class="c" data-u="rpd both"><span class="who" data-u="both">RPD</span>Can look up and edit organisation details, and assign roles, in the same interface</div>
-        <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>A new organisation record starts pending</strong> until the regulator approves it. What the person can do while they wait is not stated</div>
+        <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>A new organisation record starts pending</strong> until the regulator approves it. What the person can do while they wait is not stated. Today schemes use a new organisation ID the same day</div>
+        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>No next step for groups.</strong> Nothing tells a direct producer in a group that they need subsidiary IDs before they register. Today they come from a separate subsidiaries module</div>
         <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>How do they get there?</strong> From GOV.UK, from inside RPD, or from sign-in &mdash; not yet resolved</div>
         <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>Organisations not registered at Companies House</strong> are a stretch goal in this phase, with no fallback if it is missed</div>
         <div class="c" data-u="reex both"><span class="who" data-u="both">ReEx</span>No change</div>
@@ -352,6 +353,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       </td>
       <td>
         <div class="c" data-u="rpd both">Compliance scheme operators do their <strong>essential scheme tasks</strong> in Manage Account, seeing each member&rsquo;s organisation name and approved person</div>
+        <div class="c gap" data-u="rpd both"><span class="tag tag-gap">Gap</span><strong>Groups.</strong> Schemes do most of the subsidiary work today and need each group from parent to subsidiary. Managing a group is in no phase</div>
         <div class="c gap"><span class="tag tag-gap">Gap</span><strong>Consultants and other agents</strong> acting for an organisation are in no phase</div>
       </td>
       <td>
@@ -465,6 +467,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
         <div class="c"><span class="tag tag-new">New</span><strong>Waste Organisations Store</strong> (point-in-time, ValidFrom and ValidTo) and <strong>Waste Organisations V2 API</strong>, the source of truth for organisation data</div>
         <div class="c"><span class="tag tag-new">New</span><strong>Outbox</strong> &mdash; organisation changes only, to Regulator Tooling and Analytics &amp; Insights</div>
         <div class="c">Loaded from <strong>Azure Synapse</strong>, with public organisation and subsidiary IDs and compliance scheme membership from the <strong>Azure account service</strong>, kept in step both ways while that service runs</div>
+        <div class="c check"><span class="tag tag-check">Check</span>The live subsidiaries module never removes a subsidiary ID. Does the store carry that over, or close a subsidiary with ValidTo?</div>
         <div class="c">Manage Account takes over the live Waste Organisations service and the organisation part of the Accounts service</div>
         <div class="c confirmed"><span class="tag tag-confirmed">Confirmed</span>A record is <strong>pending, approved or redacted</strong>. New records start pending</div>
       </td>
@@ -518,6 +521,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
         <div class="c">Regulator Tooling and Analytics &amp; Insights, as Phase 2</div>
         <div class="c check" data-u="rpd both"><span class="tag tag-check">Check</span><strong>Regulators approve each new organisation.</strong> Is that the same wait as approving the approved person, and can the organisation ID be used meanwhile? Schemes use it the same day today</div>
         <div class="c reading" data-u="rpd both"><span class="tag tag-reading">Reading</span>Support has to cover the first Manage Account screen &mdash; help with enrolment, and who to contact</div>
+        <div class="c watch" data-u="rpd both"><span class="tag tag-watch">Watch</span><strong>The March 2027 registration window falls in the same month.</strong> The live subsidiaries module checks each registration file against its latest upload, which caused live incidents before the September deadline</div>
       </td>
       <td>
         <div class="c">Regulator Tooling and Analytics &amp; Insights</div>
@@ -575,6 +579,7 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <li><strong>The eight landing states</strong> &mdash; what Manage Account shows on arrival. Placed by: the Phase 3 entry point and sign-in.</li>
       <li><strong>Enrolling reprocessors and exporters through Manage Account</strong>, so ReEx stops asking for what the record holds. In v2 it is &ldquo;still to plan, low priority&rdquo;.</li>
       <li><strong>Consultants and other agents</strong> acting for an organisation. Phase 7 covers compliance schemes only.</li>
+      <li><strong>Managing a group</strong>: a parent and its subsidiaries in one place, and one guided way to add a subsidiary, checked against Companies House. Who owns those screens is open; they cross more than one service (session with packaging registrations, 25 November 2026).</li>
       <li><strong>The waste organisation profile</strong> as a separate record. Placed by: which phase adds waste details to the Manage Account organisation record.</li>
     </ul>
   </section>
