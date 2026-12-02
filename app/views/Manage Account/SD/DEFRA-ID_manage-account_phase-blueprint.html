@@ -179,6 +179,20 @@ body.u-both [data-u]:not([data-u~="both"]) { display:none !important; }
 /* ─── Below the blueprint ─── */
 .below { padding-bottom:30px; }
 .below section { margin-bottom:30px; }
+/* Accordion below the blueprint: native details, styled as the GOV.UK accordion */
+.acc { margin:0 0 30px; max-width:960px; }
+.acc-all { font-family:var(--font); font-size:16px; color:var(--link); background:none; border:0; padding:5px 0; margin-bottom:10px; cursor:pointer; text-decoration:underline; }
+.acc-all:focus, .acc-s > summary:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); box-shadow:0 -2px var(--focus), 0 4px var(--focus-text); }
+.acc-s { border-top:1px solid var(--border); }
+.acc-s:last-child { border-bottom:1px solid var(--border); }
+.acc-s > summary { list-style:none; cursor:pointer; padding:15px 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 15px; }
+.acc-s > summary::-webkit-details-marker { display:none; }
+.below .acc-s .acc-h { margin:0; }
+.acc-t { font-size:16px; color:var(--link); }
+.acc-t::before { content:"\2304\00A0Show"; }
+.acc-s[open] .acc-t::before { content:"\2303\00A0Hide"; }
+.acc-s > summary:hover .acc-t { text-decoration:underline; }
+.acc-b { padding:0 0 25px; }
 .below h2 { font-size:18px; font-weight:700; margin:0 0 15px; }
 @media (min-width:40.0625em) { .below h2 { font-size:24px; } }
 .below p { margin-bottom:15px; }
@@ -560,8 +574,11 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
 
 <div class="width below">
 
-  <section aria-labelledby="key-h">
-    <h2 id="key-h">Key</h2>
+  <div class="acc">
+    <button type="button" class="acc-all" id="acc-all" aria-expanded="false" onclick="toggleAll()">Show all sections</button>
+    <details class="acc-s" id="acc-key">
+      <summary><h2 class="acc-h" id="key-h">Key</h2><span class="acc-t" aria-hidden="true"></span></summary>
+      <div class="acc-b">
     <div class="legend">
       <span><strong>Screens</strong> and <strong>Storyboard</strong> are layers &mdash; switch them off under &ldquo;Layers&rdquo; to see the blueprint on its own. Screens are indicative, from the Manage Account prototype, not the phase design</span>
       <span><span class="tag tag-new">New</span> added in this phase &mdash; the backstage and support lanes show everything running, not just the change</span>
@@ -571,17 +588,19 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <span><span class="tag tag-check">Check</span> the plan, the proposal and its diagrams disagree or are silent</span>
       <span><span class="tag tag-confirmed">Confirmed</span> stated in the delivery plan, or by the Tech Architect since the proposal</span>
     </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-h">
-    <h2 id="about-h">About this blueprint</h2>
+      </div>
+    </details>
+    <details class="acc-s" id="about">
+      <summary><h2 class="acc-h" id="about-h">About this blueprint</h2><span class="acc-t" aria-hidden="true"></span></summary>
+      <div class="acc-b">
     <p>Its companion, <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, shows the order of steps, the waits and the hand-overs for each way in. This one asks a simpler question: <strong>what does a user notice in each phase of the build?</strong> Very little until Next (phase 3), and the first screen there only enrols. Managing an organisation, its people and its roles arrives in Next (phase 4) for ReEx teams and Next (phase 5) for everything else.</p>
     <p><strong>Source.</strong> Now, Next and Later come from the product roadmap (November 2026). The steps, dates, outcomes and deliverables within them come from the Manage Account delivery plan in the Tech Architect&rsquo;s v2 proposal (November 2026). It replaces the seven-phase delivery plan and the five phases of the first proposal. The plan lists deliverables and pain points, not screens, so the user-facing parts are interpretation. Those are tagged <strong>Reading</strong>.</p>
     <p><strong>What moved in v2.</strong> There are now eight phases, all dated, January to December 2027. The roles phase becomes the People API (February 2027), and scheme membership arrives with the organisation record in Now (phase 1). Next (phase 3) enrolment also lets producers edit organisation details and assign roles. Next (phase 5) has a date, June 2027, but <strong>no longer includes enrolment for reprocessors and exporters</strong>: that is &ldquo;still to plan, low priority&rdquo;. RPD moves to Defra ID on its own in Later (phase 6, August 2027). The compliance scheme interface moves to Later (phase 7, September 2027), and consultants are no longer in any phase. <strong>DWT, EPR for batteries and FSS</strong> join in a new Later (phase 8, December 2027). New organisation records now start <strong>pending until the regulator approves them</strong>.</p>
-  </section>
-
-  <section id="parked" aria-labelledby="parked-h">
-    <h2 id="parked-h">Not on this blueprint</h2>
+      </div>
+    </details>
+    <details class="acc-s" id="parked">
+      <summary><h2 class="acc-h" id="parked-h">Not on this blueprint</h2><span class="acc-t" aria-hidden="true"></span></summary>
+      <div class="acc-b">
     <p>These are service-design proposals that no phase of the plan includes yet. The step-by-step versions are in <a href="DEFRA-ID_account-to-service_journey.html">Manage Account journeys, step by step</a>, and the earlier reasoning in its <a href="DEFRA-ID_account-to-service_supporting.html">supporting content</a>, and the branching detail is in the <a href="DEFRA-ID_manage-account-flow.html">Manage account journey flow</a>.</p>
     <ul>
       <li><strong>Inviting someone from Manage Account for a role</strong> (shadow users) &mdash; on hold. Placed by: does the September routes-in model still stand, and is there a decision record for it? (ADR-002 is Defra ID as the identity gate, not shadow users.)</li>
@@ -592,10 +611,11 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <li><strong>Managing a group</strong>: a parent and its subsidiaries in one place, and one guided way to add a subsidiary, checked against Companies House. Who owns those screens is open; they cross more than one service (session with packaging registrations, 25 November 2026).</li>
       <li><strong>The waste organisation profile</strong> as a separate record. Placed by: which phase adds waste details to the Manage Account organisation record.</li>
     </ul>
-  </section>
-
-  <section aria-labelledby="open-h">
-    <h2 id="open-h">Questions that would change this blueprint</h2>
+      </div>
+    </details>
+    <details class="acc-s" id="acc-open">
+      <summary><h2 class="acc-h" id="open-h">Questions that would change this blueprint</h2><span class="acc-t" aria-hidden="true"></span></summary>
+      <div class="acc-b">
     <ul>
       <li><strong>Pending organisations.</strong> Does every new organisation wait for a regulator before it exists? What can the person do while it is pending, and does a registration then wait again?</li>
       <li>How does someone reach the Next (phase 3) enrolment screen &mdash; from GOV.UK, from inside RPD, or from sign-in?</li>
@@ -605,7 +625,9 @@ footer { border-top:10px solid var(--brand); background:var(--surface); padding:
       <li>What is FSS, and is it in W&amp;CE scope?</li>
     </ul>
     <p><strong>Answered by v2:</strong> Manage Account is the master for the organisation record from Now (phase 1), and Defra ID holds identity and an identity-time address only. Roles are held in Manage Account, not Defra ID, and go on the session token grouped by service from Next (phase 5). RPD moves to Defra ID in Later (phase 6, August 2027), through the Authorisation Service. Companies House and postcode look-ups go through Boomi. Approved person and delegated person changes go through the outbox from Next (phase 2). The full question list is in <code>insights/TA-questions.md</code>.</p>
-  </section>
+      </div>
+    </details>
+  </div>
 
 </div>
 
@@ -672,6 +694,23 @@ function loadFrames(u) {
     else { img.removeAttribute('src'); img.hidden = true; empty.hidden = false; }
   });
 }
+
+function toggleAll() {
+  const all = document.querySelectorAll('.acc-s'), open = [...all].some(d => !d.open);
+  all.forEach(d => { d.open = open; });
+}
+function syncAll() {
+  const btn = document.getElementById('acc-all'), open = [...document.querySelectorAll('.acc-s')].every(d => d.open);
+  btn.textContent = open ? 'Hide all sections' : 'Show all sections'; btn.setAttribute('aria-expanded', String(open));
+}
+// A link to a closed section (the "About" and "Not on this blueprint" links at the top) opens it first
+function openFromHash() {
+  const d = location.hash && document.getElementById(location.hash.slice(1));
+  if (d && d.matches('.acc-s')) { d.open = true; d.scrollIntoView(); }
+}
+document.querySelectorAll('.acc-s').forEach(d => d.addEventListener('toggle', syncAll));
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
 
 (function () {
   ['screens', 'story'].forEach(n => {
