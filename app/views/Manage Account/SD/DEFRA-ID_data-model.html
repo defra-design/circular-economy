@@ -147,10 +147,10 @@ code { font-family:var(--mono); background:#e0f2fe; color:#0c4a6e; padding:1px 4
     <span class="legend-item"><span class="badge b-uk">UK</span> unique</span>
     <span class="legend-item"><span class="badge b-cond">Cond</span> conditional on org type</span>
     <span class="legend-item"><span class="req-dot"></span> required</span>
-    <span class="legend-label" style="margin-left:8px">Phase</span>
-    <span class="legend-item"><span class="ph ph-1">Now</span> Defra ID token claim (ReEx&rsquo;s own Defra ID client today; the W&amp;CE connection from Phase&nbsp;5)</span>
-    <span class="legend-item"><span class="ph ph-2">P1</span> needs the Manage Account organisation record. ReEx can read it from Phase&nbsp;1; pre-filling from it is not planned yet</span>
-    <span class="legend-item"><span class="ph ph-mig">→&nbsp;Manage&nbsp;Account</span> moves from Defra&nbsp;ID to Manage&nbsp;Account (organisations Phase&nbsp;1, roles Phase&nbsp;2)</span>
+    <span class="legend-label" style="margin-left:8px">When</span>
+    <span class="legend-item"><span class="ph ph-1">Now</span> Defra ID token claim (ReEx&rsquo;s own Defra ID client today; the W&amp;CE connection from Next (phase 5))</span>
+    <span class="legend-item"><span class="ph ph-2" title="TA phase 1">Now</span> needs the Manage Account organisation record. ReEx can read it from Now (phase 1); pre-filling from it is not planned yet</span>
+    <span class="legend-item"><span class="ph ph-mig">→&nbsp;Manage&nbsp;Account</span> moves from Defra&nbsp;ID to Manage&nbsp;Account (organisations Now (phase 1), roles Next (phase 2))</span>
   </div>
   <div class="caveat"><strong>Read the provenance, not just the fields.</strong> Field <em>names</em> and <em>constraints</em> are <span class="badge b-src">Sourced</span> from <code>data.md</code> (itself desk-derived, not validated with Defra ID). Surrogate keys, foreign keys and the two join entities are <span class="badge b-inf">Inferred</span>. <strong>Data types (<code>uuid</code>/<code>enum</code>/<code>string</code>) and all cardinalities are inferred throughout</strong> — see the “To validate” checklist below. The registration <strong>screens</strong> (<code>../screens/</code>) now corroborate the Defra ID fields, and the model is extended below with the <strong>ReEx “Register new organisation / individual”</strong> submission — showing which fields it <span class="badge b-inh">inherits</span> vs captures.</div>
 
@@ -244,7 +244,7 @@ erDiagram
   }
       </pre>
     </div>
-    <p class="diagram-note"><span class="ph ph-mig">→ Manage Account</span> <code>ORGANISATION</code> moves to the <strong>Manage Account</strong> organisation store in Phase&nbsp;1 (RPD first); <code>ORG_MEMBERSHIP</code> and <code>SERVICE_ACCESS</code> move from Defra&nbsp;ID / CIDM to the Manage Account People Store in Phase&nbsp;2, February 2027 (TA proposal v2, November 2026; see TA note below). Defra&nbsp;ID keeps only an identity-time address; the organisation-profile address is Manage Account&rsquo;s. Diagram renders with an internet connection (Mermaid CDN); the field detail below is self-contained.</p>
+    <p class="diagram-note"><span class="ph ph-mig">→ Manage Account</span> <code>ORGANISATION</code> moves to the <strong>Manage Account</strong> organisation store in Now (phase 1, RPD first); <code>ORG_MEMBERSHIP</code> and <code>SERVICE_ACCESS</code> move from Defra&nbsp;ID / CIDM to the Manage Account People Store in Next (phase 2), February 2027 (TA proposal v2, November 2026; see TA note below). Defra&nbsp;ID keeps only an identity-time address; the organisation-profile address is Manage Account&rsquo;s. Diagram renders with an internet connection (Mermaid CDN); the field detail below is self-contained.</p>
   </div>
 
   <!-- ENTITIES -->
@@ -298,7 +298,7 @@ erDiagram
 
     <!-- ORGANISATION -->
     <div class="ent e-org">
-      <div class="ent-head"><span class="ent-name">ORGANISATION</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">Defra&nbsp;ID → P1 Manage&nbsp;Acct</span><span class="ent-tag">Organisation</span></span></div>
+      <div class="ent-head"><span class="ent-name">ORGANISATION</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">Defra&nbsp;ID → Manage&nbsp;Acct, Now</span><span class="ent-tag">Organisation</span></span></div>
       <div class="ent-sub">"About your organisation" — fields conditional on type</div>
       <div class="fields">
         <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
@@ -312,15 +312,15 @@ erDiagram
         <div class="f"><div class="f-main"><span class="f-name">charity_nation</span><span class="f-type">enum</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type · England &amp; Wales · Scotland · NI</div></div>
         <div class="f"><div class="f-main"><span class="f-name">charity_number</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type</div></div>
         <div class="f"><div class="f-main"><span class="f-name">charity_name</span><span class="f-type">string</span><span class="badge b-cond">Cond</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Charity type</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">public_organisation_id</span><span class="f-type">string</span><span class="ph ph-mig">P1</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Six-digit public ID, with a public subsidiary ID, migrated from the Azure account service (TA proposal v2)</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">status</span><span class="f-type">enum</span><span class="ph ph-mig">P1</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Pending · Approved · Redacted. A new record starts pending until Regulator Tooling approves it (TA proposal v2)</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">valid_from · valid_to</span><span class="f-type">datetime</span><span class="ph ph-mig">P1</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">The record as it stood on any date. Closing a record sets valid_to; the row stays (TA proposal v2)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">public_organisation_id</span><span class="f-type">string</span><span class="ph ph-mig" title="TA phase 1">Now</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Six-digit public ID, with a public subsidiary ID, migrated from the Azure account service (TA proposal v2)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">status</span><span class="f-type">enum</span><span class="ph ph-mig" title="TA phase 1">Now</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">Pending · Approved · Redacted. A new record starts pending until Regulator Tooling approves it (TA proposal v2)</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">valid_from · valid_to</span><span class="f-type">datetime</span><span class="ph ph-mig" title="TA phase 1">Now</span></div><span class="badge b-src prov">Sourced</span><div class="f-note">The record as it stood on any date. Closing a record sets valid_to; the row stays (TA proposal v2)</div></div>
       </div>
     </div>
 
     <!-- ORG_MEMBERSHIP -->
     <div class="ent e-join">
-      <div class="ent-head"><span class="ent-name">ORG_MEMBERSHIP</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">Defra&nbsp;ID → P2 Manage&nbsp;Acct</span><span class="ent-tag">Join</span></span></div>
+      <div class="ent-head"><span class="ent-name">ORG_MEMBERSHIP</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">Defra&nbsp;ID → Manage&nbsp;Acct, Next</span><span class="ent-tag">Join</span></span></div>
       <div class="ent-sub">A person's role within an organisation · <span class="badge b-inf">Inferred</span> join structure</div>
       <div class="fields">
         <div class="f"><div class="f-main"><span class="f-name">person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ PERSON</div></div>
@@ -331,7 +331,7 @@ erDiagram
 
     <!-- SERVICE_ACCESS -->
     <div class="ent e-join">
-      <div class="ent-head"><span class="ent-name">SERVICE_ACCESS</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">CIDM → P2 Manage&nbsp;Acct</span><span class="ent-tag">Join</span></span></div>
+      <div class="ent-head"><span class="ent-name">SERVICE_ACCESS</span><span style="display:flex;gap:6px;align-items:center"><span class="ph ph-mig">CIDM → Manage&nbsp;Acct, Next</span><span class="ent-tag">Join</span></span></div>
       <div class="ent-sub">A person's access to a service, for an organisation · <span class="badge b-inf">Inferred</span> join structure</div>
       <div class="fields">
         <div class="f"><div class="f-main"><span class="f-name">person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">→ PERSON</div></div>
@@ -382,12 +382,12 @@ erDiagram
   <p class="diagram-note" style="padding:8px 2px 0">* the relationship is grounded in <code>data.md</code> (a reusable address, roles per organisation, service access) — but <strong>every cardinality shown is inferred</strong>, and the two join entities are a modelling choice.</p>
 
   <div class="note-box">
-    <strong>Why this matters for handover — and when.</strong> On the OIDC handover a service inherits the <strong>PERSON</strong> (identity) and the acting <strong>organisation affiliation</strong> as <strong>token claims</strong> <span class="ph ph-1">Now</span> — ReEx already gets them from its own Defra ID client. Pulling the <strong>full organisation record</strong> (name, CRN, registered address) to pre-fill needs the Manage Account <strong>Organisations API</strong>: built in <strong>Phase&nbsp;1</strong>, and ReEx (RREPW) can read it from then <span class="ph ph-2">P1</span>. ReEx <em>enrolling</em> through Manage Account is still to plan, so whether ReEx uses the record to pre-fill is not decided. Central <code>SERVICE_ACCESS</code> roles move to Manage Account with the Waste People API in Phase&nbsp;2, and ReEx manages them there from Phase&nbsp;4. So it never re-collects identity — and, once the org record is reachable, never re-collects organisation or address either. <strong>ReEx</strong> below shows that split, phase by phase.
+    <strong>Why this matters for handover — and when.</strong> On the OIDC handover a service inherits the <strong>PERSON</strong> (identity) and the acting <strong>organisation affiliation</strong> as <strong>token claims</strong> <span class="ph ph-1">Now</span> — ReEx already gets them from its own Defra ID client. Pulling the <strong>full organisation record</strong> (name, CRN, registered address) to pre-fill needs the Manage Account <strong>Organisations API</strong>: built in <strong>Now (phase 1)</strong>, and ReEx (RREPW) can read it from then <span class="ph ph-2" title="TA phase 1">Now</span>. ReEx <em>enrolling</em> through Manage Account is still to plan, so whether ReEx uses the record to pre-fill is not decided. Central <code>SERVICE_ACCESS</code> roles move to Manage Account with the Waste People API in Next (phase 2), and ReEx manages them there from Next (phase 4). So it never re-collects identity — and, once the org record is reachable, never re-collects organisation or address either. <strong>ReEx</strong> below shows that split, now, next and later.
   </div>
 
   <!-- REEX -->
   <h2 class="section">ReEx — Register new organisation / individual</h2>
-  <p class="intro">The Re:Ex "submit your organisation details" form. It <span class="badge b-inh">inherits</span> what Defra ID already holds rather than re-asking — but <strong>when</strong> each piece is available is phased against the delivery plan in the TA proposal v2 (November 2026). <span class="ph ph-1">Now</span> ReEx&rsquo;s own Defra ID client already gives it the <strong>token claims</strong>: who is acting (<strong>PERSON</strong> identity — name, email) and their org <em>affiliation</em>. <span class="ph ph-2">P1</span> The <strong>full ORGANISATION record</strong> pre-fill (registered name, CRN, registered address) needs the Manage Account <strong>Organisations API</strong>. ReEx can read it from Phase 1, but using it to pre-fill this form is not planned: ReEx enrolment through Manage Account is still to plan, low priority. Everything else it captures itself (<span class="badge b-scr">Screen</span>). Today (AS-IS) it re-asks all of it — field-by-field in <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse</a>.</p>
+  <p class="intro">The Re:Ex "submit your organisation details" form. It <span class="badge b-inh">inherits</span> what Defra ID already holds rather than re-asking — but <strong>when</strong> each piece is available is phased against the delivery plan in the TA proposal v2 (November 2026). <span class="ph ph-1">Now</span> ReEx&rsquo;s own Defra ID client already gives it the <strong>token claims</strong>: who is acting (<strong>PERSON</strong> identity — name, email) and their org <em>affiliation</em>. <span class="ph ph-2" title="TA phase 1">Now</span> The <strong>full ORGANISATION record</strong> pre-fill (registered name, CRN, registered address) needs the Manage Account <strong>Organisations API</strong>. ReEx can read it from Now (Now (phase 1)), but using it to pre-fill this form is not planned: ReEx enrolment through Manage Account is still to plan, low priority. Everything else it captures itself (<span class="badge b-scr">Screen</span>). Today (AS-IS) it re-asks all of it — field-by-field in <a href="ReEx_onboarding_data-reuse.html">ReEx onboarding — data reuse</a>.</p>
   <div class="ent-grid">
 
     <!-- REEX_REGISTRATION -->
@@ -396,7 +396,7 @@ erDiagram
       <div class="ent-sub">A reprocessor / exporter organisation-details submission, pending regulator approval</div>
       <div class="fields">
         <div class="f"><div class="f-main"><span class="f-name">registration_id</span><span class="f-type">uuid</span><span class="badge b-pk">PK</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Surrogate key</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span><span class="ph ph-2">P1</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ ORGANISATION · full record (name, CRN, registered address). The token carries only the org <em>affiliation</em> claim; the record pre-fill needs the Organisations API, which ReEx can read from Phase 1. Not planned yet. AS-IS re-asks all three</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">organisation_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span><span class="ph ph-2" title="TA phase 1">Now</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ ORGANISATION · full record (name, CRN, registered address). The token carries only the org <em>affiliation</em> claim; the record pre-fill needs the Organisations API, which ReEx can read from Now (Now (phase 1)). Not planned yet. AS-IS re-asks all three</div></div>
         <div class="f"><div class="f-main"><span class="f-name">submitter_person_id</span><span class="f-type">uuid</span><span class="badge b-fk">FK</span><span class="ph ph-1">Now</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">→ PERSON · name &amp; email arrive as Defra ID token claims; telephone is not a claim, so may still be asked. AS-IS re-asks</div></div>
         <div class="f"><div class="f-main"><span class="f-name">regulator</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">EA · NIEA · SEPA · NRW — derivable from the registered-address nation</div></div>
         <div class="f"><div class="f-main"><span class="f-name">activity</span><span class="f-type">enum</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Reprocessing · Exporting · Both (neither → not required to register)</div></div>
@@ -404,8 +404,8 @@ erDiagram
         <div class="f"><div class="f-main"><span class="f-name">partnership_type</span><span class="f-type">enum</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Limited partnership · LLP · None → drives REEX_PARTNER</div></div>
         <div class="f"><div class="f-main"><span class="f-name">submitter_job_title</span><span class="f-type">string</span><span class="req-dot"></span></div><span class="badge b-scr prov">Screen</span><div class="f-note">The one genuinely new personal field — not held by Defra ID</div></div>
         <div class="f"><div class="f-main"><span class="f-name">confirmation_email</span><span class="f-type">string</span></div><span class="badge b-scr prov">Screen</span><div class="f-note">Optional — sends a copy of the answers</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">is_registered_charity</span><span class="f-type">boolean</span><span class="ph ph-2">P1</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; derivable from <code>ORGANISATION.organisation_type</code> (charity → exempt exit) — needs the org record, readable from Phase 1</div></div>
-        <div class="f"><div class="f-main"><span class="f-name">on_companies_house</span><span class="f-type">boolean</span><span class="ph ph-2">P1</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; known from ORGANISATION (CRN present) — needs the org record, readable from Phase 1</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">is_registered_charity</span><span class="f-type">boolean</span><span class="ph ph-2" title="TA phase 1">Now</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; derivable from <code>ORGANISATION.organisation_type</code> (charity → exempt exit) — needs the org record, readable from Now (Now (phase 1))</div></div>
+        <div class="f"><div class="f-main"><span class="f-name">on_companies_house</span><span class="f-type">boolean</span><span class="ph ph-2" title="TA phase 1">Now</span></div><span class="badge b-inh prov">Inherited</span><div class="f-note">Re-asked AS-IS; known from ORGANISATION (CRN present) — needs the org record, readable from Now (Now (phase 1))</div></div>
         <div class="f"><div class="f-main"><span class="f-name">status</span><span class="f-type">enum</span></div><span class="badge b-inf prov">Inferred</span><div class="f-note">Pending · Approved — the regulator signs in (Entra) to approve</div></div>
       </div>
     </div>
@@ -424,11 +424,11 @@ erDiagram
 
   </div>
 
-  <h2 class="section" style="font-size:16px;margin-top:20px">Inherited vs captured — by phase</h2>
+  <h2 class="section" style="font-size:16px;margin-top:20px">Inherited vs captured — now, next and later</h2>
   <table class="tbl">
     <thead><tr>
       <th style="width:30%"><span class="ph ph-1">Now</span> Inherited — Defra ID token claim</th>
-      <th style="width:35%"><span class="ph ph-2">P1</span> Inherited — needs the Manage Account organisation record</th>
+      <th style="width:35%"><span class="ph ph-2" title="TA phase 1">Now</span> Inherited — needs the Manage Account organisation record</th>
       <th>Captured by ReEx <span class="badge b-scr">Screen</span> — genuinely new</th>
     </tr></thead>
     <tbody>
@@ -439,10 +439,10 @@ erDiagram
       </tr>
     </tbody>
   </table>
-  <p class="diagram-note" style="padding:8px 2px 0">ReEx could stop re-asking the submitter's <strong>identity</strong> now; the bigger win — not re-asking the whole <strong>organisation record</strong> — waits for ReEx to enrol through Manage Account in Phase 5.</p>
+  <p class="diagram-note" style="padding:8px 2px 0">ReEx could stop re-asking the submitter's <strong>identity</strong> now; the bigger win — not re-asking the whole <strong>organisation record</strong> — waits for ReEx to enrol through Manage Account in Next (Next (phase 5)).</p>
 
   <div class="note-box" style="border-left:4px solid #0891b2;background:#ecfeff">
-    <strong>Update · Tech Arch proposal (July 2026, draft).</strong> <code>insights/TA-proposal.md</code> ("W&amp;CE Manage Account") splits this model across two systems, phased. <strong>Defra ID</strong> keeps the <strong>identity</strong> half — <code>PERSON</code>, <code>IDENTITY_CREDENTIAL</code>, identity proofing and Companies House validation. The <strong>authorisation</strong> half — <code>ORG_MEMBERSHIP</code>, <code>SERVICE_ACCESS</code> and the organisation store (incl. <strong>org↔org relationships</strong>, lifecycle &amp; audit) — moves to a central <strong>Manage Account</strong> service from <strong>Phase 2</strong> (Phase 1 keeps roles in Defra ID / CIDM). Version 2 of the proposal and its delivery plan (November 2026) keep that order: the Waste Organisations V2 API and store in Phase 1 (January 2027), the Waste People API and store in Phase 2 (February 2027), and the Authorisation Service with one W&amp;CE Defra ID connection in Phase 5 (June 2027), for ReEx first and RPD in Phase 6. The store is Aurora PostgreSQL. Roles go on the session token, grouped by service. Manage Account becomes the <strong>authorisation source of truth</strong> and <em>references</em> identifiers from Defra ID + Entra without re-proving them; services then read effective roles from it (<strong>API / extended JWT / hybrid — TBC</strong>), datastore Aurora PostgreSQL (TA proposal v2). <strong>Regulators</strong> authenticate via <strong>Microsoft Entra ID</strong>, per-service — not modelled here (Defra ID = organisation users only). Several checklist items below now have TA direction (the role split, multi-org acting, delegation, and which claims carry).
+    <strong>Update · Tech Arch proposal (July 2026, draft).</strong> <code>insights/TA-proposal.md</code> ("W&amp;CE Manage Account") splits this model across two systems, phased. <strong>Defra ID</strong> keeps the <strong>identity</strong> half — <code>PERSON</code>, <code>IDENTITY_CREDENTIAL</code>, identity proofing and Companies House validation. The <strong>authorisation</strong> half — <code>ORG_MEMBERSHIP</code>, <code>SERVICE_ACCESS</code> and the organisation store (incl. <strong>org↔org relationships</strong>, lifecycle &amp; audit) — moves to a central <strong>Manage Account</strong> service from <strong>Next (Next (phase 2))</strong> (Now (Now (phase 1)) keeps roles in Defra ID / CIDM). Version 2 of the proposal and its delivery plan (November 2026) keep that order: the Waste Organisations V2 API and store in Now (Now (phase 1), January 2027), the Waste People API and store in Next (Next (phase 2), February 2027), and the Authorisation Service with one W&amp;CE Defra ID connection in Next (Next (phase 5), June 2027), for ReEx first and RPD in Later (Later (phase 6)). The store is Aurora PostgreSQL. Roles go on the session token, grouped by service. Manage Account becomes the <strong>authorisation source of truth</strong> and <em>references</em> identifiers from Defra ID + Entra without re-proving them; services then read effective roles from it (<strong>API / extended JWT / hybrid — TBC</strong>), datastore Aurora PostgreSQL (TA proposal v2). <strong>Regulators</strong> authenticate via <strong>Microsoft Entra ID</strong>, per-service — not modelled here (Defra ID = organisation users only). Several checklist items below now have TA direction (the role split, multi-org acting, delegation, and which claims carry).
   </div>
 
   <!-- TO VALIDATE -->
