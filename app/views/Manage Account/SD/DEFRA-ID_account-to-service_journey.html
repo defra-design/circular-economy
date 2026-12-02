@@ -191,9 +191,18 @@ code { font-family:monospace; font-size:.9em; background:var(--surface); padding
 
 footer { border-top:10px solid var(--brand); background:var(--surface); padding:25px 0 15px; font-size:16px; color:var(--text); }
 
+/* Copy for Mural: a small secondary button in each lane label */
+.copy { display:block; margin-top:8px; font-family:var(--font); font-size:14px; line-height:1.2; padding:4px 8px 3px; border:2px solid var(--brand); border-radius:0; background:var(--white); color:var(--brand); cursor:pointer; box-shadow:0 2px 0 var(--link-hover); }
+.copy:hover { background:var(--surface); }
+.copy:focus { outline:3px solid transparent; background:var(--focus); color:var(--focus-text); border-color:var(--focus); box-shadow:0 2px 0 var(--focus-text); }
+.copy.done::after { content:" \2713"; }
+.copy-all { margin-top:15px; font-size:16px; padding:8px 12px 7px; }
+@media (min-width:40.0625em) { .copy-all { font-size:19px; } }
+.sr { position:absolute !important; width:1px; height:1px; margin:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
 @media print {
   html, body { background:#fff; }
-  .controls, .skip { display:none; }
+  .controls, .skip, .copy { display:none; }
   .canvas { overflow:visible; border:0; }
 }
 
@@ -266,7 +275,9 @@ tr.layer-pain .c { border-left-color:var(--green); }
       <div class="toggle" role="group" aria-labelledby="ph-label"><button type="button" id="ph-1" aria-pressed="false" onclick="setPhase(1)">Now <span class="hz-when">to Dec 2026</span></button><button type="button" id="ph-5" aria-pressed="false" onclick="setPhase(5)">Next <span class="hz-when">Jan to Jun 2027</span></button><button type="button" id="ph-8" aria-pressed="true" onclick="setPhase(8)">Later <span class="hz-when">from Jul 2027</span></button></div>
       <span class="controls-label" id="l-label">Layers</span>
       <div class="toggle" role="group" aria-labelledby="l-label"><button type="button" id="l-needs" aria-pressed="false" onclick="toggleLayer('needs')">User need</button><button type="button" id="l-screens" aria-pressed="false" onclick="toggleLayer('screens')">Screens</button><button type="button" id="l-pain" aria-pressed="false" onclick="toggleLayer('pain')">Pain &rarr; outcome</button><button type="button" id="l-backstage" aria-pressed="true" onclick="toggleLayer('backstage')">Backstage</button><button type="button" id="l-sup" aria-pressed="true" onclick="toggleLayer('sup')">Support</button></div>
+      <button type="button" class="copy copy-all" id="copyAll">Copy every lane for Mural</button>
       <p class="view-note" role="status" aria-live="polite" id="viewNote"></p>
+      <p class="sr" role="status" aria-live="polite" id="copyStatus"></p>
     </div>
   </div>
 </div>
@@ -295,6 +306,7 @@ tr.layer-pain .c { border-left-color:var(--green); }
       <summary><h2 class="acc-h" id="key-h">Key</h2><span class="acc-t" aria-hidden="true"></span></summary>
       <div class="acc-b">
     <div class="legend">
+      <span><strong>Copy</strong>, in each lane label, copies that lane as it is shown now. Paste into Mural and each note becomes a sticky note, in a column for its step under the step name. Steps that do not exist yet at the horizon chosen are left out. &ldquo;Copy every lane&rdquo; copies every lane shown, one under another, each with its name at the left. The Screens lane is images, so it cannot be copied</span>
       <span><span class="tag tag-moment">Moment 1&ndash;5</span> a moment that could break the journey, numbered as in the UCD insights</span>
       <span><span class="tag tag-ask">Ask once</span> where the ask-once rule is kept: shown to confirm, never re-asked</span>
       <span><span class="tag tag-open">Open</span> an open question, from the UCD insights unless another source is named</span>
@@ -387,6 +399,133 @@ function syncAll() {
   btn.textContent = open ? 'Hide all sections' : 'Show all sections'; btn.setAttribute('aria-expanded', String(open));
 }
 document.querySelectorAll('.acc-s').forEach(d => d.addEventListener('toggle', syncAll));
+// Copy for Mural. Pasted as real sticky notes, one per note, laid out like the page:
+// a column per step, the lanes stacked down the board. Read from the lanes as shown:
+// the horizon chosen decides which steps and notes are in, and the layers toggled
+// off are left out of "Copy every lane".
+const COPY_LANES = document.querySelectorAll('.bp tbody tr:not(.layer-screens)');
+const LANE_COLOUR = { user: 'rgba(168,213,242,1)', backstage: 'rgba(212,196,240,1)', sup: 'rgba(222,224,226,1)', 'layer-needs': 'rgba(252,242,140,1)', 'layer-pain': 'rgba(255,203,166,1)' };
+function laneColour(tr) { return LANE_COLOUR[tr.classList[tr.classList.length - 1]] || LANE_COLOUR['layer-needs']; }
+function chipText(chip) {
+  const c = chip.cloneNode(true);
+  c.querySelectorAll('.tag').forEach(t => { t.textContent = '[' + t.textContent.trim() + '] '; });
+  c.querySelectorAll('.who-n, .was, .now').forEach(t => { t.textContent = t.textContent.trim() + ': '; });
+  c.querySelectorAll('p').forEach(p => p.append(' '));
+  return c.textContent.replace(/\s+/g, ' ').replace(/\s+([.,;:])/g, '$1').trim();
+}
+function laneTitle(tr) { return tr.querySelector('th .lane-t').textContent.trim(); }
+function stepHeads() {
+  return [...document.querySelectorAll('.bp thead tr:last-child th[data-from]')].map(h => ({
+    num: h.querySelector('.ph-num').textContent.replace('Step ', ''), name: h.querySelector('.ph-name').textContent.trim(), off: h.classList.contains('ph-off')
+  }));
+}
+// One lane as { title, colour, cells: [{ step, notes: [text] }] }, skipping steps not yet in place
+function laneData(tr) {
+  const heads = stepHeads();
+  const cells = [];
+  tr.querySelectorAll('td').forEach((td, i) => {
+    if (td.classList.contains('ph-off')) return;
+    const notes = [...td.querySelectorAll('.c:not(.empty)')].filter(c => !c.hidden).map(chipText).filter(Boolean);
+    if (notes.length) cells.push({ step: heads[i], notes });
+  });
+  return { title: laneTitle(tr), colour: laneColour(tr), cells };
+}
+function plainLines(lanes) {
+  const out = [];
+  lanes.forEach(l => {
+    out.push(JOURNEY.title + ' · ' + HZ(phase) + ' · ' + l.title);
+    l.cells.forEach(c => c.notes.forEach(n => out.push(c.step.num + '. ' + c.step.name + ': ' + n)));
+    out.push('');
+  });
+  return out.slice(0, -1);
+}
+
+// Mural's own clipboard format (see the userflow-diagram skill): text/html holding
+// <murally hiddenContent="mly://<base64 widget JSON>">. A sticky note is a TextWidget
+// with textType 'realNote', a fill and plain text; a transparent one pastes as a text box.
+// Blank owner and board IDs paste fine. Only a paste into a real board proves it.
+const NOTE_W = 360, NOTE_GAP = 40, COL_W = NOTE_W + NOTE_GAP, LABEL_W = 320, NOTE_SIZE = 22;
+function muralWidget(now, n, x, y, w, h, colour, text, bold, size) {
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return {
+    height: h, id: 'w' + n + '-' + now, invisible: false, owner: '', rotation: 0, stackingOrder: 100 + n,
+    type: 'murally.widget.TextWidget', width: w, x: x, y: y,
+    properties: {
+      appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false, hideOwner: false, instruction: '',
+      lastContentEdited: now, lastContentEditedBy: '', lastUpdate: now, lastUpdateBy: '', lastUpdateWithAI: null,
+      lastUpdateWithAIBy: null, locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+      presentationIndex: -1, title: '', withAI: null,
+      fontFamily: 'proxima-nova', textAlign: 'left', fontSize: size,
+      backgroundColor: colour, textType: colour ? 'realNote' : 'stickyNote',
+      bold: false, italic: false, strike: false, underline: false,
+      // A sticky note (realNote) takes plain text: the HTML wrapper shows as visible tags.
+      // Only the heading text boxes use Mural's HTML.
+      text: colour ? text : '<html v="1"><div>' + (bold ? '<b><span>' + esc(text) + '</span></b>' : '<span>' + esc(text) + '</span>') + '</div></html>',
+      link: null, borderColor: null, borderThickness: 0, cornerRadius: 0, fixedWidth: true, padding: null, shadow: false
+    }
+  };
+}
+function noteHeight(text) { return Math.max(240, Math.ceil(text.length / 24) * 32 + 70); }
+function muralHtml(lanes) {
+  const now = Date.now(), widgets = [];
+  const add = (...a) => widgets.push(muralWidget(now, widgets.length, ...a));
+  // one column per step that has a note in any lane copied
+  const steps = [];
+  lanes.forEach(l => l.cells.forEach(c => { if (!steps.some(s => s.num === c.step.num)) steps.push(c.step); }));
+  steps.sort((a, b) => Number(a.num) - Number(b.num));
+  const colX = num => LABEL_W + NOTE_GAP + steps.findIndex(s => s.num === num) * COL_W;
+  add(0, 0, LABEL_W, 200, '', JOURNEY.title + ' · ' + HZ(phase), true, 28);
+  steps.forEach(s => add(colX(s.num), 0, NOTE_W, 200, '', s.num + '. ' + s.name, true, 28));
+  let y = 260;
+  lanes.forEach(l => {
+    add(0, y, LABEL_W, 120, '', l.title, true, 28);
+    let tallest = 0;
+    l.cells.forEach(c => {
+      let cy = y;
+      c.notes.forEach(n => { const h = noteHeight(n); add(colX(c.step.num), cy, NOTE_W, h, l.colour, n, false, NOTE_SIZE); cy += h + NOTE_GAP; });
+      tallest = Math.max(tallest, cy - y);
+    });
+    y += Math.max(tallest, 160) + NOTE_GAP * 2;
+  });
+  const payload = { canvasLink: '', isAleActivated: false, isTemplate: false, labels: [], muralId: '', tags: [], widgets: widgets, zone: 'eu' };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '');
+  return "<meta charset='utf-8'><murally hiddenContent=\"mly://" + b64 + "\"></murally>";
+}
+function writeClipboard(html, text) {
+  if (navigator.clipboard && window.isSecureContext && window.ClipboardItem) {
+    return navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' })
+    })]);
+  }
+  // No rich clipboard here: plain lines still paste into Mural, as one block of text
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); } catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+function copyLanes(btn, lanes, what) {
+  const status = document.getElementById('copyStatus');
+  const count = lanes.reduce((n, l) => n + l.cells.reduce((m, c) => m + c.notes.length, 0), 0);
+  writeClipboard(muralHtml(lanes), plainLines(lanes).join('\n')).then(() => {
+    btn.classList.add('done'); setTimeout(() => btn.classList.remove('done'), 2000);
+    status.textContent = 'Copied ' + what + ': ' + count + ' sticky notes. Paste into Mural.';
+  }, () => { status.textContent = 'Could not copy. Your browser blocked the clipboard.'; });
+}
+COPY_LANES.forEach(tr => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy';
+  btn.insertAdjacentHTML('beforeend', '<span class="sr"> the ' + laneTitle(tr) + ' lane for Mural</span>');
+  btn.addEventListener('click', () => copyLanes(btn, [laneData(tr)], 'the ' + laneTitle(tr) + ' lane'));
+  tr.querySelector('th').appendChild(btn);
+});
+document.getElementById('copyAll').addEventListener('click', e => {
+  const shown = [...COPY_LANES].filter(tr => getComputedStyle(tr).display !== 'none');
+  copyLanes(e.currentTarget, shown.map(laneData), 'every lane');
+});
 setPhase(8);
 </script>
 </body>
