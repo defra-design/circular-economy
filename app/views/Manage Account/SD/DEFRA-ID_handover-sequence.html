@@ -74,7 +74,7 @@ code { font-family:'DM Sans',monospace; background:#e0f2fe; color:#0c4a6e; paddi
 </div>
 
 <main>
-  <p class="intro">The companion to the <strong>account-to-service journey</strong>, seen as message exchanges over time between the four parties. The pattern is a standard <strong>OIDC redirect</strong>: the service trusts Defra ID for <em>who-you-are</em>, <em>which-organisation</em> and <em>what-role</em>, so it never re-collects identity data. The identity layer can be <strong>GOV.UK One Login</strong> (strategic) or <strong>Government Gateway</strong> (today) — Defra ID abstracts the choice.</p>
+  <p class="intro">The companion to the <strong>account-to-service journey</strong>, seen as message exchanges over time between the four parties. The pattern is a standard <strong>OIDC redirect</strong>: the service trusts Defra ID for <em>who-you-are</em>, <em>which-organisation</em> and <em>what-role</em>, so it never re-collects identity data. The identity layer is <strong>GOV.UK One Login</strong>, and Defra ID sits in front of it, so the service never deals with it directly.</p>
 
   <div class="key">
     <span class="key-label">Key</span>
@@ -91,7 +91,7 @@ sequenceDiagram
   autonumber
   actor U as Producer
   participant S as Packaging EPR
-  participant I as One Login or Gateway
+  participant I as GOV.UK One Login
   participant D as Defra ID
   U->>S: Click Start now on GOV.UK
   S->>I: Redirect to authenticate, return URL set
