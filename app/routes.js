@@ -59,3 +59,15 @@ require('./routes/manage-account-journey')(router)
 if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile.js'))) {
   require('./routes/organisation-profile')(router)
 }
+if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-1-0.js'))) {
+  require('./routes/organisation-profile-1-1-0')(router)
+}
+if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-2-0.js'))) {
+  require('./routes/organisation-profile-1-2-0')(router)
+}
+if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-3-0.js'))) {
+  require('./routes/organisation-profile-1-3-0')(router)
+}
+if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-4-0.js'))) {
+  require('./routes/organisation-profile-1-4-0')(router)
+}

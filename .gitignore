@@ -121,6 +121,14 @@ app/views/**
 # to publish this prototype.
 app/views/Manage Account/prototype/organisation-profile-1-0-0/
 app/routes/organisation-profile.js
+app/views/Manage Account/prototype/organisation-profile-1-1-0/
+app/routes/organisation-profile-1-1-0.js
+app/views/Manage Account/prototype/organisation-profile-1-2-0/
+app/routes/organisation-profile-1-2-0.js
+app/views/Manage Account/prototype/organisation-profile-1-3-0/
+app/routes/organisation-profile-1-3-0.js
+app/views/Manage Account/prototype/organisation-profile-1-4-0/
+app/routes/organisation-profile-1-4-0.js
 
 
 # --- Never published --------------------------------------------------------
