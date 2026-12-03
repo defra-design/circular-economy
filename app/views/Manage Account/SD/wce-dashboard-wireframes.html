@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The W&amp;CE dashboard: wireframe journeys</title>
+<style>
+/* Wireframe journeys for the W&CE dashboard concept.
+   Self-contained, as the other artefacts are, so the styles are copied rather than shared. */
+/* W&CE dashboard: a concept journey. Same pattern as the Regulator Tooling
+   concept journey (shared/SD/regulator-tooling-concept-journey.html), copied
+   so the page stays self-contained. The mock screens are always a light
+   GOV.UK-style page; the page around them follows the theme. */
+:root{
+  --ink:#0b0c0c; --bg:#fff; --panel:#f3f2f1; --line:#b1b4b6; --muted:#505a5f;
+  --blue:#1d70b8; --link:#1d70b8; --focus:#ffdd00;
+  --ma:#4c2c92; --ma-bg:#dbd5e9; --ma-ink:#3d2375;
+  --svc:#00625e; --svc-bg:#d2ebe9; --svc-ink:#00504d;
+  --id:#a3281a; --id-bg:#f4cdc6; --id-ink:#5e1309;
+  --pat:#b54d00;
+  --font:'GDS Transport',arial,helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#f3f2f1; --bg:#141414; --panel:#1f2022; --line:#5c6166; --muted:#b9bfc4;
+    --link:#8ab8e6; --ma:#b7a3e6; --ma-bg:#2e2547; --ma-ink:#d8ccf5;
+    --svc:#5fc9c0; --svc-bg:#163634; --svc-ink:#b5e7e2;
+    --id:#f0a093; --id-bg:#3d1d18; --id-ink:#f8d0c9; --pat:#f0a265;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#f3f2f1; --bg:#141414; --panel:#1f2022; --line:#5c6166; --muted:#b9bfc4;
+  --link:#8ab8e6; --ma:#b7a3e6; --ma-bg:#2e2547; --ma-ink:#d8ccf5;
+  --svc:#5fc9c0; --svc-bg:#163634; --svc-ink:#b5e7e2;
+  --id:#f0a093; --id-bg:#3d1d18; --id-ink:#f8d0c9; --pat:#f0a265;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:var(--font); background:var(--bg); color:var(--ink); font-size:17px; line-height:1.4; }
+a{ color:var(--link); }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:0; box-shadow:0 0 0 6px var(--ink); }
+.wrap{ max-width:1280px; margin:0 auto; padding:0 16px; }
+.top{ background:#0b0c0c; color:#fff; border-bottom:8px solid var(--blue); padding:12px 0; }
+.top .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+.top b{ font-size:20px; }
+.top a{ color:#fff; font-size:15px; }
+.banner{ border-bottom:1px solid var(--line); padding:10px 0; font-size:15px; color:var(--muted); }
+.tag{ display:inline-block; font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; margin-right:6px; background:var(--panel); color:var(--ink); border:1px solid var(--line); }
+h1{ font-size:34px; line-height:1.15; margin:24px 0 8px; }
+.lede{ font-size:19px; max-width:52em; margin-bottom:18px; }
+.toggle button, .btn{ font:inherit; font-size:15px; border:2px solid var(--ink); background:var(--bg); color:var(--ink); padding:6px 12px; cursor:pointer; margin:0 -2px 0 0; }
+.btn:disabled{ opacity:.45; cursor:default; }
+.flowfig{ margin:6px 0 24px; }
+.flow-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); background:var(--panel); padding:12px 8px 4px; }
+.flow-scroll svg{ display:block; width:100%; min-width:2000px; height:auto; font-family:var(--font); }
+.flow-actions{ margin:10px 0 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.flow-actions .btn{ margin:0; }
+.flow-status{ font-size:15px; color:var(--muted); }
+.flowfig h2{ font-size:22px; margin:28px 0 8px; }
+.flowfig figcaption{ font-size:15px; color:var(--muted); margin-top:8px; max-width:60em; }
+.flowfig .ttl{ font-size:16px; font-weight:700; fill:var(--ink); }
+.flowfig .dsc{ font-size:13px; fill:var(--muted); }
+.flowfig .arw{ font-size:13px; fill:var(--ink); }
+.flowfig .backlbl{ fill:var(--ma); font-weight:700; }
+.flowfig .own{ font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.flowfig .own.ma{ fill:var(--ma); } .flowfig .own.svc{ fill:var(--svc); } .flowfig .own.id{ fill:var(--id); }
+.flowfig .fwd{ stroke:var(--ink); stroke-width:2; }
+.flowfig .opt{ stroke:var(--ink); stroke-width:2; stroke-dasharray:2 5; stroke-linecap:round; }
+.flowfig .arc{ fill:none; }
+.flowfig .optbox{ fill:none; stroke:var(--muted); stroke-width:1.6; stroke-dasharray:2 4; }
+.flowfig .back{ fill:none; stroke:var(--ma); stroke-width:2; stroke-dasharray:6 5; }
+.flowfig .ah-f{ fill:var(--ink); } .flowfig .ah-b{ fill:var(--ma); }
+.flowfig .ring{ fill:none; stroke:#d4351c; stroke-width:1.6; }
+footer{ border-top:1px solid var(--line); padding:16px 0 30px; font-size:14px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><b>Defra | Waste &amp; Circular Economy</b><a href="../index.html">Back to Manage Account</a></div></header>
+<div class="banner"><div class="wrap"><span class="tag">Concept</span> Wireframes to explore with the team. Not a prototype, and not agreed. All organisations and people are fictional.</div></div>
+
+<main class="wrap">
+  <span class="tag" style="margin-top:20px">Manage Account</span>
+  <h1>The W&amp;CE dashboard: wireframe journeys</h1>
+  <p class="lede">Three routes through the dashboard concept, drawn screen by screen: arriving for a service, adding a service, and changing organisation details from inside a service. Each can be copied into Mural as separate screens, labels and arrows.</p>
+
+    <figure class="flowfig" aria-labelledby="arr-cap" data-file="wce-arrive-for-a-service.png">
+      <h2>1. Arrive for a service</h2>
+      <div class="flow-scroll" tabindex="0" role="region" aria-labelledby="arr-cap">
+<svg viewBox="0 -20 2180 424" style="min-width:1744px" role="img" aria-labelledby="arr-t arr-d" xmlns="http://www.w3.org/2000/svg">
+<title id="arr-t">Arrive for a service: the journey as wireframes</title>
+<desc id="arr-d">Seven screens. The GOV.UK start page leads to sign in. For consultants only, sign in leads to a Choose an organisation screen, then the service home; everyone else goes straight to the service home. A section link leads to a page in the service, whose first breadcrumb leads back to the Waste and circular economy account. The People tile leads to the People page.</desc>
+<defs>
+<marker id="arr-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-f"/></marker>
+<marker id="arr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-b"/></marker>
+</defs>
+<rect x="10" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="10" y="44" width="240" height="16" fill="#1d70b8"/>
+<rect x="22" y="49" width="34" height="6" fill="#fff"/>
+<rect x="24" y="68" width="110" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="80" width="150" height="9" fill="#0b0c0c"/>
+<rect x="24" y="96" width="196" height="3.5" fill="#505a5f"/>
+<rect x="24" y="104" width="168" height="3.5" fill="#505a5f"/>
+<rect x="24" y="120" width="206" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="128" width="140" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="142" width="70" height="17" fill="#00703c"/>
+<rect x="32" y="149" width="40" height="3.5" fill="#fff"/>
+<rect x="24" y="172" width="190" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="180" width="150" height="3.5" fill="#b1b4b6"/>
+<rect x="330" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="330" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="330" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="330" y1="71" x2="570" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="342" y="61.5" width="64" height="4.5" fill="#0b0c0c"/>
+<rect x="518" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="540" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="344" y="86" width="60" height="10" fill="#0b0c0c"/>
+<rect x="344" y="106" width="118" height="18" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="344" y="130" width="118" height="18" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="344" y="158" width="52" height="17" fill="#00703c"/>
+<rect x="344" y="190" width="44" height="3" fill="#1d70b8"/>
+<rect x="344" y="198" width="84" height="3" fill="#0b0c0c"/>
+<rect x="344" y="206" width="44" height="3" fill="#0b0c0c"/>
+<g transform="translate(-320 0)">
+<rect x="970" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="970" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="970" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="970" y1="71" x2="1210" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="982" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="1158" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1180" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="984" y="84" width="150" height="8" fill="#0b0c0c"/>
+<rect x="984" y="100" width="64" height="3.5" fill="#505a5f"/>
+<rect x="984" y="112" width="212" height="18" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="990" y="119" width="60" height="3.5" fill="#b1b4b6"/>
+<rect x="1156" y="112" width="40" height="18" fill="#1d70b8"/>
+<rect x="984" y="146" width="84" height="4.5" fill="#1d70b8"/>
+<rect x="1148" y="144" width="48" height="8" rx="1" fill="#ffdd00"/>
+<line x1="984" y1="160" x2="1196" y2="160" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="170" width="76" height="4.5" fill="#505a5f"/>
+<rect x="1148" y="168" width="48" height="8" rx="1" fill="#ffdd00"/>
+<line x1="984" y1="184" x2="1196" y2="184" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="194" width="70" height="4.5" fill="#505a5f"/>
+<rect x="1148" y="192" width="48" height="8" rx="1" fill="#b1b4b6"/>
+<line x1="984" y1="208" x2="1196" y2="208" stroke="#b1b4b6" stroke-width="1"/>
+<rect class="optbox" x="965" y="39" width="250" height="190" rx="3"/>
+</g>
+<rect class="optbox" x="645" y="39" width="250" height="190" rx="3"/>
+<g transform="translate(320 0)">
+<rect x="650" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="650" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="650" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="650" y1="71" x2="890" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="662" y="61.5" width="52" height="4.5" fill="#0b0c0c"/>
+<rect x="838" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="860" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="662" y="79" width="48" height="3.5" fill="#1d70b8"/>
+<rect class="ring" x="659" y="75.5" width="54" height="10.5" rx="2"/>
+<rect x="718" y="79" width="40" height="3.5" fill="#b1b4b6"/>
+<rect x="664" y="92" width="112" height="8" fill="#0b0c0c"/>
+<rect x="664" y="112" width="84" height="4.5" fill="#1d70b8"/>
+<rect x="664" y="121" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="664" y="139" width="104" height="4.5" fill="#1d70b8"/>
+<rect x="664" y="148" width="112" height="3.5" fill="#b1b4b6"/>
+<rect x="664" y="166" width="70" height="4.5" fill="#1d70b8"/>
+<rect x="664" y="175" width="140" height="3.5" fill="#b1b4b6"/>
+<rect x="664" y="193" width="94" height="4.5" fill="#1d70b8"/>
+<rect x="664" y="202" width="120" height="3.5" fill="#b1b4b6"/>
+</g>
+<g transform="translate(320 0)">
+<rect x="970" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="970" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="970" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="970" y1="71" x2="1210" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="982" y="61.5" width="52" height="4.5" fill="#0b0c0c"/>
+<rect x="1158" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1180" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="982" y="79" width="48" height="3.5" fill="#1d70b8"/>
+<rect class="ring" x="979" y="75.5" width="54" height="10.5" rx="2"/>
+<rect x="1038" y="79" width="40" height="3.5" fill="#1d70b8"/>
+<rect x="1086" y="79" width="46" height="3.5" fill="#b1b4b6"/>
+<rect x="984" y="92" width="124" height="8" fill="#0b0c0c"/>
+<line x1="984" y1="112" x2="1196" y2="112" stroke="#b1b4b6" stroke-width="1.5"/>
+<rect x="984" y="122" width="62" height="4.5" fill="#1d70b8"/>
+<rect x="1060" y="122" width="36" height="3.5" fill="#b1b4b6"/>
+<rect x="1108" y="122" width="30" height="3.5" fill="#b1b4b6"/>
+<rect x="1154" y="120.5" width="40" height="7" rx="3.5" fill="#1d70b8"/>
+<line x1="984" y1="134" x2="1196" y2="134" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="144" width="62" height="4.5" fill="#1d70b8"/>
+<rect x="1060" y="144" width="36" height="3.5" fill="#b1b4b6"/>
+<rect x="1108" y="144" width="30" height="3.5" fill="#b1b4b6"/>
+<rect x="1154" y="142.5" width="40" height="7" rx="3.5" fill="#1d70b8"/>
+<line x1="984" y1="156" x2="1196" y2="156" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="166" width="62" height="4.5" fill="#1d70b8"/>
+<rect x="1060" y="166" width="36" height="3.5" fill="#b1b4b6"/>
+<rect x="1108" y="166" width="30" height="3.5" fill="#b1b4b6"/>
+<rect x="1154" y="164.5" width="40" height="7" rx="3.5" fill="#1d70b8"/>
+<line x1="984" y1="178" x2="1196" y2="178" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="188" width="62" height="4.5" fill="#1d70b8"/>
+<rect x="1060" y="188" width="36" height="3.5" fill="#b1b4b6"/>
+<rect x="1108" y="188" width="30" height="3.5" fill="#b1b4b6"/>
+<rect x="1154" y="186.5" width="40" height="7" rx="3.5" fill="#1d70b8"/>
+<line x1="984" y1="200" x2="1196" y2="200" stroke="#b1b4b6" stroke-width="1"/>
+</g>
+<g transform="translate(1280 0)">
+<rect x="330" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="330" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="330" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="330" y1="71" x2="570" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="342" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="518" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="540" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="330" y="72" width="240" height="44" fill="#d2e7dd"/>
+<rect x="344" y="82" width="104" height="8" fill="#0b0c0c"/>
+<rect x="344" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="386" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="428" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="344" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="344" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="351" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="351" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="418" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="418" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="425" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="425" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="492" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="492" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="499" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="499" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="344" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="344" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="351" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="351" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="418" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="418" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="425" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="425" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="492" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="492" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="499" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="499" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+</g>
+<g transform="translate(1920 0)">
+<rect x="10" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="10" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="10" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="10" y1="71" x2="250" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="22" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="198" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="220" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="22" y="79" width="48" height="3.5" fill="#1d70b8"/>
+<rect class="ring" x="19" y="75.5" width="54" height="10.5" rx="2"/>
+<rect x="78" y="79" width="30" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="92" width="70" height="8" fill="#0b0c0c"/>
+<rect x="24" y="114" width="42" height="4.5" fill="#0b0c0c"/>
+<rect x="86" y="114" width="80" height="3.5" fill="#b1b4b6"/>
+<line x1="24" y1="125" x2="236" y2="125" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="24" y="134" width="42" height="4.5" fill="#0b0c0c"/>
+<rect x="86" y="134" width="60" height="3.5" fill="#b1b4b6"/>
+<line x1="24" y1="145" x2="236" y2="145" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="24" y="154" width="42" height="4.5" fill="#0b0c0c"/>
+<rect x="86" y="154" width="104" height="3.5" fill="#b1b4b6"/>
+<line x1="24" y1="165" x2="236" y2="165" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="24" y="174" width="42" height="4.5" fill="#0b0c0c"/>
+<rect x="86" y="174" width="50" height="3.5" fill="#b1b4b6"/>
+<line x1="24" y1="185" x2="236" y2="185" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="24" y="196" width="46" height="14" fill="#00703c"/>
+<rect x="76" y="196" width="46" height="14" fill="#b1b4b6"/>
+</g>
+<line class="fwd" x1="256" y1="150" x2="324" y2="150" marker-end="url(#arr-f)"/>
+<text class="arw" x="290" y="144" text-anchor="middle">Start now</text>
+<line class="opt" x1="576" y1="134" x2="644" y2="134" marker-end="url(#arr-f)"/>
+<text class="arw" x="610" y="113" text-anchor="middle">Consultants</text>
+<text class="arw" x="610" y="128" text-anchor="middle">only</text>
+<line class="opt" x1="896" y1="134" x2="964" y2="134" marker-end="url(#arr-f)"/>
+<text class="arw" x="930" y="113" text-anchor="middle">Organisation</text>
+<text class="arw" x="930" y="128" text-anchor="middle">chosen</text>
+<path class="fwd arc" d="M520 42 C 520 -4, 1020 -4, 1020 42" marker-end="url(#arr-f)"/>
+<text class="arw" x="770" y="-6" text-anchor="middle">Everyone else</text>
+<line class="fwd" x1="1216" y1="134" x2="1284" y2="134" marker-end="url(#arr-f)"/>
+<text class="arw" x="1250" y="128" text-anchor="middle">Section link</text>
+<line class="back" x1="1536" y1="134" x2="1604" y2="134" marker-end="url(#arr-b)"/>
+<text class="arw backlbl" x="1570" y="113" text-anchor="middle">Breadcrumb</text>
+<text class="arw backlbl" x="1570" y="128" text-anchor="middle">back</text>
+<line class="fwd" x1="1856" y1="112" x2="1924" y2="112" marker-end="url(#arr-f)"/>
+<text class="arw" x="1890" y="106" text-anchor="middle">People tile</text>
+<text class="own svc" x="130" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="130" y="248" text-anchor="middle">GOV.UK start page</text>
+<text class="dsc" x="130" y="268" text-anchor="middle">The way in stays the service’s own</text>
+<text class="dsc" x="130" y="286" text-anchor="middle">start page. People search for the</text>
+<text class="dsc" x="130" y="304" text-anchor="middle">thing they have to do</text>
+<text class="own id" x="450" y="34" text-anchor="middle">Defra ID</text>
+<text class="ttl" x="450" y="248" text-anchor="middle">Sign in once</text>
+<text class="dsc" x="450" y="268" text-anchor="middle">One sign-in for every waste service.</text>
+<text class="dsc" x="450" y="286" text-anchor="middle">It returns people to the service they</text>
+<text class="dsc" x="450" y="304" text-anchor="middle">started from, not to the dashboard</text>
+<text class="own ma" x="770" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="770" y="248" text-anchor="middle">Choose an organisation (optional)</text>
+<text class="dsc" x="770" y="268" text-anchor="middle">Consultants only: search, then pick</text>
+<text class="dsc" x="770" y="286" text-anchor="middle">the organisation to act for. Everyone</text>
+<text class="dsc" x="770" y="304" text-anchor="middle">else goes straight on</text>
+<text class="own svc" x="1090" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="1090" y="248" text-anchor="middle">EPR for packaging</text>
+<text class="dsc" x="1090" y="268" text-anchor="middle">The service home: its sections as</text>
+<text class="dsc" x="1090" y="286" text-anchor="middle">links. Breadcrumb: Waste and</text>
+<text class="dsc" x="1090" y="304" text-anchor="middle">circular economy › EPR for packaging</text>
+<text class="own svc" x="1410" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="1410" y="248" text-anchor="middle">Report packaging data</text>
+<text class="dsc" x="1410" y="268" text-anchor="middle">A page in the service. Breadcrumb:</text>
+<text class="dsc" x="1410" y="286" text-anchor="middle">Waste and circular economy › EPR</text>
+<text class="dsc" x="1410" y="304" text-anchor="middle">for packaging › Report packaging data</text>
+<text class="own ma" x="1730" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="1730" y="248" text-anchor="middle">Waste and circular economy</text>
+<text class="dsc" x="1730" y="268" text-anchor="middle">The account: a tile for each service,</text>
+<text class="dsc" x="1730" y="286" text-anchor="middle">then organisation details, people</text>
+<text class="dsc" x="1730" y="304" text-anchor="middle">and compliance scheme</text>
+<text class="own ma" x="2050" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="2050" y="248" text-anchor="middle">People</text>
+<text class="dsc" x="2050" y="268" text-anchor="middle">One list for the organisation, with the</text>
+<text class="dsc" x="2050" y="286" text-anchor="middle">services each person works on. Breadcrumb:</text>
+<text class="dsc" x="2050" y="304" text-anchor="middle">Waste and circular economy › People</text>
+<text class="arw backlbl" x="1090" y="396" text-anchor="middle">Dashed arrow: back to the account by the first breadcrumb, “Waste and circular economy”, ringed on the screen</text>
+</svg>
+      </div>
+      <figcaption id="arr-cap">Someone starts from a service&rsquo;s GOV.UK page, signs in once, reaches the service, then uses the breadcrumb to reach the account and its People page. The dotted screen and arrows are for consultants only. The diagram scrolls sideways.</figcaption>
+      <p class="flow-actions"><button type="button" class="btn" data-act="copy">Copy to Mural</button> <button type="button" class="btn" data-act="pic">Copy to Mural as one picture</button> <button type="button" class="btn" data-act="save">Download as PNG</button> <span class="flow-status" role="status" aria-live="polite"></span></p>
+    </figure>
+
+    <figure class="flowfig" aria-labelledby="add-cap" data-file="wce-add-a-service.png">
+      <h2>2. Add a service</h2>
+      <div class="flow-scroll" tabindex="0" role="region" aria-labelledby="add-cap">
+<svg viewBox="0 -20 1220 424" style="min-width:976px" role="img" aria-labelledby="add-t add-d" xmlns="http://www.w3.org/2000/svg">
+<title id="add-t">Add a service: the journey as wireframes</title>
+<desc id="add-d">Four screens. Sign in leads to the Waste and circular economy account. The Add a service tile leads to the Add a service page, whose Add link hands over to the new service, which checks the details already held. On that screen the first breadcrumb leads back to the account.</desc>
+<defs>
+<marker id="add-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-f"/></marker>
+<marker id="add-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-b"/></marker>
+</defs>
+<rect x="10" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="10" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="10" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="10" y1="71" x2="250" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="22" y="61.5" width="64" height="4.5" fill="#0b0c0c"/>
+<rect x="198" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="220" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="24" y="86" width="60" height="10" fill="#0b0c0c"/>
+<rect x="24" y="106" width="118" height="18" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="24" y="130" width="118" height="18" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="24" y="158" width="52" height="17" fill="#00703c"/>
+<rect x="24" y="190" width="44" height="3" fill="#1d70b8"/>
+<rect x="24" y="198" width="84" height="3" fill="#0b0c0c"/>
+<rect x="24" y="206" width="44" height="3" fill="#0b0c0c"/>
+<g transform="translate(0 0)">
+<rect x="330" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="330" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="330" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="330" y1="71" x2="570" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="342" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="518" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="540" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="330" y="72" width="240" height="44" fill="#d2e7dd"/>
+<rect x="344" y="82" width="104" height="8" fill="#0b0c0c"/>
+<rect x="344" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="386" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="428" y="99" width="32" height="3.5" fill="#505a5f"/>
+<rect x="344" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="344" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="351" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="351" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="418" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="418" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="425" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="425" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="492" y="124" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="492" y="124" width="64" height="3" fill="#1d70b8"/>
+<rect x="499" y="135" width="30" height="4" fill="#1d70b8"/>
+<rect x="499" y="145" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="344" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="344" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="351" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="351" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="418" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="418" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="425" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="425" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+<rect x="492" y="172" width="64" height="40" fill="#fff" stroke="#b1b4b6"/>
+<rect x="492" y="172" width="64" height="3" fill="#4c2c92"/>
+<rect x="499" y="183" width="30" height="4" fill="#1d70b8"/>
+<rect x="499" y="193" width="44" height="3.5" fill="#b1b4b6"/>
+</g>
+<g transform="translate(-320 0)">
+<rect x="970" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="970" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="970" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="970" y1="71" x2="1210" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="982" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="1158" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1180" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="982" y="79" width="48" height="3.5" fill="#1d70b8"/>
+<rect class="ring" x="979" y="75.5" width="54" height="10.5" rx="2"/>
+<rect x="1038" y="79" width="40" height="3.5" fill="#b1b4b6"/>
+<rect x="984" y="92" width="100" height="8" fill="#0b0c0c"/>
+<rect x="984" y="106" width="212" height="50" fill="#fff" stroke="#b1b4b6"/>
+<rect x="984" y="106" width="212" height="3" fill="#4c2c92"/>
+<rect x="992" y="115" width="70" height="4.5" fill="#0b0c0c"/>
+<rect x="992" y="128" width="84" height="3.5" fill="#505a5f"/>
+<rect x="1166" y="128" width="22" height="3.5" fill="#1d70b8"/>
+<rect x="992" y="143" width="84" height="3.5" fill="#505a5f"/>
+<rect x="1166" y="143" width="22" height="3.5" fill="#1d70b8"/>
+<line x1="992" y1="137" x2="1188" y2="137" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="984" y="162" width="212" height="50" fill="#fff" stroke="#b1b4b6"/>
+<rect x="984" y="162" width="212" height="3" fill="#4c2c92"/>
+<rect x="992" y="171" width="70" height="4.5" fill="#0b0c0c"/>
+<rect x="992" y="184" width="84" height="3.5" fill="#505a5f"/>
+<rect x="1166" y="184" width="22" height="3.5" fill="#1d70b8"/>
+<rect x="992" y="199" width="84" height="3.5" fill="#505a5f"/>
+<rect x="1166" y="199" width="22" height="3.5" fill="#1d70b8"/>
+<line x1="992" y1="193" x2="1188" y2="193" stroke="#b1b4b6" stroke-width="1"/>
+</g>
+<g transform="translate(-320 0)">
+<rect x="1290" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="1290" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="1290" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="1290" y1="71" x2="1530" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="1302" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="1478" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1500" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="1302" y="79" width="48" height="3.5" fill="#1d70b8"/>
+<rect class="ring" x="1299" y="75.5" width="54" height="10.5" rx="2"/>
+<rect x="1358" y="79" width="40" height="3.5" fill="#1d70b8"/>
+<rect x="1408" y="79" width="40" height="3.5" fill="#b1b4b6"/>
+<rect x="1304" y="92" width="140" height="8" fill="#0b0c0c"/>
+<rect x="1304" y="106" width="196" height="3.5" fill="#505a5f"/>
+<rect x="1304" y="113" width="150" height="3.5" fill="#505a5f"/>
+<rect x="1304" y="124" width="212" height="68" fill="#fff" stroke="#b1b4b6"/>
+<rect x="1304" y="124" width="212" height="3" fill="#4c2c92"/>
+<rect x="1312" y="134" width="40" height="4.5" fill="#0b0c0c"/>
+<rect x="1366" y="134" width="100" height="3.5" fill="#b1b4b6"/>
+<rect x="1312" y="146" width="40" height="4.5" fill="#0b0c0c"/>
+<rect x="1366" y="146" width="100" height="3.5" fill="#b1b4b6"/>
+<rect x="1312" y="158" width="40" height="4.5" fill="#0b0c0c"/>
+<rect x="1366" y="158" width="100" height="3.5" fill="#b1b4b6"/>
+<rect x="1312" y="170" width="40" height="4.5" fill="#0b0c0c"/>
+<rect x="1366" y="170" width="100" height="3.5" fill="#b1b4b6"/>
+<rect x="1312" y="182" width="110" height="3.5" fill="#1d70b8"/>
+<rect x="1304" y="200" width="76" height="14" fill="#00703c"/>
+</g>
+<line class="fwd" x1="256" y1="166" x2="324" y2="166" marker-end="url(#add-f)"/>
+<text class="arw" x="290" y="156" text-anchor="middle">Continue</text>
+<line class="fwd" x1="576" y1="134" x2="644" y2="134" marker-end="url(#add-f)"/>
+<text class="arw" x="610" y="106" text-anchor="middle">Add a service</text>
+<text class="arw" x="610" y="121" text-anchor="middle">tile</text>
+<line class="fwd" x1="896" y1="134" x2="964" y2="134" marker-end="url(#add-f)"/>
+<text class="arw" x="930" y="124" text-anchor="middle">Add link</text>
+<path class="back" d="M1120 316 C 1120 344, 420 344, 420 316" marker-end="url(#add-b)"/>
+<text class="own id" x="130" y="34" text-anchor="middle">Defra ID</text>
+<text class="ttl" x="130" y="248" text-anchor="middle">Sign in once</text>
+<text class="dsc" x="130" y="268" text-anchor="middle">One sign-in for every waste service.</text>
+<text class="dsc" x="130" y="286" text-anchor="middle">It returns people to the service they</text>
+<text class="dsc" x="130" y="304" text-anchor="middle">started from, not to the dashboard</text>
+<text class="own ma" x="450" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="450" y="248" text-anchor="middle">Waste and circular economy</text>
+<text class="dsc" x="450" y="268" text-anchor="middle">The account: a tile for each service,</text>
+<text class="dsc" x="450" y="286" text-anchor="middle">then organisation details, people</text>
+<text class="dsc" x="450" y="304" text-anchor="middle">and compliance scheme</text>
+<text class="own ma" x="770" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="770" y="248" text-anchor="middle">Add a service</text>
+<text class="dsc" x="770" y="268" text-anchor="middle">Every service, with an Add link beside</text>
+<text class="dsc" x="770" y="286" text-anchor="middle">the ones not yet held. Breadcrumb:</text>
+<text class="dsc" x="770" y="304" text-anchor="middle">Waste and circular economy &#8250; Add a service</text>
+<text class="own svc" x="1090" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="1090" y="248" text-anchor="middle">Check the details we already hold</text>
+<text class="dsc" x="1090" y="268" text-anchor="middle">Handover into the new service, which</text>
+<text class="dsc" x="1090" y="286" text-anchor="middle">reads the organisation record, so it only</text>
+<text class="dsc" x="1090" y="304" text-anchor="middle">asks what nothing else holds</text>
+<text class="arw backlbl" x="610" y="396" text-anchor="middle">Dashed arrow: back to the account by the first breadcrumb, &#8220;Waste and circular economy&#8221;, ringed on the screen</text>
+</svg>
+      </div>
+      <figcaption id="add-cap">Someone who already has an account adds another waste service from the account page. The new service reads what the account already holds, so it asks only what is new.</figcaption>
+      <p class="flow-actions"><button type="button" class="btn" data-act="copy">Copy to Mural</button> <button type="button" class="btn" data-act="pic">Copy to Mural as one picture</button> <button type="button" class="btn" data-act="save">Download as PNG</button> <span class="flow-status" role="status" aria-live="polite"></span></p>
+    </figure>
+
+    <figure class="flowfig" aria-labelledby="rpd-cap" data-file="wce-change-organisation-details-from-rpd.png">
+      <h2>3. Change organisation details from a service</h2>
+      <div class="flow-scroll" tabindex="0" role="region" aria-labelledby="rpd-cap">
+<svg viewBox="0 -20 1540 424" style="min-width:1232px" role="img" aria-labelledby="rpd-t rpd-d" xmlns="http://www.w3.org/2000/svg">
+<title id="rpd-t">Change organisation details from the RPD service: the journey as wireframes</title>
+<desc id="rpd-d">Five screens. In the Report packaging data (RPD) service home, a link leads straight to the Organisation details page in the Manage Account area, not through the dashboard. A Change link leads to a page to change one detail. Saving leads to a confirmation, whose link leads back to the service home, which shows a banner that the details were updated.</desc>
+<defs>
+<marker id="rpd-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-f"/></marker>
+<marker id="rpd-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah-b"/></marker>
+</defs>
+<rect x="10" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="10" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="10" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="10" y1="71" x2="250" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="22" y="61.5" width="52" height="4.5" fill="#0b0c0c"/>
+<rect x="198" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="220" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="24" y="86" width="112" height="8" fill="#0b0c0c"/>
+<rect x="24" y="104" width="84" height="4.5" fill="#1d70b8"/>
+<rect x="24" y="113" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="126" width="76" height="4.5" fill="#1d70b8"/>
+<rect x="24" y="135" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="148" width="68" height="4.5" fill="#1d70b8"/>
+<rect x="24" y="157" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="24" y="176" width="118" height="4.5" fill="#1d70b8"/>
+<rect x="24" y="185" width="150" height="3.5" fill="#b1b4b6"/>
+<rect class="ring" x="20" y="172" width="126" height="13" rx="2"/>
+<rect x="330" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="330" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="330" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="330" y1="71" x2="570" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="342" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="518" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="540" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="342" y="79" width="40" height="3.5" fill="#1d70b8"/>
+<rect x="344" y="92" width="118" height="8" fill="#0b0c0c"/>
+<line x1="344" y1="112" x2="556" y2="112" stroke="#b1b4b6" stroke-width="1.5"/>
+<rect x="344" y="122" width="44" height="4.5" fill="#0b0c0c"/>
+<rect x="402" y="122" width="92" height="3.5" fill="#b1b4b6"/>
+<rect x="522" y="122" width="24" height="3.5" fill="#1d70b8"/>
+<line x1="344" y1="134" x2="556" y2="134" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="344" y="144" width="44" height="4.5" fill="#0b0c0c"/>
+<rect x="402" y="144" width="92" height="3.5" fill="#b1b4b6"/>
+<rect x="522" y="144" width="24" height="3.5" fill="#1d70b8"/>
+<line x1="344" y1="156" x2="556" y2="156" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="344" y="166" width="44" height="4.5" fill="#0b0c0c"/>
+<rect x="402" y="166" width="92" height="3.5" fill="#b1b4b6"/>
+<rect x="522" y="166" width="24" height="3.5" fill="#1d70b8"/>
+<line x1="344" y1="178" x2="556" y2="178" stroke="#b1b4b6" stroke-width="1"/>
+<rect x="344" y="188" width="44" height="4.5" fill="#0b0c0c"/>
+<rect x="402" y="188" width="92" height="3.5" fill="#b1b4b6"/>
+<rect x="522" y="188" width="24" height="3.5" fill="#1d70b8"/>
+<line x1="344" y1="200" x2="556" y2="200" stroke="#b1b4b6" stroke-width="1"/>
+<rect class="ring" x="518" y="139" width="32" height="12" rx="2"/>
+<rect x="650" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="650" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="650" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="650" y1="71" x2="890" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="662" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="838" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="860" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="662" y="79" width="40" height="3.5" fill="#1d70b8"/>
+<rect x="664" y="92" width="140" height="8" fill="#0b0c0c"/>
+<rect x="664" y="108" width="118" height="3.5" fill="#505a5f"/>
+<circle cx="672" cy="128" r="7" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="688" y="125.5" width="92" height="4.5" fill="#0b0c0c"/>
+<circle cx="672" cy="148" r="7" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="688" y="145.5" width="70" height="4.5" fill="#0b0c0c"/>
+<circle cx="672" cy="168" r="7" fill="#fff" stroke="#0b0c0c" stroke-width="1.5"/>
+<rect x="688" y="165.5" width="104" height="4.5" fill="#0b0c0c"/>
+<circle cx="672" cy="148" r="3.5" fill="#0b0c0c"/>
+<rect x="664" y="186" width="52" height="17" fill="#00703c"/>
+<rect class="ring" x="660" y="182" width="60" height="25" rx="2"/>
+<rect x="970" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="970" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="970" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="970" y1="71" x2="1210" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="982" y="61.5" width="74" height="4.5" fill="#0b0c0c"/>
+<rect x="1158" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1180" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="984" y="86" width="212" height="58" fill="#00703c"/>
+<rect x="1004" y="100" width="172" height="9" fill="#fff"/>
+<rect x="1032" y="120" width="116" height="4" fill="#fff"/>
+<rect x="984" y="158" width="196" height="3.5" fill="#505a5f"/>
+<rect x="984" y="166" width="150" height="3.5" fill="#505a5f"/>
+<rect x="984" y="184" width="130" height="4.5" fill="#1d70b8"/>
+<rect class="ring" x="980" y="180" width="138" height="13" rx="2"/>
+<rect x="1290" y="44" width="240" height="180" fill="#fff" stroke="#b1b4b6"/>
+<rect x="1290" y="44" width="240" height="12" fill="#1d70b8"/>
+<rect x="1290" y="56" width="240" height="15" fill="#f4f8fb"/>
+<line x1="1290" y1="71" x2="1530" y2="71" stroke="#8eb8dc" stroke-width="1"/>
+<rect x="1302" y="61.5" width="52" height="4.5" fill="#0b0c0c"/>
+<rect x="1478" y="62" width="16" height="3.5" fill="#505a5f"/>
+<rect x="1500" y="62" width="18" height="3.5" fill="#1d70b8"/>
+<rect x="1304" y="78" width="212" height="20" fill="#cce2d8" stroke="#00703c" stroke-width="1.5"/>
+<rect x="1312" y="86" width="120" height="3.5" fill="#0b0c0c"/>
+<rect x="1304" y="114" width="112" height="8" fill="#0b0c0c"/>
+<rect x="1304" y="132" width="84" height="4.5" fill="#1d70b8"/>
+<rect x="1304" y="141" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="1304" y="150" width="76" height="4.5" fill="#1d70b8"/>
+<rect x="1304" y="159" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="1304" y="168" width="68" height="4.5" fill="#1d70b8"/>
+<rect x="1304" y="177" width="130" height="3.5" fill="#b1b4b6"/>
+<rect x="1304" y="190" width="118" height="4.5" fill="#1d70b8"/>
+<rect x="1304" y="199" width="150" height="3.5" fill="#b1b4b6"/>
+<line class="fwd" x1="256" y1="134" x2="324" y2="134" marker-end="url(#rpd-f)"/>
+<text class="arw" x="290" y="113" text-anchor="middle">Organisation</text>
+<text class="arw" x="290" y="128" text-anchor="middle">details link</text>
+<line class="fwd" x1="576" y1="134" x2="644" y2="134" marker-end="url(#rpd-f)"/>
+<text class="arw" x="610" y="128" text-anchor="middle">Change link</text>
+<line class="fwd" x1="896" y1="134" x2="964" y2="134" marker-end="url(#rpd-f)"/>
+<text class="arw" x="930" y="128" text-anchor="middle">Save</text>
+<line class="back" x1="1216" y1="134" x2="1284" y2="134" marker-end="url(#rpd-b)"/>
+<text class="arw backlbl" x="1250" y="113" text-anchor="middle">Link back</text>
+<text class="arw backlbl" x="1250" y="128" text-anchor="middle">to the service</text>
+<text class="own svc" x="130" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="130" y="248" text-anchor="middle">Report packaging data (RPD)</text>
+<text class="dsc" x="130" y="268" text-anchor="middle">The service home. A link in the service</text>
+<text class="dsc" x="130" y="286" text-anchor="middle">takes the producer to their organisation</text>
+<text class="dsc" x="130" y="304" text-anchor="middle">details in the account</text>
+<text class="own ma" x="450" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="450" y="248" text-anchor="middle">Organisation details</text>
+<text class="dsc" x="450" y="268" text-anchor="middle">The account’s page, reached directly</text>
+<text class="dsc" x="450" y="286" text-anchor="middle">from the service. A Change link beside</text>
+<text class="dsc" x="450" y="304" text-anchor="middle">each detail</text>
+<text class="own ma" x="770" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="770" y="248" text-anchor="middle">Change a detail</text>
+<text class="dsc" x="770" y="268" text-anchor="middle">Choose one option, with a Back link,</text>
+<text class="dsc" x="770" y="286" text-anchor="middle">as in the rest of the service</text>
+<text class="own ma" x="1090" y="34" text-anchor="middle">Manage Account</text>
+<text class="ttl" x="1090" y="248" text-anchor="middle">Organisation details updated</text>
+<text class="dsc" x="1090" y="268" text-anchor="middle">A confirmation, with a link back to the</text>
+<text class="dsc" x="1090" y="286" text-anchor="middle">service the person came from. It changes</text>
+<text class="dsc" x="1090" y="304" text-anchor="middle">for every service</text>
+<text class="own svc" x="1410" y="34" text-anchor="middle">Waste service</text>
+<text class="ttl" x="1410" y="248" text-anchor="middle">Report packaging data (RPD)</text>
+<text class="dsc" x="1410" y="268" text-anchor="middle">Back where they started, with a banner</text>
+<text class="dsc" x="1410" y="286" text-anchor="middle">saying the details were updated. RPD reads</text>
+<text class="dsc" x="1410" y="304" text-anchor="middle">the changed details from the account</text>
+<text class="arw backlbl" x="770" y="396" text-anchor="middle">Red rings mark the link or button used. The link goes straight to the organisation screen, not through the dashboard</text>
+</svg>
+      </div>
+      <figcaption id="rpd-cap">Someone in the Report packaging data (RPD) service follows a link to their organisation details in the account, changes one, and returns to the service. Red rings mark the link or button used. In the roadmap this arrives in Next (January to June 2027), when packaging producers manage their organisation profile in Manage Account. The diagram scrolls sideways.</figcaption>
+      <p class="flow-actions"><button type="button" class="btn" data-act="copy">Copy to Mural</button> <button type="button" class="btn" data-act="pic">Copy to Mural as one picture</button> <button type="button" class="btn" data-act="save">Download as PNG</button> <span class="flow-status" role="status" aria-live="polite"></span></p>
+    </figure>
+</main>
+
+<footer><div class="wrap">W&amp;CE dashboard &middot; wireframe journeys &middot; December 2026. A sketch to explore the idea, not a design or a prototype. All organisations and people are fictional.</div></footer>
+
+<script>
+/* Copy the flow diagram to Mural. Mural's own clipboard format (see the
+   userflow-diagram skill): text/html holding <murally hiddenContent="mly://<base64 JSON>">.
+   Two ways:
+   - Copy to Mural: every screen is its own picture, every label a text box and every
+     arrow a Mural arrow bound to its two screens, all inside one area. It is read from
+     the diagram's own SVG, so it follows the diagram when that changes.
+   - Copy as one picture: the whole diagram as a single image, exactly as drawn.
+   Pictures are always drawn in the light theme on white: a Mural board is light.
+   Blank owner and board IDs paste fine. Only a paste into a real board proves it works. */
+document.querySelectorAll('.flowfig').forEach(function (fig) {
+  const svg = fig.querySelector('svg');
+  const status = fig.querySelector('.flow-status');
+  const say = t => { status.textContent = t; };
+  const LIGHT_CSS = [
+    '.ttl{font:700 16px arial,helvetica,sans-serif;fill:#0b0c0c}',
+    '.dsc{font:13px arial,helvetica,sans-serif;fill:#505a5f}',
+    '.arw{font:13px arial,helvetica,sans-serif;fill:#0b0c0c}',
+    '.backlbl{fill:#4c2c92;font-weight:700}',
+    '.own{font:700 12px arial,helvetica,sans-serif;letter-spacing:.04em;text-transform:uppercase}',
+    '.own.ma{fill:#4c2c92}.own.svc{fill:#00625e}',
+    '.fwd{stroke:#0b0c0c;stroke-width:2}.arc{fill:none}',
+    '.opt{stroke:#0b0c0c;stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}',
+    '.optbox{fill:none;stroke:#505a5f;stroke-width:1.6;stroke-dasharray:2 4}',
+    '.back{fill:none;stroke:#4c2c92;stroke-width:2;stroke-dasharray:6 5}',
+    '.ah-f{fill:#0b0c0c}.ah-b{fill:#4c2c92}',
+    '.ring{fill:none;stroke:#d4351c;stroke-width:1.6}',
+    '.own.id{fill:#a3281a}'
+  ].join('');
+
+  // Draw the SVG (after mutate() has changed a copy of it) on a white canvas, scale px per unit
+  function render(scale, mutate) {
+    const vb = svg.viewBox.baseVal;
+    const w = Math.round(vb.width * scale), h = Math.round(vb.height * scale);
+    const clone = svg.cloneNode(true);
+    if (mutate) mutate(clone);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', w); clone.setAttribute('height', h);
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = LIGHT_CSS; clone.insertBefore(style, clone.firstChild);
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    return img.decode().then(() => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d'); ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+      return { canvas: c, w: w, h: h, scale: scale, vb: vb };
+    });
+  }
+
+  // ---- Mural widgets ----
+  const base = now => ({
+    appMetadataUpdatedAt: null, createdAt: now, hidden: false, hideEditor: false, hideOwner: false, instruction: '',
+    lastContentEdited: null, lastContentEditedBy: null, lastUpdate: now, lastUpdateBy: '', lastUpdateWithAI: null,
+    lastUpdateWithAIBy: null, locked: false, lockedByFacilitator: false, parentId: null, partOf: null,
+    presentationIndex: -1, title: '', withAI: null
+  });
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const widget = (type, o, props) => ({
+    height: o.h, id: o.id, invisible: false, owner: '', rotation: 0, stackingOrder: o.order, type: type, width: o.w, x: o.x, y: o.y, properties: props
+  });
+  function textBox(o) {   // lines: [{ text, bold }]
+    const p = base(o.now);
+    Object.assign(p, {
+      fontFamily: 'proxima-nova', textAlign: o.align || 'left', fontSize: o.size, backgroundColor: 'rgba(255,255,255,0)', textType: 'stickyNote',
+      bold: false, italic: false, strike: false, underline: false,
+      text: '<html v="1">' + o.lines.map(l => '<div>' + (l.bold ? '<b><span>' + esc(l.text) + '</span></b>' : '<span>' + esc(l.text) + '</span>') + '</div>').join('') + '</html>',
+      link: null, borderColor: null, borderThickness: 0, cornerRadius: 0, fixedWidth: true, padding: null, shadow: false
+    });
+    return widget('murally.widget.TextWidget', o, p);
+  }
+  function photo(o) {   // o.image: { uri, w, h }
+    const p = base(o.now);
+    Object.assign(p, {
+      aspectRatio: o.w / o.h, border: false, contentPrivate: false, footer: '', link: null, mask: null,
+      naturalHeight: o.image.h, naturalWidth: o.image.w, photoURL: o.image.uri, privateImage: false, scanning: false,
+      showCaption: false, tags: [], thumbURL: ''
+    });
+    return widget('murally.widget.PhotoWidget', o, p);
+  }
+  // Points run from the target end to the source end: Mural draws the arrowhead at the START
+  function arrow(o) {
+    const xs = o.points.map(p => p.x), ys = o.points.map(p => p.y);
+    const bx = Math.min(...xs), by = Math.min(...ys);
+    const p = base(o.now);
+    Object.assign(p, {
+      title: o.label || '', arrowType: 2, startRefId: o.toId, endRefId: o.fromId, startTipType: 'arrow-solid', endTipType: 'circle-solid', tip: 2,
+      points: o.points.map(q => ({ x: q.x - bx, y: q.y - by })), stackable: true, strategy: { fixed: true, type: 'orthogonal' },
+      strokeColor: o.color, strokeStyle: o.dashed ? 'dashed' : 'solid', strokeWidth: 3
+    });
+    return widget('murally.widget.arrow', { id: o.id, order: o.order, x: bx, y: by, w: Math.max(1, Math.max(...xs) - bx), h: Math.max(1, Math.max(...ys) - by) }, p);
+  }
+  function inArea(widgets, now) {
+    const PAD = 120;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    widgets.forEach(w => { minX = Math.min(minX, w.x); minY = Math.min(minY, w.y); maxX = Math.max(maxX, w.x + w.width); maxY = Math.max(maxY, w.y + w.height); });
+    const id = 'area-' + now, dx = PAD - minX, dy = PAD - minY;
+    widgets.forEach(w => { w.x += dx; w.y += dy; w.properties.parentId = id; });
+    const p = base(now);
+    Object.assign(p, { strokeColor: '#000000', strokeWidth: 3, strokeStyle: 'solid', background: '#f7f7f7', showTitle: false, titleFontSize: 36, layout: 'free', group: false });
+    return [widget('murally.widget.ClusterWidget', { id: id, order: 0, x: 0, y: 0, w: maxX - minX + PAD * 2, h: maxY - minY + PAD * 2 }, p)].concat(widgets);
+  }
+  function clipboardHtml(widgets) {
+    const payload = { canvasLink: '', isAleActivated: false, isTemplate: false, labels: [], muralId: '', tags: [], widgets: widgets, zone: 'eu' };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/, '');
+    return "<meta charset='utf-8'><murally hiddenContent=\"mly://" + b64 + "\"></murally>";
+  }
+  function toClipboard(html, plain) {
+    return navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' })
+    })]);
+  }
+  const canCopy = () => navigator.clipboard && window.ClipboardItem && window.isSecureContext;
+  const noCopy = 'This browser cannot copy to Mural. Use Download as PNG, then drag the file into Mural.';
+
+  // ---- Read the diagram ----
+  const num = v => parseFloat(v);
+  function readDiagram() {
+    const texts = [...svg.querySelectorAll('text')].map(t => ({ cls: t.getAttribute('class') || '', x: num(t.getAttribute('x')), y: num(t.getAttribute('y')), text: t.textContent.trim() }));
+    // one column per screen: the title text sits centred under it, the screen is 240 wide
+    const cols = texts.filter(t => /(^| )ttl( |$)/.test(t.cls)).map(t => ({
+      cx: t.x, x: t.x - 120,
+      own: texts.find(o => /(^| )own( |$)/.test(o.cls) && o.x === t.x),
+      title: t.text,
+      desc: texts.filter(d => /(^| )dsc( |$)/.test(d.cls) && d.x === t.x).sort((a, b) => a.y - b.y).map(d => d.text)
+    }));
+    const nearest = x => cols.reduce((best, c) => Math.abs(c.cx - x) < Math.abs(best.cx - x) ? c : best);
+    const arrows = [];
+    svg.querySelectorAll('line.fwd, line.opt, line.back, path.fwd, path.back').forEach(el => {
+      const cls = el.getAttribute('class');
+      let pts;   // source end first, in diagram units
+      if (el.tagName === 'line') {
+        pts = [{ x: num(el.getAttribute('x1')), y: num(el.getAttribute('y1')) }, { x: num(el.getAttribute('x2')), y: num(el.getAttribute('y2')) }];
+      } else {
+        // a curve "M sx sy C c1x c1y, c2x c2y, ex ey" becomes right-angled elbows at the height the curve reaches
+        const n = el.getAttribute('d').match(/-?[\d.]+/g).map(Number);
+        const sx = n[0], sy = n[1], c1y = n[3], ex = n[6], ey = n[7], top = sy + 0.75 * (c1y - sy);
+        pts = [{ x: sx, y: sy }, { x: sx, y: top }, { x: ex, y: top }, { x: ex, y: ey }];
+      }
+      const from = nearest(pts[0].x), to = nearest(pts[pts.length - 1].x);
+      arrows.push({ pts: pts, from: from, to: to, dashed: /opt|back/.test(cls), color: /back/.test(cls) ? '#4c2c92' : '#0b0c0c', labels: [] });
+    });
+    // short labels belong to the nearest arrow; a long one is a note on its own
+    const notes = [];
+    texts.filter(t => /(^| )arw( |$)/.test(t.cls)).forEach(t => {
+      let best = null, bd = 45;
+      if (t.text.length <= 40) arrows.forEach(a => {
+        let m = a.pts[0], len = 0;
+        for (let i = 1; i < a.pts.length; i++) { const l = Math.hypot(a.pts[i].x - a.pts[i - 1].x, a.pts[i].y - a.pts[i - 1].y); if (l > len) { len = l; m = { x: (a.pts[i].x + a.pts[i - 1].x) / 2, y: (a.pts[i].y + a.pts[i - 1].y) / 2 }; } }
+        const d = Math.hypot(t.x - m.x, t.y - m.y); if (d < bd) { bd = d; best = a; }
+      });
+      if (best) best.labels.push(t); else notes.push(t);
+    });
+    return { cols: cols, arrows: arrows, notes: notes };
+  }
+
+  // ---- Copy to Mural: separate objects ----
+  const S = 3, PAD = 6, TOP = 30;   // board px per diagram unit; margin round each screen; shifts the diagram down off negative y
+  const X = x => x * S, Y = y => (y + TOP) * S;
+  function objects() {
+    const d = readDiagram();
+    // one picture of every wireframe with the arrows and text taken off, then cut into screens
+    return render(S, clone => {
+      clone.querySelectorAll('text, .fwd, .opt, .back, .arc').forEach(e => e.remove());
+    }).then(full => {
+      const now = Date.now(), widgets = [];
+      const photoId = c => 'scr-' + d.cols.indexOf(c) + '-' + now;
+      d.cols.forEach((c, i) => {
+        const sx = (c.x - PAD) * S, sy = (44 - PAD + TOP) * S, w = (240 + PAD * 2) * S, h = (180 + PAD * 2) * S;
+        // cut this screen out of the picture, one picture pixel to a board pixel
+        const cut = document.createElement('canvas'); cut.width = w; cut.height = h;
+        cut.getContext('2d').drawImage(full.canvas, sx, sy, w, h, 0, 0, w, h);
+        widgets.push(photo({ id: photoId(c), now: now, order: 100 + i, x: sx, y: sy, w: w, h: h, image: { uri: cut.toDataURL('image/png'), w: w, h: h } }));
+        // the owner label above the screen, and the title with its description below
+        if (c.own) widgets.push(textBox({ id: 'own-' + i + '-' + now, now: now, order: 300 + i, x: X(c.x), y: Y(22), w: 240 * S, h: 60, lines: [{ text: c.own.text.toUpperCase(), bold: true }], size: 26, align: 'center' }));
+        const lines = [{ text: c.title, bold: true }].concat(c.desc.map(t => ({ text: t })));
+        widgets.push(textBox({ id: 'cap-' + i + '-' + now, now: now, order: 320 + i, x: X(c.x), y: Y(236), w: 240 * S, h: lines.length * 44 + 20, lines: lines, size: 30, align: 'center' }));
+      });
+      d.arrows.forEach((a, i) => {
+        widgets.push(arrow({
+          id: 'arr-' + i + '-' + now, now: now, order: 500 + i, fromId: photoId(a.from), toId: photoId(a.to),
+          points: a.pts.slice().reverse().map(p => ({ x: X(p.x), y: Y(p.y) })),
+          label: a.labels.sort((p, q) => p.y - q.y).map(t => t.text).join(' '), dashed: a.dashed, color: a.color
+        }));
+      });
+      d.notes.forEach((t, i) => widgets.push(textBox({ id: 'note-' + i + '-' + now, now: now, order: 400 + i, x: X(t.x) - 900, y: Y(t.y - 14), w: 1800, h: 60, lines: [{ text: t.text, bold: true }], size: 28, align: 'center' })));
+      return clipboardHtml(inArea(widgets, now));
+    });
+  }
+  fig.querySelector('[data-act="copy"]').addEventListener('click', () => {
+    if (!canCopy()) { say(noCopy); return; }
+    say('Preparing the screens…');
+    objects().then(html => toClipboard(html, svg.querySelector('title').textContent + ': paste into Mural'))
+      .then(() => say('Copied. Paste into your Mural board.'), () => say('Could not copy. Your browser blocked the clipboard. Try Download as PNG instead.'));
+  });
+
+  // ---- Copy as one picture, and download ----
+  const MAX_W = 4000;
+  function whole() { return render(MAX_W / svg.viewBox.baseVal.width); }
+  fig.querySelector('[data-act="pic"]').addEventListener('click', () => {
+    if (!canCopy()) { say(noCopy); return; }
+    say('Preparing the picture…');
+    whole().then(pic => {
+      const now = Date.now();
+      const html = clipboardHtml([photo({ id: 'flow-' + now, now: now, order: 1, x: 0, y: 0, w: pic.w, h: pic.h, image: { uri: pic.canvas.toDataURL('image/png'), w: pic.w, h: pic.h } })]);
+      return toClipboard(html, svg.querySelector('title').textContent + ': paste into Mural');
+    }).then(() => say('Copied. Paste into your Mural board.'), () => say('Could not copy. Your browser blocked the clipboard. Try Download as PNG instead.'));
+  });
+  fig.querySelector('[data-act="save"]').addEventListener('click', () => {
+    say('Preparing the picture…');
+    whole().then(pic => new Promise(res => pic.canvas.toBlob(res, 'image/png'))).then(blob => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fig.dataset.file;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000); say('Downloaded.');
+    }, () => say('Could not make the picture.'));
+  });
+});
+</script>
+</body>
+</html>

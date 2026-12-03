@@ -81,6 +81,7 @@ app/views/**
 !app/views/Manage Account/SD/manage-account-strategy.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account-flow.html
 !app/views/Manage Account/SD/DEFRA-ID_manage-account_phase-blueprint.html
+!app/views/Manage Account/SD/wce-dashboard-wireframes.html
 !app/views/Manage Account/SD/ReEx_onboarding_data-reuse.html
 
 # jira-tickets.html is deliberately NOT published — delivery tracking, not a
