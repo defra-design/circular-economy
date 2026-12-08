@@ -13,7 +13,6 @@
       {% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#email" }), errorList) %}{% endif %}
       {% if errors.telephone %}{% set errorList = (errorList.push({ text: errors.telephone, href: "#telephone" }), errorList) %}{% endif %}
       {% if errors.jobTitle %}{% set errorList = (errorList.push({ text: errors.jobTitle, href: "#jobTitle" }), errorList) %}{% endif %}
-      {% if errors.actingFor %}{% set errorList = (errorList.push({ text: errors.actingFor, href: "#actingFor" }), errorList) %}{% endif %}
       {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
     {% endif %}
 
@@ -56,7 +55,7 @@
       }) }}
 
       {{ govukInput({
-        label: { text: "Telephone number" },
+        label: { text: "Telephone number (optional)" },
         id: "telephone",
         name: "telephone",
         type: "tel",
@@ -74,20 +73,6 @@
           classes: "govuk-input--width-20",
           value: values.jobTitle,
           errorMessage: { text: errors.jobTitle } if errors.jobTitle
-        }) }}
-      {% endif %}
-
-      {% if member.role == "delegate" and acct.approvedPeople.length > 1 %}
-        {% set items = [] %}
-        {% for a in acct.approvedPeople %}
-          {% set items = (items.push({ value: a.id, text: a.name or a.email, checked: values.actingFor == a.id }), items) %}
-        {% endfor %}
-        {{ govukRadios({
-          name: "actingFor",
-          idPrefix: "actingFor",
-          fieldset: { legend: { text: "Which approved person will they act on behalf of?", classes: "govuk-fieldset__legend--s" } },
-          errorMessage: { text: errors.actingFor } if errors.actingFor,
-          items: items
         }) }}
       {% endif %}
 

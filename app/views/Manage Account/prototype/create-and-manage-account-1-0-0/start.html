@@ -5,10 +5,10 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {% if error or stateError %}
+    {% if error or stateError or svcStateError %}
       {{ govukErrorSummary({
         titleText: "There is a problem",
-        errorList: [{ text: "Select an account state", href: "#manageState" } if stateError else { text: "Select what you want to do", href: "#journey" }]
+        errorList: [{ text: "Select an account state", href: "#svcState" } if svcStateError else ({ text: "Select an account state", href: "#manageState" } if stateError else { text: "Select what you want to do", href: "#journey" })]
       }) }}
     {% endif %}
 
@@ -40,7 +40,7 @@
     ] %}
     {% set stateItems = [] %}
     {% for s in manageStates %}
-      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value) }), stateItems) %}
+      {% set stateItems = (stateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['manageState'] == s.value or (not data['manageState'] and s.value == "approved-person-approved")) }), stateItems) %}
     {% endfor %}
 
     {% set manageStateHtml %}
@@ -57,17 +57,49 @@
       }) }}
     {% endset %}
 
+    {% set svcStates = [
+      { value: "approved", text: "Approved person completed enrolment, regulator approved", hint: { text: "You are Priya, the Admin and the approved person for Report packaging data. The regulator has approved it. You are the only person in it." } },
+      { value: "awaiting-approved-person", text: "Waiting for the approved person", hint: { text: "You are Priya, the Admin and a delegated person. You submitted the registration for an approved person who has not confirmed." } },
+      { value: "awaiting-regulator", text: "Approved person completed enrolment", hint: { text: "You are Priya, the Admin and the approved person for Report packaging data. The regulator is checking the registration." } },
+      { value: "no-services", text: "Edge case: account created, no services yet", hint: { text: "You are Priya, the Admin. The account exists but holds no service, for example an approved person who has not yet registered for Report packaging data. Enrolment does not end here, so use it to show Add a service from nothing." } }
+    ] %}
+    {% set svcStateItems = [] %}
+    {% for s in svcStates %}
+      {% set svcStateItems = (svcStateItems.push({ value: s.value, text: s.text, hint: s.hint, checked: (data['svcState'] == s.value or (not data['svcState'] and s.value == "approved")) }), svcStateItems) %}
+    {% endfor %}
+    {% set svcStateHtml %}
+      {{ govukRadios({
+        name: "svcState",
+        fieldset: { legend: { text: "Choose a state", classes: "govuk-fieldset__legend--s" } },
+        errorMessage: { text: "Select an account state" } if svcStateError,
+        items: svcStateItems
+      }) }}
+      {{ govukCheckboxes({
+        name: "svcHideControls",
+        classes: "govuk-checkboxes--small",
+        items: [
+          { value: "yes", text: "Hide the prototype controls", checked: data['svcHideControls'] }
+        ]
+      }) }}
+      {{ govukCheckboxes({
+        name: "svcLargeBoard",
+        classes: "govuk-checkboxes--small",
+        items: [{ value: "yes", text: "Use a large board at Companies House", hint: { text: "Lists 14 people when you add a person, to show how the page copes with a long list." }, checked: data['svcLargeBoard'] }]
+      }) }}
+    {% endset %}
+
     <form method="POST" action="/manage-account/create-and-manage-account-1-0-0/start">
       {{ govukRadios({
         name: "journey",
         fieldset: {
           legend: { text: "Choose journey:", classes: "govuk-fieldset__legend--m" }
         },
-        value: 'manage-account' if stateError else data['journey'],
+        value: 'services' if svcStateError else ('manage-account' if stateError else data['journey']),
         errorMessage: { text: "Select what you want to do" } if error,
         items: [
           { value: "enrolment", text: "Enrolment" },
-          { value: "manage-account", text: "Manage account", conditional: { html: manageStateHtml } }
+          { value: "manage-account", text: "Manage account", conditional: { html: manageStateHtml } },
+          { value: "services", text: "Manage account shared service (account with Add a service)", conditional: { html: svcStateHtml } }
         ]
       }) }}
 

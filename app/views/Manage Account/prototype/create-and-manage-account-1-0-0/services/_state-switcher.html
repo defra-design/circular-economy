@@ -1,0 +1,23 @@
+{# Prototype controls: switch the account state. Not part of the service. #}
+<details class="govuk-details govuk-!-margin-bottom-4">
+  <summary class="govuk-details__summary">
+    <span class="govuk-details__summary-text">Prototype controls – state: {{ acct.stateLabel }}</span>
+  </summary>
+  <div class="govuk-details__text">
+    <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">Account state</p>
+    <p class="govuk-body-s">Switching state resets the example data. You are signed in as {{ acct.me.name }}.</p>
+    <ul class="govuk-list">
+      {% for s in acct.states %}
+        <li>
+          {% if s.id == acct.state %}
+            <strong>{{ s.label }}</strong> (current)
+          {% else %}
+            <a class="govuk-link" href="{{ accountBase }}state/{{ s.id }}?return={{ currentUrl | urlencode }}">{{ s.label }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% if acct.schemeRequest %}<p class="govuk-body"><a class="govuk-link" href="{{ base }}requests/approve-scheme">Regulator approves the compliance scheme change</a></p>{% endif %}
+    <p class="govuk-body"><a class="govuk-link" href="/manage-account/create-and-manage-account-1-0-0/start">Back to the start page</a></p>
+  </div>
+</details>

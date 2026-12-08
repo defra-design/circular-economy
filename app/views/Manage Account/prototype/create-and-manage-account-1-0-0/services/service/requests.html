@@ -1,0 +1,57 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Requests" %}
+
+{# Registration progress first (until approved), then what is waiting on other
+   people and on the regulator, one card per group with a row per request. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", titleText: "Success", text: flash.text }) }}{% endif %}
+
+    {# The service name above the navigation introduces this page, so the heading is for screen readers. #}
+    <h1 class="govuk-visually-hidden">{{ heading }}</h1>
+
+    {% include "Manage Account/prototype/create-and-manage-account-1-0-0/services/service/_registration-steps.html" %}
+
+    {% set people = [] %}
+    {% set regulator = [] %}
+    {% for r in acct.requests %}
+      {% if r.kind != "Registration" %}
+        {% if r.waitingOn == "people" %}{% set people = (people.push(r), people) %}{% else %}{% set regulator = (regulator.push(r), regulator) %}{% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if people.length %}
+      {% set rows = [] %}
+      {% for r in people %}
+        {% set rows = (rows.push({
+          key: { html: (r.who | escape) + ('<br><span class="govuk-!-font-weight-regular">' + (r.email | escape) + '</span>' if r.email else '') },
+          value: { html: (r.detail | escape) + ('<br><span class="govuk-hint govuk-!-margin-bottom-0">' + (r.when | escape) + '</span>' if r.when else '') },
+          actions: { items: [
+            { href: base + "person/" + r.personId + "/resend?return=requests", text: "Resend", visuallyHiddenText: "invitation to " + r.who },
+            { href: base + "person/" + r.personId + "/cancel-invitation", text: "Cancel", visuallyHiddenText: "invitation to " + r.who }
+          ] }
+        }), rows) %}
+      {% endfor %}
+      {{ govukSummaryList({ classes: "app-summary-list--nowrap-actions", card: { title: { text: "Invitations waiting to be accepted" } }, rows: rows }) }}
+    {% endif %}
+
+    {% if regulator.length %}
+      {% set rows = [] %}
+      {% for r in regulator %}
+        {% set rows = (rows.push({
+          key: { text: r.who },
+          value: { text: r.detail },
+          actions: { items: [{ href: base + "requests/withdraw-scheme", text: "Withdraw", visuallyHiddenText: "compliance scheme change" }] } if r.scheme else (
+            { items: [{ href: base + "person/" + r.personId, text: "View", visuallyHiddenText: r.who }] } if r.personId else undefined)
+        }), rows) %}
+      {% endfor %}
+      {{ govukSummaryList({ card: { title: { text: "Waiting for the regulator" } }, rows: rows }) }}
+    {% endif %}
+
+    {% if not people.length and not regulator.length and not acct.registrationSteps %}
+      <p class="govuk-body">You have no requests waiting.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

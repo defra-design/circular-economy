@@ -78,7 +78,7 @@ const YEARS = ['2027', '2028']
 const ME = { name: 'Adele Smith', jobTitle: 'Packaging compliance manager', telephone: '01632 960001', email: 'adele.smith@direct-producer.com' }
 
 function seedPeople (state) {
-  const me = { id: 'me', name: ME.name, email: ME.email, role: 'delegate', status: 'active', you: true, actingFor: 'bob' }
+  const me = { id: 'me', name: ME.name, email: ME.email, role: 'delegate', status: 'active', you: true }
   const bob = { id: 'bob', name: 'Bob Mould', email: 'bob.mould@direct-producer.com', role: 'approved', status: 'active', companiesHouseRole: 'Director', telephone: '02222777777' }
   if (state === 'approved-person-approved') {
     return [Object.assign({}, bob, { name: ME.name, email: ME.email, telephone: ME.telephone, you: true })]
@@ -369,7 +369,7 @@ module.exports = function (router) {
   router.get(root + '/add-details', (req, res) => {
     const p = pending(req)
     if (!p) return res.redirect(base + 'add-role')
-    res.render(VIEW_ROOT + '/add-details', { member: p, values: { firstName: p.firstName, lastName: p.lastName, email: p.email, telephone: p.telephone, jobTitle: p.jobTitle, actingFor: p.actingFor } })
+    res.render(VIEW_ROOT + '/add-details', { member: p, values: { firstName: p.firstName, lastName: p.lastName, email: p.email, telephone: p.telephone, jobTitle: p.jobTitle } })
   })
   router.post(root + '/add-details', (req, res) => {
     const p = pending(req)
@@ -381,7 +381,6 @@ module.exports = function (router) {
     const nameEntered = [firstName, lastName].filter(Boolean).join(' ')
     const telephone = (req.body.telephone || '').trim()
     const jobTitle = (req.body.jobTitle || '').trim()
-    const actingFor = req.body.actingFor
     const errors = {}
     if (p.role !== 'approved' && !firstName) errors.firstName = 'Enter their first name'
     if (p.role !== 'approved' && !lastName) errors.lastName = 'Enter their last name'
@@ -389,11 +388,8 @@ module.exports = function (router) {
     if (!email) errors.email = 'Enter an email address'
     else if (!/^\S+@\S+\.\S+$/.test(email)) errors.email = 'Enter an email address in the correct format, like name@example.com'
     else if (acct.people.some((x) => x.id !== p.promoteId && x.email.toLowerCase() === email.toLowerCase())) errors.email = 'This person is already on your account'
-    if (!telephone) errors.telephone = 'Enter their telephone number'
-    const needsActingFor = p.role === 'delegate' && acct.approvedPeople.length > 1
-    if (needsActingFor && !acct.approvedPeople.some((a) => a.id === actingFor)) errors.actingFor = 'Select who they will act for'
     if (Object.keys(errors).length) {
-      return res.render(VIEW_ROOT + '/add-details', { member: p, error: true, errors, values: { firstName, lastName, email, telephone, jobTitle, actingFor } })
+      return res.render(VIEW_ROOT + '/add-details', { member: p, error: true, errors, values: { firstName, lastName, email, telephone, jobTitle } })
     }
     p.email = email
     p.firstName = firstName
@@ -401,15 +397,13 @@ module.exports = function (router) {
     p.nameEntered = nameEntered
     p.telephone = telephone
     if (p.role !== 'approved') p.jobTitle = jobTitle
-    p.actingFor = needsActingFor ? actingFor : (acct.approvedPeople[0] || {}).id
     res.redirect(base + 'add-check')
   })
 
   router.get(root + '/add-check', (req, res) => {
     const p = pending(req)
     if (!p || !p.email) return res.redirect(base + 'add-role')
-    const actingFor = res.locals.acct.approvedPeople.find((a) => a.id === p.actingFor)
-    res.render(VIEW_ROOT + '/add-check', { member: p, actingFor })
+    res.render(VIEW_ROOT + '/add-check', { member: p })
   })
   router.post(root + '/add-check', (req, res) => {
     const d = req.session.data
@@ -423,7 +417,6 @@ module.exports = function (router) {
       role: p.role,
       status: 'invited',
       invitedOn: formatDate(new Date()),
-      actingFor: p.role === 'delegate' ? p.actingFor : undefined,
       companiesHouseRole: p.companiesHouseRole,
       jobTitle: p.jobTitle,
       telephone: p.telephone
@@ -442,9 +435,7 @@ module.exports = function (router) {
     if (!p) return next()
     const flash = req.session.data.manageFlash
     delete req.session.data.manageFlash
-    const actingFor = res.locals.acct.people.find((x) => x.id === p.actingFor)
-    const actingForThem = res.locals.acct.people.filter((x) => x.actingFor === p.id)
-    res.render(VIEW_ROOT + '/person', { p, actingFor, actingForThem, flash })
+    res.render(VIEW_ROOT + '/person', { p, flash })
   })
 
   router.get(root + '/person/:id/resend', (req, res, next) => {
@@ -480,34 +471,42 @@ module.exports = function (router) {
     res.redirect(base + 'requests')
   })
 
-  // Change what a delegate or team member can do. Approved persons are
-  // approved by the regulator, so their role is not changed here.
+  // Change someone's role. An approved person can be moved to another role too, but the
+  // account must always keep at least one approved person.
+  const roleChangeable = (req, p) => p && !p.you && (p.role !== 'approved' || (req.session.data.managePeople || []).filter((x) => x.role === 'approved').length > 1)
   router.get(root + '/person/:id/role', (req, res, next) => {
     const p = person(req)
-    if (!p || p.role === 'approved' || p.you) return next()
+    if (!roleChangeable(req, p)) return next()
     res.render(VIEW_ROOT + '/person-role', { p })
   })
   router.post(root + '/person/:id/role', (req, res, next) => {
     const p = person(req)
-    if (!p || p.role === 'approved' || p.you) return next()
+    if (!roleChangeable(req, p)) return next()
     const role = req.body.role
-    if (role !== 'delegate' && role !== 'team') return res.render(VIEW_ROOT + '/person-role', { p, error: true })
+    if (role === 'keep') return res.redirect(base + 'person/' + p.id)
+    if (role === 'approved') return res.redirect(base + 'person/' + p.id + '/make-approved')
+    if ((role !== 'delegate' && role !== 'team') || role === p.role) return res.render(VIEW_ROOT + '/person-role', { p, error: true })
+    // From approved person: their Companies House role becomes their role in the organisation.
+    if (p.role === 'approved') { p.jobTitle = p.companiesHouseRole; delete p.companiesHouseRole }
     p.role = role
-    p.actingFor = role === 'delegate' ? ((res.locals.acct.approvedPeople[0] || {}).id) : undefined
-    req.session.data.manageFlash = { text: 'Role updated for ' + label(p) }
+    if (p.status === 'invited') {
+      // They have not accepted, so the old invitation is replaced by a fresh one for the new role.
+      p.invitedOn = formatDate(new Date())
+      req.session.data.manageFlash = { text: 'New invitation sent to ' + nameAndEmail(p.name, p.email) }
+    } else {
+      req.session.data.manageFlash = { text: 'Role updated for ' + label(p) }
+    }
     res.redirect(base + 'person/' + p.id)
   })
 
-  // Removing someone. The only approved person cannot be removed. Removing an
-  // approved person moves their delegates to another approved person.
+  // Removing someone. The only approved person cannot be removed.
   router.get(root + '/person/:id/remove', (req, res, next) => {
     const p = person(req)
     if (!p || p.you) return next()
     const acct = res.locals.acct
     const others = acct.approvedPeople.filter((a) => a.id !== p.id)
     const blocked = p.role === 'approved' && others.length === 0
-    const moves = p.role === 'approved' ? acct.people.filter((x) => x.actingFor === p.id) : []
-    res.render(VIEW_ROOT + '/person-remove', { p, blocked, moves, successor: others[0] })
+    res.render(VIEW_ROOT + '/person-remove', { p, blocked })
   })
   router.post(root + '/person/:id/remove', (req, res, next) => {
     const p = person(req)
@@ -516,7 +515,6 @@ module.exports = function (router) {
     const others = d.managePeople.filter((a) => a.role === 'approved' && a.id !== p.id)
     if (p.role === 'approved' && others.length === 0) return res.redirect(base + 'person/' + p.id + '/remove')
     d.managePeople = d.managePeople.filter((x) => x !== p)
-    if (p.role === 'approved') d.managePeople.forEach((x) => { if (x.actingFor === p.id) x.actingFor = others[0].id })
     d.manageFlash = { text: label(p) + ' has been removed from your account' }
     res.redirect(base + 'people')
   })

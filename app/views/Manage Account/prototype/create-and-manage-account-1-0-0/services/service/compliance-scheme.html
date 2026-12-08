@@ -1,0 +1,41 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Compliance scheme" %}
+
+{# The scheme the organisation reports through, and the year it applies from. Once the
+   registration is approved a change goes to the regulator, so a change waiting is shown here. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    {# The service name above the navigation introduces this page, so the heading is for screen readers. #}
+    <h1 class="govuk-visually-hidden">{{ heading }}</h1>
+
+    {% if acct.schemeRequest %}
+      {{ govukInsetText({ classes: "govuk-!-margin-top-0", text: "Your current scheme stays in place until the regulator has reviewed this change." }) }}
+    {% endif %}
+
+    {% set rows = [
+      { key: { text: "Compliance scheme" }, value: { text: acct.scheme.name } },
+      { key: { text: "Reporting year" }, value: { text: acct.scheme.year + " data" } }
+    ] %}
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Compliance scheme" },
+        actions: { items: [{ href: base + "scheme", text: "Change", visuallyHiddenText: "compliance scheme" }] } if not acct.schemeRequest else undefined
+      },
+      rows: rows
+    }) }}
+
+    {% if acct.schemeRequest %}
+      {{ govukSummaryList({
+        card: { title: { text: "Change waiting for the regulator" } },
+        rows: [
+          { key: { text: "New scheme" }, value: { text: acct.schemeRequest.name } },
+          { key: { text: "Starts for" }, value: { text: acct.schemeRequest.year + " data" }, actions: { items: [{ href: base + "requests/withdraw-scheme", text: "Withdraw", visuallyHiddenText: "compliance scheme change" }] } }
+        ]
+      }) }}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

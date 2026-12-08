@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Which service do you want to add?" %}
+
+{# Choose one of the services the account does not hold yet. Adding one hands over to the
+   service, which reads the organisation record and asks only what is new. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a service to add", href: "#service" }] }) }}{% endif %}
+    <span class="govuk-caption-l">{{ acct.org.name }}</span>
+
+    {% if available.length %}
+      {% set items = [] %}
+      {% for s in available %}
+        {% set items = (items.push({ value: s.slug, text: s.name, hint: { text: s.description } }), items) %}
+      {% endfor %}
+      <form method="POST" action="{{ accountBase }}add-service" novalidate>
+        {{ govukRadios({
+          name: "service",
+          idPrefix: "service",
+          fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+          hint: { text: "The service uses the organisation details already held for your account, so it only asks you what is new." },
+          errorMessage: { text: "Select a service to add" } if error,
+          items: items
+        }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Continue" }) }}
+          <a class="govuk-link" href="{{ accountBase }}home">Cancel</a>
+        </div>
+      </form>
+    {% else %}
+      <h1 class="govuk-heading-l">There are no more services to add</h1>
+      <p class="govuk-body">This account already holds every waste service.</p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ accountBase }}home">Go to Services</a></p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

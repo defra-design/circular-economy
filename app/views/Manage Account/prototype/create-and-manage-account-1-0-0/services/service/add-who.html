@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Who do you want to add?" %}
+{% set back = base + "add-role" %}
+
+{# People already on the account are offered first, so they are not entered twice. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select who you want to add", href: "#who" }] }) }}{% endif %}
+    <span class="govuk-caption-l">Add {{ acct.roles[member.role].label | lower }} to {{ service.name }}</span>
+    <form method="POST" action="{{ base }}add-who" novalidate>
+      {% set items = [] %}
+      {% for x in people %}
+        {% set items = (items.push({ value: x.id, text: (x.name or x.email), checked: value == x.id, hint: { text: (x.companiesHouseRole or x.jobTitle or "Role not provided") + ", already on the account" } }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ divider: "or" }), items) %}
+      {% set items = (items.push({ value: "new", text: "Someone who is not on the account yet" }), items) %}
+      {{ govukRadios({
+        name: "who", idPrefix: "who",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: ("Only people listed at Companies House can be an approved person." if member.role == "approved" else "Choose someone who is already on the account.") },
+        errorMessage: { text: "Select who you want to add" } if error,
+        items: items
+      }) }}
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Continue" }) }}
+        <a class="govuk-link" href="{{ base }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

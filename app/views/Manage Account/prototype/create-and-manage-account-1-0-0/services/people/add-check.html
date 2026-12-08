@@ -1,0 +1,33 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Check your answers" %}
+{% set back = accountBase + "people/add/details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Their details" },
+        actions: { items: [{ href: accountBase + "people/add/details", text: "Change", visuallyHiddenText: "their details" }] }
+      },
+      rows: [
+        { key: { text: "Name" }, value: { text: member.name } },
+        { key: { text: "Role" }, value: { text: (member.companiesHouseRole + " (Companies House)") if member.officerId else member.jobTitle } },
+        { key: { text: "Email" }, value: { text: member.email } },
+        { key: { text: "Telephone number" }, value: { text: member.telephone or "Not provided" } }
+      ]
+    }) }}
+
+    {{ govukInsetText({ text: "They will receive an email with a link to join the account. They cannot use a service until they have been given a role in it." }) }}
+
+    <form method="POST" action="{{ accountBase }}people/add/check" novalidate>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Send invitation" }) }}
+        <a class="govuk-link" href="{{ accountBase }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

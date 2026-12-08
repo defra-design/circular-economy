@@ -1,0 +1,53 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Services" %}
+
+{# The account: one card for each service the organisation holds, then Add a service.
+   The Design System has no tile component, so each service is a summary card. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    <span class="govuk-caption-l">{{ acct.org.name }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% if not acct.services.length %}
+      <p class="govuk-body">Your account does not have a waste service yet.</p>
+    {% endif %}
+
+    {{ govukButton({ text: "Add a service", href: accountBase + "add-service", classes: "govuk-button--secondary" }) }}
+  </div>
+</div>
+
+{# Two cards to a row, so each is half the width. #}
+{% for s in acct.services %}
+  {% if loop.index0 % 2 == 0 %}<div class="govuk-grid-row">{% endif %}
+  <div class="govuk-grid-column-one-half">
+    {% if s.approved %}
+      {% set tag = '<strong class="govuk-tag govuk-tag--green">Approved</strong>' %}
+    {% elif s.status == "approved-person" %}
+      {% set tag = '<strong class="govuk-tag govuk-tag--yellow">Waiting for the approved person</strong>' %}
+    {% else %}
+      {% set tag = '<strong class="govuk-tag govuk-tag--blue">With the regulator</strong>' %}
+    {% endif %}
+    {# For now only Report packaging data, the service built in full, has a working Manage link.
+       Open is a placeholder until there is somewhere to send people. #}
+    {{ govukSummaryList({
+      card: {
+        title: { text: s.name },
+        actions: { items: [
+          { href: "#", text: "Open" },
+          { href: (accountBase + s.slug + "/overview") if s.slug == "report-packaging-data" else "#", text: "Manage" }
+        ] }
+      },
+      rows: [
+        { key: { text: "Status" }, value: { html: tag } },
+        { key: { text: "People" }, value: { text: s.people + (" person" if s.people == 1 else " people") } },
+        { key: { text: "Your role" }, value: { text: s.myRole } }
+      ]
+    }) }}
+  </div>
+  {% if loop.index0 % 2 == 1 or loop.last %}</div>{% endif %}
+{% endfor %}
+
+{% endblock %}

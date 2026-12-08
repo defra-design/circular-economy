@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Who is the approved person?" %}
+{% set back = ob + "approved" %}
+
+{# Chosen from the officers listed at Companies House, then invited by email. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errors %}
+      {% set errorList = [] %}
+      {% if errors.officer %}{% set errorList = (errorList.push({ text: errors.officer, href: "#officer" }), errorList) %}{% endif %}
+      {% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#email" }), errorList) %}{% endif %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+    <span class="govuk-caption-l">Add {{ service.name }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+    <form method="POST" action="{{ ob }}approved-person" novalidate>
+      {% set items = [{ value: "", text: "Select a name and role", selected: not values.officer }] %}
+      {% for o in officers %}
+        {% set items = (items.push({ value: o.id, text: o.name + ", " + o.role, selected: o.id == values.officer }), items) %}
+      {% endfor %}
+      {{ govukSelect({
+        label: { text: "Name and role" },
+        hint: { text: "Select them from the people in " + acct.org.name + " who can be an approved person." },
+        id: "officer", name: "officer", classes: "govuk-!-width-two-thirds", items: items,
+        errorMessage: { text: errors.officer } if errors.officer
+      }) }}
+      {{ govukInput({
+        label: { text: "Their email address" }, hint: { text: "They will receive an invitation by email." },
+        id: "email", name: "email", type: "email", autocomplete: "off", spellcheck: false, classes: "govuk-input--width-20",
+        value: values.email, errorMessage: { text: errors.email } if errors.email
+      }) }}
+      {{ govukInsetText({ text: "You will be a delegated person for " + service.name + ". You will be able to manage the account and submit data for the approved person." }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

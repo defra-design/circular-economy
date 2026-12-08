@@ -1,0 +1,35 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Your details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    <span class="govuk-caption-l">{{ acct.org.name }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      card: {
+        title: { text: "Your details" },
+        actions: { items: [{ href: accountBase + "manage-details", text: "Manage" }] }
+      },
+      rows: [
+        { key: { text: "Name" }, value: { text: acct.me.name } },
+        { key: { text: "Role" }, value: { text: acct.me.jobTitle } },
+        { key: { text: "Telephone number" }, value: { text: acct.me.telephone } },
+        { key: { text: "Email" }, value: { text: acct.me.email } },
+        { key: { text: "Organisation role" }, value: { text: "Admin" if acct.me.admin else "Not an Admin" } }
+      ]
+    }) }}
+
+    {% if acct.services.length %}
+      {% set roleRows = [] %}
+      {% for s in acct.services %}
+        {% set roleRows = (roleRows.push({ key: { text: s.name }, value: { text: s.myRole }, actions: { items: [{ href: accountBase + s.slug + "/overview", text: "View", visuallyHiddenText: s.name }] } }), roleRows) %}
+      {% endfor %}
+      {{ govukSummaryList({ card: { title: { text: "Your roles in services" } }, rows: roleRows }) }}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

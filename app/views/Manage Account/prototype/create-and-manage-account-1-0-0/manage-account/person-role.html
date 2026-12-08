@@ -1,26 +1,43 @@
 {% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
-{% set heading = "What should " + (p.name or p.email) + " do?" %}
+{% set heading = "Change the role of " + (p.name or p.email) %}
 {% set back = base + "person/" + p.id %}
 
+{# Restate the current role, then offer the two other roles. As an approved person
+   can nominate another approved person, that is one of the options. #}
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a role", href: "#role" }] }) }}{% endif %}
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a new role", href: "#role" }] }) }}{% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukInsetText({
+      html: ((p.name or p.email) | escape) + (" has been invited to be " if p.status == "invited" else " is currently ") + ("an " if p.role == "approved" else "a ") + (acct.roles[p.role].label | lower) + ". They have not accepted yet." if p.status == "invited" else ((p.name or p.email) | escape) + " is currently " + ("an " if p.role == "approved" else "a ") + (acct.roles[p.role].label | lower) + "."
+    }) }}
+
+    {% set items = [] %}
+    {% for r in ["approved", "delegate", "team"] %}
+      {% if r != p.role %}
+        {% set item = { value: r, text: acct.roles[r].label } %}
+        {% if r == "approved" %}
+          {% set item = { value: r, text: acct.roles[r].label, hint: { text: "They will be emailed to confirm." } } %}
+        {% endif %}
+        {% set items = (items.push(item), items) %}
+      {% endif %}
+    {% endfor %}
+    {% set items = (items.push({ divider: "or" }), items) %}
+    {% set items = (items.push({ value: "keep", text: "Retain existing role" }), items) %}
+
     <form method="POST" action="{{ base }}person/{{ p.id }}/role" novalidate>
       {{ govukRadios({
         name: "role",
         idPrefix: "role",
-        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
-        errorMessage: { text: "Select a role" } if error,
-        items: [
-          { value: "delegate", text: acct.roles.delegate.label, hint: { text: acct.roles.delegate.hint }, checked: p.role == "delegate" },
-          { value: "team", text: acct.roles.team.label, hint: { text: acct.roles.team.hint }, checked: p.role == "team" }
-        ]
+        fieldset: { legend: { text: "Select their new role", classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: "Select a new role" } if error,
+        items: items
       }) }}
-      {{ govukButton({ text: "Save" }) }}
+      {{ govukButton({ text: "Continue" }) }}
     </form>
-
-    <p class="govuk-body">To make them an approved person, the regulator has to approve them first. <a class="govuk-link" href="{{ base }}person/{{ p.id }}/make-approved">Add them as an approved person</a></p>
   </div>
 </div>
 {% endblock %}

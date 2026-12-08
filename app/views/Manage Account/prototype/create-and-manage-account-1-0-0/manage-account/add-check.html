@@ -15,17 +15,12 @@
       { key: { text: "Role" }, value: { text: acct.roles[member.role].label }, actions: { items: [{ href: base + "add-role", text: "Change", visuallyHiddenText: "role" }] } },
       { key: { text: "Name" }, value: { text: (member.name if isApproved else member.nameEntered) }, actions: { items: [{ href: base + ("add-approved" if isApproved else "add-details#firstName"), text: "Change", visuallyHiddenText: "name" }] } },
       { key: { text: "Email" }, value: { text: member.email }, actions: { items: [{ href: base + "add-details#email", text: "Change", visuallyHiddenText: "email" }] } },
-      { key: { text: "Telephone number" }, value: { text: member.telephone }, actions: { items: [{ href: base + "add-details#telephone", text: "Change", visuallyHiddenText: "telephone number" }] } },
+      { key: { text: "Telephone number" }, value: { text: member.telephone or "Not provided" }, actions: { items: [{ href: base + "add-details#telephone", text: "Change", visuallyHiddenText: "telephone number" }] } },
       { key: { text: "Role in organisation" }, value: { text: member.companiesHouseRole if isApproved else member.jobTitle }, actions: { items: [{ href: base + "add-details#jobTitle", text: "Change", visuallyHiddenText: "role in organisation" }] } if not isApproved else undefined }
     ] %}
-    {% if member.role == "delegate" and actingFor %}
-      {% set rows = (rows.push({ key: { text: "Acts on behalf of" }, value: { text: actingFor.name or actingFor.email }, actions: { items: [{ href: base + "add-details#actingFor", text: "Change", visuallyHiddenText: "who they act on behalf of" }] } if acct.approvedPeople.length > 1 else undefined }), rows) %}
-    {% endif %}
     {{ govukSummaryList({ rows: rows }) }}
 
-    {% if member.role == "approved" %}
-      {{ govukInsetText({ text: "The regulator will check this person before they can sign off your data." }) }}
-    {% elif not acct.approved %}
+    {% if member.role != "approved" and not acct.approved %}
       {{ govukInsetText({ text: "They will not be able to report data until the regulator has approved your registration." }) }}
     {% endif %}
 

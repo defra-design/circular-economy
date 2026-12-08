@@ -1,0 +1,47 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = (p.name or p.email) %}
+{% set back = accountBase + "people" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% set jobRole = acct.me.jobTitle if p.you else (p.companiesHouseRole or p.jobTitle) %}
+    {% set phone = acct.me.telephone if p.you else p.telephone %}
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Status" }, value: { text: "Accepted" if p.accountStatus == "active" else "Invitation sent, not yet accepted" } },
+        { key: { text: "Organisation role" }, value: { text: "Admin" } } if p.admin else undefined,
+        { key: { text: "Role" }, value: { text: jobRole or "Not provided yet" } },
+        { key: { text: "Companies House" }, value: { text: ("Listed as a " + (p.companiesHouseRole | lower)) if (p.companiesHouseRole and not p.jobTitle) or p.onCompaniesHouse or p.you else "Not listed" } },
+        { key: { text: "Email" }, value: { text: p.email } },
+        { key: { text: "Telephone number" }, value: { text: phone or "Not provided yet" } }
+      ]
+    }) }}
+
+    {% set rows = [] %}
+    {% for s in p.services %}
+      {% set rows = (rows.push({ key: { text: s.name }, value: { text: s.role }, actions: { items: [{ href: accountBase + s.slug + "/person/" + p.id, text: "View", visuallyHiddenText: "role in " + s.name }] } }), rows) %}
+    {% endfor %}
+    {% if rows.length %}
+      {{ govukSummaryList({ card: { title: { text: "Roles in services" } }, rows: rows }) }}
+    {% else %}
+      <h2 class="govuk-heading-m">Roles in services</h2>
+      <p class="govuk-body">{{ p.name or p.email }} does not have a role in a service yet.</p>
+    {% endif %}
+
+    {% if not p.you %}
+      <div class="govuk-button-group">
+        {% if p.accountStatus == "invited" %}{{ govukButton({ text: "Resend invitation", href: accountBase + "people/" + p.id + "/resend" }) }}{% endif %}
+        {{ govukButton({ text: "Remove " + (p.name or p.email) + " from the account", href: accountBase + "people/" + p.id + "/remove", classes: "govuk-button--warning" }) }}
+        <a class="govuk-link" href="{{ accountBase }}people">Cancel</a>
+      </div>
+    {% else %}
+      <p class="govuk-body">You cannot remove yourself from the account.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

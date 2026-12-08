@@ -1,0 +1,29 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Which compliance scheme will you use?" %}
+{% set back = addBase + ("approved-details" if add.approved == "no" else "approved") %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a compliance scheme", href: "#scheme" }] }) }}{% endif %}
+    <form method="POST" action="{{ addBase }}scheme" novalidate>
+      {% set items = [] %}
+      {% for s in schemes %}{% set items = (items.push({ value: s, text: s, checked: s == current }), items) %}{% endfor %}
+      {{ govukRadios({
+        name: "scheme", idPrefix: "scheme",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        formGroup: {
+          beforeInputs: { html: '<p class="govuk-body">You should already be working with them or have contacted them to say you intend to work with them. We will not contact them to register interest on your behalf.</p>' }
+        },
+        errorMessage: { text: "Select a compliance scheme" } if error,
+        items: items
+      }) }}
+      {{ govukDetails({
+        summaryText: "My compliance scheme is not listed",
+        html: '<p class="govuk-body">If your compliance scheme is not listed it may be because it’s not on the public register. You must work with a compliance scheme that’s on the public register. <a class="govuk-link" href="https://www.gov.uk/government/publications/extended-producer-responsibility-for-packaging-register-of-packaging-compliance-schemes" target="_blank" rel="noreferrer noopener">See registered schemes (opens in new tab).</a></p>'
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

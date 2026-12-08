@@ -27,6 +27,10 @@ const router = govukPrototypeKit.requests.setupRouter()
 // works without touching this file. `layouts` is skipped because it holds
 // templates, not servable pages.
 const VIEWS = path.join(__dirname, 'views')
+
+// The accessible autocomplete script and styles, served from node_modules so the prototype
+// pages can load them. Used where a person picks one name from a long list.
+router.use('/vendor/accessible-autocomplete', express.static(path.join(__dirname, '..', 'node_modules', 'accessible-autocomplete', 'dist')))
 const NOT_AREAS = ['layouts']
 
 // A mount path is matched against the raw (still percent-encoded) URL, so an
@@ -54,6 +58,7 @@ require('./routes/manage-account')(router)
 require('./routes/outside-journeys')(router)
 require('./routes/create-account')(router)
 require('./routes/manage-account-journey')(router)
+require('./routes/manage-account-services')(router)
 // Private work in progress: the route file is git-ignored, so only mount it
 // where it exists. Everyone else's clone starts without it.
 if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile.js'))) {

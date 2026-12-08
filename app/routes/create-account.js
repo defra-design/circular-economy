@@ -293,6 +293,16 @@ module.exports = function (router) {
       const home = base + 'manage-account/home'
       return res.redirect(base + 'manage-account/state/' + encodeURIComponent(state) + '?return=' + home)
     }
+    // Services: the account as a list of services, signed in as the Admin who is the approved person.
+    if (req.body.journey === 'services') {
+      const state = req.body.svcState
+      // Saved every time, as an unticked box sends nothing.
+      req.session.data.svcLargeBoard = [].concat(req.body.svcLargeBoard || []).includes('yes')
+      req.session.data.svcHideControls = [].concat(req.body.svcHideControls || []).includes('yes')
+      if (!state) return res.render(VIEW_ROOT + '/start', { svcStateError: true })
+      const home = base + 'services/home'
+      return res.redirect(base + 'services/state/' + encodeURIComponent(state) + '?return=' + home)
+    }
     res.redirect(ENROLMENT_START)
   })
 
