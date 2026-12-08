@@ -1,0 +1,204 @@
+{
+  "title": "Manage waste organisation profile: navigation bar and service Manage link",
+  "description": "With the prototype controls hidden: changing organisation and personal details from the navigation bar, then opening Report packaging data from its Manage link. Prototype create-and-manage-account v1.0.0.",
+  "topic": "manage-account",
+  "slug": "manage-account-services-navigation",
+  "date": "2026-12-08",
+  "scenarios": [
+    {
+      "name": "Change the organisation's trading name",
+      "group": "Using the navigation bar",
+      "description": "Priya is Admin and the approved person. The prototype controls are hidden.",
+      "steps": [
+        {
+          "id": "a-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/home",
+          "label": "Services",
+          "note": "Account with Add a service, controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"services\"]"
+            },
+            {
+              "check": "input[name=\"svcState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"svcHideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "nav.govuk-service-navigation a:has-text(\"Organisation\")",
+              "label": "Organisation"
+            }
+          ]
+        },
+        {
+          "id": "a-org",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/organisation",
+          "label": "Organisation",
+          "note": "Companies House details are read only",
+          "next": [
+            {
+              "click": "main a[href$=\"/trading-name\"]",
+              "label": "Change trading name"
+            }
+          ]
+        },
+        {
+          "id": "a-trade",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/trading-name",
+          "label": "Trading name",
+          "setup": [
+            {
+              "fill": [
+                "#tradingName",
+                "Direct Packaging"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save and continue\")",
+              "label": "Save and continue"
+            }
+          ]
+        },
+        {
+          "id": "a-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/organisation",
+          "label": "Trading name updated"
+        }
+      ]
+    },
+    {
+      "name": "Change your details",
+      "group": "Using the navigation bar",
+      "steps": [
+        {
+          "id": "b-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/home",
+          "label": "Services",
+          "note": "Account with Add a service, controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"services\"]"
+            },
+            {
+              "check": "input[name=\"svcState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"svcHideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "nav.govuk-service-navigation a:has-text(\"Your details\")",
+              "label": "Your details"
+            }
+          ]
+        },
+        {
+          "id": "b-you",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/your-details",
+          "label": "Your details",
+          "next": [
+            {
+              "click": "main a[href$=\"/manage-details\"]",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "b-manage",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/manage-details",
+          "label": "Manage your details",
+          "setup": [
+            {
+              "fill": [
+                "#jobTitle",
+                "Managing director"
+              ]
+            }
+          ],
+          "next": [
+            {
+              "click": "main button.govuk-button:has-text(\"Save changes\")",
+              "label": "Save changes"
+            }
+          ]
+        },
+        {
+          "id": "b-done",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/your-details",
+          "label": "Your details updated"
+        }
+      ]
+    },
+    {
+      "name": "Manage Report packaging data",
+      "group": "Opening a service",
+      "description": "The Manage link on the Report packaging data card opens that service's own pages.",
+      "steps": [
+        {
+          "id": "c-home",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/home",
+          "label": "Services",
+          "note": "Account with Add a service, controls hidden",
+          "setup": [
+            {
+              "goto": "/manage-account/create-and-manage-account-1-0-0/start"
+            },
+            {
+              "check": "input[name=\"journey\"][value=\"services\"]"
+            },
+            {
+              "check": "input[name=\"svcState\"][value=\"approved\"]"
+            },
+            {
+              "check": "input[name=\"svcHideControls\"][value=\"yes\"]"
+            },
+            {
+              "click": "main button.govuk-button:has-text(\"Continue\")"
+            }
+          ],
+          "next": [
+            {
+              "click": "main .govuk-summary-card:has(h2:has-text(\"Report packaging data\")) a:has-text(\"Manage\")",
+              "label": "Manage"
+            }
+          ]
+        },
+        {
+          "id": "c-overview",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/report-packaging-data/overview",
+          "label": "Report packaging data: Overview",
+          "next": [
+            {
+              "click": ".app-sub-navigation__link:has-text(\"Access\")",
+              "label": "Access"
+            }
+          ]
+        },
+        {
+          "id": "c-access",
+          "url": "/manage-account/create-and-manage-account-1-0-0/services/report-packaging-data/people",
+          "label": "Report packaging data: Access",
+          "note": "Who can do what in this service"
+        }
+      ]
+    }
+  ]
+}
