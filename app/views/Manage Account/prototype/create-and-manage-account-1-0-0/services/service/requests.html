@@ -5,7 +5,7 @@
    people and on the regulator, one card per group with a row per request. #}
 {% block content %}
 <div class="govuk-grid-row">
-  <div class="govuk-grid-column-three-quarters">
+  <div class="govuk-grid-column-full">
     {% if flash %}{{ govukNotificationBanner({ type: "success", titleText: "Success", text: flash.text }) }}{% endif %}
 
     {# The service name above the navigation introduces this page, so the heading is for screen readers. #}

@@ -127,8 +127,13 @@
     white-space: nowrap;
   }
 
-  // The key column is a fixed 30% by default. Let the columns size to their
-  // content, so the actions keep the width they need.
+  // The summary list lays its columns out at a fixed width, which squeezes the key when it
+  // holds an email address and lets it run into the next column. Let the columns size to their
+  // content instead, so the actions keep the width they need.
+  .app-summary-list--nowrap-actions {
+    table-layout: auto;
+  }
+
   .app-summary-list--nowrap-actions .govuk-summary-list__key,
   .app-summary-list--nowrap-actions .govuk-summary-list__value,
   .app-summary-list--nowrap-actions .govuk-summary-list__actions {
