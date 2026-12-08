@@ -1,0 +1,62 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Overview" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    {% if showStatusBanner and acct.waitingForApprovedPerson %}
+      {{ govukNotificationBanner({
+        titleText: "Important",
+        html: '<h2 class="govuk-notification-banner__heading">Waiting for the approved person to confirm</h2>' +
+          '<p class="govuk-body">The regulator cannot start checking your registration until they do.</p>'
+      }) }}
+    {% elif showStatusBanner and acct.waitingForRegulator %}
+      {{ govukNotificationBanner({
+        titleText: "Important",
+        html: '<h2 class="govuk-notification-banner__heading">Waiting for the regulator</h2>' +
+          '<p class="govuk-body">The ' + acct.org.regulator + ' will reply by ' + acct.decisionBy + '.</p>'
+      }) }}
+    {% elif showStatusBanner and acct.approved %}
+      {{ govukNotificationBanner({
+        type: "success",
+        titleText: "Success",
+        html: '<h2 class="govuk-notification-banner__heading">Approved by the ' + acct.org.regulator + ' on ' + acct.approvedOn + '</h2>'
+      }) }}
+    {% endif %}
+
+    {# The service name above the navigation introduces this page, so the heading is for screen readers. #}
+    <h1 class="govuk-visually-hidden">{{ heading }}</h1>
+
+    {% if acct.registrationSteps %}
+      {% include "Manage Account/prototype/create-and-manage-account-1-0-0/services/service/_registration-steps.html" %}
+    {% endif %}
+
+    {% set n = acct.approvedPeople.length %}{% set d = acct.delegates.length %}{% set t = acct.teamMembers.length %}
+    {{ govukSummaryList({
+      card: { title: { text: service.name + (" (RPD)" if service.id == "rpd" else "") } },
+      rows: [
+        {
+          key: { text: "People with access" },
+          value: { html: n + (" approved person" if n == 1 else " approved persons") + "<br>" + d + (" delegated person" if d == 1 else " delegated persons") + "<br>" + t + (" team member" if t == 1 else " team members") },
+          actions: { items: [{ href: base + "people", text: "Change", visuallyHiddenText: "people with access" }] }
+        },
+        {
+          key: { text: acct.answers.label },
+          value: { html: acct.answers.values | join("<br>") }
+        } if acct.answers else undefined,
+        {
+          key: { text: "Compliance scheme" },
+          value: { html: (acct.scheme.name | escape) + "<br>Reporting year " + (acct.scheme.year | escape) + (('<br><span class="govuk-hint govuk-!-margin-bottom-0">Change to ' + (acct.schemeRequest.name | escape) + ' from ' + (acct.schemeRequest.year | escape) + ' is with the regulator</span>') if acct.schemeRequest else "") },
+          actions: { items: [{ href: base + "requests", text: "View request", visuallyHiddenText: "compliance scheme change" }] if acct.schemeRequest else [{ href: base + "scheme", text: "Change", visuallyHiddenText: "compliance scheme" }] }
+        } if acct.scheme else undefined,
+        {
+          key: { text: "Your role" },
+          value: { text: acct.roles[acct.myRole].label + (" and Admin of the organisation" if acct.me.admin else "") }
+        }
+      ]
+    }) }}
+  </div>
+</div>
+{% endblock %}

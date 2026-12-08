@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/_layout.html" %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+
+{# Layout for the services prototype. It adds breadcrumbs and a secondary navigation to the shared prototype layout:
+   a route sets breadcrumbs (items with text and, except the last, href). They are dropped
+   when a page has a Back link, as a page has one or the other. #}
+{% block beforeContent %}
+  {{ super() }}
+  {% if breadcrumbs and not back %}
+    {{ govukBreadcrumbs({ items: breadcrumbs, classes: 'app-breadcrumbs--match-back-link' }) }}
+  {% endif %}
+  {# Secondary navigation: the sections of one service. A route sets secondaryNavigation
+     (a label and items with href, text and active). Pages with a Back link are steps in a
+     task, so they do not show it. #}
+  {% if secondaryNavigation and not back %}
+    {# The organisation and service lead the block. This is a label for the navigation, not
+       the page's heading: each page has its own h1. #}
+    <div class="app-sub-navigation__header">
+      <span class="govuk-caption-l">{{ acct.org.name }}</span>
+      <p class="govuk-heading-l app-sub-navigation__title">{{ secondaryNavigation.label }}</p>
+    </div>
+    <nav class="app-sub-navigation" aria-label="{{ secondaryNavigation.label }}">
+      <ul class="app-sub-navigation__list">
+        {% for item in secondaryNavigation.items %}
+          <li class="app-sub-navigation__item">
+            <a class="app-sub-navigation__link" href="{{ item.href }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.text }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}

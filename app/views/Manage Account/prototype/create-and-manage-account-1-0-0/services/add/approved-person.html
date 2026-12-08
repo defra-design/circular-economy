@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Who is the approved person?" %}
+{% set back = addBase + "approved" %}
+
+{# Chosen from the officers listed at Companies House. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select the approved person", href: "#officer" }] }) }}{% endif %}
+    <form method="POST" action="{{ addBase }}approved-person" novalidate>
+      {% set items = [{ value: "", text: "Select a name and role", selected: not value }] %}
+      {% for o in officers %}
+        {% set items = (items.push({ value: o.id, text: o.name + ", " + o.role, selected: o.id == value }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ value: "other", text: "Someone else (not listed at Companies House)" }), items) %}
+
+      {{ govukSelect({
+        label: { text: heading, isPageHeading: true, classes: "govuk-label--l" },
+        hint: { text: "Select their name and role from those in " + acct.org.name + " that can be an approved person." },
+        id: "officer", name: "officer",
+        classes: "govuk-!-width-two-thirds",
+        items: items,
+        errorMessage: { text: "Select the approved person" } if error
+      }) }}
+
+      {{ govukInsetText({ text: "You will be a delegated person for Report packaging data. You will be able to manage the account and submit data for the approved person." }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

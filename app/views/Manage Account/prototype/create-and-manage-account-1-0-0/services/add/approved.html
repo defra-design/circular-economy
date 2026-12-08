@@ -1,0 +1,24 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Are you the approved person for Report packaging data?" %}
+{% set back = addBase + "details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select yes if you are the approved person", href: "#approved" }] }) }}{% endif %}
+    <form method="POST" action="{{ addBase }}approved" novalidate>
+      {{ govukRadios({
+        name: "approved", idPrefix: "approved",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "The approved person is a director or other officer of " + acct.org.name + ". They sign off the registration and the regulator writes to them. You are listed at Companies House as a " + (acct.me.jobTitle | lower) + "." },
+        errorMessage: { text: "Select yes if you are the approved person" } if error,
+        items: [
+          { value: "yes", text: "Yes", checked: value == "yes" },
+          { value: "no", text: "No, someone else is" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

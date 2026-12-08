@@ -1,0 +1,57 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Check your answers" if person else "Check your answers before sending the invitation" %}
+{% set back = base + ("add-who" if person else "add-details") %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {% set isApproved = member.role == "approved" %}
+    {# The role and an approved person's name each have their own page. Everything else is
+       on the details page, so it shares one Change link. #}
+    {% set whoRows = [
+      { key: { text: "Role" }, value: { text: acct.roles[member.role].label }, actions: { items: [{ href: base + "add-role", text: "Change", visuallyHiddenText: "role" }] } },
+      { key: { text: "Name" }, value: { text: member.name }, actions: { items: [{ href: base + "add-approved", text: "Change", visuallyHiddenText: "name" }] } } if isApproved else undefined
+    ] %}
+    {% set detailRows = [
+      { key: { text: "Name" }, value: { text: member.nameEntered } } if not isApproved else undefined,
+      { key: { text: "Email" }, value: { text: member.email } },
+      { key: { text: "Telephone number" }, value: { text: member.telephone or "Not provided" } },
+      { key: { text: "Role in organisation" }, value: { text: member.jobTitle } } if not isApproved else undefined
+    ] %}
+    {% if not person %}
+      {{ govukSummaryList({ rows: whoRows }) }}
+      {{ govukSummaryList({
+        card: { title: { text: "Their details" }, actions: { items: [{ href: base + "add-details", text: "Change", visuallyHiddenText: "their details" }] } },
+        rows: detailRows
+      }) }}
+    {% endif %}
+
+    {% if person %}
+      {% set rows = [
+        { key: { text: "Role" }, value: { text: acct.roles[member.role].label }, actions: { items: [{ href: base + "add-role", text: "Change", visuallyHiddenText: "role" }] } },
+        { key: { text: "Name" }, value: { text: person.name or person.email }, actions: { items: [{ href: base + "add-who", text: "Change", visuallyHiddenText: "name" }] } },
+        { key: { text: "Email" }, value: { text: person.email } },
+        { key: { text: "Telephone number" }, value: { text: person.telephone or "Not provided" } },
+        { key: { text: "Role in organisation" }, value: { text: person.companiesHouseRole or person.jobTitle or "Not provided" } }
+      ] %}
+    {% endif %}
+    {% if person %}
+      {{ govukSummaryList({ rows: rows }) }}
+      {{ govukInsetText({ text: (person.name or person.email) + " is already on the account, so they will not receive another invitation." + (" The regulator has to approve them as an approved person." if member.role == "approved" else "") }) }}
+    {% endif %}
+
+    {% if not person and member.role != "approved" and not acct.approved %}
+      {{ govukInsetText({ text: "They will not be able to report data until the regulator has approved your registration." }) }}
+    {% endif %}
+
+    <form method="POST" action="{{ base }}add-check" novalidate>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Add to " + service.name if person else "Send invitation" }) }}
+        <a class="govuk-link" href="{{ base }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

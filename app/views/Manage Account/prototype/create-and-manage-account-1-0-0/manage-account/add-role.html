@@ -6,6 +6,17 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select what they will do", href: "#role" }] }) }}{% endif %}
+    <span class="govuk-caption-l">Add a person to the account for {{ acct.org.name }}</span>
+    {% set roleDefinitions %}
+      <dl class="govuk-summary-list govuk-summary-list--no-border">
+        {% for key, r in acct.roles %}
+          <div class="govuk-summary-list__row">
+            <dt class="govuk-summary-list__key">{{ r.label }}</dt>
+            <dd class="govuk-summary-list__value">{{ r.hint }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endset %}
     <form method="POST" action="{{ base }}add-role" novalidate>
       {{ govukRadios({
         name: "role",
@@ -13,10 +24,14 @@
         fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
         errorMessage: { text: "Select what they will do" } if error,
         items: [
-          { value: "approved", text: acct.roles.approved.label, hint: { text: acct.roles.approved.hint | replace(r/\.$/, "") } },
-          { value: "delegate", text: acct.roles.delegate.label, hint: { text: acct.roles.delegate.hint | replace(r/\.$/, "") } },
-          { value: "team", text: acct.roles.team.label, hint: { text: acct.roles.team.hint | replace(r/\.$/, "") } }
+          { value: "approved", text: acct.roles.approved.label },
+          { value: "delegate", text: acct.roles.delegate.label },
+          { value: "team", text: acct.roles.team.label }
         ]
+      }) }}
+      {{ govukDetails({
+        summaryText: "What each role can do",
+        html: roleDefinitions
       }) }}
       {{ govukButton({ text: "Continue" }) }}
     </form>

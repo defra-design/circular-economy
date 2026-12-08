@@ -1,0 +1,24 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Are you the approved person for " + service.name + "?" %}
+{% set back = ob + "details" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select yes if you are the approved person", href: "#approved" }] }) }}{% endif %}
+    <form method="POST" action="{{ ob }}approved" novalidate>
+      {{ govukRadios({
+        name: "approved", idPrefix: "approved",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "The approved person is a director or other officer of " + acct.org.name + ". They sign off the registration and the regulator writes to them." },
+        errorMessage: { text: "Select yes if you are the approved person" } if error,
+        items: [
+          { value: "yes", text: "Yes", checked: value == "yes" },
+          { value: "no", text: "No, someone else is", checked: value == "no" }
+        ]
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

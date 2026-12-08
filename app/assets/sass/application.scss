@@ -162,3 +162,84 @@
     border-bottom: 0;
   }
 }
+
+
+// ── Secondary navigation ────────────────────────────────────────────────────
+//
+// The sections of one service, under the primary navigation. The Design System's
+// service navigation is a single level, so this is built from its own colours and
+// spacing, in the style of the MOJ sub navigation: a row of links on a rule, with
+// a bar under the current one. The organisation and service name sit above the row,
+// so it is clear which service the links belong to.
+
+.app-sub-navigation {
+  margin-bottom: govuk-spacing(4);
+  border-bottom: 1px solid $govuk-border-colour;
+}
+
+// The space above matches the other pages: their content starts after the main
+// wrapper's padding, so the same distance sits above the organisation and service name.
+.app-sub-navigation__header {
+  margin-top: govuk-spacing(9);
+  margin-bottom: govuk-spacing(6);
+}
+
+.app-sub-navigation__title {
+  margin-bottom: 0;
+}
+
+.app-sub-navigation__list {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-sub-navigation__item {
+  margin: 0 govuk-spacing(5) 0 0;
+}
+
+.app-sub-navigation__link {
+  @include govuk-font($size: 19);
+  @include govuk-link-common;
+  @include govuk-link-style-default;
+  @include govuk-link-style-no-visited-state;
+  display: block;
+  padding: govuk-spacing(2) 0;
+  border-bottom: 4px solid transparent;
+  text-decoration: none;
+
+  &:hover {
+    border-bottom-color: $govuk-border-colour;
+  }
+
+  &[aria-current="page"] {
+    @include govuk-typography-weight-bold;
+    color: $govuk-text-colour;
+    border-bottom-color: $govuk-brand-colour;
+  }
+
+  &:focus {
+    // The focus style supplies its own bottom border.
+    border-bottom-color: transparent;
+  }
+}
+
+// The page's own top padding is on top of the navigation's margin, which leaves a wide gap
+// under the row of links. With the navigation above it, the content needs only a little.
+.app-sub-navigation ~ .govuk-main-wrapper {
+  padding-top: govuk-spacing(2);
+}
+
+
+// ── Breadcrumbs level with the Back link ────────────────────────────────────
+//
+// A page has breadcrumbs or a Back link, never both, so moving between them should not
+// move the content. The Back link sits 15px lower than the breadcrumbs do by default
+// (its margin does not collapse into the prototype controls above it), and the page
+// content below follows. Push the breadcrumbs down by the same amount.
+
+.app-breadcrumbs--match-back-link {
+  margin-top: govuk-spacing(4) + govuk-spacing(3);
+}

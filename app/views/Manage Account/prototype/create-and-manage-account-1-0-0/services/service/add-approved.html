@@ -1,0 +1,38 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Who is the approved person?" %}
+{% set back = base + "add-role" %}
+
+{# Approved persons are chosen from the officers listed at Companies House. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select the approved person", href: "#officer" }] }) }}{% endif %}
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ base }}add-approved" novalidate>
+      {# Opens on a prompt, not a real person, so a choice has to be made. #}
+      {% set items = [{ value: "", text: "Select a name and role", selected: true }] %}
+      {% for o in officers %}
+        {% set items = (items.push({ value: o.id, text: o.name + ", " + o.role }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ value: "other", text: "Someone else (not listed at Companies House)" }), items) %}
+
+      {{ govukSelect({
+        label: { text: "Name and role", classes: "govuk-visually-hidden" },
+        hint: { text: "Select their name and role from the people listed at Companies House who can be an approved person." },
+        id: "officer",
+        name: "officer",
+        classes: "govuk-!-width-two-thirds",
+        items: items,
+        errorMessage: { text: "Select the approved person" } if error
+      }) }}
+
+      {{ govukInsetText({
+        html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

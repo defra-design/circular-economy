@@ -1,0 +1,21 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "They must be listed at Companies House first" %}
+{% set back = addBase + "approved-person" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">An approved person must be a director or other officer of {{ acct.org.name }}.</p>
+    <p class="govuk-body">If they hold the role, ask your company to update its officers at Companies House. Details usually take up to 24 hours to reach us, then you can add them.</p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/get-information-about-a-company" rel="noreferrer noopener" target="_blank">Update officers at Companies House (opens in new tab)</a></p>
+    <p class="govuk-body">If you are an officer yourself, you can be the approved person.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Choose a different person", href: addBase + "approved-person" }) }}
+      <a class="govuk-link" href="{{ addBase }}approved">Say that you are the approved person</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

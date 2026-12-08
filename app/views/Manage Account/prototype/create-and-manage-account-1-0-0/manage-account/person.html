@@ -13,20 +13,12 @@
     {% set jobRole = acct.me.jobTitle if p.you else (p.companiesHouseRole or p.jobTitle) %}
     {% set phone = acct.me.telephone if p.you else p.telephone %}
     {% set rows = [
-      { key: { text: "Role" }, value: { text: acct.roles[p.role].label }, actions: { items: [{ href: base + "person/" + p.id + "/role", text: "Change", visuallyHiddenText: "role" }] } if (p.role != "approved" and not p.you) else undefined },
-      { key: { text: "Status" }, value: { text: "Active" if p.status == "active" else ("Invitation sent, not yet accepted" if p.status == "invited" else "Waiting for the regulator") } },
+      { key: { text: "Role" }, value: { text: acct.roles[p.role].label }, actions: { items: [{ href: base + "person/" + p.id + "/role", text: "Change", visuallyHiddenText: "role" }] } if (not p.you and (p.role != "approved" or acct.approvedPeople.length > 1)) else undefined },
+      { key: { text: "Status" }, value: { text: "Accepted" if p.status == "active" else ("Invitation sent, not yet accepted" if p.status == "invited" else "Waiting for the regulator") } },
       { key: { text: "Role in organisation" }, value: { text: jobRole or "Not provided yet" } },
       { key: { text: "Email" }, value: { text: p.email } },
       { key: { text: "Telephone number" }, value: { text: phone or "Not provided yet" } }
     ] %}
-    {% if actingFor %}
-      {% set rows = (rows.push({ key: { text: "Acts on behalf of" }, value: { text: actingFor.name or actingFor.email } }), rows) %}
-    {% endif %}
-    {% if actingForThem.length %}
-      {% set names = [] %}
-      {% for x in actingForThem %}{% set names = (names.push(x.name or x.email), names) %}{% endfor %}
-      {% set rows = (rows.push({ key: { text: "Delegated persons" }, value: { text: names | join(", ") } }), rows) %}
-    {% endif %}
 
     {{ govukSummaryList({ rows: rows }) }}
 

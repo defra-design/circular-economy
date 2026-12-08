@@ -17,9 +17,6 @@
       {% else %}
         <p class="govuk-body">They will no longer be able to use the account for {{ acct.org.name }}.</p>
       {% endif %}
-      {% if moves.length %}
-        {{ govukInsetText({ text: "Delegated persons who act for them will stay on the account and act for " + (successor.name or successor.email) + " instead." }) }}
-      {% endif %}
       <form method="POST" action="{{ base }}person/{{ p.id }}/remove" novalidate>
         <div class="govuk-button-group">
           {{ govukButton({ text: "Yes, remove from account", classes: "govuk-button--warning" }) }}

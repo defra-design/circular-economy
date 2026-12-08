@@ -52,4 +52,4 @@
   {% endif %}
 {% endblock %}
 
-{% block pageTitle %}{{ "Error: " if error }}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}
+{% block pageTitle %}{{ "Error: " if (error or errors or stateError or svcStateError) }}{{ heading }} – {{ serviceName }} – GOV.UK{% endblock %}

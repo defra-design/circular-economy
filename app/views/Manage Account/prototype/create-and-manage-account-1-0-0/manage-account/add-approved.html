@@ -7,21 +7,30 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select the approved person", href: "#officer" }] }) }}{% endif %}
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
     <form method="POST" action="{{ base }}add-approved" novalidate>
-      {% set items = [] %}
+      {# Opens on a prompt, not a real person, so a choice has to be made. #}
+      {% set items = [{ value: "", text: "Select a name and role", selected: true }] %}
       {% for o in officers %}
-        {% set items = (items.push({ value: o.id, text: o.name, hint: { text: o.role } }), items) %}
+        {% set items = (items.push({ value: o.id, text: o.name + ", " + o.role }), items) %}
       {% endfor %}
-      {% set items = (items.push({ divider: "or" }), items) %}
-      {% set items = (items.push({ value: "other", text: "Someone else", hint: { text: "They are not listed at Companies House" } }), items) %}
-      {{ govukRadios({
+      {% set items = (items.push({ value: "other", text: "Someone else (not listed at Companies House)" }), items) %}
+
+      {{ govukSelect({
+        label: { text: "Name and role", classes: "govuk-visually-hidden" },
+        hint: { text: "Select their name and role from those in " + acct.org.name + " that can be an approved person." },
+        id: "officer",
         name: "officer",
-        idPrefix: "officer",
-        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
-        hint: { text: "These are the officers of " + acct.org.name + " listed at Companies House." },
-        errorMessage: { text: "Select the approved person" } if error,
-        items: items
+        classes: "govuk-!-width-two-thirds",
+        items: items,
+        errorMessage: { text: "Select the approved person" } if error
       }) }}
+
+      {{ govukInsetText({
+        html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
+      }) }}
+
       {{ govukButton({ text: "Continue" }) }}
     </form>
   </div>

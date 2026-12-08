@@ -1,0 +1,32 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Check your answers before you submit" %}
+{% set back = ob + "question" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Add {{ service.name }}</span>
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Organisation" }, value: { text: acct.org.name } },
+        { key: { text: "Approved person" }, value: { html: ((add.officerName | escape) + "<br>" + (add.email | escape)) if add.approved == "no" else (acct.me.name + " (you)") }, actions: { items: [{ href: ob + ("approved-person" if add.approved == "no" else "approved"), text: "Change", visuallyHiddenText: "approved person" }] } },
+        { key: { text: "Your role" }, value: { text: "Delegated person and Admin" if add.approved == "no" else "Approved person and Admin" } },
+        { key: { text: service.questionKey }, value: { html: add.answer | join("<br>") }, actions: { items: [{ href: ob + "question", text: "Change", visuallyHiddenText: (service.questionKey | lower) }] } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Now submit your registration</h2>
+    <p class="govuk-body">By submitting you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+    {% if add.approved == "no" %}<p class="govuk-body">{{ add.officerName }} will receive an email asking them to confirm they are the approved person. The regulator will start checking when they do.</p>{% endif %}
+
+    <form method="POST" action="{{ ob }}check" novalidate>
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Submit registration" }) }}
+        <a class="govuk-link" href="{{ accountBase }}home">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

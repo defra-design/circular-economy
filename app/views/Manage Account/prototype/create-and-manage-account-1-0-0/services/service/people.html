@@ -1,0 +1,79 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "People with access" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    {% if flash %}{{ govukNotificationBanner({ type: "success", text: flash.text }) }}{% endif %}
+
+    {# The service name above the navigation introduces this page, so the heading is for screen readers. #}
+    <h1 class="govuk-visually-hidden">{{ heading }}</h1>
+
+    {{ govukButton({ text: "Add a person to " + service.name, href: base + "add-role", classes: "govuk-button--secondary" }) }}
+
+    {% set tabItems = [] %}
+    {% for roleId in ["approved", "delegate", "team"] %}
+      {% set count = 0 %}
+
+      {% set panelHtml %}
+        <h2 class="govuk-heading-m govuk-visually-hidden">{{ acct.roles[roleId].label }}</h2>
+
+        {# One card for each person. #}
+        {% for p in acct.people %}
+          {% if p.role == roleId %}
+            {% set count = count + 1 %}
+            {% if p.status == "active" %}
+              {% set tag = '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' %}
+            {% elif p.status == "invited" %}
+              {% set tag = '<strong class="govuk-tag govuk-tag--yellow">Invitation sent</strong>' %}
+            {% else %}
+              {% set tag = '<strong class="govuk-tag">With the regulator</strong>' %}
+            {% endif %}
+
+            {% if p.admin %}{% set tag = tag + ' <strong class="govuk-tag govuk-tag--purple">Admin</strong>' %}{% endif %}
+
+            {% set jobRole = acct.me.jobTitle if p.you else (p.companiesHouseRole or p.jobTitle) %}
+            {% set phone = acct.me.telephone if p.you else p.telephone %}
+            {% set rows = [
+              { key: { text: "Status" }, value: { html: tag } },
+              { key: { text: "Role" }, value: { text: jobRole or "Not provided yet" } },
+              { key: { text: "Email" }, value: { text: p.email } },
+              { key: { text: "Telephone number" }, value: { text: phone or "Not provided yet" } }
+            ] %}
+
+            {{ govukSummaryList({
+              card: {
+                title: { text: (p.name or p.email) + (" (you)" if p.you else "") },
+                actions: { items: [{ href: base + "person/" + p.id, text: "Manage" }] }
+              },
+              rows: rows
+            }) }}
+          {% endif %}
+        {% endfor %}
+
+        {% if count == 0 %}
+          <p class="govuk-body">There are no {{ acct.roles[roleId].label | lower }}s in this service.</p>
+        {% endif %}
+      {% endset %}
+
+      {% set tabItems = (tabItems.push({ label: acct.roles[roleId].label, id: "tab-" + roleId, panel: { html: panelHtml } }), tabItems) %}
+    {% endfor %}
+
+    {{ govukTabs({ items: tabItems }) }}
+
+    <details class="govuk-details">
+      <summary class="govuk-details__summary"><span class="govuk-details__summary-text">What each role can do</span></summary>
+      <div class="govuk-details__text">
+        <dl class="govuk-summary-list govuk-summary-list--no-border">
+          {% for key, r in acct.roles %}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">{{ r.label }}</dt>
+              <dd class="govuk-summary-list__value">{{ r.hint }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </details>
+  </div>
+</div>
+{% endblock %}

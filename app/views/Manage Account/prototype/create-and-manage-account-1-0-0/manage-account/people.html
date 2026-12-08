@@ -10,7 +10,7 @@
 
     <p class="govuk-body">Everyone with access to the account for <strong>{{ acct.org.name }}</strong>.</p>
 
-    {{ govukButton({ text: "Add a person", href: base + "add-role", classes: "govuk-button--secondary" }) }}
+    {{ govukButton({ text: "Add a person to the account", href: base + "add-role", classes: "govuk-button--secondary" }) }}
 
     {% set tabItems = [] %}
     {% for roleId in ["approved", "delegate", "team"] %}
@@ -18,14 +18,13 @@
 
       {% set panelHtml %}
         <h2 class="govuk-heading-m govuk-visually-hidden">{{ acct.roles[roleId].label }}</h2>
-        <p class="govuk-body">{{ acct.roles[roleId].hint }}</p>
 
         {# One card for each person. #}
         {% for p in acct.people %}
           {% if p.role == roleId %}
             {% set count = count + 1 %}
             {% if p.status == "active" %}
-              {% set tag = '<strong class="govuk-tag govuk-tag--green">Active</strong>' %}
+              {% set tag = '<strong class="govuk-tag govuk-tag--green">Accepted</strong>' %}
             {% elif p.status == "invited" %}
               {% set tag = '<strong class="govuk-tag govuk-tag--yellow">Invitation sent</strong>' %}
             {% else %}
@@ -40,16 +39,6 @@
               { key: { text: "Email" }, value: { text: p.email } },
               { key: { text: "Telephone number" }, value: { text: phone or "Not provided yet" } }
             ] %}
-            {% if roleId == "delegate" %}
-              {% set actingFor = "" %}
-              {% for a in acct.approvedPeople %}{% if a.id == p.actingFor %}{% set actingFor = a.name or a.email %}{% endif %}{% endfor %}
-              {% set rows = (rows.push({ key: { text: "Acts on behalf of" }, value: { text: actingFor } }), rows) %}
-            {% endif %}
-            {% if roleId == "approved" %}
-              {% set delegateNames = [] %}
-              {% for d in acct.delegates %}{% if d.actingFor == p.id %}{% set delegateNames = (delegateNames.push(d.name or d.email), delegateNames) %}{% endif %}{% endfor %}
-              {% set rows = (rows.push({ key: { text: "Delegated persons" }, value: { text: delegateNames | join(", ") if delegateNames.length else "None" } }), rows) %}
-            {% endif %}
 
             {{ govukSummaryList({
               card: {

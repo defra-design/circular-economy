@@ -1,0 +1,79 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Manage your details" %}
+{% set back = accountBase + "your-details" %}
+
+{# Field order, labels and widths follow the add-details page. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errors %}
+      {% set errorList = [] %}
+      {% if errors.firstName %}{% set errorList = (errorList.push({ text: errors.firstName, href: "#firstName" }), errorList) %}{% endif %}
+      {% if errors.lastName %}{% set errorList = (errorList.push({ text: errors.lastName, href: "#lastName" }), errorList) %}{% endif %}
+      {% if errors.email %}{% set errorList = (errorList.push({ text: errors.email, href: "#email" }), errorList) %}{% endif %}
+      {% if errors.telephone %}{% set errorList = (errorList.push({ text: errors.telephone, href: "#telephone" }), errorList) %}{% endif %}
+      {% if errors.jobTitle %}{% set errorList = (errorList.push({ text: errors.jobTitle, href: "#jobTitle" }), errorList) %}{% endif %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <form method="POST" action="{{ accountBase }}manage-details" novalidate>
+      {{ govukInput({
+        label: { text: "First name" },
+        id: "firstName",
+        name: "firstName",
+        autocomplete: "off",
+        value: values.firstName,
+        errorMessage: { text: errors.firstName } if errors.firstName
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Last name" },
+        id: "lastName",
+        name: "lastName",
+        autocomplete: "off",
+        value: values.lastName,
+        errorMessage: { text: errors.lastName } if errors.lastName
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Email" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "off",
+        spellcheck: false,
+        classes: "govuk-input--width-20",
+        value: values.email,
+        errorMessage: { text: errors.email } if errors.email
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Telephone number" },
+        id: "telephone",
+        name: "telephone",
+        type: "tel",
+        autocomplete: "off",
+        classes: "govuk-input--width-20",
+        value: values.telephone,
+        errorMessage: { text: errors.telephone } if errors.telephone
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Role" },
+        id: "jobTitle",
+        name: "jobTitle",
+        classes: "govuk-input--width-20",
+        value: values.jobTitle,
+        errorMessage: { text: errors.jobTitle } if errors.jobTitle
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Save changes" }) }}
+        <a class="govuk-link" href="{{ accountBase }}your-details">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

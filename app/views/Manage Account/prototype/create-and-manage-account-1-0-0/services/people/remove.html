@@ -1,0 +1,31 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Remove " + (p.name or p.email) + " from the account?" %}
+{% set back = accountBase + "people/" + p.id %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if blockedBy.length %}
+      <h1 class="govuk-heading-l">You cannot remove {{ p.name or p.email }}</h1>
+      <p class="govuk-body">{{ p.name or p.email }} is the only approved person in {{ blockedBy | join(" and ") }}. A service must always have at least one. Add another approved person first.</p>
+      <p class="govuk-body"><a class="govuk-link" href="{{ accountBase }}people/{{ p.id }}">Back to {{ p.name or p.email }}</a></p>
+    {% else %}
+      <h1 class="govuk-heading-l">{{ heading }}</h1>
+      {% if p.services.length %}
+        <p class="govuk-body">They will lose their role in every service:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          {% for s in p.services %}<li>{{ s.name }}, {{ s.role | lower }}</li>{% endfor %}
+        </ul>
+      {% else %}
+        <p class="govuk-body">They do not have a role in any service.</p>
+      {% endif %}
+      <form method="POST" action="{{ accountBase }}people/{{ p.id }}/remove" novalidate>
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Yes, remove from the account", classes: "govuk-button--warning" }) }}
+          <a class="govuk-link" href="{{ accountBase }}people/{{ p.id }}">Cancel</a>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

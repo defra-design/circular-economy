@@ -1,0 +1,79 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Who do you want to add?" %}
+{% set back = accountBase + "people" %}
+
+{# Two choices. The first reveals a search of the Companies House list, built with the accessible
+   autocomplete. Without JavaScript it stays a plain select, so the page still works. #}
+{% block head %}
+  {{ super() }}
+  <link rel="stylesheet" href="/vendor/accessible-autocomplete/accessible-autocomplete.min.css">
+  <style>
+    /* Keep the suggestions at the width of the field, and above the "or" divider below. */
+    .autocomplete__wrapper { max-width: 30em; }
+    .autocomplete__menu { z-index: 2; }
+    /* Use the page font, as the script's own styles name a font that is not loaded here. */
+    .autocomplete__input, .autocomplete__option, .autocomplete__hint { font-family: inherit; }
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error == "who" %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select who you want to add", href: "#who" }] }) }}{% endif %}
+    {% if error == "officer" %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select a person from the Companies House list", href: "#officer" }] }) }}{% endif %}
+    <form method="POST" action="{{ accountBase }}people/add" novalidate>
+
+      {% set options = [{ value: "", text: "" }] %}
+      {% for o in officers %}
+        {% set options = (options.push({ value: o.id, text: o.name + ", " + o.role, selected: officerId == o.id }), options) %}
+      {% endfor %}
+      {% set searchHtml %}
+        {{ govukSelect({
+          id: "officer", name: "officer",
+          label: { text: "Search the Companies House list" },
+          hint: { text: "Start typing a name, or open the list to see everyone. " + officers.length + (" person is" if officers.length == 1 else " people are") + " listed." },
+          items: options,
+          errorMessage: { text: "Select a person from the Companies House list" } if error == "officer"
+        }) }}
+      {% endset %}
+
+      {{ govukRadios({
+        name: "who", idPrefix: "who",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "Choose someone listed at Companies House, or add anyone else who needs access." },
+        errorMessage: { text: "Select who you want to add" } if error == "who",
+        items: [
+          { value: "listed", text: "Someone listed at Companies House", checked: value == "listed", conditional: { html: searchHtml } },
+          { divider: "or" },
+          { value: "other", text: "Someone who is not listed at Companies House", checked: value == "other" }
+        ]
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Continue" }) }}
+        <a class="govuk-link" href="{{ accountBase }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="/vendor/accessible-autocomplete/accessible-autocomplete.min.js"></script>
+  <script>
+    (function () {
+      var select = document.getElementById('officer')
+      if (!select || !window.accessibleAutocomplete) return
+      accessibleAutocomplete.enhanceSelectElement({
+        selectElement: select,
+        defaultValue: '',
+        showAllValues: true,
+        // Only a name picked from the list counts, so leaving the field never picks one by itself.
+        confirmOnBlur: false,
+        showNoOptionsFound: true,
+        tNoResults: function () { return 'No one listed at Companies House matches that search' }
+      })
+    })()
+  </script>
+{% endblock %}

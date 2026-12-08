@@ -1,0 +1,27 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = "Registration submitted" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({
+      titleText: heading,
+      text: "Report packaging data (RPD) for " + acct.org.name
+    }) }}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    {% if acct.waitingForApprovedPerson %}
+      <p class="govuk-body">An email has been sent to {{ acct.approvedPersonName }} asking them to confirm they are the approved person.</p>
+      <p class="govuk-body">The {{ acct.org.regulator }} cannot start checking your registration until they do. You can resend the invitation from Requests.</p>
+    {% else %}
+      <p class="govuk-body">The {{ acct.org.regulator }} will check your registration. They will reply by {{ acct.decisionBy }}.</p>
+    {% endif %}
+    <p class="govuk-body">While you wait, you can add the people who will work in RPD with you.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Go to Services", href: accountBase + "home" }) }}
+      <a class="govuk-link" href="{{ base }}overview">Go to Report packaging data</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

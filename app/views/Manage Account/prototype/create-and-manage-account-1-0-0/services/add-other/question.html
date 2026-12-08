@@ -1,0 +1,25 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-0-0/services/_layout.html" %}
+{% set heading = service.legend %}
+{% set back = ob + ("approved-person" if add.approved == "no" else "approved") %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}{{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: "Select at least one option", href: "#answer" }] }) }}{% endif %}
+    <form method="POST" action="{{ ob }}question" novalidate>
+      {% set items = [] %}
+      {% for o in service.options %}
+        {% set items = (items.push({ value: o, text: o, checked: add.answer and (o in add.answer) }), items) %}
+      {% endfor %}
+      {{ govukCheckboxes({
+        name: "answer", idPrefix: "answer",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "Select all that apply." },
+        errorMessage: { text: "Select at least one option" } if error,
+        items: items
+      }) }}
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
