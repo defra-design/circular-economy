@@ -1,0 +1,22 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "You must tell Companies House about any changes" %}
+{% set signedIn = true %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">If your organisation’s registered name or address is incorrect you must update them. <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">Tell Companies House about any changes (opens in new tab)</a>.</p>
+
+    <p class="govuk-body govuk-!-margin-bottom-6">Once this information is correct on the Companies House register, you can come back and finish submitting your organisation’s details. <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">Check the Companies House register (opens in new tab)</a>.</p>
+
+    {# Your answers so far are kept in the session, so this goes to the task list. #}
+    {{ govukButton({
+      text: "Save and come back later",
+      href: "/manage-account/create-and-manage-account-1-1-0/create-account/waste-organisation-tasks"
+    }) }}
+  </div>
+</div>
+{% endblock %}

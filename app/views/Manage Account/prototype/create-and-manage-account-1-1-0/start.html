@@ -1,5 +1,5 @@
 {% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
-{% set heading = "Create and Manage account v1.0.0" %}
+{% set heading = "Create and Manage account v1.1.0" %}
 
 {# Placeholder start page: content is dummy text. #}
 {% block content %}
@@ -88,6 +88,28 @@
       }) }}
     {% endset %}
 
+    {% set enrolmentHtml %}
+      {{ govukCheckboxes({
+        name: "enrol11Unavailable",
+        classes: "govuk-checkboxes--small",
+        fieldset: { legend: { text: "Choose what is not available", classes: "govuk-fieldset__legend--s" } },
+        items: [
+          { value: "companyNumber", text: "Company number look-up not available", checked: data['enrol11CompanyNumberDown'] },
+          { value: "detailsAndRole", text: "Details and role look-up not available", checked: data['enrol11DetailsAndRoleDown'] }
+        ]
+      }) }}
+      {{ govukRadios({
+        name: "enrol11ProfileCreation",
+        classes: "govuk-radios--small",
+        fieldset: { legend: { text: "Profile creation", classes: "govuk-fieldset__legend--s" } },
+        value: data['enrol11ProfileCreation'] or 'auto-accept',
+        items: [
+          { value: "auto-accept", text: "Auto accept" },
+          { value: "manual-entry", text: "Manual entry" }
+        ]
+      }) }}
+    {% endset %}
+
     <form method="POST" action="/manage-account/create-and-manage-account-1-1-0/start">
       {{ govukRadios({
         name: "journey",
@@ -97,7 +119,7 @@
         value: 'services' if svc11StateError else ('manage-account' if stateError else data['journey']),
         errorMessage: { text: "Select what you want to do" } if error,
         items: [
-          { value: "enrolment", text: "Enrolment" },
+          { value: "enrolment", text: "Enrolment", conditional: { html: enrolmentHtml } },
           { value: "manage-account", text: "Manage account", conditional: { html: manageStateHtml } },
           { value: "services", text: "Manage account shared service (account with Add a service)", conditional: { html: svc11StateHtml } }
         ]

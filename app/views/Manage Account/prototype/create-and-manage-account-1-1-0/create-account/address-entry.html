@@ -1,7 +1,7 @@
 {% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
-{% set heading = "What is your business address?" %}
+{% set heading = "What is your organisation’s address?" %}
 {% set signedIn = true %}
-{% set back = "/manage-account/create-and-manage-account-1-1-0/create-account/select-your-business-address" %}
+{% set back = "javascript:history.back()" %}
 
 {% block content %}
 <div class="govuk-grid-row">
@@ -59,7 +59,7 @@
         }) }}
       </fieldset>
 
-      {{ govukButton({ text: "Continue" }) }}
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

@@ -6,6 +6,13 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select yes if these details are correct", href: "#detailsCorrect" }]
+      }) }}
+    {% endif %}
+
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
     <p class="govuk-body">Check these details from Companies House are correct.</p>
@@ -32,10 +39,6 @@
       ]
     }) }}
 
-    {{ govukInsetText({
-      html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
-    }) }}
-
     <form method="POST" action="/manage-account/create-and-manage-account-1-1-0/create-account/confirm-your-organisation-details" novalidate>
 
       {{ govukInput({
@@ -49,7 +52,21 @@
         <a class="govuk-link" href="/manage-account/create-and-manage-account-1-1-0/create-account/what-is-your-company-number">Change your company number if you entered it incorrectly</a>
       </p>
 
-      {{ govukButton({ text: "Confirm and continue" }) }}
+      {{ govukRadios({
+        name: "detailsCorrect",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: { text: "Are these details correct?", classes: "govuk-fieldset__legend--m" }
+        },
+        value: data['detailsCorrect'],
+        errorMessage: { text: "Select yes if these details are correct" } if error,
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Save and continue" }) }}
     </form>
   </div>
 </div>

@@ -35,9 +35,9 @@
         errorMessage: { text: "Select your name and role" } if error
       }) }}
 
-      {{ govukInsetText({
-        html: 'These details come from Companies House and cannot be changed here. To update them, <a class="govuk-link" href="https://www.gov.uk/file-changes-to-a-company-with-companies-house" target="_blank" rel="noreferrer noopener">tell Companies House about any changes (opens in new tab)</a>.'
-      }) }}
+      <p class="govuk-body">
+        <a class="govuk-link" href="/manage-account/create-and-manage-account-1-1-0/create-account/you-must-tell-companies-house-about-any-changes">I cannot find my details in the list</a>
+      </p>
 
       {{ govukInput({
         label: { text: "Telephone number" },
