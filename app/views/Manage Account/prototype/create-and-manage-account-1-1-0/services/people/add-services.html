@@ -1,0 +1,57 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/services/_layout.html" %}
+{% set heading = "Which services do you want to add them to?" %}
+{% set back = accountBase + "people/add/details" %}
+
+{# Only services the account already holds. Each ticked service reveals the roles for it.
+   Approved person is only offered to someone listed at Companies House. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errors %}
+      {% set errorList = [] %}
+      {% if errors.services %}{% set errorList = (errorList.push({ text: errors.services, href: "#services" }), errorList) %}{% endif %}
+      {% for sd in held %}
+        {% if errors["role-" + sd.slug] %}{% set errorList = (errorList.push({ text: errors["role-" + sd.slug], href: "#role-" + sd.slug }), errorList) %}{% endif %}
+      {% endfor %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <form method="POST" action="{{ accountBase }}people/add/services" novalidate>
+      {% set items = [] %}
+      {% for sd in held %}
+        {% set roleItems = [] %}
+        {% for r in roles %}
+          {% set roleItems = (roleItems.push({ value: r.id, text: r.label, hint: { text: r.hint }, checked: values[sd.slug] == r.id if values and values[sd.slug] else false }), roleItems) %}
+        {% endfor %}
+        {% set rolesHtml %}
+          {{ govukRadios({
+            name: "role-" + sd.slug,
+            idPrefix: "role-" + sd.slug,
+            fieldset: { legend: { text: "What will they do in " + sd.name + "?", classes: "govuk-fieldset__legend--s" } },
+            errorMessage: { text: errors["role-" + sd.slug] } if errors and errors["role-" + sd.slug],
+            items: roleItems
+          }) }}
+        {% endset %}
+        {% set isChecked = (sd.slug in ticked) if ticked else (values and values[sd.slug]) %}
+        {% set items = (items.push({ value: sd.slug, text: sd.name, checked: isChecked, conditional: { html: rolesHtml } }), items) %}
+      {% endfor %}
+      {% set items = (items.push({ divider: "or" }), items) %}
+      {% set items = (items.push({ value: "none", text: "Do not add them to a service yet", behaviour: "exclusive", checked: skipped }), items) %}
+
+      {{ govukCheckboxes({
+        name: "services",
+        idPrefix: "services",
+        fieldset: { legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: "Select all that apply. You can also give them a role later, from the service." + ("" if member.officerId else " Only people listed at Companies House can be an approved person.") },
+        errorMessage: { text: errors.services } if errors and errors.services,
+        items: items
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Continue" }) }}
+        <a class="govuk-link" href="{{ accountBase }}people">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

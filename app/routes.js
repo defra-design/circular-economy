@@ -59,6 +59,9 @@ require('./routes/outside-journeys')(router)
 require('./routes/create-account')(router)
 require('./routes/manage-account-journey')(router)
 require('./routes/manage-account-services')(router)
+require('./routes/create-account-1-1-0')(router)
+require('./routes/manage-account-journey-1-1-0')(router)
+require('./routes/manage-account-services-1-1-0')(router)
 // Private work in progress: the route file is git-ignored, so only mount it
 // where it exists. Everyone else's clone starts without it.
 if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile.js'))) {
