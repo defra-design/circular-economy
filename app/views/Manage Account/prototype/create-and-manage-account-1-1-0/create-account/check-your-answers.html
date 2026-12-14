@@ -81,19 +81,19 @@
     {% endif %}
 
     {% for person in approvedPeopleList %}
-      {# Person 1 is edited on the page that collected their details, anyone added
-         later by going round the loop again. When there is more than one, each
-         list is labelled with its number. #}
+      {# Name and role are one answer, picked together from a single list, so they are one row
+         with one Change link. Person 1 is changed on the page that collected their details,
+         and their email is the verified account email, which is not asked there so has no
+         link. Anyone added through the loop has an email and telephone of their own. #}
       {% set changeHref = base + ("your-details-and-role-reg-ch" if loop.index == 1 else "approved-person-added-loop") %}
       {% if approvedPeopleList | length > 1 %}
         <h3 class="govuk-heading-s">Approved person {{ loop.index }}</h3>
       {% endif %}
       {{ govukSummaryList({
         rows: [
-          { key: { text: "Name" }, value: { text: person.firstName + " " + person.lastName }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "name" }] } },
-          { key: { text: "Email" }, value: { text: person.email }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "email" }] } },
-          { key: { text: "Telephone" }, value: { text: person.telephone }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "telephone" }] } },
-          { key: { text: "Role" }, value: { text: person.role }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "role" }] } }
+          { key: { text: "Name and role" }, value: { html: ((person.firstName + " " + person.lastName) | escape) + (("<br>" + (person.role | escape)) if person.role else "") }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "name and role" }] } },
+          { key: { text: "Email" }, value: { text: person.email }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "email" }] } if loop.index > 1 else undefined },
+          { key: { text: "Telephone" }, value: { text: person.telephone }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "telephone" }] } }
         ]
       }) }}
     {% endfor %}
