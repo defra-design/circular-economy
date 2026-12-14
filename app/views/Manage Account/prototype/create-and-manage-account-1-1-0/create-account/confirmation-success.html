@@ -50,10 +50,14 @@
     {{ govukButton({ text: "Go to your account", href: "/manage-account/create-and-manage-account-1-1-0/manage-account/" }) }}
     {% endif %}
 
-    {# Well apart from the page, so it reads as a prototype link and not part of the confirmation. #}
-    <p class="govuk-body govuk-!-margin-top-9 govuk-!-padding-top-9">
-      <a class="govuk-link" href="/manage-account/create-and-manage-account-1-1-0/create-account/email-to-approved-person" target="_blank" rel="noreferrer noopener">View email to approved person (opens in new tab)</a>
-    </p>
+    {# Well apart from the page, with a rule above, so it reads as a prototype link and not part
+       of the confirmation. #}
+    <div class="govuk-!-margin-top-9 govuk-!-padding-top-9">
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        <a class="govuk-link" href="/manage-account/create-and-manage-account-1-1-0/create-account/email-to-approved-person" target="_blank" rel="noreferrer noopener">View email to approved person (opens in new tab)</a>
+      </p>
+    </div>
   </div>
 </div>
 {% endblock %}
