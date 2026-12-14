@@ -1,0 +1,31 @@
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{# Registration progress, shown until the registration is approved: the task list component
+   inside a card. Used on Overview and Requests.
+
+   The Design System's card is the summary card, which only wraps a summary list, so the
+   wrapper here is the summary card's own markup and classes around a task list. #}
+{% if acct.registrationSteps %}
+  {% set stepItems = [] %}
+  {% for step in acct.registrationSteps %}
+    {% if step.status == "Completed" %}
+      {% set status = { text: "Completed" } %}
+    {% elif step.status == "In progress" %}
+      {% set status = { tag: { text: "In progress", classes: "govuk-tag--teal app-tag--nowrap" } } %}
+    {% else %}
+      {% set status = { text: "Not started", classes: "govuk-task-list__status--cannot-start-yet" } %}
+    {% endif %}
+    {% set stepItems = (stepItems.push({
+      title: { text: step.title },
+      hint: { text: step.hint } if step.hint,
+      status: status
+    }), stepItems) %}
+  {% endfor %}
+  <div class="govuk-summary-card app-card--task-list">
+    <div class="govuk-summary-card__title-wrapper">
+      <h2 class="govuk-summary-card__title">Your registration</h2>
+    </div>
+    <div class="govuk-summary-card__content">
+      {{ govukTaskList({ idPrefix: "registration", items: stepItems }) }}
+    </div>
+  </div>
+{% endif %}

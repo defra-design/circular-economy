@@ -1,0 +1,41 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "Select your organisation type" %}
+{% set back = "javascript:history.back()" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: "Select your organisation type", href: "#orgType" }]
+      }) }}
+    {% endif %}
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-1-0/create-account/select-your-organisation-type">
+
+      {{ govukRadios({
+        name: "orgType",
+        fieldset: {
+          legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+        },
+        value: data['orgType'],
+        errorMessage: { text: "Select your organisation type" } if error,
+        items: [
+          { value: "orgTypeUKLtdCompaniesHouse", text: "UK limited company" },
+          { value: "orgTypeSoleTraderIndividual", text: "Sole trader or individual" },
+          { value: "orgTypePartnership", text: "Partnership" },
+          { value: "orgTypeLLP", text: "Limited liability partnership" },
+          { value: "orgTypeLimitedPartnership", text: "Limited partnership" },
+          { value: "orgTypeCharity", text: "Charity" },
+          { value: "orgTypeOverseas", text: "Overseas organisation registered with Companies House" },
+          { value: "orgTypeOverseasUK", text: "Overseas organisation established in the UK", hint: { text: "The registered office, head office or principal place of business is outside the UK, but it has a branch or postal address in the UK. This could be a PO box, office, warehouse, or domestic premises (if they are used for the purpose of the business)." } },
+          { value: "orgTypeOther", text: "Other" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
