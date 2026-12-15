@@ -85,7 +85,7 @@
          with one Change link. Person 1 is changed on the page that collected their details,
          and their email is the verified account email, which is not asked there so has no
          link. Anyone added through the loop has an email and telephone of their own. #}
-      {% set changeHref = base + ("your-details-and-role-reg-ch" if loop.index == 1 else "approved-person-added-loop") %}
+      {% set changeHref = base + (("your-details-and-role" if data["enrol11DetailsAndRoleDown"] else "your-details-and-role-reg-ch") if loop.index == 1 else "approved-person-added-loop") %}
       {% if approvedPeopleList | length > 1 %}
         <h3 class="govuk-heading-s">Approved person {{ loop.index }}</h3>
       {% endif %}
@@ -131,7 +131,7 @@
           {
             key: { text: "Compliance scheme" },
             value: { text: complianceScheme.name },
-            actions: { items: [{ href: base + "compliance-scheme-add", text: "Change", visuallyHiddenText: "compliance scheme" }] }
+            actions: { items: [{ href: base + (complianceSchemeChangePage or "compliance-scheme-add"), text: "Change", visuallyHiddenText: "compliance scheme" }] }
           }
         ]
       }) }}

@@ -57,7 +57,9 @@ const PAGE_ORDER = [
   'are-you-a-partner-in-your-organisation',
   'their-details-and-role',
   'what-is-your-role-in-the-organisation-as-shown-on-companies-house',
+  'you-must-be-an-approved-person-to-submit-your-organisations-details',
   'your-details-and-role-reg-ch',
+  'you-must-tell-companies-house-about-any-changes-to-your-details',
   'your-details-and-role',
   'approved-person-added',
   'approved-person-added-loop',
@@ -260,6 +262,19 @@ module.exports = function (router) {
 
   router.post('/manage-account/' + ID + '/create-account/create-an-account-verified', (req, res) => {
     res.redirect(PAGES + 'sign-in')
+  })
+
+  // With the details and role look-up switched off on the start page, skip the select and the
+  // problem page and go straight to the typed version.
+  router.post('/manage-account/' + ID + '/create-account/where-in-the-uk-is-your-organisation-based', (req, res, next) => {
+    if (req.session.data.enrol11DetailsAndRoleDown) return res.redirect(PAGES + 'your-details-and-role')
+    next()
+  })
+
+  // Someone who holds none of the approved person roles cannot submit the details.
+  router.post('/manage-account/' + ID + '/create-account/what-is-your-role-in-the-organisation-as-shown-on-companies-house', (req, res, next) => {
+    if (req.body && req.body.companiesHouseRole === 'none') return res.redirect(PAGES + 'you-must-be-an-approved-person-to-submit-your-organisations-details')
+    next()
   })
 
   Object.keys(NEXT).forEach((page) => {
@@ -548,10 +563,13 @@ module.exports = function (router) {
       addressHtml: addressLines && addressLines.length ? addressLines.map(escapeHtml).join('<br>') : null,
       approvedPeopleList: approvedPeople(d),
       delegateList: d.delegates || [],
+      // Change goes back to the yes / no question so the user can say no, or change their mind. A scheme nominated
+      // through the delegate question has no yes / no answer, so that goes to the list.
+      complianceSchemeChangePage: d.complianceSchemeMember === 'yes' || d.complianceSchemeMember === 'no' ? 'will-your-organisation-be-a-member-of-a-compliance-scheme' : 'compliance-scheme-add',
       complianceScheme: nominatedScheme ? {
         name: chosen ? chosen.text : DEFAULT_SCHEME,
         mainContact: !d.mainContact ? 'Not provided' : d.mainContact === 'no-preference' ? 'No preference' : d.mainContact
-      } : null
+      } : d.complianceSchemeMember === 'no' ? { name: 'No compliance scheme' } : null
     })
   })
 
