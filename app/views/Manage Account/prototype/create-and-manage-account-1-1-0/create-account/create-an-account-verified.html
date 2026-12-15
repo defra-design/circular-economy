@@ -1,0 +1,51 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "Create an account" %}
+
+{# Create an account once the verification code has been accepted: the email is
+   locked (Change email goes nowhere yet) and a password is set. #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Email address verified. You can continue now.</p>
+
+    <form method="POST" action="/manage-account/create-and-manage-account-1-1-0/create-account/create-an-account-verified" novalidate>
+
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email",
+        name: "email",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false,
+        value: data['email'] or "bob@example.com",
+        attributes: { readonly: "readonly" }
+      }) }}
+
+      {{ govukButton({ text: "Change email", type: "button", classes: "govuk-button--secondary" }) }}
+
+      {{ govukInput({
+        label: { text: "Enter a password" },
+        id: "password",
+        name: "password",
+        type: "password",
+        autocomplete: "new-password"
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Re-type password" },
+        id: "password-confirm",
+        name: "passwordConfirm",
+        type: "password",
+        autocomplete: "new-password"
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Create" }) }}
+        {{ govukButton({ text: "Cancel", classes: "govuk-button--secondary", href: "/manage-account/create-and-manage-account-1-1-0/create-account/sign-in" }) }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -37,6 +37,11 @@ const PAGE_ORDER = [
   'select-your-organisation-type',
   'you-do-not-need-to-create-an-account',
   'one-login',
+  'sign-in',
+  'create-an-account',
+  'verification-code-email',
+  'create-an-account-verify',
+  'create-an-account-verified',
   'enter-your-email-address',
   'enter-verification-code',
   'create-account-password',
@@ -189,7 +194,8 @@ const NEXT = {
   'what-is-your-company-number': 'confirm-your-organisation-details',
   'confirm-your-organisation-details': 'where-in-the-uk-is-your-organisation-based',
   'where-in-the-uk-is-your-organisation-based': 'your-details-and-role-reg-ch',
-  'what-is-your-role-in-the-organisation-as-shown-on-companies-house': 'one-login',
+  'what-is-your-role-in-the-organisation-as-shown-on-companies-house': 'sign-in',
+  'sign-in': 'what-is-your-company-number',
   'compliance-scheme-confirm': 'check-your-answers',
   'compliance-scheme-main-contact': 'check-your-answers'
 }
@@ -234,6 +240,26 @@ module.exports = function (router) {
     delete req.session.data.orgAddressSource
     delete req.session.data.orgNameSource
     res.redirect(PAGES + NEXT['confirm-your-organisation-details'])
+  })
+
+  // Send verification code shows the email the user would receive; Create carries on.
+  router.post('/manage-account/' + ID + '/create-account/create-an-account', (req, res) => {
+    if (req.body.sendCode) return res.redirect(PAGES + 'verification-code-email')
+    // Create goes nowhere yet: the page is only left through Send verification code.
+    res.redirect(req.originalUrl)
+  })
+
+  // On the verify page, Verify code accepts any code and moves on, Send new
+  // code shows the email again and Create carries on.
+  router.post('/manage-account/' + ID + '/create-account/create-an-account-verify', (req, res) => {
+    if (req.body.sendCode) return res.redirect(PAGES + 'verification-code-email')
+    if (req.body.verifyCode) return res.redirect(PAGES + 'create-an-account-verified')
+    // Create goes nowhere yet: stay on the page.
+    res.redirect(req.originalUrl)
+  })
+
+  router.post('/manage-account/' + ID + '/create-account/create-an-account-verified', (req, res) => {
+    res.redirect(PAGES + 'sign-in')
   })
 
   Object.keys(NEXT).forEach((page) => {

@@ -1,0 +1,39 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "Verification code email" %}
+{% set noHeader = true %}
+{% set noPhaseBanner = true %}
+
+{# An example of the email sent when the user selects Send verification code on
+   create-an-account, shown for research. Same layout as email-to-approved-person.
+   Continue goes on to create-an-account-verify. #}
+{% block content %}
+<style>
+  .email-preview { border: 1px solid #b1b4b6; margin-bottom: 30px; }
+  .email-preview__head { background: #f3f2f1; border-bottom: 1px solid #b1b4b6; padding: 12px 20px; }
+  .email-preview__head span { color: #505a5f; }
+  .email-preview__body { padding: 20px; }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <div class="email-preview">
+      <div class="email-preview__head">
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>From:</span> Defra &lt;noreply@defra.gov.uk&gt;</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>To:</span> {{ data['email'] or "bob-mould@direct-producer.com" }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>Subject:</span> Verify your email address to finish setting up your ‘report packaging data’ account</p>
+      </div>
+      <div class="email-preview__body">
+        <p class="govuk-body"><strong>You need to verify your email address to finish setting up your ‘report packaging data’ account</strong></p>
+        <p class="govuk-body">To do this, you need to enter this 6-digit verification code:</p>
+        <p class="govuk-heading-m">080883</p>
+        <p class="govuk-body">This code will expire in 10 minutes.</p>
+        <p class="govuk-body">This is an automated email – do not reply.</p>
+        <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+      </div>
+    </div>
+
+    {{ govukButton({ text: "Continue", href: "/manage-account/create-and-manage-account-1-1-0/create-account/create-an-account-verify" }) }}
+  </div>
+</div>
+{% endblock %}
