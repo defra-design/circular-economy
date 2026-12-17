@@ -106,8 +106,8 @@ const PEOPLE = [
   'Margaret Whitlock – Director and Company Secretary',
   'Tomasz Kowalski – Director'
 ]
-// Compliance schemes on the public register, in the order they are listed.
-const SCHEME_NAMES = require('../data/compliance-schemes')
+// Compliance schemes on the public register, listed A to Z.
+const SCHEME_NAMES = require('../data/compliance-schemes').slice().sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
 const SCHEMES = SCHEME_NAMES.map((text) => ({ value: text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), text }))
 // Biffpack is the example choice on the confirm page until one has been picked.
 const DEFAULT_SCHEME = 'Biffpack'
