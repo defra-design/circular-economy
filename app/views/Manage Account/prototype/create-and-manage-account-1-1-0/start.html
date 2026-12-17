@@ -95,7 +95,8 @@
         fieldset: { legend: { text: "Choose what is not available", classes: "govuk-fieldset__legend--s" } },
         items: [
           { value: "companyNumber", text: "Company number look-up not available", checked: data['enrol11CompanyNumberDown'] },
-          { value: "detailsAndRole", text: "Details and role look-up not available", checked: data['enrol11DetailsAndRoleDown'] }
+          { value: "detailsAndRole", text: "Details and role look-up not available", checked: data['enrol11DetailsAndRoleDown'] },
+          { value: "postcode", html: "Postcode look-up not available<br>(seen in manual entry, after company number look-up fails)", checked: data['enrol11PostcodeDown'] }
         ]
       }) }}
       {{ govukRadios({

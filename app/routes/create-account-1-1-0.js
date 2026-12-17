@@ -363,6 +363,7 @@ module.exports = function (router) {
     const unavailable = [].concat(req.body.enrol11Unavailable || [])
     req.session.data.enrol11CompanyNumberDown = unavailable.includes('companyNumber')
     req.session.data.enrol11DetailsAndRoleDown = unavailable.includes('detailsAndRole')
+    req.session.data.enrol11PostcodeDown = unavailable.includes('postcode')
     // Profile creation: auto accept or manual entry. Nothing in the journey reads it yet.
     req.session.data.enrol11ProfileCreation = req.body.enrol11ProfileCreation || ''
     res.redirect(ENROLMENT_START)
@@ -392,6 +393,9 @@ module.exports = function (router) {
     }
   }
   router.get('/manage-account/' + ID + ORG_ADDRESS, (req, res) => {
+    // Post code look-up switched off on the start page: skip the search and go straight
+    // to typing the address in.
+    if (req.session.data.enrol11PostcodeDown) return res.redirect(PAGES + 'address-entry')
     res.render(VIEW_ROOT + ORG_ADDRESS, req.query.found === '1' ? orgAddressLocals(req.session.data) : {})
   })
   router.post('/manage-account/' + ID + ORG_ADDRESS, (req, res) => {
