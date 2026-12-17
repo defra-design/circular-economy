@@ -1,43 +1,35 @@
 {% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
-{% set heading = "Waste organisation tasks" %}
+{% set heading = "Organisation profile tasks" %}
 {% set signedIn = true %}
 {% set back = "javascript:history.back()" %}
 
-{# Static for now: statuses are hard-coded and the task links go nowhere yet. #}
+{# Static for now: statuses are hard-coded. Your details and role falls back to the
+   typed version when the Companies House look-up is down (enrol11DetailsAndRoleDown). #}
+{% set base = "/manage-account/create-and-manage-account-1-1-0/create-account/" %}
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <h1 class="govuk-heading-l">{{ heading }}</h1>
 
-    <p class="govuk-body">Tasks your organisation must complete to set up your waste organisation profile.</p>
+    <p class="govuk-body">Tasks you must complete to set up your organisation’s profile.</p>
 
     {{ govukTaskList({
       idPrefix: "waste-organisation-tasks",
       items: [
         {
           title: { text: "Organisation details" },
-          href: "#",
-          status: { tag: { text: "In progress", classes: "govuk-tag--green" } }
-        },
-        {
-          title: { text: "Approved person details" },
-          href: "#",
+          href: base + "confirm-your-organisation-details",
           status: { text: "Completed" }
         },
         {
-          title: { text: "Delegate details" },
-          href: "#",
-          status: { tag: { text: "Not yet started", classes: "govuk-tag--blue" } }
+          title: { text: "Your details and role" },
+          href: base + ("your-details-and-role" if data["enrol11DetailsAndRoleDown"] else "your-details-and-role-reg-ch"),
+          status: { tag: { text: "In progress", classes: "govuk-tag--green" } }
         },
         {
-          title: { text: "Confirm approved person (via link in email)" },
-          href: "#",
+          title: { text: "Compliance scheme" },
+          href: base + "will-your-organisation-be-a-member-of-a-compliance-scheme",
           status: { tag: { text: "Not yet started", classes: "govuk-tag--blue" } }
-        },
-        {
-          title: { text: "Confirm delegate (via link in email)" },
-          href: "#",
-          status: { text: "Cannot start yet", classes: "govuk-task-list__status--cannot-start-yet" }
         }
       ]
     }) }}

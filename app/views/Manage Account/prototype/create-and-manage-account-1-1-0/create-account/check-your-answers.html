@@ -55,11 +55,18 @@
         },
         {
           key: { text: "Organisation name" },
-          value: { text: "Direct Producer Ltd" }
+          value: { text: orgName or "Direct Producer Ltd" },
+          actions: { items: [{ href: base + "enter-your-organisation-details", text: "Change", visuallyHiddenText: "organisation name" }] } if orgName else undefined
         },
         {
           key: { text: "Registered address" },
-          value: { html: "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" }
+          value: { html: addressHtml or "123 Business Park<br>Unit 4A<br>Reading<br>Berkshire<br>RG1 1AA" },
+          actions: { items: [{ href: base + "what-is-your-organisations-address", text: "Change", visuallyHiddenText: "registered address" }] } if addressHtml else undefined
+        },
+        {
+          key: { text: "UK nation" },
+          value: { text: nationText | join(", ") },
+          actions: { items: [{ href: base + "where-in-the-uk-is-your-organisation-based", text: "Change", visuallyHiddenText: "UK nation" }] }
         },
         {
           key: { text: "Trading name" },
@@ -70,26 +77,23 @@
     }) }}
 
     {% if approvedPeopleList | length %}
-      <h2 class="govuk-heading-m">Approved persons</h2>
+      <h2 class="govuk-heading-m">Approved person</h2>
     {% endif %}
 
     {% for person in approvedPeopleList %}
-      {# One Change on the card: person 1 is edited on the page that collected
-         their details, anyone added later by going round the loop again. #}
+      {# Name and role are one answer, picked together from a single list, so they are one row
+         with one Change link. Person 1 is changed on the page that collected their details,
+         and their email is the verified account email, which is not asked there so has no
+         link. Anyone added through the loop has an email and telephone of their own. #}
+      {% set changeHref = base + (("your-details-and-role" if data["enrol11DetailsAndRoleDown"] else "your-details-and-role-reg-ch") if loop.index == 1 else "approved-person-added-loop") %}
+      {% if approvedPeopleList | length > 1 %}
+        <h3 class="govuk-heading-s">Approved person {{ loop.index }}</h3>
+      {% endif %}
       {{ govukSummaryList({
-        card: {
-          title: { text: "Approved person" + (" " + loop.index if approvedPeopleList | length > 1) },
-          actions: { items: [{
-            href: base + ("your-details-and-role-reg-ch" if loop.index == 1 else "approved-person-added-loop"),
-            text: "Change",
-            visuallyHiddenText: "approved person" + (" " + loop.index if approvedPeopleList | length > 1)
-          }] }
-        },
         rows: [
-          { key: { text: "Name" }, value: { text: person.firstName + " " + person.lastName } },
-          { key: { text: "Email" }, value: { text: person.email } },
-          { key: { text: "Telephone" }, value: { text: person.telephone } },
-          { key: { text: "Role" }, value: { text: person.role } }
+          { key: { text: "Name and role" }, value: { html: ((person.firstName + " " + person.lastName) | escape) + (("<br>" + (person.role | escape)) if person.role else "") }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "name and role" }] } },
+          { key: { text: "Email" }, value: { text: person.email }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "email" }] } if loop.index > 1 else undefined },
+          { key: { text: "Telephone" }, value: { text: person.telephone }, actions: { items: [{ href: changeHref, text: "Change", visuallyHiddenText: "telephone" }] } }
         ]
       }) }}
     {% endfor %}
@@ -127,12 +131,7 @@
           {
             key: { text: "Compliance scheme" },
             value: { text: complianceScheme.name },
-            actions: { items: [{ href: base + "compliance-scheme-add", text: "Change", visuallyHiddenText: "compliance scheme" }] }
-          },
-          {
-            key: { text: "Main contact" },
-            value: { text: complianceScheme.mainContact },
-            actions: { items: [{ href: base + "compliance-scheme-main-contact", text: "Change", visuallyHiddenText: "main contact" }] }
+            actions: { items: [{ href: base + (complianceSchemeChangePage or "compliance-scheme-add"), text: "Change", visuallyHiddenText: "compliance scheme" }] }
           }
         ]
       }) }}
@@ -140,10 +139,10 @@
 
     <h2 class="govuk-heading-m">Declaration</h2>
 
-    <p class="govuk-body">By submitting these details you confirm that the information you’ve given is complete and correct.</p>
+    <p class="govuk-body">By submitting your details, you agree that the information you’ve provided is correct. You’re telling the environmental regulator that you’re an approved person for your organisation, and will be responsible for verifying that information is as accurate as reasonably possible.</p>
 
     {{ govukWarningText({
-      text: "You can be fined or prosecuted if you give the wrong information.",
+      text: "You may face enforcement action if the information is inaccurate.",
       iconFallbackText: "Warning"
     }) }}
 

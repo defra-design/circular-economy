@@ -1,0 +1,61 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "Email to approved person" %}
+{% set signedIn = true %}
+{% set noHeader = true %}
+{% set noPhaseBanner = true %}
+
+{# An example of the email the approved person receives, shown for research. Built on the
+   standard blank page: the layout, then a two-thirds column holding the content. #}
+{% block content %}
+<style>
+  .email-preview { border: 1px solid #b1b4b6; margin-bottom: 30px; }
+  .email-preview__head { background: #f3f2f1; border-bottom: 1px solid #b1b4b6; padding: 12px 20px; }
+  .email-preview__head span { color: #505a5f; }
+  .email-preview__body { padding: 20px; }
+</style>
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    {# Auto accept sends the account email with the organisation ID; manual entry waits for
+       the regulator, so its email says so. Words in double brackets are the placeholders
+       filled in when the email is sent. #}
+    {% if data['enrol11ProfileCreation'] == 'manual-entry' %}
+    <div class="email-preview">
+      <div class="email-preview__head">
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>From:</span> Defra &lt;noreply@defra.gov.uk&gt;</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>To:</span> bob-mould@direct-producer.com</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>Subject:</span> Organisation details submitted to report packaging data</p>
+      </div>
+      <div class="email-preview__body">
+        <p class="govuk-body"><strong>You’ve submitted organisation details to report packaging data</strong></p>
+        <p class="govuk-body">Dear ((firstName)) ((lastName)),</p>
+        <p class="govuk-body">Your organisation ID is: ((organisationNumber)).</p>
+        <p class="govuk-body">You’ve told the regulator you’re an approved person and they will look at the details you’ve provided.</p>
+        <p class="govuk-body">You can now sign in to your account here:<br><a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data" target="_blank" rel="noreferrer noopener">https://www.gov.uk/guidance/report-packaging-data</a></p>
+        <p class="govuk-body">You can upload registration details and packaging data, but cannot submit them until a regulator has accepted your notification of approved person (you’ll be notified by email).</p>
+        <p class="govuk-body">You can also add and manage users. If you want to add people to your account and give them permission to submit data (also known as adding a ‘delegate’), you will need to apply to the environmental regulator for their approval. You can do this in your account.</p>
+        <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="email-preview">
+      <div class="email-preview__head">
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>From:</span> Defra &lt;noreply@defra.gov.uk&gt;</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>To:</span> bob-mould@direct-producer.com</p>
+        <p class="govuk-body govuk-!-margin-bottom-1"><span>Subject:</span> Organisation details submitted to report packaging data</p>
+      </div>
+      <div class="email-preview__body">
+        <p class="govuk-body"><strong>You’ve submitted organisation details to report packaging data</strong></p>
+        <p class="govuk-body">Dear ((firstName)) ((lastName)),</p>
+        <p class="govuk-body">Your organisation ID is: ((organisationNumber)).</p>
+        <p class="govuk-body">You can now sign in to your account here:<br><a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data" target="_blank" rel="noreferrer noopener">https://www.gov.uk/guidance/report-packaging-data</a></p>
+        <p class="govuk-body">You can apply to register and report packaging data. If you’re a member of a compliance scheme they will do this on your behalf. As an approved person you must verify that the information provided is as accurate as reasonably possible.</p>
+        <p class="govuk-body">You can also add and manage users. If you want to add people to delegate your responsibilities to them (also known as adding a ‘delegate’), you will need to apply to the environmental regulator for their approval. You can do this in your account.</p>
+        <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

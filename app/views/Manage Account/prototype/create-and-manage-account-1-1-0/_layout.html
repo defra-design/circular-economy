@@ -7,26 +7,29 @@
    or accountNav for the full account navigation (Home, Manage account, Sign out).
    A route can instead set navigation, which replaces all of these. #}
 {% block header %}
-  {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
-  {% if navigation %}
-    {# A route can supply its own navigation (items with href, text and active). #}
-    {{ govukServiceNavigation({ serviceName: serviceName, navigation: navigation }) }}
-  {% elif accountNav %}
-    {{ govukServiceNavigation({
-      serviceName: serviceName,
-      navigation: [
-        { href: "/manage-account/create-and-manage-account-1-1-0/create-account/waste-organisation-tasks", text: "Home" },
-        { href: "#", text: "Manage account", active: true },
-        { href: "/manage-account/create-and-manage-account-1-1-0/create-account/one-login", text: "Sign out" }
-      ]
-    }) }}
-  {% elif signedIn %}
-    {{ govukServiceNavigation({
-      serviceName: serviceName,
-      navigation: [{ href: "/manage-account/create-and-manage-account-1-1-0/create-account/one-login", text: "Sign out" }]
-    }) }}
-  {% else %}
-    {{ govukServiceNavigation({ serviceName: serviceName }) }}
+  {# A page can set noHeader to drop the GOV.UK header and the service name, as the example email does. #}
+  {% if not noHeader %}
+    {{ govukHeader({ homepageUrl: "https://www.gov.uk" }) }}
+    {% if navigation %}
+      {# A route can supply its own navigation (items with href, text and active). #}
+      {{ govukServiceNavigation({ serviceName: serviceName, navigation: navigation }) }}
+    {% elif accountNav %}
+      {{ govukServiceNavigation({
+        serviceName: serviceName,
+        navigation: [
+          { href: "/manage-account/create-and-manage-account-1-1-0/create-account/waste-organisation-tasks", text: "Home" },
+          { href: "#", text: "Manage account", active: true },
+          { href: "/manage-account/create-and-manage-account-1-1-0/create-account/one-login", text: "Sign out" }
+        ]
+      }) }}
+    {% elif signedIn %}
+      {{ govukServiceNavigation({
+        serviceName: serviceName,
+        navigation: [{ href: "/manage-account/create-and-manage-account-1-1-0/create-account/one-login", text: "Sign out" }]
+      }) }}
+    {% else %}
+      {{ govukServiceNavigation({ serviceName: serviceName }) }}
+    {% endif %}
   {% endif %}
 {% endblock %}
 

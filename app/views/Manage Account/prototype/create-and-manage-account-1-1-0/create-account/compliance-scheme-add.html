@@ -1,5 +1,5 @@
 {% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
-{% set heading = "What’s the name of the compliance scheme you’re using?" %}
+{% set heading = "What’s the name of the compliance scheme?" %}
 {% set signedIn = true %}
 {% set back = "javascript:history.back()" %}
 
@@ -22,7 +22,7 @@
           legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
         },
         formGroup: {
-          beforeInputs: { html: '<p class="govuk-body">You should already be working with them or have contacted them to say you intend to work with them. We will not contact them to register interest on your behalf.</p>' }
+          beforeInputs: { html: '<p class="govuk-body">You should already be a member of the compliance scheme or have contacted them to say you intend to join. We will not contact them to register interest on your behalf.</p>' }
         },
         value: data['complianceScheme'],
         items: schemeItems

@@ -14,13 +14,13 @@
         }) }}
       {% endset %}
 
-      {{ govukCheckboxes({
+      {{ govukRadios({
         name: "nations",
         fieldset: {
           legend: { text: heading, isPageHeading: true, classes: "govuk-fieldset__legend--l" }
         },
         formGroup: { beforeInputs: { html: nationGuidance } },
-        values: data['nations'],
+        value: data['nations'],
         items: [
           { value: "england", text: "England" },
           { value: "scotland", text: "Scotland" },

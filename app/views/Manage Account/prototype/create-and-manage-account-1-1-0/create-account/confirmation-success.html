@@ -8,8 +8,34 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {{ govukPanel({ titleText: heading, classes: "govuk-panel--interruption" }) }}
+    {{ govukPanel({ titleText: heading }) }}
 
+    {# Profile creation is set on the start page. Auto accept means the regulator has nothing
+       to check, so the user can go straight on to registering. Manual entry waits for the
+       regulator to look at it. With neither chosen the original wording below is used. #}
+    {% if data['enrol11ProfileCreation'] == 'auto-accept' %}
+    <p class="govuk-body">You’ve submitted your organisation’s details and told the environmental regulator you’re an approved person. We've sent a confirmation email to {{ data['email'] or "bob-mould@direct-producer.com" }}.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">You can now apply to register and report packaging data. If you’re a member of a compliance scheme they will do this on your behalf.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/government/publications/groups-and-subsidiaries-how-to-create-your-file-for-extended-producer-responsibility" target="_blank" rel="noreferrer noopener">Find out how to create your registration file (opens in new tab)</a>
+    </p>
+    {% elif data['enrol11ProfileCreation'] == 'manual-entry' %}
+    <p class="govuk-body">We've sent a confirmation email to {{ data['email'] or "bob-mould@direct-producer.com" }}.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">We’ll email you once the environmental regulator has looked at what you’ve submitted.</p>
+
+    <p class="govuk-body">You’ll then need to register through the ‘Report packaging data’ service, or if you’re using a compliance scheme, they can do this for you.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/government/publications/groups-and-subsidiaries-how-to-create-your-file-for-extended-producer-responsibility" target="_blank" rel="noreferrer noopener">Find out how to create your registration file (opens in new tab)</a>
+    </p>
+    {% else %}
     <p class="govuk-body">We've sent a confirmation email to {{ data['email'] or "bob-mould@direct-producer.com" }}.</p>
 
     <h2 class="govuk-heading-m">What happens next</h2>
@@ -22,6 +48,17 @@
       <a class="govuk-link" href="https://www.gov.uk/government/publications/groups-and-subsidiaries-how-to-create-your-file-for-extended-producer-responsibility" target="_blank" rel="noreferrer noopener">Find out how to create your registration file (opens in new tab)</a>
     </p>
     {{ govukButton({ text: "Go to your account", href: "/manage-account/create-and-manage-account-1-1-0/manage-account/" }) }}
+    {% endif %}
+
+    {# Well apart from the page, with a rule above, so it reads as a prototype link and not part
+       of the confirmation. #}
+    <div class="govuk-!-margin-top-9 govuk-!-padding-top-9">
+      <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">For user research only. Do not build:</p>
+      <p class="govuk-body govuk-!-margin-bottom-0">
+        <a class="govuk-link" href="/manage-account/create-and-manage-account-1-1-0/create-account/email-to-approved-person" target="_blank" rel="noreferrer noopener">View email to approved person (opens in new tab)</a>
+      </p>
+    </div>
   </div>
 </div>
 {% endblock %}

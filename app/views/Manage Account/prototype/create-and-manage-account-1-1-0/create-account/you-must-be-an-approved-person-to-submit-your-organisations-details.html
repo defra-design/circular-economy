@@ -1,0 +1,42 @@
+{% extends "Manage Account/prototype/create-and-manage-account-1-1-0/_layout.html" %}
+{% set heading = "You must be an approved person to submit your organisation’s details" %}
+{% set back = "javascript:history.back()" %}
+{% set signedIn = true %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ heading }}</h1>
+
+    <p class="govuk-body">Only a director, company secretary, partner or member can be an approved person for an organisation registered with Companies House.</p>
+
+    <p class="govuk-body">Once the environmental regulator has an approved person’s details, they can apply to delegate their responsibilities to other people to do things on their behalf.</p>
+
+    <h2 class="govuk-heading-m">Help an approved person submit organisation details</h2>
+
+    <p class="govuk-body">Share this link with a director, company secretary, partner or member so they can tell the environmental regulator they’re an approved person and submit your organisation’s details.</p>
+
+    {{ govukInput({
+      id: "approved-person-link",
+      name: "approvedPersonLink",
+      value: "https://www.gov.uk/guidance/report-packaging-data",
+      attributes: { readonly: "readonly" },
+      classes: "govuk-!-width-three-quarters",
+      label: { text: "Link to share with an approved person", classes: "govuk-visually-hidden" }
+    }) }}
+
+    {{ govukButton({
+      text: "Copy link",
+      classes: "govuk-button--secondary",
+      attributes: { "data-copy-link": "approved-person-link" }
+    }) }}
+  </div>
+</div>
+<script>
+  document.querySelector('[data-copy-link]').addEventListener('click', function () {
+    var input = document.getElementById(this.getAttribute('data-copy-link'))
+    input.select()
+    if (navigator.clipboard) navigator.clipboard.writeText(input.value)
+  })
+</script>
+{% endblock %}

@@ -37,6 +37,11 @@ const PAGE_ORDER = [
   'select-your-organisation-type',
   'you-do-not-need-to-create-an-account',
   'one-login',
+  'sign-in',
+  'create-an-account',
+  'verification-code-email',
+  'create-an-account-verify',
+  'create-an-account-verified',
   'enter-your-email-address',
   'enter-verification-code',
   'create-account-password',
@@ -52,7 +57,9 @@ const PAGE_ORDER = [
   'are-you-a-partner-in-your-organisation',
   'their-details-and-role',
   'what-is-your-role-in-the-organisation-as-shown-on-companies-house',
+  'you-must-be-an-approved-person-to-submit-your-organisations-details',
   'your-details-and-role-reg-ch',
+  'you-must-tell-companies-house-about-any-changes-to-your-details',
   'your-details-and-role',
   'approved-person-added',
   'approved-person-added-loop',
@@ -187,9 +194,11 @@ const NEXT = {
   'enter-verification-code': 'create-account-password',
   'create-account-password': 'what-is-your-company-number',
   'what-is-your-company-number': 'confirm-your-organisation-details',
-  'confirm-your-organisation-details': 'what-is-your-role-in-the-organisation-as-shown-on-companies-house',
-  'what-is-your-role-in-the-organisation-as-shown-on-companies-house': 'your-details-and-role-reg-ch',
-  'compliance-scheme-confirm': 'compliance-scheme-main-contact',
+  'confirm-your-organisation-details': 'where-in-the-uk-is-your-organisation-based',
+  'where-in-the-uk-is-your-organisation-based': 'your-details-and-role-reg-ch',
+  'what-is-your-role-in-the-organisation-as-shown-on-companies-house': 'sign-in',
+  'sign-in': 'what-is-your-company-number',
+  'compliance-scheme-confirm': 'check-your-answers',
   'compliance-scheme-main-contact': 'check-your-answers'
 }
 
@@ -209,17 +218,63 @@ module.exports = function (router) {
     })
   })
 
-  // Companies House is down: simulated by entering 99999999, so the lookup
+  // Companies House is down: simulated by entering 99999999 or by ticking
+  // "Company number look-up not available" on the start page, so the lookup
   // cannot run and the user is offered manual entry. Registered before NEXT
   // so it wins over the normal hand-on to confirm-your-organisation-details.
   router.post('/manage-account/' + ID + '/create-account/what-is-your-company-number', (req, res, next) => {
-    if ((req.body.companyNumber || '').trim() !== '99999999') return next()
+    if ((req.body.companyNumber || '').trim() !== '99999999' && !req.session.data.enrol11CompanyNumberDown) return next()
     res.redirect(PAGES + 'companies-house-unavailable')
   })
 
-  // Manual entry carries on to the same page the lookup would have.
+  // Manual entry: the name, then the address, then on to the nation question.
   router.post('/manage-account/' + ID + '/create-account/enter-your-organisation-details', (req, res) => {
+    // The name is typed in only when Companies House could not supply it.
+    req.session.data.orgNameSource = 'manual'
+    res.redirect(PAGES + 'what-is-your-organisations-address')
+  })
+
+  // Confirming the Companies House details: an answer is needed. No means the
+  // register itself is wrong, so the user is told to put it right with Companies House.
+  router.post('/manage-account/' + ID + '/create-account/confirm-your-organisation-details', (req, res) => {
+    if (!req.body.detailsCorrect) return res.render(VIEW_ROOT + '/create-account/confirm-your-organisation-details', { error: true })
+    if (req.body.detailsCorrect === 'no') return res.redirect(PAGES + 'you-must-tell-companies-house-about-any-changes')
+    delete req.session.data.orgAddressSource
+    delete req.session.data.orgNameSource
     res.redirect(PAGES + NEXT['confirm-your-organisation-details'])
+  })
+
+  // Send verification code shows the email the user would receive; Create carries on.
+  router.post('/manage-account/' + ID + '/create-account/create-an-account', (req, res) => {
+    if (req.body.sendCode) return res.redirect(PAGES + 'verification-code-email')
+    // Create goes nowhere yet: the page is only left through Send verification code.
+    res.redirect(req.originalUrl)
+  })
+
+  // On the verify page, Verify code accepts any code and moves on, Send new
+  // code shows the email again and Create carries on.
+  router.post('/manage-account/' + ID + '/create-account/create-an-account-verify', (req, res) => {
+    if (req.body.sendCode) return res.redirect(PAGES + 'verification-code-email')
+    if (req.body.verifyCode) return res.redirect(PAGES + 'create-an-account-verified')
+    // Create goes nowhere yet: stay on the page.
+    res.redirect(req.originalUrl)
+  })
+
+  router.post('/manage-account/' + ID + '/create-account/create-an-account-verified', (req, res) => {
+    res.redirect(PAGES + 'sign-in')
+  })
+
+  // With the details and role look-up switched off on the start page, skip the select and the
+  // problem page and go straight to the typed version.
+  router.post('/manage-account/' + ID + '/create-account/where-in-the-uk-is-your-organisation-based', (req, res, next) => {
+    if (req.session.data.enrol11DetailsAndRoleDown) return res.redirect(PAGES + 'your-details-and-role')
+    next()
+  })
+
+  // Someone who holds none of the approved person roles cannot submit the details.
+  router.post('/manage-account/' + ID + '/create-account/what-is-your-role-in-the-organisation-as-shown-on-companies-house', (req, res, next) => {
+    if (req.body && req.body.companiesHouseRole === 'none') return res.redirect(PAGES + 'you-must-be-an-approved-person-to-submit-your-organisations-details')
+    next()
   })
 
   Object.keys(NEXT).forEach((page) => {
@@ -303,6 +358,14 @@ module.exports = function (router) {
       const home = base + 'services/home'
       return res.redirect(base + 'services/state/' + encodeURIComponent(state) + '?return=' + home)
     }
+    // Enrolment: the look-ups the user can switch off to show what happens when they are down.
+    // Saved every time, as an unticked box sends nothing.
+    const unavailable = [].concat(req.body.enrol11Unavailable || [])
+    req.session.data.enrol11CompanyNumberDown = unavailable.includes('companyNumber')
+    req.session.data.enrol11DetailsAndRoleDown = unavailable.includes('detailsAndRole')
+    req.session.data.enrol11PostcodeDown = unavailable.includes('postcode')
+    // Profile creation: auto accept or manual entry. Nothing in the journey reads it yet.
+    req.session.data.enrol11ProfileCreation = req.body.enrol11ProfileCreation || ''
     res.redirect(ENROLMENT_START)
   })
 
@@ -311,9 +374,36 @@ module.exports = function (router) {
     // Nothing is selected on first entry, so continuing without a choice is an error.
     if (!req.body.orgType) return res.render(VIEW_ROOT + '/create-account/select-your-organisation-type', { error: true })
     if (req.body.orgType === 'orgTypeCharity') return res.redirect(PAGES + 'you-do-not-need-to-create-an-account')
-    // The UK limited company journey: on to GOV.UK One Login. The other types have no journey yet.
-    if (req.body.orgType === 'orgTypeUKLtdCompaniesHouse') return res.redirect(PAGES + 'one-login')
+    // The UK limited company journey: the Companies House role comes first, then GOV.UK One Login.
+    // The other types have no journey yet.
+    if (req.body.orgType === 'orgTypeUKLtdCompaniesHouse') return res.redirect(PAGES + 'what-is-your-role-in-the-organisation-as-shown-on-companies-house')
     res.redirect(req.originalUrl)
+  })
+
+  // The organisation's address, in two states on one page: a postcode first, then
+  // a choice of the addresses found for it. Two addresses come back whatever is
+  // entered, as this is a prototype.
+  const ORG_ADDRESS = '/create-account/what-is-your-organisations-address'
+  const orgAddressLocals = (d) => {
+    const postcode = (d.orgPostcode || '').trim().toUpperCase() || 'RG40 3GZ'
+    return {
+      found: true,
+      postcode,
+      addresses: ['Unit 4A, 123 Business Park, Reading, Berkshire, ' + postcode, 'Riverside House, Business Park, Reading, Berkshire, ' + postcode]
+    }
+  }
+  router.get('/manage-account/' + ID + ORG_ADDRESS, (req, res) => {
+    // Post code look-up switched off on the start page: skip the search and go straight
+    // to typing the address in.
+    if (req.session.data.enrol11PostcodeDown) return res.redirect(PAGES + 'address-entry')
+    res.render(VIEW_ROOT + ORG_ADDRESS, req.query.found === '1' ? orgAddressLocals(req.session.data) : {})
+  })
+  router.post('/manage-account/' + ID + ORG_ADDRESS, (req, res) => {
+    // The postcode form reloads the page with the addresses found.
+    if (req.body.orgPostcode !== undefined) return res.redirect(PAGES + 'what-is-your-organisations-address?found=1')
+    if (!req.body.orgAddress) return res.render(VIEW_ROOT + ORG_ADDRESS, Object.assign(orgAddressLocals(req.session.data), { error: true }))
+    req.session.data.orgAddressSource = 'selected'
+    res.redirect(PAGES + 'where-in-the-uk-is-your-organisation-based')
   })
 
   // The address select opens on a prompt rather than a real address, so an
@@ -323,13 +413,27 @@ module.exports = function (router) {
     res.redirect(req.originalUrl)
   })
 
-  // Manual address entry has no next screen yet, so it stays on the page.
-  router.post('/manage-account/' + ID + '/create-account/address-entry', (req, res) => res.redirect(req.originalUrl))
+  // Manual address entry carries on to the nation question.
+  router.post('/manage-account/' + ID + '/create-account/address-entry', (req, res) => {
+    req.session.data.orgAddressSource = 'manual'
+    res.redirect(PAGES + 'where-in-the-uk-is-your-organisation-based')
+  })
 
   // The name and role select opens on a prompt, so an untouched form is an error.
   router.post('/manage-account/' + ID + '/create-account/your-details-and-role-reg-ch', (req, res) => {
+    // With the details and role look-up switched off on the start page the select is shown
+    // as normal, but submitting it gives the problem page, whose Enter details goes to the
+    // typed version of the page.
+    if (req.session.data.enrol11DetailsAndRoleDown) return res.redirect(PAGES + 'sorry-there-is-a-problem-with-the-companies-house-service')
     if (!req.body.nameAndRole) return res.render(VIEW_ROOT + '/create-account/your-details-and-role-reg-ch', { error: true, people: PEOPLE })
-    res.redirect(PAGES + 'approved-person-added')
+    res.redirect(PAGES + 'will-your-organisation-be-a-member-of-a-compliance-scheme')
+  })
+
+  // The typed version of the same page: the role select opens on a prompt, so an
+  // untouched one is an error.
+  router.post('/manage-account/' + ID + '/create-account/your-details-and-role', (req, res) => {
+    if (!req.body.role) return res.render(VIEW_ROOT + '/create-account/your-details-and-role', { error: true })
+    res.redirect(PAGES + 'will-your-organisation-be-a-member-of-a-compliance-scheme')
   })
 
   router.get('/manage-account/' + ID + '/create-account/approved-person-added', (req, res) => {
@@ -347,6 +451,15 @@ module.exports = function (router) {
     const choice = req.body.nominateDelegate
     if (choice === 'delegate' || choice === 'both') return res.redirect(PAGES + 'delegate-details-and-role')
     if (choice === 'compliance-scheme') return res.redirect(PAGES + 'compliance-scheme-add')
+    if (choice === 'no') return res.redirect(PAGES + 'check-your-answers')
+    res.redirect(req.originalUrl)
+  })
+
+  // Compliance scheme membership, asked after the user's own details and role:
+  // Yes goes on to choose the scheme, No to the summary.
+  router.post('/manage-account/' + ID + '/create-account/will-your-organisation-be-a-member-of-a-compliance-scheme', (req, res) => {
+    const choice = req.body.complianceSchemeMember
+    if (choice === 'yes') return res.redirect(PAGES + 'compliance-scheme-add')
     if (choice === 'no') return res.redirect(PAGES + 'check-your-answers')
     res.redirect(req.originalUrl)
   })
@@ -439,15 +552,28 @@ module.exports = function (router) {
     const d = req.session.data
     // A compliance scheme section only when one was nominated; no delegate section
     // when none were captured.
-    const nominatedScheme = d.nominateDelegate === 'compliance-scheme' || d.nominateDelegate === 'both'
+    const nominatedScheme = d.nominateDelegate === 'compliance-scheme' || d.nominateDelegate === 'both' || d.complianceSchemeMember === 'yes'
     const chosen = SCHEMES.find((x) => x.value === d.complianceScheme)
+    const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+    // The registered address is the one chosen or typed in when Companies House could
+    // not supply it, as lines; otherwise the template shows the example from the register.
+    const addressLines = d.orgAddressSource === 'selected' && d.orgAddress
+      ? d.orgAddress.split(', ')
+      : d.orgAddressSource === 'manual'
+        ? [d.addressLine1, d.addressLine2, d.addressTown, d.addressCounty, d.addressPostcode].filter((line) => line && line.trim())
+        : null
     res.render(VIEW_ROOT + '/create-account/check-your-answers', {
+      orgName: d.orgNameSource === 'manual' && d.orgName && d.orgName.trim() ? d.orgName.trim() : null,
+      addressHtml: addressLines && addressLines.length ? addressLines.map(escapeHtml).join('<br>') : null,
       approvedPeopleList: approvedPeople(d),
       delegateList: d.delegates || [],
+      // Change goes back to the yes / no question so the user can say no, or change their mind. A scheme nominated
+      // through the delegate question has no yes / no answer, so that goes to the list.
+      complianceSchemeChangePage: d.complianceSchemeMember === 'yes' || d.complianceSchemeMember === 'no' ? 'will-your-organisation-be-a-member-of-a-compliance-scheme' : 'compliance-scheme-add',
       complianceScheme: nominatedScheme ? {
         name: chosen ? chosen.text : DEFAULT_SCHEME,
         mainContact: !d.mainContact ? 'Not provided' : d.mainContact === 'no-preference' ? 'No preference' : d.mainContact
-      } : null
+      } : d.complianceSchemeMember === 'no' ? { name: 'No compliance scheme' } : null
     })
   })
 
