@@ -62,20 +62,3 @@ require('./routes/manage-account-services')(router)
 require('./routes/create-account-1-1-0')(router)
 require('./routes/manage-account-journey-1-1-0')(router)
 require('./routes/manage-account-services-1-1-0')(router)
-// Private work in progress: the route file is git-ignored, so only mount it
-// where it exists. Everyone else's clone starts without it.
-if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile.js'))) {
-  require('./routes/organisation-profile')(router)
-}
-if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-1-0.js'))) {
-  require('./routes/organisation-profile-1-1-0')(router)
-}
-if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-2-0.js'))) {
-  require('./routes/organisation-profile-1-2-0')(router)
-}
-if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-3-0.js'))) {
-  require('./routes/organisation-profile-1-3-0')(router)
-}
-if (fs.existsSync(require('path').join(__dirname, 'routes', 'organisation-profile-1-4-0.js'))) {
-  require('./routes/organisation-profile-1-4-0')(router)
-}
