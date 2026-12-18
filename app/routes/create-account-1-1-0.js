@@ -338,16 +338,6 @@ module.exports = function (router) {
   const ENROLMENT_START = PAGES + 'select-your-organisation-type'
   router.post('/manage-account/' + ID + '/start', (req, res) => {
     if (!req.body.journey) return res.render(VIEW_ROOT + '/start', { error: true })
-    // Manage account: the chosen state skips the guide page and lands on the overview.
-    if (req.body.journey === 'manage-account') {
-      const state = req.body.manage11State
-      // The kit adds a hidden "_unchecked" field to checkboxes, so the value can arrive as an
-      // array. The choice is saved every time, as an unticked box sends nothing.
-      req.session.data.manage11HideControls = [].concat(req.body.hideControls || []).includes('yes')
-      if (!state) return res.render(VIEW_ROOT + '/start', { stateError: true })
-      const home = base + 'manage-account/home'
-      return res.redirect(base + 'manage-account/state/' + encodeURIComponent(state) + '?return=' + home)
-    }
     // Services: the account as a list of services, signed in as the Admin who is the approved person.
     if (req.body.journey === 'services') {
       const state = req.body.svc11State
